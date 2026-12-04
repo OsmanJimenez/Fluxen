@@ -1,0 +1,52 @@
+{
+  "name": "fluxen",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Fluxen — Universal Local File Processing Suite. A free, privacy-first file processing suite directly in your browser.",
+  "license": "MIT",
+  "scripts": {
+    "start": "ng serve --port 4340",
+    "build": "ng build --configuration=production",
+    "build:pages": "ng build --configuration=production --base-href=/Fluxen/",
+    "typecheck": "tsc --noEmit -p tsconfig.app.json && tsc --noEmit -p tsconfig.spec.json",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "verify": "npm run typecheck && npm run test && npm run build"
+  },
+  "dependencies": {
+    "@angular/cdk": "22.2.4",
+    "@angular/common": "22.2.4",
+    "@angular/compiler": "22.2.4",
+    "@angular/core": "22.2.4",
+    "@angular/forms": "22.2.4",
+    "@angular/platform-browser": "22.2.4",
+    "@angular/router": "22.2.4",
+    "@angular/service-worker": "22.2.4",
+    "@cantoo/pdf-lib": "^2.5.1",
+    "@osmanjimenez/atralume": "^0.2.5",
+    "@taiga-ui/addon-table": "^5.31.0",
+    "@taiga-ui/cdk": "^5.31.0",
+    "@taiga-ui/core": "^5.31.0",
+    "@taiga-ui/event-plugins": "^5.1.0",
+    "@taiga-ui/icons": "^5.31.0",
+    "@taiga-ui/kit": "^5.31.0",
+    "@taiga-ui/layout": "^5.31.0",
+    "@taiga-ui/polymorpheus": "^5.0.1",
+    "@zip.js/zip.js": "^2.25.1",
+    "mediabunny": "^1.66.5",
+    "papaparse": "^5.5.3",
+    "pdfjs-dist": "^5.4.54",
+    "rxjs": "7.8.2",
+    "tslib": "2.8.1"
+  },
+  "devDependencies": {
+    "@angular/build": "22.2.4",
+    "@angular/cli": "22.2.4",
+    "@angular/compiler-cli": "22.2.4",
+    "@types/papaparse": "^5.5.0",
+    "jsdom": "^27.4.0",
+    "typescript": "6.0.3",
+    "vitest": "^4.1.11"
+  }
+}
+

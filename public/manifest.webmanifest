@@ -1,0 +1,20 @@
+{
+  "name": "Fluxen — Universal Local File Processing Suite",
+  "short_name": "Fluxen",
+  "description": "A free, privacy-first file processing suite. Convert, edit, compress, inspect and optimize your files directly in your browser.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b1020",
+  "theme_color": "#4f46e5",
+  "categories": ["utilities", "productivity"],
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
+
