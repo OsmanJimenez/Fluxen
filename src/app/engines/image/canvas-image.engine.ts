@@ -39,7 +39,7 @@ export class CanvasImageEngine implements EngineAdapter {
       outputs,
       summary: {
         'Archivos procesados': outputs.length,
-        'Reducción de tamaño': deltaPct >= 0 ? `${deltaPct}%` : `+${Math.abs(deltaPct)}%`,
+        'Variación de tamaño': deltaPct >= 0 ? `-${deltaPct}%` : `+${Math.abs(deltaPct)}%`,
       },
     };
   }
@@ -59,7 +59,57 @@ export class CanvasImageEngine implements EngineAdapter {
 
     const srcExt = getFileExtension(file.name);
 
+    const applyResizeParams = () => {
+      const reqW = Number(params['width'] ?? 0);
+      const reqH = Number(params['height'] ?? 0);
+      const scalePct = Number(params['scalePercent'] ?? 100);
+      const keepAspect = params['keepAspectRatio'] !== false;
+
+      if (reqW > 0 || reqH > 0) {
+        if (reqW > 0 && reqH > 0) {
+          if (keepAspect) {
+            const ratio = Math.min(reqW / decoded.width, reqH / decoded.height);
+            targetWidth = Math.max(1, Math.round(decoded.width * ratio));
+            targetHeight = Math.max(1, Math.round(decoded.height * ratio));
+          } else {
+            targetWidth = reqW;
+            targetHeight = reqH;
+          }
+        } else if (reqW > 0) {
+          targetWidth = reqW;
+          targetHeight = keepAspect
+            ? Math.max(1, Math.round((decoded.height * reqW) / decoded.width))
+            : decoded.height;
+        } else if (reqH > 0) {
+          targetHeight = reqH;
+          targetWidth = keepAspect
+            ? Math.max(1, Math.round((decoded.width * reqH) / decoded.height))
+            : decoded.width;
+        }
+      } else if (Number.isFinite(scalePct) && scalePct > 0 && scalePct !== 100) {
+        targetWidth = Math.max(1, Math.round((decoded.width * scalePct) / 100));
+        targetHeight = Math.max(1, Math.round((decoded.height * scalePct) / 100));
+      }
+    };
+
     switch (operationId) {
+      case 'convert-universal': {
+        const target = String(params['targetFormat'] ?? 'webp');
+        if (target === 'jpg') {
+          targetMime = 'image/jpeg';
+          targetExt = 'jpg';
+          fillBg = String(params['backgroundColor'] ?? '#ffffff');
+        } else if (target === 'png') {
+          targetMime = 'image/png';
+          targetExt = 'png';
+          quality = 1;
+        } else {
+          targetMime = 'image/webp';
+          targetExt = 'webp';
+        }
+        applyResizeParams();
+        break;
+      }
       case 'convert-to-jpg': {
         targetMime = 'image/jpeg';
         targetExt = 'jpg';
@@ -104,36 +154,13 @@ export class CanvasImageEngine implements EngineAdapter {
         break;
       }
       case 'resize': {
-        const reqW = Number(params['width'] ?? 0);
-        const reqH = Number(params['height'] ?? 0);
-        const keepAspect = params['keepAspectRatio'] !== false;
-
-        if (reqW > 0 && reqH > 0) {
-          if (keepAspect) {
-            const ratio = Math.min(reqW / decoded.width, reqH / decoded.height);
-            targetWidth = Math.max(1, Math.round(decoded.width * ratio));
-            targetHeight = Math.max(1, Math.round(decoded.height * ratio));
-          } else {
-            targetWidth = reqW;
-            targetHeight = reqH;
-          }
-        } else if (reqW > 0) {
-          targetWidth = reqW;
-          targetHeight = keepAspect
-            ? Math.max(1, Math.round((decoded.height * reqW) / decoded.width))
-            : decoded.height;
-        } else if (reqH > 0) {
-          targetHeight = reqH;
-          targetWidth = keepAspect
-            ? Math.max(1, Math.round((decoded.width * reqH) / decoded.height))
-            : decoded.width;
-        }
-
-        if (srcExt === 'jpg' || srcExt === 'jpeg') {
+        applyResizeParams();
+        const outFmt = String(params['targetFormat'] ?? 'keep');
+        if (outFmt === 'jpg' || (outFmt === 'keep' && (srcExt === 'jpg' || srcExt === 'jpeg'))) {
           targetMime = 'image/jpeg';
           targetExt = 'jpg';
           fillBg = '#ffffff';
-        } else if (srcExt === 'webp') {
+        } else if (outFmt === 'webp' || (outFmt === 'keep' && srcExt === 'webp')) {
           targetMime = 'image/webp';
           targetExt = 'webp';
         } else {
@@ -234,4 +261,3 @@ export class CanvasImageEngine implements EngineAdapter {
     });
   }
 }
-

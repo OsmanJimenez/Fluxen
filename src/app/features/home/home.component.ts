@@ -4,15 +4,19 @@ import { Router, RouterLink } from '@angular/router';
 import { AtralumeBadge } from '@osmanjimenez/atralume/badge';
 import { AtralumeButton } from '@osmanjimenez/atralume/button';
 import { AtralumeEmptyState } from '@osmanjimenez/atralume/empty-state';
-import { AtralumeFileUpload } from '@osmanjimenez/atralume/file-upload';
 import { AtralumeIcon } from '@osmanjimenez/atralume/icon';
 import { AtralumeIconButton } from '@osmanjimenez/atralume/icon-button';
 import { AtralumeTooltip } from '@osmanjimenez/atralume/tooltip';
 import { DetectedFileInfo, FileCategory } from '../../core/models/format.model';
 import { ToolDefinition } from '../../core/models/tool.model';
-import { FLUXEN_CATEGORIES, ToolRegistryService } from '../../core/registries/tool-registry.service';
+import {
+  ConversionShortcut,
+  FLUXEN_CATEGORIES,
+  ToolRegistryService,
+} from '../../core/registries/tool-registry.service';
 import { PreferencesService } from '../../core/storage/preferences.service';
 import { formatBytes, inspectFileMagic } from '../../core/utilities/file-magic';
+import { FilePickerComponent } from '../../shared/components/file-picker.component';
 import { WorkspaceHandoffService } from '../../workspace/workspace-handoff.service';
 
 @Component({
@@ -27,47 +31,45 @@ import { WorkspaceHandoffService } from '../../workspace/workspace-handoff.servi
     AtralumeBadge,
     AtralumeTooltip,
     AtralumeEmptyState,
-    AtralumeFileUpload,
+    FilePickerComponent,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="fx-page fx-stack">
       <section class="fx-hero fx-card">
         <div class="fx-hero__copy">
+          <h1>Procesa tus archivos directamente en el navegador.</h1>
+          <p>
+            Visualiza, organiza, convierte, comprime y encadena operaciones sobre PDF, imágenes, Office,
+            video, audio, ZIP y datos sin subir nada a ningún servidor.
+          </p>
           <div class="fx-row">
-            <atr-badge tone="primary" appearance="soft" size="small">
-              Suite universal · 100 % navegador
+            <atr-badge tone="success" appearance="soft" size="small">
+              100 % privado y local
             </atr-badge>
             <atr-badge tone="neutral" appearance="outlined" size="small">
-              {{ registry.getAvailableTools().length }} herramientas verificadas
+              {{ registry.getAvailableTools().length }} herramientas listas
             </atr-badge>
           </div>
-          <h1>Procesa cualquier archivo localmente, sin subir nada.</h1>
-          <p>
-            Convierte, comprime, inspecciona y transforma documentos PDF, Office, imágenes, video, audio,
-            archivos ZIP y datos directamente en tu dispositivo.
-          </p>
         </div>
 
         <div class="fx-hero__drop">
-          <div class="fx-drop-header">
-            <strong>Flujo orientado a archivos</strong>
-            <span>Arrastra o selecciona archivos para detectar su formato real y ver las operaciones compatibles.</span>
-          </div>
-          <atr-file-upload
-            label="Seleccionar o arrastrar archivos"
+          <fx-file-picker
+            [files]="droppedFiles()"
             [multiple]="true"
-            [dropZone]="true"
-            [imagePreviews]="true"
-            [ngModel]="droppedFiles()"
-            (ngModelChange)="onQuickFilesSelected($event)"
+            [showList]="false"
+            emptyTitle="Empieza con tus archivos"
+            filledTitle="Archivos detectados"
+            hint="Arrastra cualquier archivo para ver únicamente las operaciones compatibles."
+            buttonLabel="Seleccionar archivos"
+            addMoreLabel="Añadir archivos"
+            (filesChange)="onQuickFilesSelected($event)"
           />
 
           @if (detectedFiles().length > 0) {
             <div class="fx-detected-panel">
               <div class="fx-detected-header">
                 <div class="fx-row">
-                  <strong>{{ detectedFiles().length }} archivo(s) detectado(s)</strong>
                   @for (info of detectedFiles(); track info.file.name + info.sizeBytes) {
                     <atr-badge [tone]="info.extensionMismatch ? 'warning' : 'info'" appearance="soft" size="small">
                       {{ info.file.name }} · {{ info.detectedFormatId.toUpperCase() }} ({{ formatSize(info.sizeBytes) }})
@@ -81,7 +83,7 @@ import { WorkspaceHandoffService } from '../../workspace/workspace-handoff.servi
 
               @if (hasMismatch()) {
                 <div class="fx-alert fx-alert--warning" role="status">
-                  Se detectó al menos un archivo cuya extensión no coincide con su firma binaria real. Fluxen usa el formato real detectado.
+                  Al menos un archivo tiene una extensión distinta a su firma binaria real. Fluxen muestra herramientas para su formato real.
                 </div>
               }
 
@@ -136,13 +138,13 @@ import { WorkspaceHandoffService } from '../../workspace/workspace-handoff.servi
         <div class="fx-catalog__toolbar">
           <div class="fx-search-wrap">
             <atr-icon name="fx-search" class="fx-search-icon" />
-            <label for="fx-tool-search" class="fx-sr-only">Buscar herramienta o formato</label>
+            <label for="fx-tool-search" class="fx-sr-only">Buscar herramienta o conversión</label>
             <input
               id="fx-tool-search"
               type="search"
               [ngModel]="searchQuery()"
               (ngModelChange)="searchQuery.set($event)"
-              placeholder="Buscar herramienta, formato o tarea (ej. Word a PDF, JPG a WebP, SHA-256, ZIP)..."
+              placeholder="Buscar herramienta o ruta (ej. Unir PDF, PNG a JPG, WebP a PNG, Abrir ZIP, SHA-256)..."
             />
           </div>
 
@@ -164,19 +166,39 @@ import { WorkspaceHandoffService } from '../../workspace/workspace-handoff.servi
                 class="fx-cat-pill"
                 [class.is-active]="selectedCategory() === cat.id"
                 [attr.aria-selected]="selectedCategory() === cat.id"
+                [style.--cat-color]="cat.color"
                 (click)="selectedCategory.set(cat.id)"
               >
-                <atr-icon [name]="cat.icon" />
+                <span class="fx-cat-dot" [style.background]="cat.color" aria-hidden="true"></span>
                 <span>{{ cat.label }}</span>
               </button>
             }
           </div>
         </div>
 
+        @if (matchingShortcuts().length > 0) {
+          <div class="fx-shortcuts-bar">
+            <span class="fx-quick-label">Accesos directos de conversión</span>
+            <div class="fx-row">
+              @for (sc of matchingShortcuts(); track sc.id) {
+                <button
+                  type="button"
+                  atrButton
+                  appearance="outlined"
+                  size="small"
+                  (click)="openShortcut(sc)"
+                >
+                  {{ sc.label }}
+                </button>
+              }
+            </div>
+          </div>
+        }
+
         @if (filteredTools().length === 0) {
           <atr-empty-state
             title="Sin herramientas coincidentes"
-            description="No hay herramientas disponibles para esa búsqueda. Prueba con otro formato (PDF, PNG, DOCX, MP4, ZIP, CSV) o limpia los filtros."
+            description="Prueba con otro formato (PDF, PNG, DOCX, MP4, ZIP, CSV) o muestra todo el catálogo."
           >
             <button
               type="button"
@@ -191,21 +213,16 @@ import { WorkspaceHandoffService } from '../../workspace/workspace-handoff.servi
         } @else {
           <div class="fx-tools-grid">
             @for (tool of filteredTools(); track tool.id) {
-              <article class="fx-tool-card">
+              <article
+                class="fx-tool-card"
+                [style.--card-accent]="categoryColor(tool.category)"
+                (click)="navigateToTool(tool.id)"
+              >
                 <div class="fx-tool-card__head">
                   <span class="fx-tool-card__icon" aria-hidden="true">
                     <atr-icon [name]="tool.icon" />
                   </span>
-                  <div class="fx-tool-card__meta">
-                    <atr-badge tone="neutral" appearance="soft" size="small">
-                      {{ categoryLabel(tool.category) }}
-                    </atr-badge>
-                    @if (tool.fidelity === 'structural') {
-                      <atr-badge tone="warning" appearance="soft" size="small">
-                        Estructural
-                      </atr-badge>
-                    }
-                  </div>
+                  <span class="fx-tool-card__cat">{{ categoryLabel(tool.category) }}</span>
                   <button
                     type="button"
                     atrIconButton
@@ -213,14 +230,14 @@ import { WorkspaceHandoffService } from '../../workspace/workspace-handoff.servi
                     [tooltipId]="'fav-' + tool.id"
                     [attr.aria-label]="preferences.isFavorite(tool.id) ? 'Quitar ' + tool.name + ' de favoritos' : 'Añadir ' + tool.name + ' a favoritos'"
                     [class.is-fav]="preferences.isFavorite(tool.id)"
-                    (click)="preferences.toggleFavorite(tool.id)"
+                    (click)="toggleFav($event, tool.id)"
                   >
                     <atr-icon name="fx-star" />
                   </button>
                 </div>
 
                 <h2 class="fx-tool-card__title">
-                  <a [routerLink]="['/tool', tool.id]">{{ tool.name }}</a>
+                  <a [routerLink]="['/tool', tool.id]" (click)="$event.stopPropagation()">{{ tool.name }}</a>
                 </h2>
                 <p class="fx-tool-card__desc">{{ tool.shortDescription }}</p>
 
@@ -228,9 +245,9 @@ import { WorkspaceHandoffService } from '../../workspace/workspace-handoff.servi
                   <span class="fx-mono fx-formats">
                     {{ tool.inputFormats.join(', ').toUpperCase() }} → {{ tool.outputFormats.join(', ').toUpperCase() }}
                   </span>
-                  <a [routerLink]="['/tool', tool.id]" atrButton appearance="filled" size="small">
-                    Abrir
-                  </a>
+                  @if (tool.fidelity === 'structural') {
+                    <atr-badge tone="warning" appearance="soft" size="small">Estructural</atr-badge>
+                  }
                 </div>
               </article>
             }
@@ -242,10 +259,10 @@ import { WorkspaceHandoffService } from '../../workspace/workspace-handoff.servi
   styles: `
     .fx-hero {
       display: grid;
-      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
       gap: 1.5rem;
-      align-items: start;
-      padding: 1.4rem;
+      align-items: center;
+      padding: 1.35rem;
     }
 
     @media (max-width: 920px) {
@@ -257,11 +274,11 @@ import { WorkspaceHandoffService } from '../../workspace/workspace-handoff.servi
     .fx-hero__copy {
       display: flex;
       flex-direction: column;
-      gap: 0.75rem;
+      gap: 0.7rem;
 
       h1 {
         margin: 0;
-        font-size: clamp(1.45rem, 2.8vw, 2.05rem);
+        font-size: clamp(1.4rem, 2.5vw, 1.95rem);
         line-height: 1.18;
         letter-spacing: -0.025em;
       }
@@ -269,7 +286,7 @@ import { WorkspaceHandoffService } from '../../workspace/workspace-handoff.servi
       p {
         margin: 0;
         color: var(--fx-text-muted);
-        font-size: 0.96rem;
+        font-size: 0.94rem;
       }
     }
 
@@ -277,33 +294,16 @@ import { WorkspaceHandoffService } from '../../workspace/workspace-handoff.servi
       display: flex;
       flex-direction: column;
       gap: 0.7rem;
-      padding: 1rem;
-      border-radius: var(--fx-radius-md);
-      background: var(--fx-bg-subtle);
-      border: 1px solid var(--fx-border);
-    }
-
-    .fx-drop-header {
-      display: flex;
-      flex-direction: column;
-      gap: 0.15rem;
-
-      strong {
-        font-size: 0.9rem;
-      }
-
-      span {
-        font-size: 0.8rem;
-        color: var(--fx-text-muted);
-      }
     }
 
     .fx-detected-panel {
       display: flex;
       flex-direction: column;
-      gap: 0.65rem;
-      padding-top: 0.65rem;
-      border-top: 1px solid var(--fx-border);
+      gap: 0.6rem;
+      padding: 0.75rem;
+      border-radius: var(--fx-radius-md);
+      background: var(--fx-bg-subtle);
+      border: 1px solid var(--fx-border);
     }
 
     .fx-detected-header {
@@ -324,7 +324,7 @@ import { WorkspaceHandoffService } from '../../workspace/workspace-handoff.servi
       display: inline-flex;
       align-items: center;
       gap: 0.4rem;
-      padding: 0.42rem 0.72rem;
+      padding: 0.4rem 0.72rem;
       border-radius: var(--fx-radius-sm);
       border: 1px solid var(--fx-accent);
       background: var(--fx-bg-elevated);
@@ -341,10 +341,11 @@ import { WorkspaceHandoffService } from '../../workspace/workspace-handoff.servi
       }
     }
 
-    .fx-quick-bar {
+    .fx-quick-bar,
+    .fx-shortcuts-bar {
       display: flex;
       flex-wrap: wrap;
-      gap: 1.25rem;
+      gap: 1rem;
       align-items: center;
     }
 
@@ -352,11 +353,11 @@ import { WorkspaceHandoffService } from '../../workspace/workspace-handoff.servi
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 0.5rem;
+      gap: 0.45rem;
     }
 
     .fx-quick-label {
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.04em;
@@ -366,7 +367,7 @@ import { WorkspaceHandoffService } from '../../workspace/workspace-handoff.servi
     .fx-catalog__toolbar {
       display: flex;
       flex-direction: column;
-      gap: 0.8rem;
+      gap: 0.75rem;
     }
 
     .fx-search-wrap {
@@ -409,8 +410,8 @@ import { WorkspaceHandoffService } from '../../workspace/workspace-handoff.servi
     .fx-cat-pill {
       display: inline-flex;
       align-items: center;
-      gap: 0.4rem;
-      padding: 0.42rem 0.82rem;
+      gap: 0.42rem;
+      padding: 0.4rem 0.82rem;
       border-radius: 999px;
       border: 1px solid var(--fx-border);
       background: var(--fx-bg-elevated);
@@ -422,36 +423,50 @@ import { WorkspaceHandoffService } from '../../workspace/workspace-handoff.servi
       transition: all var(--fx-motion-fast) var(--fx-ease);
 
       &:hover {
-        border-color: var(--fx-border-strong);
+        border-color: var(--cat-color, var(--fx-border-strong));
         color: var(--fx-text);
       }
 
       &.is-active {
-        background: var(--fx-accent);
-        color: var(--fx-accent-contrast);
-        border-color: var(--fx-accent);
+        background: var(--cat-color, var(--fx-accent));
+        color: #ffffff;
+        border-color: var(--cat-color, var(--fx-accent));
+
+        .fx-cat-dot {
+          background: #ffffff !important;
+        }
       }
+    }
+
+    .fx-cat-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      flex-shrink: 0;
     }
 
     .fx-tools-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
-      gap: 0.95rem;
+      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+      gap: 0.9rem;
     }
 
     .fx-tool-card {
       background: var(--fx-bg-elevated);
       border: 1px solid var(--fx-border);
+      border-top: 3px solid var(--card-accent, var(--fx-accent));
       border-radius: var(--fx-radius-lg);
-      padding: 1rem;
+      padding: 0.95rem 1rem;
       display: flex;
       flex-direction: column;
-      gap: 0.65rem;
-      transition: border-color var(--fx-motion-fast) var(--fx-ease), transform var(--fx-motion-fast) var(--fx-ease);
+      gap: 0.55rem;
+      cursor: pointer;
+      transition: border-color var(--fx-motion-fast) var(--fx-ease), transform var(--fx-motion-fast) var(--fx-ease), box-shadow var(--fx-motion-fast) var(--fx-ease);
 
       &:hover {
-        border-color: var(--fx-accent);
-        transform: translateY(-1px);
+        border-color: var(--card-accent, var(--fx-accent));
+        transform: translateY(-2px);
+        box-shadow: var(--fx-shadow-md);
       }
     }
 
@@ -462,20 +477,20 @@ import { WorkspaceHandoffService } from '../../workspace/workspace-handoff.servi
     }
 
     .fx-tool-card__icon {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
-      background: var(--fx-accent-soft);
-      color: var(--fx-accent);
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: color-mix(in srgb, var(--card-accent, var(--fx-accent)) 14%, transparent);
+      color: var(--card-accent, var(--fx-accent));
       display: inline-grid;
       place-items: center;
       flex-shrink: 0;
     }
 
-    .fx-tool-card__meta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.35rem;
+    .fx-tool-card__cat {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--card-accent, var(--fx-text-muted));
       flex: 1;
     }
 
@@ -485,22 +500,18 @@ import { WorkspaceHandoffService } from '../../workspace/workspace-handoff.servi
 
     .fx-tool-card__title {
       margin: 0;
-      font-size: 1rem;
+      font-size: 0.98rem;
       font-weight: 700;
 
       a {
         color: inherit;
         text-decoration: none;
-
-        &:hover {
-          color: var(--fx-accent);
-        }
       }
     }
 
     .fx-tool-card__desc {
       margin: 0;
-      font-size: 0.86rem;
+      font-size: 0.84rem;
       color: var(--fx-text-muted);
       flex: 1;
     }
@@ -510,12 +521,12 @@ import { WorkspaceHandoffService } from '../../workspace/workspace-handoff.servi
       align-items: center;
       justify-content: space-between;
       gap: 0.5rem;
-      padding-top: 0.6rem;
+      padding-top: 0.5rem;
       border-top: 1px solid var(--fx-border);
     }
 
     .fx-formats {
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       color: var(--fx-text-subtle);
     }
   `,
@@ -544,6 +555,10 @@ export class HomeComponent {
     this.registry.search(this.searchQuery(), this.selectedCategory())
   );
 
+  readonly matchingShortcuts = computed(() =>
+    this.registry.searchShortcuts(this.searchQuery())
+  );
+
   readonly favoriteTools = computed(() =>
     this.preferences
       .favoriteToolIds()
@@ -559,14 +574,13 @@ export class HomeComponent {
       .slice(0, 5)
   );
 
-  async onQuickFilesSelected(files: readonly File[] | null): Promise<void> {
-    const list = files ?? [];
-    this.droppedFiles.set(list);
-    if (list.length === 0) {
+  async onQuickFilesSelected(files: readonly File[]): Promise<void> {
+    this.droppedFiles.set(files);
+    if (files.length === 0) {
       this.detectedFiles.set([]);
       return;
     }
-    const inspected = await Promise.all(list.map((f) => inspectFileMagic(f)));
+    const inspected = await Promise.all(files.map((f) => inspectFileMagic(f)));
     this.detectedFiles.set(inspected);
   }
 
@@ -576,8 +590,25 @@ export class HomeComponent {
   }
 
   openToolWithFiles(tool: ToolDefinition): void {
-    this.handoff.setPendingFiles(this.droppedFiles());
+    this.handoff.setPendingFiles(this.droppedFiles(), 'home', 'Inicio');
     void this.router.navigate(['/tool', tool.id]);
+  }
+
+  openShortcut(shortcut: ConversionShortcut): void {
+    this.handoff.setTransfer({
+      files: this.droppedFiles(),
+      presetParams: shortcut.presetParams,
+    });
+    void this.router.navigate(['/tool', shortcut.id]);
+  }
+
+  navigateToTool(toolId: string): void {
+    void this.router.navigate(['/tool', toolId]);
+  }
+
+  toggleFav(event: Event, toolId: string): void {
+    event.stopPropagation();
+    this.preferences.toggleFavorite(toolId);
   }
 
   resetSearch(): void {
@@ -586,7 +617,11 @@ export class HomeComponent {
   }
 
   categoryLabel(category: FileCategory): string {
-    return this.categories.find((c) => c.id === category)?.label ?? category;
+    return this.registry.getCategoryMeta(category)?.label ?? category;
+  }
+
+  categoryColor(category: FileCategory): string {
+    return this.registry.getCategoryMeta(category)?.color ?? '#4f46e5';
   }
 
   formatSize(bytes: number): string {

@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, isDevMode } from '@angular/core';
 import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { AtralumeBadge } from '@osmanjimenez/atralume/badge';
 import { AtralumeIcon } from '@osmanjimenez/atralume/icon';
@@ -39,9 +39,11 @@ import { PreferencesService } from './core/storage/preferences.service';
             <a routerLink="/storage" routerLinkActive="is-active">
               Almacenamiento
             </a>
-            <a routerLink="/playground" routerLinkActive="is-active">
-              Playground
-            </a>
+            @if (devMode) {
+              <a routerLink="/playground" routerLinkActive="is-active">
+                Playground
+              </a>
+            }
           </nav>
 
           <div class="fx-topbar__actions">
@@ -50,7 +52,7 @@ import { PreferencesService } from './core/storage/preferences.service';
               appearance="soft"
               size="small"
             >
-              {{ capabilities.online() ? '100 % Local' : 'Modo Offline' }}
+              {{ capabilities.online() ? '100 % Local' : 'Sin conexión' }}
             </atr-badge>
 
             <button
@@ -76,7 +78,7 @@ import { PreferencesService } from './core/storage/preferences.service';
           <span>
             <strong>Fluxen</strong> · Procesamiento 100 % en tu navegador · Cero envíos a servidores · Sin cuentas ni telemetría.
           </span>
-          <span class="fx-mono">v0.1.0</span>
+          <span class="fx-mono">v0.2.0</span>
         </div>
       </footer>
     </div>
@@ -98,9 +100,9 @@ import { PreferencesService } from './core/storage/preferences.service';
     }
 
     .fx-topbar__inner {
-      max-width: 1240px;
+      max-width: 1360px;
       margin: 0 auto;
-      padding: 0.65rem 1.25rem;
+      padding: 0.6rem 1.25rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -125,7 +127,6 @@ import { PreferencesService } from './core/storage/preferences.service';
       place-items: center;
       font-weight: 800;
       font-size: 1.05rem;
-      letter-spacing: -0.02em;
     }
 
     .fx-brand__text {
@@ -187,9 +188,9 @@ import { PreferencesService } from './core/storage/preferences.service';
     }
 
     .fx-footer__inner {
-      max-width: 1240px;
+      max-width: 1360px;
       margin: 0 auto;
-      padding: 0.9rem 1.25rem;
+      padding: 0.85rem 1.25rem;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -216,6 +217,7 @@ import { PreferencesService } from './core/storage/preferences.service';
 export class AppComponent {
   readonly capabilities = inject(BrowserCapabilitiesService);
   readonly preferences = inject(PreferencesService);
+  readonly devMode = isDevMode();
 
   readonly themeTooltip = computed(() => {
     const t = this.preferences.theme();
@@ -224,4 +226,3 @@ export class AppComponent {
     return 'Tema del sistema (clic para cambiar a claro)';
   });
 }
-

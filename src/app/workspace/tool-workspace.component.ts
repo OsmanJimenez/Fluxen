@@ -8,23 +8,30 @@ import {
   signal,
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { ActivatedRoute, RouterLink } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { Subscription } from 'rxjs';
 import { AtralumeBadge } from '@osmanjimenez/atralume/badge';
 import { AtralumeButton } from '@osmanjimenez/atralume/button';
 import { AtralumeCopyButton } from '@osmanjimenez/atralume/copy-button';
 import { AtralumeEmptyState } from '@osmanjimenez/atralume/empty-state';
-import { AtralumeFileUpload } from '@osmanjimenez/atralume/file-upload';
 import { AtralumeIcon } from '@osmanjimenez/atralume/icon';
 import { AtralumeProgressBar } from '@osmanjimenez/atralume/progress';
 import { BrowserCapabilitiesService } from '../core/capabilities/browser-capabilities.service';
+import { PdfPageInstruction } from '../core/preview/preview.model';
 import { ProcessingOutputItem } from '../core/models/task.model';
 import { ToolDefinition } from '../core/models/tool.model';
 import { ProcessingOrchestratorService } from '../core/processing/processing-orchestrator.service';
 import { EngineRegistryService } from '../core/registries/engine-registry.service';
 import { ToolRegistryService } from '../core/registries/tool-registry.service';
-import { formatBytes } from '../core/utilities/file-magic';
+import { formatBytes, inspectFileMagic } from '../core/utilities/file-magic';
 import { FileInspectionEntry } from '../engines/utilities/file-inspector.engine';
 import { FileHashEntry } from '../engines/utilities/web-crypto.engine';
+import { FilePickerComponent } from '../shared/components/file-picker.component';
+import { ArchiveExplorerPreviewComponent } from './previews/archive-explorer-preview.component';
+import { DataPreviewComponent } from './previews/data-preview.component';
+import { ImageStudioPreviewComponent } from './previews/image-studio-preview.component';
+import { MediaPreviewComponent } from './previews/media-preview.component';
+import { PdfOrganizerMode, PdfOrganizerPreviewComponent } from './previews/pdf-organizer-preview.component';
 import { WorkspaceHandoffService } from './workspace-handoff.service';
 
 @Component({
@@ -36,15 +43,20 @@ import { WorkspaceHandoffService } from './workspace-handoff.service';
     AtralumeButton,
     AtralumeIcon,
     AtralumeBadge,
-    AtralumeFileUpload,
     AtralumeProgressBar,
     AtralumeEmptyState,
     AtralumeCopyButton,
+    FilePickerComponent,
+    PdfOrganizerPreviewComponent,
+    ImageStudioPreviewComponent,
+    MediaPreviewComponent,
+    DataPreviewComponent,
+    ArchiveExplorerPreviewComponent,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="fx-page fx-stack">
-      @if (!tool(); as notFound) {
+      @if (!tool()) {
         <atr-empty-state
           title="Herramienta no encontrada"
           description="La herramienta solicitada no existe o todavía no está disponible en el catálogo."
@@ -56,16 +68,13 @@ import { WorkspaceHandoffService } from './workspace-handoff.service';
       } @else {
         @let currentTool = tool()!;
         <div class="fx-ws-header">
-          <div class="fx-stack" style="gap: 0.45rem;">
+          <div class="fx-stack" style="gap: 0.4rem;">
             <a routerLink="/" class="fx-back-link">
               <atr-icon name="fx-arrow-left" />
               <span>Todas las herramientas</span>
             </a>
             <div class="fx-row">
-              <h1>{{ currentTool.name }}</h1>
-              <atr-badge tone="primary" appearance="soft" size="small">
-                {{ engineName() }}
-              </atr-badge>
+              <h1>{{ activeTitle() }}</h1>
               <atr-badge
                 [tone]="currentTool.fidelity === 'lossless' ? 'success' : currentTool.fidelity === 'structural' ? 'warning' : 'info'"
                 appearance="soft"
@@ -73,9 +82,9 @@ import { WorkspaceHandoffService } from './workspace-handoff.service';
               >
                 {{ fidelityLabel(currentTool.fidelity) }}
               </atr-badge>
-              @if (currentTool.offlineCapable) {
-                <atr-badge tone="neutral" appearance="outlined" size="small">
-                  Offline
+              @if (handoffSourceName()) {
+                <atr-badge tone="primary" appearance="soft" size="small">
+                  Continuando desde {{ handoffSourceName() }}
                 </atr-badge>
               }
             </div>
@@ -95,29 +104,63 @@ import { WorkspaceHandoffService } from './workspace-handoff.service';
           </div>
         }
 
-        <div class="fx-ws-grid">
+        <div class="fx-ws-grid" [class.fx-ws-grid--wide]="hasVisualPreview()">
           <section class="fx-card fx-stack">
             <div class="fx-section-head">
-              <h2>1. Archivos de entrada</h2>
+              <h2>1. Archivos y previsualización</h2>
               <span class="fx-mono fx-muted">
                 {{ selectedFiles().length }} / {{ currentTool.maxFiles }} · {{ formatSize(inputBytes()) }}
               </span>
             </div>
 
-            <atr-file-upload
-              [label]="'Seleccionar archivos para ' + currentTool.name"
+            <fx-file-picker
+              [files]="selectedFiles()"
+              [accept]="currentTool.acceptAttribute"
               [multiple]="currentTool.maxFiles > 1"
               [maxCount]="currentTool.maxFiles"
-              [accept]="currentTool.acceptAttribute"
-              [dropZone]="true"
-              [imagePreviews]="true"
-              [ngModel]="selectedFiles()"
-              (ngModelChange)="onFilesChanged($event)"
+              [compact]="hasVisualPreview()"
+              [showList]="!hasDedicatedFileList()"
+              (filesChange)="onFilesChanged($event)"
             />
+
+            @if (selectedFiles().length > 0) {
+              @if (pdfMode(); as pm) {
+                <fx-pdf-organizer-preview
+                  [files]="selectedFiles()"
+                  [mode]="pm"
+                  (pagePlanChange)="pdfPagePlan.set($event)"
+                  (selectedPagesChange)="pdfSelectedPages.set($event)"
+                />
+              } @else if (isImageStudio()) {
+                <fx-image-studio-preview
+                  [files]="selectedFiles()"
+                  [outputs]="taskState()?.outputs ?? []"
+                  [allowReorder]="currentTool.id === 'images-to-pdf'"
+                  (filesReordered)="onFilesChanged($event)"
+                />
+              } @else if (mediaPreviewType(); as mt) {
+                <fx-media-preview
+                  [files]="selectedFiles()"
+                  [outputs]="taskState()?.outputs ?? []"
+                  [mediaType]="mt"
+                />
+              } @else if (dataPreviewKind(); as dk) {
+                <fx-data-preview
+                  [files]="selectedFiles()"
+                  [dataKind]="dk"
+                  (selectedSheetChange)="selectedSheetName.set($event)"
+                />
+              } @else if (currentTool.id === 'zip-extract') {
+                <fx-archive-explorer-preview
+                  [files]="selectedFiles()"
+                  (selectedPathsChange)="selectedZipPaths.set($event)"
+                />
+              }
+            }
 
             @if (currentTool.limitations.length > 0) {
               <div class="fx-limitations">
-                <strong>Limitaciones conocidas</strong>
+                <strong>Notas y limitaciones</strong>
                 <ul>
                   @for (lim of currentTool.limitations; track lim) {
                     <li>{{ lim }}</li>
@@ -127,13 +170,16 @@ import { WorkspaceHandoffService } from './workspace-handoff.service';
             }
           </section>
 
-          <section class="fx-card fx-stack">
+          <aside class="fx-card fx-stack fx-config-panel">
             <div class="fx-section-head">
-              <h2>2. Configuración y ejecución</h2>
+              <h2>2. Configuración</h2>
+              <span class="fx-muted">{{ engineName() }}</span>
             </div>
 
             @if (currentTool.parameters.length === 0) {
-              <p class="fx-muted">Esta herramienta no requiere parámetros adicionales. Añade tus archivos y pulsa procesar.</p>
+              <p class="fx-muted">
+                No se requieren parámetros adicionales. Selecciona tus archivos y pulsa procesar.
+              </p>
             } @else {
               <div class="fx-stack" style="gap: 0.8rem;">
                 @for (param of currentTool.parameters; track param.key) {
@@ -249,7 +295,7 @@ import { WorkspaceHandoffService } from './workspace-handoff.service';
                 </div>
               }
             }
-          </section>
+          </aside>
         </div>
 
         @if (taskState(); as state) {
@@ -294,6 +340,35 @@ import { WorkspaceHandoffService } from './workspace-handoff.service';
                       <strong>{{ entry[1] }}</strong>
                     </div>
                   }
+                </div>
+              }
+
+              @if (generatedPdfFiles().length > 0) {
+                <fx-pdf-organizer-preview
+                  [files]="generatedPdfFiles()"
+                  mode="readonly"
+                  title="Vista previa del PDF generado"
+                />
+              }
+
+              @if (continuationTools().length > 0) {
+                <div class="fx-continue-box">
+                  <div class="fx-continue-head">
+                    <strong>Continuar con...</strong>
+                    <span class="fx-muted">Envía estos resultados directamente a otra herramienta sin descargar ni volver a cargar.</span>
+                  </div>
+                  <div class="fx-continue-list">
+                    @for (nextTool of continuationTools(); track nextTool.id) {
+                      <button
+                        type="button"
+                        class="fx-continue-chip"
+                        (click)="continueWithTool(nextTool, state.outputs)"
+                      >
+                        <atr-icon [name]="nextTool.icon" />
+                        <span>{{ nextTool.name }}</span>
+                      </button>
+                    }
+                  </div>
                 </div>
               }
 
@@ -382,16 +457,29 @@ import { WorkspaceHandoffService } from './workspace-handoff.service';
                         }
                       </span>
                     </div>
-                    <button
-                      type="button"
-                      atrButton
-                      appearance="outlined"
-                      size="small"
-                      (click)="orchestrator.downloadOutput(item)"
-                    >
-                      <atr-icon name="fx-download" />
-                      <span>Descargar</span>
-                    </button>
+                    <div class="fx-row">
+                      @if (state.outputs.length > 1) {
+                        <button
+                          type="button"
+                          atrButton
+                          appearance="text"
+                          size="small"
+                          (click)="continueWithSingleOutput(item)"
+                        >
+                          Usar en otra herramienta
+                        </button>
+                      }
+                      <button
+                        type="button"
+                        atrButton
+                        appearance="outlined"
+                        size="small"
+                        (click)="orchestrator.downloadOutput(item)"
+                      >
+                        <atr-icon name="fx-download" />
+                        <span>Descargar</span>
+                      </button>
+                    </div>
                   </div>
                 }
               </div>
@@ -431,14 +519,27 @@ import { WorkspaceHandoffService } from './workspace-handoff.service';
 
     .fx-ws-grid {
       display: grid;
-      grid-template-columns: minmax(0, 1.25fr) minmax(300px, 0.95fr);
+      grid-template-columns: minmax(0, 1.25fr) minmax(300px, 0.85fr);
       gap: 1.2rem;
       align-items: start;
     }
 
-    @media (max-width: 920px) {
-      .fx-ws-grid {
+    .fx-ws-grid--wide {
+      grid-template-columns: minmax(0, 1.65fr) minmax(300px, 0.78fr);
+    }
+
+    .fx-config-panel {
+      position: sticky;
+      top: 72px;
+    }
+
+    @media (max-width: 960px) {
+      .fx-ws-grid,
+      .fx-ws-grid--wide {
         grid-template-columns: minmax(0, 1fr);
+      }
+      .fx-config-panel {
+        position: static;
       }
     }
 
@@ -462,14 +563,14 @@ import { WorkspaceHandoffService } from './workspace-handoff.service';
     }
 
     .fx-limitations {
-      padding: 0.75rem 0.9rem;
+      padding: 0.72rem 0.9rem;
       border-radius: var(--fx-radius-md);
       background: var(--fx-bg-subtle);
-      font-size: 0.82rem;
+      font-size: 0.81rem;
       color: var(--fx-text-muted);
 
       ul {
-        margin: 0.35rem 0 0;
+        margin: 0.3rem 0 0;
         padding-left: 1.15rem;
       }
     }
@@ -506,13 +607,13 @@ import { WorkspaceHandoffService } from './workspace-handoff.service';
     }
 
     .fx-metric {
-      padding: 0.6rem 0.9rem;
+      padding: 0.55rem 0.85rem;
       border-radius: var(--fx-radius-md);
       background: var(--fx-bg-subtle);
       border: 1px solid var(--fx-border);
       display: flex;
       flex-direction: column;
-      gap: 0.15rem;
+      gap: 0.12rem;
 
       span {
         font-size: 0.74rem;
@@ -520,21 +621,68 @@ import { WorkspaceHandoffService } from './workspace-handoff.service';
       }
 
       strong {
-        font-size: 0.96rem;
+        font-size: 0.95rem;
+      }
+    }
+
+    .fx-continue-box {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      padding: 0.85rem 0.95rem;
+      border-radius: var(--fx-radius-md);
+      background: var(--fx-accent-soft);
+      border: 1px solid color-mix(in srgb, var(--fx-accent) 28%, transparent);
+    }
+
+    .fx-continue-head {
+      display: flex;
+      flex-direction: column;
+      gap: 0.1rem;
+
+      strong {
+        font-size: 0.92rem;
+      }
+    }
+
+    .fx-continue-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .fx-continue-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.42rem 0.75rem;
+      border-radius: var(--fx-radius-sm);
+      border: 1px solid var(--fx-accent);
+      background: var(--fx-bg-elevated);
+      color: var(--fx-accent);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background var(--fx-motion-fast) var(--fx-ease), color var(--fx-motion-fast) var(--fx-ease);
+
+      &:hover {
+        background: var(--fx-accent);
+        color: var(--fx-accent-contrast);
       }
     }
 
     .fx-outputs-list {
       display: flex;
       flex-direction: column;
-      gap: 0.65rem;
+      gap: 0.6rem;
     }
 
     .fx-output-row {
       display: flex;
       align-items: center;
       gap: 0.85rem;
-      padding: 0.7rem 0.85rem;
+      padding: 0.68rem 0.85rem;
       border-radius: var(--fx-radius-md);
       background: var(--fx-bg-subtle);
       border: 1px solid var(--fx-border);
@@ -553,7 +701,7 @@ import { WorkspaceHandoffService } from './workspace-handoff.service';
     .fx-output-info {
       display: flex;
       flex-direction: column;
-      gap: 0.15rem;
+      gap: 0.12rem;
       flex: 1;
       min-width: 180px;
       word-break: break-word;
@@ -597,19 +745,39 @@ import { WorkspaceHandoffService } from './workspace-handoff.service';
 })
 export class ToolWorkspaceComponent implements OnInit, OnDestroy {
   private readonly route = inject(ActivatedRoute);
+  private readonly router = inject(Router);
   private readonly toolRegistry = inject(ToolRegistryService);
   private readonly engineRegistry = inject(EngineRegistryService);
   private readonly capabilities = inject(BrowserCapabilitiesService);
   private readonly handoff = inject(WorkspaceHandoffService);
   readonly orchestrator = inject(ProcessingOrchestratorService);
 
+  private routeSub: Subscription | null = null;
+
   readonly tool = signal<ToolDefinition | undefined>(undefined);
+  readonly shortcutLabel = signal<string | null>(null);
+  readonly handoffSourceName = signal<string | null>(null);
   readonly selectedFiles = signal<readonly File[]>([]);
   readonly paramValues = signal<Record<string, unknown>>({});
+
+  // Interactive visual preview states
+  readonly pdfPagePlan = signal<readonly PdfPageInstruction[]>([]);
+  readonly pdfSelectedPages = signal<readonly number[]>([]);
+  readonly selectedSheetName = signal<string>('');
+  readonly selectedZipPaths = signal<readonly string[]>([]);
+  readonly continuationTools = signal<readonly ToolDefinition[]>([]);
+  readonly generatedPdfFiles = signal<readonly File[]>([]);
 
   readonly taskState = this.orchestrator.task;
   readonly isRunning = computed(() => this.taskState()?.status === 'running');
   readonly inputBytes = computed(() => this.selectedFiles().reduce((s, f) => s + f.size, 0));
+
+  readonly activeTitle = computed(() => {
+    const shortcut = this.shortcutLabel();
+    const t = this.tool();
+    if (!t) return '';
+    return shortcut ? `${t.name} (${shortcut})` : t.name;
+  });
 
   readonly engineName = computed(() => {
     const t = this.tool();
@@ -620,6 +788,48 @@ export class ToolWorkspaceComponent implements OnInit, OnDestroy {
     const t = this.tool();
     return t ? this.capabilities.getMissingCapabilities(t.requiredCapabilities) : [];
   });
+
+  readonly pdfMode = computed<PdfOrganizerMode | null>(() => {
+    const id = this.tool()?.id;
+    if (id === 'pdf-merge') return 'merge';
+    if (id === 'pdf-split') return 'split';
+    if (id === 'pdf-rotate') return 'rotate';
+    if (id === 'pdf-to-images') return 'select';
+    return null;
+  });
+
+  readonly isImageStudio = computed(() => {
+    const id = this.tool()?.id;
+    return id === 'image-convert' || id === 'image-compress' || id === 'image-resize' || id === 'images-to-pdf';
+  });
+
+  readonly mediaPreviewType = computed<'video' | 'audio' | null>(() => {
+    const id = this.tool()?.id;
+    if (id === 'video-convert' || id === 'video-compress' || id === 'video-extract-audio') return 'video';
+    if (id === 'audio-convert') return 'audio';
+    return null;
+  });
+
+  readonly dataPreviewKind = computed<'csv' | 'json' | 'xlsx' | null>(() => {
+    const id = this.tool()?.id;
+    if (id === 'csv-to-json') return 'csv';
+    if (id === 'json-to-csv') return 'json';
+    if (id === 'xlsx-to-csv') return 'xlsx';
+    return null;
+  });
+
+  readonly hasVisualPreview = computed(
+    () =>
+      Boolean(this.pdfMode()) ||
+      this.isImageStudio() ||
+      Boolean(this.mediaPreviewType()) ||
+      Boolean(this.dataPreviewKind()) ||
+      this.tool()?.id === 'zip-extract'
+  );
+
+  readonly hasDedicatedFileList = computed(
+    () => Boolean(this.pdfMode()) || this.isImageStudio()
+  );
 
   readonly canProcess = computed(() => {
     const t = this.tool();
@@ -644,31 +854,21 @@ export class ToolWorkspaceComponent implements OnInit, OnDestroy {
   });
 
   ngOnInit(): void {
-    const id = this.route.snapshot.paramMap.get('id') ?? '';
-    const found = this.toolRegistry.getTool(id);
-    this.tool.set(found);
-    this.orchestrator.clearTask();
-
-    if (found) {
-      const defaults: Record<string, unknown> = {};
-      for (const p of found.parameters) {
-        defaults[p.key] = p.defaultValue;
-      }
-      this.paramValues.set(defaults);
-
-      const handedOff = this.handoff.consumePendingFiles();
-      if (handedOff.length > 0) {
-        this.selectedFiles.set(handedOff.slice(0, found.maxFiles));
-      }
-    }
+    this.routeSub = this.route.paramMap.subscribe((params) => {
+      const id = params.get('id') ?? '';
+      this.initializeForTool(id);
+    });
   }
 
   ngOnDestroy(): void {
+    this.routeSub?.unsubscribe();
     this.orchestrator.clearTask();
   }
 
-  onFilesChanged(files: readonly File[] | null): void {
-    this.selectedFiles.set(files ?? []);
+  onFilesChanged(files: readonly File[]): void {
+    this.selectedFiles.set(files);
+    this.continuationTools.set([]);
+    this.generatedPdfFiles.set([]);
   }
 
   updateParam(key: string, value: unknown): void {
@@ -678,11 +878,54 @@ export class ToolWorkspaceComponent implements OnInit, OnDestroy {
   async process(): Promise<void> {
     const t = this.tool();
     if (!t) return;
-    await this.orchestrator.run(t, this.selectedFiles(), this.paramValues());
+
+    const mergedParams: Record<string, unknown> = { ...this.paramValues() };
+    if (this.pdfMode() === 'merge' || this.pdfMode() === 'rotate') {
+      if (this.pdfPagePlan().length > 0) {
+        mergedParams['pagePlan'] = this.pdfPagePlan();
+      }
+    }
+    if ((this.pdfMode() === 'split' || this.pdfMode() === 'select') && this.pdfSelectedPages().length > 0) {
+      mergedParams['selectedPages'] = this.pdfSelectedPages();
+    }
+    if (t.id === 'xlsx-to-csv' && this.selectedSheetName()) {
+      mergedParams['selectedSheetName'] = this.selectedSheetName();
+    }
+    if (t.id === 'zip-extract' && this.selectedZipPaths().length > 0) {
+      mergedParams['selectedPaths'] = this.selectedZipPaths();
+    }
+
+    const resultState = await this.orchestrator.run(t, this.selectedFiles(), mergedParams);
+    if (resultState.status === 'completed') {
+      await this.preparePostProcessing(t, resultState.outputs);
+    }
+  }
+
+  continueWithTool(nextTool: ToolDefinition, outputs: readonly ProcessingOutputItem[]): void {
+    const current = this.tool();
+    this.handoff.setFromOutputs(outputs, current?.id ?? '', current?.name ?? 'Fluxen');
+    void this.router.navigate(['/tool', nextTool.id]);
+  }
+
+  async continueWithSingleOutput(item: ProcessingOutputItem): Promise<void> {
+    const file = new File([item.blob], item.fileName, { type: item.mimeType || item.blob.type });
+    const info = await inspectFileMagic(file);
+    const matches = this.toolRegistry.findCompatibleToolsForFormats([info.detectedFormatId], this.tool()?.id);
+    const target = matches[0];
+    if (!target) return;
+    this.handoff.setPendingFiles([file], this.tool()?.id, this.tool()?.name);
+    void this.router.navigate(['/tool', target.id]);
   }
 
   resetAll(): void {
     this.selectedFiles.set([]);
+    this.pdfPagePlan.set([]);
+    this.pdfSelectedPages.set([]);
+    this.selectedSheetName.set('');
+    this.selectedZipPaths.set([]);
+    this.continuationTools.set([]);
+    this.generatedPdfFiles.set([]);
+    this.handoffSourceName.set(null);
     this.orchestrator.clearTask();
   }
 
@@ -701,8 +944,74 @@ export class ToolWorkspaceComponent implements OnInit, OnDestroy {
   }
 
   fidelityLabel(fidelity: ToolDefinition['fidelity']): string {
-    if (fidelity === 'lossless') return 'Sin pérdida';
-    if (fidelity === 'structural') return 'Conversión estructural';
-    return 'Con compresión / pérdida';
+    if (fidelity === 'lossless') return 'Sin pérdida adicional';
+    if (fidelity === 'structural') return 'Reconstrucción estructural';
+    return 'Con pérdida';
+  }
+
+  private initializeForTool(routeId: string): void {
+    const shortcut = this.toolRegistry.getShortcut(routeId);
+    const found = this.toolRegistry.getTool(routeId);
+
+    this.tool.set(found);
+    this.shortcutLabel.set(shortcut?.label ?? null);
+    this.orchestrator.clearTask();
+    this.selectedFiles.set([]);
+    this.pdfPagePlan.set([]);
+    this.pdfSelectedPages.set([]);
+    this.selectedSheetName.set('');
+    this.selectedZipPaths.set([]);
+    this.continuationTools.set([]);
+    this.generatedPdfFiles.set([]);
+    this.handoffSourceName.set(null);
+
+    if (!found) return;
+
+    const defaults: Record<string, unknown> = {};
+    for (const p of found.parameters) {
+      defaults[p.key] = p.defaultValue;
+    }
+    if (shortcut?.presetParams) {
+      Object.assign(defaults, shortcut.presetParams);
+    }
+
+    const transfer = this.handoff.consumeTransfer();
+    if (transfer) {
+      if (transfer.presetParams) {
+        Object.assign(defaults, transfer.presetParams);
+      }
+      if (transfer.files.length > 0) {
+        this.selectedFiles.set(transfer.files.slice(0, found.maxFiles));
+        this.handoffSourceName.set(transfer.sourceToolName ?? null);
+      }
+    }
+
+    this.paramValues.set(defaults);
+  }
+
+  private async preparePostProcessing(
+    currentTool: ToolDefinition,
+    outputs: readonly ProcessingOutputItem[]
+  ): Promise<void> {
+    const pdfs = outputs
+      .filter((o) => o.mimeType === 'application/pdf')
+      .slice(0, 2)
+      .map((o) => new File([o.blob], o.fileName, { type: 'application/pdf' }));
+    this.generatedPdfFiles.set(pdfs);
+
+    if (outputs.length === 0) {
+      this.continuationTools.set([]);
+      return;
+    }
+
+    const detectedFormats: string[] = [];
+    for (const out of outputs.slice(0, 10)) {
+      const f = new File([out.blob], out.fileName, { type: out.mimeType || out.blob.type });
+      const info = await inspectFileMagic(f);
+      detectedFormats.push(info.detectedFormatId);
+    }
+
+    const nextTools = this.toolRegistry.findCompatibleToolsForFormats(detectedFormats, currentTool.id);
+    this.continuationTools.set(nextTools);
   }
 }

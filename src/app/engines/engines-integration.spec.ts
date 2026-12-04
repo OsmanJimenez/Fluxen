@@ -231,4 +231,80 @@ describe('Fluxen Phase 1 Engines Integration & Privacy Verification', () => {
     });
     expect(inspectRes.outputs[0].fileName).toBe('fluxen-inspeccion.json');
   });
+
+  it('Phase 2.1: organizes 3 PDFs by custom pagePlan (reorder, delete, rotate) accurately', async () => {
+    const engine = new PdfLibEngine(dummyDescriptor('pdf-lib'));
+    const pdf1 = await createSyntheticPdf(2, 'one.pdf');
+    const pdf2 = await createSyntheticPdf(2, 'two.pdf');
+    const pdf3 = await createSyntheticPdf(1, 'three.pdf');
+
+    // Plan: pdf3 p0 (rotated 90°), pdf1 p1 (0°), pdf2 p0 (180°) — omitting pdf1 p0 and pdf2 p1
+    const res = await engine.execute('merge', {
+      files: [pdf1, pdf2, pdf3],
+      params: {
+        outputName: 'organizado.pdf',
+        pagePlan: [
+          { fileIndex: 2, sourcePageIndex: 0, rotation: 90 },
+          { fileIndex: 0, sourcePageIndex: 1, rotation: 0 },
+          { fileIndex: 1, sourcePageIndex: 0, rotation: 180 },
+        ],
+      },
+      signal,
+      onProgress: noop,
+    });
+
+    const outDoc = await PDFDocument.load(await res.outputs[0].blob.arrayBuffer());
+    expect(outDoc.getPageCount()).toBe(3);
+    expect(outDoc.getPage(0).getRotation().angle).toBe(90);
+    expect(outDoc.getPage(1).getRotation().angle).toBe(0);
+    expect(outDoc.getPage(2).getRotation().angle).toBe(180);
+  });
+
+  it('Phase 2.5 & 2.6: extracts selected XLSX sheet -> CSV -> JSON and extracts selective ZIP entries', async () => {
+    const multiSheetXlsx = await createZipFixture(
+      {
+        'xl/workbook.xml': '<workbook><sheets><sheet name="Portada"/><sheet name="Resumen"/></sheets></workbook>',
+        'xl/sharedStrings.xml': '<sst><si><t>Mes</t></si><si><t>Total</t></si><si><t>Enero</t></si></sst>',
+        'xl/worksheets/sheet1.xml': '<worksheet><sheetData><row r="1"><c r="A1" t="s"><v>0</v></c></row></sheetData></worksheet>',
+        'xl/worksheets/sheet2.xml':
+          '<worksheet><sheetData><row r="1"><c r="A1" t="s"><v>0</v></c><c r="B1" t="s"><v>1</v></c></row><row r="2"><c r="A2" t="s"><v>2</v></c><c r="B2"><v>450</v></c></row></sheetData></worksheet>',
+      },
+      'reporte.xlsx'
+    );
+
+    const ooxmlCsv = new OoxmlCsvEngine(dummyDescriptor('ooxml-csv'));
+    const csvRes = await ooxmlCsv.execute('xlsx-to-csv', {
+      files: [multiSheetXlsx],
+      params: { sheetMode: 'selected', selectedSheetName: 'Resumen', delimiter: ',' },
+      signal,
+      onProgress: noop,
+    });
+    expect(csvRes.outputs.length).toBe(1);
+    const csvFile = new File([csvRes.outputs[0].blob], csvRes.outputs[0].fileName, { type: 'text/csv' });
+
+    const papa = new PapaParseEngine(dummyDescriptor('papaparse'));
+    const jsonRes = await papa.execute('csv-to-json', {
+      files: [csvFile],
+      params: { hasHeader: true, dynamicTyping: true, pretty: false },
+      signal,
+      onProgress: noop,
+    });
+    expect(JSON.parse(await jsonRes.outputs[0].blob.text())).toEqual([{ Mes: 'Enero', Total: 450 }]);
+
+    // Selective ZIP extraction
+    const zipEngine = new ZipJsEngine(dummyDescriptor('zip-js'));
+    const multiZip = await createZipFixture(
+      { 'a.txt': 'uno', 'img/b.txt': 'dos', 'c.txt': 'tres' },
+      'multi.zip'
+    );
+    const partial = await zipEngine.execute('extract-zip', {
+      files: [multiZip],
+      params: { selectedPaths: ['img/b.txt'] },
+      signal,
+      onProgress: noop,
+    });
+    expect(partial.outputs.length).toBe(1);
+    expect(partial.outputs[0].fileName).toBe('b.txt');
+    expect(await partial.outputs[0].blob.text()).toBe('dos');
+  });
 });

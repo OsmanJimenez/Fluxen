@@ -33,6 +33,9 @@ export class PdfJsEngine implements EngineAdapter {
     const format = String(params['format'] ?? 'png');
     const scale = Number(params['scale'] ?? 1.5);
     const quality = Number(params['quality'] ?? 90) / 100;
+    const selectedPages = Array.isArray(params['selectedPages'])
+      ? (params['selectedPages'] as number[])
+      : [];
 
     const mimeType =
       format === 'jpg' ? 'image/jpeg' : format === 'webp' ? 'image/webp' : 'image/png';
@@ -44,15 +47,21 @@ export class PdfJsEngine implements EngineAdapter {
     const baseName = sanitizeFileName(file.name.replace(/\.pdf$/i, ''));
     const outputs: EngineOutputFile[] = [];
 
+    const pagesToRender =
+      selectedPages.length > 0
+        ? Array.from(new Set(selectedPages.filter((p) => p >= 1 && p <= pdf.numPages))).sort((a, b) => a - b)
+        : Array.from({ length: pdf.numPages }, (_, i) => i + 1);
+
     try {
-      for (let pageNum = 1; pageNum <= pdf.numPages; pageNum++) {
+      for (let i = 0; i < pagesToRender.length; i++) {
+        const pageNum = pagesToRender[i];
         if (signal.aborted) {
           throw new DOMException('Operación cancelada.', 'AbortError');
         }
         onProgress({
           mode: 'determinate',
-          percent: Math.round(((pageNum - 1) / pdf.numPages) * 100),
-          stage: `Renderizando página ${pageNum} de ${pdf.numPages}...`,
+          percent: Math.round((i / Math.max(1, pagesToRender.length)) * 100),
+          stage: `Renderizando página ${pageNum} (${i + 1}/${pagesToRender.length})...`,
         });
 
         const page = await pdf.getPage(pageNum);
@@ -106,4 +115,3 @@ export class PdfJsEngine implements EngineAdapter {
     };
   }
 }
-

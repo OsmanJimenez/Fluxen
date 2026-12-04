@@ -137,6 +137,7 @@ export class OoxmlCsvEngine implements EngineAdapter {
 
     const { files, params, signal, onProgress } = context;
     const sheetMode = String(params['sheetMode'] ?? 'all');
+    const selectedSheetName = String(params['selectedSheetName'] ?? '').trim();
     const delimiter = String(params['delimiter'] ?? ',');
     const outputs: EngineOutputFile[] = [];
 
@@ -154,7 +155,15 @@ export class OoxmlCsvEngine implements EngineAdapter {
         throw new Error(`El archivo "${file.name}" no contiene hojas de cálculo XLSX válidas.`);
       }
 
-      const selected = sheetMode === 'first' ? [sheets[0]] : sheets;
+      const matchedSheet = selectedSheetName
+        ? sheets.find((s) => s.name === selectedSheetName)
+        : undefined;
+      const selected =
+        sheetMode === 'selected' && matchedSheet
+          ? [matchedSheet]
+          : sheetMode === 'first'
+            ? [sheets[0]]
+            : sheets;
       const baseName = sanitizeFileName(file.name.replace(/\.xlsx$/i, ''));
 
       for (const sheet of selected) {

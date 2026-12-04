@@ -6,40 +6,89 @@ export interface CategoryMeta {
   readonly id: FileCategory;
   readonly label: string;
   readonly icon: string;
+  readonly color: string;
   readonly description: string;
 }
 
+export interface ConversionShortcut {
+  readonly id: string;
+  readonly label: string;
+  readonly targetToolId: string;
+  readonly presetParams: Readonly<Record<string, unknown>>;
+  readonly keywords: readonly string[];
+}
+
 export const FLUXEN_CATEGORIES: readonly CategoryMeta[] = [
-  { id: 'images', label: 'Imágenes', icon: 'fx-image', description: 'Conversión, compresión y redimensionamiento.' },
-  { id: 'pdf', label: 'PDF', icon: 'fx-pdf', description: 'Unir, dividir, rotar y convertir documentos PDF.' },
-  { id: 'office', label: 'Office', icon: 'fx-office', description: 'Conversión local estructural de Word, PowerPoint y Excel a PDF.' },
-  { id: 'video', label: 'Video', icon: 'fx-video', description: 'Conversión y compresión acelerada por WebCodecs.' },
-  { id: 'audio', label: 'Audio', icon: 'fx-audio', description: 'Extracción y conversión local de pistas de audio.' },
-  { id: 'archives', label: 'Comprimidos', icon: 'fx-archive', description: 'Empaquetado y extracción segura de archivos ZIP.' },
-  { id: 'data', label: 'Datos', icon: 'fx-data', description: 'Transformación de CSV, JSON y hojas XLSX.' },
-  { id: 'utilities', label: 'Utilidades', icon: 'fx-utility', description: 'Inspección real de firmas binarias y hashes SHA-256.' },
+  { id: 'pdf', label: 'PDF', icon: 'fx-pdf', color: '#dc2626', description: 'Unir, organizar, dividir, rotar y convertir documentos PDF.' },
+  { id: 'images', label: 'Imágenes', icon: 'fx-image', color: '#0284c7', description: 'Conversión universal, compresión visual y redimensionamiento.' },
+  { id: 'office', label: 'Office', icon: 'fx-office', color: '#2563eb', description: 'Reconstrucción estructural local de Word, PowerPoint y Excel a PDF.' },
+  { id: 'video', label: 'Video', icon: 'fx-video', color: '#7c3aed', description: 'Conversión y compresión acelerada por WebCodecs.' },
+  { id: 'audio', label: 'Audio', icon: 'fx-audio', color: '#db2777', description: 'Extracción y conversión local de pistas de audio.' },
+  { id: 'archives', label: 'Comprimidos', icon: 'fx-archive', color: '#d97706', description: 'Empaquetado y exploración selectiva segura de ZIP.' },
+  { id: 'data', label: 'Datos', icon: 'fx-data', color: '#059669', description: 'Previsualización y transformación de CSV, JSON y XLSX.' },
+  { id: 'utilities', label: 'Utilidades', icon: 'fx-utility', color: '#475569', description: 'Inspección real de firmas binarias y hashes SHA-256.' },
+];
+
+export const CONVERSION_SHORTCUTS: readonly ConversionShortcut[] = [
+  {
+    id: 'png-to-jpg',
+    label: 'PNG a JPG',
+    targetToolId: 'image-convert',
+    presetParams: { targetFormat: 'jpg', quality: 88 },
+    keywords: ['png', 'jpg', 'jpeg', 'png a jpg', 'convertir'],
+  },
+  {
+    id: 'jpg-to-png',
+    label: 'JPG a PNG',
+    targetToolId: 'image-convert',
+    presetParams: { targetFormat: 'png', quality: 100 },
+    keywords: ['jpg', 'jpeg', 'png', 'jpg a png', 'sin perdida'],
+  },
+  {
+    id: 'image-to-webp',
+    label: 'JPG / PNG a WebP',
+    targetToolId: 'image-convert',
+    presetParams: { targetFormat: 'webp', quality: 82 },
+    keywords: ['webp', 'jpg a webp', 'png a webp', 'optimizar'],
+  },
+  {
+    id: 'webp-to-png',
+    label: 'WebP a PNG',
+    targetToolId: 'image-convert',
+    presetParams: { targetFormat: 'png', quality: 100 },
+    keywords: ['webp', 'png', 'webp a png'],
+  },
+  {
+    id: 'webp-to-jpg',
+    label: 'WebP a JPG',
+    targetToolId: 'image-convert',
+    presetParams: { targetFormat: 'jpg', quality: 88 },
+    keywords: ['webp', 'jpg', 'webp a jpg'],
+  },
 ];
 
 const TOOLS: readonly ToolDefinition[] = [
-  // --- IMAGES ---
+  // --- IMAGES (Consolidated Universal Converter + Compress + Resize) ---
   {
-    id: 'png-to-jpg',
-    name: 'PNG a JPG',
-    shortDescription: 'Convierte imágenes PNG a formato JPG con control de calidad y fondo.',
-    description: 'Transforma imágenes PNG (incluso con transparencia) a JPG optimizado localmente mediante Canvas API.',
+    id: 'image-convert',
+    name: 'Convertir imágenes',
+    shortDescription: 'Conversor universal PNG, JPG y WebP con calidad, fondo y redimensionamiento en una sola pasada.',
+    description: 'Detecta el formato original automáticamente y convierte a WebP, JPG o PNG con comparación visual antes/después.',
     category: 'images',
     icon: 'fx-image',
-    inputFormats: ['png'],
-    acceptAttribute: '.png,image/png',
-    outputFormats: ['jpg'],
+    inputFormats: ['png', 'jpg', 'webp'],
+    acceptAttribute: '.png,.jpg,.jpeg,.webp,image/png,image/jpeg,image/webp',
+    outputFormats: ['webp', 'jpg', 'png'],
     minFiles: 1,
     maxFiles: 30,
     engineId: 'native-canvas',
-    operationId: 'convert-to-jpg',
+    operationId: 'convert-universal',
     operationType: 'convert',
     fidelity: 'lossy',
-    qualityLossWarning: 'El formato JPG no admite transparencia; las áreas transparentes se rellenarán con el color seleccionado.',
-    limitations: ['Los metadatos EXIF no se copian al recodificar mediante Canvas.'],
+    limitations: [
+      'JPG no admite transparencia; las zonas transparentes se rellenan con el color elegido.',
+      'Los metadatos EXIF no se copian al recodificar con Canvas.',
+    ],
     requiredCapabilities: [],
     offlineCapable: true,
     supportsBatch: true,
@@ -48,10 +97,21 @@ const TOOLS: readonly ToolDefinition[] = [
     availability: 'available',
     featured: true,
     parameters: [
-      { key: 'quality', label: 'Calidad JPG', type: 'range', defaultValue: 88, min: 10, max: 100, step: 1, unit: '%' },
+      {
+        key: 'targetFormat',
+        label: 'Formato de salida',
+        type: 'select',
+        defaultValue: 'webp',
+        options: [
+          { value: 'webp', label: 'WebP (moderno y ligero)' },
+          { value: 'jpg', label: 'JPG (fotográfico)' },
+          { value: 'png', label: 'PNG (sin pérdida adicional)' },
+        ],
+      },
+      { key: 'quality', label: 'Calidad (WebP / JPG)', type: 'range', defaultValue: 85, min: 15, max: 100, step: 1, unit: '%' },
       {
         key: 'backgroundColor',
-        label: 'Fondo para transparencia',
+        label: 'Fondo para transparencia (solo JPG)',
         type: 'select',
         defaultValue: '#ffffff',
         options: [
@@ -60,69 +120,17 @@ const TOOLS: readonly ToolDefinition[] = [
           { value: '#f1f5f9', label: 'Gris claro (#F1F5F9)' },
         ],
       },
+      { key: 'width', label: 'Ancho opcional (px, 0 = original)', type: 'number', defaultValue: 0, min: 0, max: 12000, step: 10 },
+      { key: 'height', label: 'Alto opcional (px, 0 = original)', type: 'number', defaultValue: 0, min: 0, max: 12000, step: 10 },
+      { key: 'keepAspectRatio', label: 'Mantener relación de aspecto', type: 'boolean', defaultValue: true },
     ],
-    keywords: ['png', 'jpg', 'jpeg', 'imagen', 'foto', 'convertir', 'transparencia'],
-  },
-  {
-    id: 'jpg-to-png',
-    name: 'JPG a PNG',
-    shortDescription: 'Convierte imágenes JPG/JPEG a PNG sin pérdida.',
-    description: 'Genera archivos PNG compatibles a partir de fotografías JPG directamente en tu navegador.',
-    category: 'images',
-    icon: 'fx-image',
-    inputFormats: ['jpg'],
-    acceptAttribute: '.jpg,.jpeg,image/jpeg',
-    outputFormats: ['png'],
-    minFiles: 1,
-    maxFiles: 30,
-    engineId: 'native-canvas',
-    operationId: 'convert-to-png',
-    operationType: 'convert',
-    fidelity: 'lossless',
-    limitations: ['El archivo PNG resultante suele ser más pesado que el JPG original.'],
-    requiredCapabilities: [],
-    offlineCapable: true,
-    supportsBatch: true,
-    supportsCancel: true,
-    supportsRealProgress: true,
-    availability: 'available',
-    parameters: [],
-    keywords: ['jpg', 'jpeg', 'png', 'imagen', 'convertir', 'sin perdida'],
-  },
-  {
-    id: 'image-to-webp',
-    name: 'JPG y PNG a WebP',
-    shortDescription: 'Optimiza imágenes JPG o PNG a formato moderno WebP.',
-    description: 'Reduce significativamente el tamaño de imágenes web convirtiéndolas a WebP manteniendo transparencia en PNG.',
-    category: 'images',
-    icon: 'fx-image',
-    inputFormats: ['jpg', 'png'],
-    acceptAttribute: '.jpg,.jpeg,.png,image/jpeg,image/png',
-    outputFormats: ['webp'],
-    minFiles: 1,
-    maxFiles: 30,
-    engineId: 'native-canvas',
-    operationId: 'convert-to-webp',
-    operationType: 'convert',
-    fidelity: 'lossy',
-    limitations: ['La codificación WebP depende del soporte nativo de Canvas del navegador.'],
-    requiredCapabilities: [],
-    offlineCapable: true,
-    supportsBatch: true,
-    supportsCancel: true,
-    supportsRealProgress: true,
-    availability: 'available',
-    featured: true,
-    parameters: [
-      { key: 'quality', label: 'Calidad WebP', type: 'range', defaultValue: 82, min: 10, max: 100, step: 1, unit: '%' },
-    ],
-    keywords: ['webp', 'jpg', 'png', 'web', 'optimizar', 'convertir', 'imagen'],
+    keywords: ['convertir', 'imagen', 'png', 'jpg', 'jpeg', 'webp', 'png a jpg', 'jpg a png', 'jpg a webp', 'webp a png'],
   },
   {
     id: 'image-compress',
     name: 'Comprimir imágenes',
-    shortDescription: 'Reduce el peso de imágenes JPG, PNG o WebP ajustando calidad y escala.',
-    description: 'Comprime una o varias imágenes localmente y compara el tamaño original frente al resultado.',
+    shortDescription: 'Reduce el peso de imágenes con comparación visual antes y después.',
+    description: 'Optimiza una o varias imágenes ajustando calidad, formato y lado máximo con deslizador visual comparativo.',
     category: 'images',
     icon: 'fx-image',
     inputFormats: ['jpg', 'png', 'webp'],
@@ -134,7 +142,7 @@ const TOOLS: readonly ToolDefinition[] = [
     operationId: 'compress',
     operationType: 'compress',
     fidelity: 'lossy',
-    limitations: ['Para PNG con muchos colores, seleccionar salida WebP o JPG logra mayor reducción de tamaño.'],
+    limitations: ['Para PNG fotográficos, exportar a WebP o JPG logra mayor reducción de tamaño.'],
     requiredCapabilities: [],
     offlineCapable: true,
     supportsBatch: true,
@@ -162,8 +170,8 @@ const TOOLS: readonly ToolDefinition[] = [
   {
     id: 'image-resize',
     name: 'Redimensionar imágenes',
-    shortDescription: 'Cambia ancho y alto de imágenes manteniendo la proporción.',
-    description: 'Redimensiona imágenes por píxeles exactos o porcentaje con interpolación de alta calidad.',
+    shortDescription: 'Cambia dimensiones por píxeles o porcentaje manteniendo la proporción.',
+    description: 'Ajusta ancho, alto o escala porcentual y compara visualmente el resultado.',
     category: 'images',
     icon: 'fx-image',
     inputFormats: ['jpg', 'png', 'webp'],
@@ -175,7 +183,7 @@ const TOOLS: readonly ToolDefinition[] = [
     operationId: 'resize',
     operationType: 'transform',
     fidelity: 'lossy',
-    limitations: ['Ampliar imágenes muy pequeñas puede introducir suavizado.'],
+    limitations: ['Ampliar imágenes pequeñas puede suavizar detalles finos.'],
     requiredCapabilities: [],
     offlineCapable: true,
     supportsBatch: true,
@@ -185,30 +193,43 @@ const TOOLS: readonly ToolDefinition[] = [
     parameters: [
       { key: 'width', label: 'Ancho objetivo (px, 0 = automático)', type: 'number', defaultValue: 1280, min: 0, max: 12000, step: 10 },
       { key: 'height', label: 'Alto objetivo (px, 0 = automático)', type: 'number', defaultValue: 0, min: 0, max: 12000, step: 10 },
+      { key: 'scalePercent', label: 'Escala porcentual (si ancho y alto = 0)', type: 'range', defaultValue: 100, min: 10, max: 200, step: 5, unit: '%' },
       { key: 'keepAspectRatio', label: 'Mantener relación de aspecto', type: 'boolean', defaultValue: true },
+      {
+        key: 'targetFormat',
+        label: 'Formato de salida',
+        type: 'select',
+        defaultValue: 'keep',
+        options: [
+          { value: 'keep', label: 'Conservar formato original' },
+          { value: 'webp', label: 'WebP' },
+          { value: 'jpg', label: 'JPG' },
+          { value: 'png', label: 'PNG' },
+        ],
+      },
       { key: 'quality', label: 'Calidad', type: 'range', defaultValue: 90, min: 20, max: 100, step: 1, unit: '%' },
     ],
-    keywords: ['redimensionar', 'resize', 'tamano', 'resolucion', 'ancho', 'alto', 'imagen'],
+    keywords: ['redimensionar', 'resize', 'tamano', 'resolucion', 'ancho', 'alto', 'porcentaje', 'imagen'],
   },
 
   // --- PDF ---
   {
     id: 'pdf-merge',
-    name: 'Unir PDF',
-    shortDescription: 'Combina múltiples documentos PDF en un único archivo.',
-    description: 'Une dos o más documentos PDF en el orden seleccionado preservando vectores y texto seleccionable.',
+    name: 'Unir y organizar PDF',
+    shortDescription: 'Combina PDFs visualizando miniaturas, reordenando documentos o páginas, rotando y excluyendo.',
+    description: 'Organiza visualmente varios PDF por documentos o por páginas individuales sin rasterizar el contenido original.',
     category: 'pdf',
     icon: 'fx-pdf',
     inputFormats: ['pdf'],
     acceptAttribute: '.pdf,application/pdf',
     outputFormats: ['pdf'],
-    minFiles: 2,
+    minFiles: 1,
     maxFiles: 50,
     engineId: 'pdf-lib',
     operationId: 'merge',
     operationType: 'pack',
     fidelity: 'lossless',
-    limitations: ['Los PDF cifrados con contraseña deben desbloquearse antes de unirse.'],
+    limitations: ['Los PDF protegidos con contraseña deben desbloquearse antes de procesarlos.'],
     requiredCapabilities: [],
     offlineCapable: true,
     supportsBatch: false,
@@ -219,13 +240,13 @@ const TOOLS: readonly ToolDefinition[] = [
     parameters: [
       { key: 'outputName', label: 'Nombre del PDF resultante', type: 'text', defaultValue: 'documento-unido.pdf', placeholder: 'documento-unido.pdf' },
     ],
-    keywords: ['unir', 'combinar', 'juntar', 'merge', 'pdf', 'ilovepdf'],
+    keywords: ['unir', 'combinar', 'organizar', 'reordenar', 'merge', 'pdf', 'ilovepdf'],
   },
   {
     id: 'pdf-split',
     name: 'Dividir PDF',
-    shortDescription: 'Extrae páginas o rangos específicos de un documento PDF.',
-    description: 'Divide un PDF por rango de páginas (ej. 1-3, 5) o separa todas las páginas en archivos individuales.',
+    shortDescription: 'Selecciona páginas visualmente, por rangos o en bloques fijos para extraer nuevos PDF.',
+    description: 'Previsualiza las páginas de un PDF y extrae únicamente las seleccionadas, bloques de N páginas o archivos individuales.',
     category: 'pdf',
     icon: 'fx-pdf',
     inputFormats: ['pdf'],
@@ -247,23 +268,25 @@ const TOOLS: readonly ToolDefinition[] = [
     parameters: [
       {
         key: 'mode',
-        label: 'Modo de división',
+        label: 'Modo de extracción',
         type: 'select',
         defaultValue: 'range',
         options: [
-          { value: 'range', label: 'Extraer rango en un nuevo PDF' },
-          { value: 'each', label: 'Separar cada página en un PDF independiente' },
+          { value: 'range', label: 'Extraer páginas seleccionadas / rango en un PDF' },
+          { value: 'chunk', label: 'Dividir en bloques de N páginas' },
+          { value: 'each', label: 'Crear un PDF por cada página' },
         ],
       },
-      { key: 'pageRange', label: 'Rango de páginas (ej. 1-2, 4)', type: 'text', defaultValue: '1', placeholder: '1-3, 5' },
+      { key: 'pageRange', label: 'Rango manual opcional (ej. 1-3, 5)', type: 'text', defaultValue: '', placeholder: 'Si dejas vacío, usa tu selección visual' },
+      { key: 'chunkSize', label: 'Páginas por bloque (solo modo bloques)', type: 'number', defaultValue: 5, min: 1, max: 500, step: 1 },
     ],
     keywords: ['dividir', 'separar', 'extraer', 'paginas', 'split', 'pdf'],
   },
   {
     id: 'pdf-rotate',
     name: 'Rotar páginas PDF',
-    shortDescription: 'Gira las páginas de un PDF 90°, 180° o 270°.',
-    description: 'Aplica rotación en sentido horario a todas las páginas o a un rango específico sin perder calidad vectorial.',
+    shortDescription: 'Previsualiza y rota páginas individuales o todo el documento antes de exportar.',
+    description: 'Aplica rotación en sentido horario por página individual en la vista previa o en bloque para varios documentos.',
     category: 'pdf',
     icon: 'fx-pdf',
     inputFormats: ['pdf'],
@@ -275,7 +298,7 @@ const TOOLS: readonly ToolDefinition[] = [
     operationId: 'rotate',
     operationType: 'transform',
     fidelity: 'lossless',
-    limitations: ['La rotación se suma a la orientación existente de cada página.'],
+    limitations: ['La rotación se suma de forma no destructiva a la orientación original.'],
     requiredCapabilities: [],
     offlineCapable: true,
     supportsBatch: true,
@@ -285,7 +308,7 @@ const TOOLS: readonly ToolDefinition[] = [
     parameters: [
       {
         key: 'angle',
-        label: 'Ángulo de rotación (horario)',
+        label: 'Ángulo en lote (para múltiples PDF)',
         type: 'select',
         defaultValue: '90',
         options: [
@@ -294,15 +317,15 @@ const TOOLS: readonly ToolDefinition[] = [
           { value: '270', label: '270° izquierda' },
         ],
       },
-      { key: 'pageRange', label: 'Páginas (vacío = todas)', type: 'text', defaultValue: '', placeholder: 'Ej. 1-2, 4' },
+      { key: 'pageRange', label: 'Rango en lote (vacío = todas)', type: 'text', defaultValue: '', placeholder: 'Ej. 1-2, 4' },
     ],
     keywords: ['rotar', 'girar', 'orientacion', 'pdf', 'paginas'],
   },
   {
     id: 'pdf-to-images',
     name: 'PDF a imágenes',
-    shortDescription: 'Renderiza páginas de un PDF a imágenes PNG, JPG o WebP.',
-    description: 'Convierte cada página de un documento PDF en imágenes rasterizadas de alta resolución usando PDF.js local.',
+    shortDescription: 'Selecciona páginas de un PDF y renderízalas a PNG, JPG o WebP.',
+    description: 'Previsualiza tu documento, elige qué páginas exportar y ajusta escala y calidad con PDF.js local.',
     category: 'pdf',
     icon: 'fx-pdf',
     inputFormats: ['pdf'],
@@ -314,7 +337,7 @@ const TOOLS: readonly ToolDefinition[] = [
     operationId: 'pdf-to-images',
     operationType: 'convert',
     fidelity: 'lossy',
-    limitations: ['Documentos con muchas páginas y escala alta consumen más memoria RAM en el navegador.'],
+    limitations: ['Documentos extensos a escala 3x consumen más memoria RAM en el dispositivo.'],
     requiredCapabilities: [],
     offlineCapable: true,
     supportsBatch: false,
@@ -329,21 +352,21 @@ const TOOLS: readonly ToolDefinition[] = [
         type: 'select',
         defaultValue: 'png',
         options: [
-          { value: 'png', label: 'PNG (sin pérdida)' },
+          { value: 'png', label: 'PNG (sin pérdida adicional)' },
           { value: 'jpg', label: 'JPG (más ligero)' },
           { value: 'webp', label: 'WebP (moderno)' },
         ],
       },
       { key: 'scale', label: 'Escala de renderizado', type: 'range', defaultValue: 1.5, min: 0.75, max: 3, step: 0.25, unit: 'x' },
-      { key: 'quality', label: 'Calidad (JPG/WebP)', type: 'range', defaultValue: 90, min: 30, max: 100, step: 5, unit: '%' },
+      { key: 'quality', label: 'Calidad (JPG / WebP)', type: 'range', defaultValue: 90, min: 30, max: 100, step: 5, unit: '%' },
     ],
-    keywords: ['pdf', 'imagenes', 'png', 'jpg', 'paginas', 'renderizar', 'exportar'],
+    keywords: ['pdf', 'imagenes', 'png', 'jpg', 'webp', 'paginas', 'renderizar'],
   },
   {
     id: 'images-to-pdf',
     name: 'Imágenes a PDF',
-    shortDescription: 'Convierte una o varias imágenes en un documento PDF multipágina.',
-    description: 'Agrupa imágenes JPG, PNG o WebP en un documento PDF ajustado al tamaño de imagen o en formato A4.',
+    shortDescription: 'Reordena imágenes y conviértelas en un PDF con tamaño, orientación y márgenes configurables.',
+    description: 'Agrupa imágenes PNG, JPG o WebP en un documento PDF multipágina con vista previa del resultado.',
     category: 'pdf',
     icon: 'fx-pdf',
     inputFormats: ['png', 'jpg', 'webp'],
@@ -355,7 +378,7 @@ const TOOLS: readonly ToolDefinition[] = [
     operationId: 'images-to-pdf',
     operationType: 'convert',
     fidelity: 'lossless',
-    limitations: ['Las imágenes WebP se normalizan a PNG antes de incrustarse en el PDF.'],
+    limitations: ['Las imágenes WebP se convierten a PNG antes de incrustarse en el PDF.'],
     requiredCapabilities: [],
     offlineCapable: true,
     supportsBatch: false,
@@ -370,9 +393,20 @@ const TOOLS: readonly ToolDefinition[] = [
         defaultValue: 'fit',
         options: [
           { value: 'fit', label: 'Ajustar al tamaño de cada imagen' },
-          { value: 'a4', label: 'A4 con margen' },
+          { value: 'a4', label: 'A4 estándar' },
         ],
       },
+      {
+        key: 'orientation',
+        label: 'Orientación (solo A4)',
+        type: 'select',
+        defaultValue: 'portrait',
+        options: [
+          { value: 'portrait', label: 'Vertical' },
+          { value: 'landscape', label: 'Horizontal' },
+        ],
+      },
+      { key: 'margin', label: 'Margen (pt)', type: 'range', defaultValue: 24, min: 0, max: 72, step: 4, unit: 'pt' },
       { key: 'outputName', label: 'Nombre del PDF', type: 'text', defaultValue: 'imagenes.pdf', placeholder: 'imagenes.pdf' },
     ],
     keywords: ['imagenes', 'fotos', 'jpg', 'png', 'pdf', 'crear pdf'],
@@ -382,8 +416,8 @@ const TOOLS: readonly ToolDefinition[] = [
   {
     id: 'word-to-pdf',
     name: 'Word (DOCX) a PDF',
-    shortDescription: 'Convierte documentos DOCX a PDF mediante análisis OpenXML local.',
-    description: 'Extrae párrafos, títulos y tablas de archivos Word (.docx) y genera un documento PDF paginado localmente.',
+    shortDescription: 'Reconstrucción estructural local de documentos DOCX a PDF con vista previa inmediata.',
+    description: 'Extrae párrafos y texto estructurado de archivos .docx para generar un PDF paginado localmente.',
     category: 'office',
     icon: 'fx-office',
     inputFormats: ['docx'],
@@ -395,11 +429,8 @@ const TOOLS: readonly ToolDefinition[] = [
     operationId: 'docx-to-pdf',
     operationType: 'convert',
     fidelity: 'structural',
-    qualityLossWarning: 'Conversión estructural local: conserva texto, párrafos y tablas básicas. Gráficos incrustados, macros y tipografías propietarias de Word no se replican píxel a píxel.',
-    limitations: [
-      'Solo admite formato moderno .docx (no .doc binario heredado).',
-      'La maquetación exacta de LibreOffice WASM requiere COOP/COEP y >100 MB de descarga; se mantiene evaluada para fases futuras.',
-    ],
+    qualityLossWarning: 'Reconstrucción estructural local: preserva texto y párrafos. Imágenes incrustadas, encabezados complejos, gráficos y fuentes propietarias de Word requieren LibreOffice WASM (bloqueado en GitHub Pages por COOP/COEP y >150 MB).',
+    limitations: ['Solo admite formato .docx (OpenXML).'],
     requiredCapabilities: [],
     offlineCapable: true,
     supportsBatch: true,
@@ -415,8 +446,8 @@ const TOOLS: readonly ToolDefinition[] = [
   {
     id: 'pptx-to-pdf',
     name: 'PowerPoint (PPTX) a PDF',
-    shortDescription: 'Convierte presentaciones PPTX a páginas PDF locales.',
-    description: 'Extrae el contenido de cada diapositiva de un archivo .pptx y genera un PDF apaisado 16:9.',
+    shortDescription: 'Reconstrucción estructural de diapositivas PPTX a páginas PDF 16:9.',
+    description: 'Extrae el contenido textual de cada diapositiva de un archivo .pptx en un PDF apaisado 16:9.',
     category: 'office',
     icon: 'fx-office',
     inputFormats: ['pptx'],
@@ -428,7 +459,7 @@ const TOOLS: readonly ToolDefinition[] = [
     operationId: 'pptx-to-pdf',
     operationType: 'convert',
     fidelity: 'structural',
-    qualityLossWarning: 'Conversión estructural local: preserva el orden y texto de cada diapositiva en formato 16:9, sin animaciones ni estilos visuales complejos.',
+    qualityLossWarning: 'Reconstrucción estructural local: conserva el orden y texto de cada diapositiva en 16:9; fondos, formas vectoriales, gráficos y animaciones no se replican visualmente.',
     limitations: ['Solo admite formato .pptx (OpenXML).'],
     requiredCapabilities: [],
     offlineCapable: true,
@@ -442,8 +473,8 @@ const TOOLS: readonly ToolDefinition[] = [
   {
     id: 'excel-to-pdf',
     name: 'Excel (XLSX) a PDF',
-    shortDescription: 'Exporta hojas de cálculo XLSX a tablas paginadas en PDF.',
-    description: 'Lee hojas y celdas de libros Excel (.xlsx) localmente y las renderiza como tablas limpias en PDF apaisado.',
+    shortDescription: 'Exporta hojas de cálculo XLSX a tablas paginadas en PDF apaisado.',
+    description: 'Lee hojas y celdas de libros Excel (.xlsx) y las presenta como tablas limpias en PDF.',
     category: 'office',
     icon: 'fx-office',
     inputFormats: ['xlsx'],
@@ -455,7 +486,7 @@ const TOOLS: readonly ToolDefinition[] = [
     operationId: 'xlsx-to-pdf',
     operationType: 'convert',
     fidelity: 'structural',
-    qualityLossWarning: 'Conversión estructural local: exporta hojas y valores de celdas en tablas legibles; gráficos, colores condicionales y macros no se renderizan.',
+    qualityLossWarning: 'Reconstrucción estructural local: exporta hojas y valores calculados en formato tabular; gráficos, celdas combinadas complejas y estilos condicionales no se renderizan.',
     limitations: ['Solo admite formato .xlsx (OpenXML).'],
     requiredCapabilities: [],
     offlineCapable: true,
@@ -471,8 +502,8 @@ const TOOLS: readonly ToolDefinition[] = [
   {
     id: 'video-convert',
     name: 'Convertir video',
-    shortDescription: 'Convierte videos entre MP4 y WebM usando WebCodecs acelerado.',
-    description: 'Transcodifica o remultiplexa videos localmente mediante Mediabunny y la API nativa WebCodecs sin subir archivos.',
+    shortDescription: 'Previsualiza y convierte videos entre MP4 y WebM con WebCodecs acelerado.',
+    description: 'Reproduce tu video original, convierte localmente entre MP4 y WebM con Mediabunny y compara el resultado.',
     category: 'video',
     icon: 'fx-video',
     inputFormats: ['mp4', 'webm', 'mov', 'mkv'],
@@ -484,10 +515,7 @@ const TOOLS: readonly ToolDefinition[] = [
     operationId: 'video-convert',
     operationType: 'convert',
     fidelity: 'lossy',
-    limitations: [
-      'Requiere un navegador con soporte para WebCodecs (Chrome, Edge, Safari moderno).',
-      'Los códecs soportados dependen del hardware y del navegador del dispositivo.',
-    ],
+    limitations: ['Requiere soporte de WebCodecs en el navegador (Chrome, Edge, Safari moderno).'],
     requiredCapabilities: ['webCodecs'],
     offlineCapable: true,
     supportsBatch: true,
@@ -498,7 +526,7 @@ const TOOLS: readonly ToolDefinition[] = [
     parameters: [
       {
         key: 'targetFormat',
-        label: 'Formato de salida',
+        label: 'Contenedor de salida',
         type: 'select',
         defaultValue: 'mp4',
         options: [
@@ -513,8 +541,8 @@ const TOOLS: readonly ToolDefinition[] = [
   {
     id: 'video-compress',
     name: 'Comprimir video',
-    shortDescription: 'Reduce el tamaño de un video ajustando resolución y bitrate.',
-    description: 'Recodifica video localmente con bitrate y resolución objetivo controlados por WebCodecs.',
+    shortDescription: 'Reduce el peso de un video ajustando resolución y bitrate con vista previa.',
+    description: 'Recodifica video localmente mediante WebCodecs y reproduce el resultado para verificar calidad visual.',
     category: 'video',
     icon: 'fx-video',
     inputFormats: ['mp4', 'webm', 'mov', 'mkv'],
@@ -526,7 +554,7 @@ const TOOLS: readonly ToolDefinition[] = [
     operationId: 'video-compress',
     operationType: 'compress',
     fidelity: 'lossy',
-    limitations: ['Requiere WebCodecs. Videos muy largos pueden tardar varios minutos según la GPU/CPU local.'],
+    limitations: ['Requiere WebCodecs. Videos extensos dependen del hardware local.'],
     requiredCapabilities: ['webCodecs'],
     offlineCapable: true,
     supportsBatch: true,
@@ -545,16 +573,7 @@ const TOOLS: readonly ToolDefinition[] = [
           { value: '480', label: '480p (Ligero)' },
         ],
       },
-      {
-        key: 'bitrateMbps',
-        label: 'Bitrate de video (Mbps)',
-        type: 'range',
-        defaultValue: 2,
-        min: 0.5,
-        max: 8,
-        step: 0.5,
-        unit: 'Mbps',
-      },
+      { key: 'bitrateMbps', label: 'Bitrate objetivo (Mbps)', type: 'range', defaultValue: 2, min: 0.5, max: 8, step: 0.5, unit: 'Mbps' },
     ],
     keywords: ['comprimir', 'reducir', 'video', 'mp4', 'tamano', 'bitrate'],
   },
@@ -563,8 +582,8 @@ const TOOLS: readonly ToolDefinition[] = [
   {
     id: 'video-extract-audio',
     name: 'Extraer audio de video',
-    shortDescription: 'Extrae la pista de audio de un video a WAV, M4A u OGG.',
-    description: 'Separa el audio de cualquier video compatible directamente en tu dispositivo.',
+    shortDescription: 'Separa y reproduce la pista de audio de cualquier video compatible.',
+    description: 'Extrae audio a WAV, M4A u OGG localmente y continúa convirtiéndolo sin descargar.',
     category: 'audio',
     icon: 'fx-audio',
     inputFormats: ['mp4', 'webm', 'mov', 'mkv'],
@@ -576,7 +595,7 @@ const TOOLS: readonly ToolDefinition[] = [
     operationId: 'extract-audio',
     operationType: 'extract',
     fidelity: 'lossless',
-    limitations: ['Si el video no contiene pista de audio, la operación informará el error.'],
+    limitations: ['El video debe contener una pista de audio decodificable por el navegador.'],
     requiredCapabilities: [],
     offlineCapable: true,
     supportsBatch: true,
@@ -590,19 +609,19 @@ const TOOLS: readonly ToolDefinition[] = [
         type: 'select',
         defaultValue: 'wav',
         options: [
-          { value: 'wav', label: 'WAV (PCM sin pérdida)' },
+          { value: 'wav', label: 'WAV (PCM sin compresión)' },
           { value: 'm4a', label: 'M4A (AAC)' },
           { value: 'ogg', label: 'OGG (Opus)' },
         ],
       },
     ],
-    keywords: ['extraer', 'audio', 'video', 'wav', 'm4a', 'ogg', 'sonido'],
+    keywords: ['extraer', 'sacar audio', 'audio', 'video', 'mp4', 'wav', 'm4a', 'ogg'],
   },
   {
     id: 'audio-convert',
     name: 'Convertir audio',
-    shortDescription: 'Convierte pistas de audio entre WAV, M4A y OGG.',
-    description: 'Convierte archivos de audio (MP3, WAV, FLAC, OGG, M4A) a WAV, M4A u OGG localmente.',
+    shortDescription: 'Reproduce y convierte pistas de audio entre WAV, M4A y OGG.',
+    description: 'Convierte archivos MP3, WAV, FLAC, OGG o M4A localmente con reproductor integrado para original y resultado.',
     category: 'audio',
     icon: 'fx-audio',
     inputFormats: ['wav', 'mp3', 'ogg', 'm4a', 'flac'],
@@ -614,7 +633,10 @@ const TOOLS: readonly ToolDefinition[] = [
     operationId: 'audio-convert',
     operationType: 'convert',
     fidelity: 'lossy',
-    limitations: ['La salida WAV funciona con Web Audio API en todos los navegadores; M4A/OGG requiere WebCodecs AudioEncoder.'],
+    limitations: [
+      'Convertir desde MP3/M4A a WAV no recupera frecuencias perdidas previamente.',
+      'M4A/OGG requiere WebCodecs AudioEncoder; WAV funciona con Web Audio API en todos los navegadores.',
+    ],
     requiredCapabilities: [],
     offlineCapable: true,
     supportsBatch: true,
@@ -628,7 +650,7 @@ const TOOLS: readonly ToolDefinition[] = [
         type: 'select',
         defaultValue: 'wav',
         options: [
-          { value: 'wav', label: 'WAV (PCM sin pérdida)' },
+          { value: 'wav', label: 'WAV (PCM sin compresión)' },
           { value: 'm4a', label: 'M4A (AAC)' },
           { value: 'ogg', label: 'OGG (Opus)' },
         ],
@@ -641,8 +663,8 @@ const TOOLS: readonly ToolDefinition[] = [
   {
     id: 'zip-create',
     name: 'Crear ZIP',
-    shortDescription: 'Empaqueta múltiples archivos en un único archivo ZIP.',
-    description: 'Comprime cualquier conjunto de archivos en un contenedor ZIP estándar con nivel de compresión configurable.',
+    shortDescription: 'Empaqueta múltiples archivos en un único archivo ZIP con nivel configurable.',
+    description: 'Comprime cualquier conjunto de archivos localmente en un contenedor ZIP estándar.',
     category: 'archives',
     icon: 'fx-archive',
     inputFormats: ['*'],
@@ -654,7 +676,7 @@ const TOOLS: readonly ToolDefinition[] = [
     operationId: 'create-zip',
     operationType: 'pack',
     fidelity: 'lossless',
-    limitations: ['Los archivos ya comprimidos (JPG, MP4, ZIP) muestran poca reducción adicional.'],
+    limitations: ['Archivos ya comprimidos (JPG, MP4, ZIP) muestran poca reducción adicional.'],
     requiredCapabilities: [],
     offlineCapable: true,
     supportsBatch: false,
@@ -670,9 +692,9 @@ const TOOLS: readonly ToolDefinition[] = [
   },
   {
     id: 'zip-extract',
-    name: 'Extraer ZIP',
-    shortDescription: 'Inspecciona y extrae el contenido de un archivo ZIP de forma segura.',
-    description: 'Descomprime archivos ZIP localmente con protección contra rutas peligrosas (Zip-Slip) y bombas de descompresión.',
+    name: 'Explorar y extraer ZIP',
+    shortDescription: 'Inspecciona el contenido de un ZIP, selecciona archivos concretos y continúa procesándolos.',
+    description: 'Explora la estructura de un archivo ZIP sin descomprimir todo en memoria, protege contra Zip-Slip y extrae solo lo que necesites.',
     category: 'archives',
     icon: 'fx-archive',
     inputFormats: ['zip'],
@@ -685,8 +707,8 @@ const TOOLS: readonly ToolDefinition[] = [
     operationType: 'extract',
     fidelity: 'lossless',
     limitations: [
-      'Límite de seguridad contra bombas de descompresión: máximo 500 archivos o 512 MB descomprimidos por operación.',
-      'Solo extrae archivos ZIP estándar (RAR/7Z planificados para fases posteriores).',
+      'Límite de seguridad anti bombas de descompresión: 500 archivos o 512 MB por operación.',
+      'Solo admite archivos ZIP estándar.',
     ],
     requiredCapabilities: [],
     offlineCapable: true,
@@ -695,15 +717,15 @@ const TOOLS: readonly ToolDefinition[] = [
     supportsRealProgress: true,
     availability: 'available',
     parameters: [],
-    keywords: ['zip', 'extraer', 'descomprimir', 'abrir', 'unzip'],
+    keywords: ['zip', 'extraer', 'descomprimir', 'abrir', 'abrir zip', 'explorar', 'unzip'],
   },
 
   // --- DATA ---
   {
     id: 'csv-to-json',
     name: 'CSV a JSON',
-    shortDescription: 'Convierte tablas CSV en arreglos JSON estructurados.',
-    description: 'Analiza archivos CSV según RFC 4180 con detección automática de delimitador, encabezados y tipado opcional.',
+    shortDescription: 'Previsualiza tablas CSV y conviértelas en arreglos JSON estructurados.',
+    description: 'Inspecciona filas y columnas de tu CSV antes de convertirlo a JSON según RFC 4180.',
     category: 'data',
     icon: 'fx-data',
     inputFormats: ['csv'],
@@ -733,8 +755,8 @@ const TOOLS: readonly ToolDefinition[] = [
   {
     id: 'json-to-csv',
     name: 'JSON a CSV',
-    shortDescription: 'Exporta arreglos JSON de objetos a formato CSV.',
-    description: 'Transforma colecciones JSON en archivos CSV compatibles con Excel y herramientas de datos.',
+    shortDescription: 'Valida sintaxis JSON, previsualiza su estructura y exporta a CSV.',
+    description: 'Inspecciona archivos JSON formateados y exporta colecciones de objetos a formato tabular CSV.',
     category: 'data',
     icon: 'fx-data',
     inputFormats: ['json'],
@@ -746,8 +768,8 @@ const TOOLS: readonly ToolDefinition[] = [
     operationId: 'json-to-csv',
     operationType: 'convert',
     fidelity: 'structural',
-    qualityLossWarning: 'Los objetos o arreglos anidados se serializan como cadenas JSON dentro de su celda.',
-    limitations: ['El archivo JSON debe contener un arreglo de objetos o un objeto raíz convertible.'],
+    qualityLossWarning: 'Objetos o arreglos anidados se serializan como texto JSON dentro de su columna.',
+    limitations: ['El archivo debe contener JSON válido (arreglo de objetos u objeto raíz).'],
     requiredCapabilities: [],
     offlineCapable: true,
     supportsBatch: true,
@@ -772,8 +794,8 @@ const TOOLS: readonly ToolDefinition[] = [
   {
     id: 'xlsx-to-csv',
     name: 'XLSX a CSV',
-    shortDescription: 'Extrae hojas de un libro Excel (.xlsx) a archivos CSV.',
-    description: 'Lee directamente las hojas XML de archivos .xlsx en el navegador y exporta cada hoja o la hoja principal a CSV.',
+    shortDescription: 'Explora hojas de Excel (.xlsx), selecciona una hoja y exporta a CSV o continúa a JSON.',
+    description: 'Previsualiza las hojas y filas de un libro Excel localmente y exporta la hoja seleccionada o todas a CSV.',
     category: 'data',
     icon: 'fx-data',
     inputFormats: ['xlsx'],
@@ -785,7 +807,7 @@ const TOOLS: readonly ToolDefinition[] = [
     operationId: 'xlsx-to-csv',
     operationType: 'convert',
     fidelity: 'structural',
-    qualityLossWarning: 'CSV almacena únicamente valores de celdas; los estilos, fórmulas y gráficos no se preservan.',
+    qualityLossWarning: 'CSV conserva únicamente valores de celdas; estilos, fórmulas y gráficos no se incluyen.',
     limitations: ['Solo admite libros modernos .xlsx (OpenXML).'],
     requiredCapabilities: [],
     offlineCapable: true,
@@ -798,8 +820,9 @@ const TOOLS: readonly ToolDefinition[] = [
         key: 'sheetMode',
         label: 'Hojas a exportar',
         type: 'select',
-        defaultValue: 'all',
+        defaultValue: 'selected',
         options: [
+          { value: 'selected', label: 'Solo la hoja seleccionada en vista previa' },
           { value: 'all', label: 'Todas las hojas (un CSV por hoja)' },
           { value: 'first', label: 'Solo la primera hoja' },
         ],
@@ -815,7 +838,7 @@ const TOOLS: readonly ToolDefinition[] = [
         ],
       },
     ],
-    keywords: ['xlsx', 'excel', 'csv', 'hoja', 'datos', 'convertir'],
+    keywords: ['xlsx', 'excel', 'csv', 'excel a json', 'hoja', 'datos', 'convertir'],
   },
 
   // --- UTILITIES ---
@@ -823,7 +846,7 @@ const TOOLS: readonly ToolDefinition[] = [
     id: 'file-inspect',
     name: 'Inspección de archivos',
     shortDescription: 'Detecta el formato real por firma binaria, MIME, cabecera hex y discrepancias.',
-    description: 'Analiza archivos localmente para identificar su formato real mediante magic bytes, detectar extensiones engañosas e inspeccionar metadatos básicos.',
+    description: 'Analiza archivos localmente mediante magic bytes para detectar extensiones engañosas e inspeccionar metadatos.',
     category: 'utilities',
     icon: 'fx-utility',
     inputFormats: ['*'],
@@ -835,7 +858,7 @@ const TOOLS: readonly ToolDefinition[] = [
     operationId: 'inspect',
     operationType: 'inspect',
     fidelity: 'lossless',
-    limitations: ['La detección profunda de códecs internos en video/audio depende de los encabezados del contenedor.'],
+    limitations: ['La detección profunda de códecs internos depende de los encabezados del contenedor.'],
     requiredCapabilities: [],
     offlineCapable: true,
     supportsBatch: true,
@@ -849,8 +872,8 @@ const TOOLS: readonly ToolDefinition[] = [
   {
     id: 'hash-sha256',
     name: 'Cálculo SHA-256',
-    shortDescription: 'Calcula huellas criptográficas SHA-256, SHA-512 y SHA-1 localmente.',
-    description: 'Genera hashes criptográficos mediante Web Crypto API nativa y permite verificar integridad comparando contra un hash esperado.',
+    shortDescription: 'Calcula huellas criptográficas SHA-256, SHA-512 y SHA-1 y verifica integridad.',
+    description: 'Genera hashes criptográficos mediante Web Crypto API nativa con verificación directa contra un hash esperado.',
     category: 'utilities',
     icon: 'fx-utility',
     inputFormats: ['*'],
@@ -899,21 +922,39 @@ const TOOLS: readonly ToolDefinition[] = [
 export class ToolRegistryService {
   readonly categories = FLUXEN_CATEGORIES;
   readonly tools = TOOLS;
+  readonly shortcuts = CONVERSION_SHORTCUTS;
 
   getAvailableTools(): readonly ToolDefinition[] {
     return this.tools.filter((t) => t.availability === 'available');
   }
 
   getTool(id: string): ToolDefinition | undefined {
-    return this.tools.find((t) => t.id === id);
+    const direct = this.tools.find((t) => t.id === id);
+    if (direct) return direct;
+    const shortcut = this.shortcuts.find((s) => s.id === id);
+    return shortcut ? this.tools.find((t) => t.id === shortcut.targetToolId) : undefined;
+  }
+
+  getShortcut(id: string): ConversionShortcut | undefined {
+    return this.shortcuts.find((s) => s.id === id);
   }
 
   getByCategory(category: FileCategory): readonly ToolDefinition[] {
     return this.getAvailableTools().filter((t) => t.category === category);
   }
 
-  getFeaturedTools(): readonly ToolDefinition[] {
-    return this.getAvailableTools().filter((t) => t.featured);
+  getCategoryMeta(category: FileCategory): CategoryMeta | undefined {
+    return this.categories.find((c) => c.id === category);
+  }
+
+  searchShortcuts(query: string): readonly ConversionShortcut[] {
+    const normalized = this.normalize(query);
+    if (!normalized) return [];
+    const terms = normalized.split(/\s+/).filter(Boolean);
+    return this.shortcuts.filter((s) => {
+      const hay = this.normalize([s.label, ...s.keywords].join(' '));
+      return terms.every((t) => hay.includes(t));
+    });
   }
 
   search(query: string, category?: FileCategory | 'all'): readonly ToolDefinition[] {
@@ -940,12 +981,16 @@ export class ToolRegistryService {
     });
   }
 
-  findCompatibleToolsForFormats(formatIds: readonly string[]): readonly ToolDefinition[] {
+  findCompatibleToolsForFormats(
+    formatIds: readonly string[],
+    excludeToolId?: string
+  ): readonly ToolDefinition[] {
     if (formatIds.length === 0) return [];
     const uniqueFormats = Array.from(new Set(formatIds));
 
     return this.getAvailableTools()
       .filter((tool) => {
+        if (excludeToolId && tool.id === excludeToolId) return false;
         if (tool.inputFormats.includes('*')) return true;
         return uniqueFormats.every((fmt) => tool.inputFormats.includes(fmt));
       })
@@ -964,4 +1009,3 @@ export class ToolRegistryService {
       .trim();
   }
 }
-

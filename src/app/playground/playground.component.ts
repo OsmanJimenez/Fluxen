@@ -125,7 +125,7 @@ import { PreferencesService } from '../core/storage/preferences.service';
                       appearance="soft"
                       size="small"
                     >
-                      {{ edge.fidelity }}
+                      {{ edge.fidelity === 'lossless' ? 'Sin pérdida adicional' : edge.fidelity === 'structural' ? 'Reconstrucción estructural' : 'Con pérdida' }}
                     </atr-badge>
                   </td>
                 </tr>

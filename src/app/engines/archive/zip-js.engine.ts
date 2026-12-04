@@ -82,15 +82,22 @@ export class ZipJsEngine implements EngineAdapter {
   }
 
   private async extractZip(context: EngineExecutionContext): Promise<EngineResult> {
-    const { files, signal, onProgress } = context;
+    const { files, params, signal, onProgress } = context;
     const zipFile = files[0];
+    const selectedPaths = Array.isArray(params['selectedPaths'])
+      ? new Set(params['selectedPaths'] as string[])
+      : null;
     const reader = new ZipReader(new BlobReader(zipFile));
     const outputs: EngineOutputFile[] = [];
     const warnings: string[] = [];
 
     try {
       const entries = await reader.getEntries();
-      const fileEntries = entries.filter((e) => !e.directory);
+      const allFileEntries = entries.filter((e) => !e.directory);
+      const fileEntries =
+        selectedPaths && selectedPaths.size > 0
+          ? allFileEntries.filter((e) => selectedPaths.has(e.filename))
+          : allFileEntries;
 
       if (fileEntries.length > MAX_EXTRACT_ENTRIES) {
         throw new Error(
