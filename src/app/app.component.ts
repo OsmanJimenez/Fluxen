@@ -78,7 +78,20 @@ import { PreferencesService } from './core/storage/preferences.service';
           <span>
             <strong>Fluxen</strong> · Procesamiento 100 % en tu navegador · Cero envíos a servidores · Sin cuentas ni telemetría.
           </span>
-          <span class="fx-mono">v0.2.0</span>
+          <span class="fx-footer__meta">
+            <span>
+              © {{ currentYear }} Fluxen · Desarrollado por
+              <a
+                class="fx-footer__link"
+                href="https://osmanjimenez.dev"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Osman Jiménez
+              </a>
+            </span>
+            <span class="fx-mono">v0.2.0</span>
+          </span>
         </div>
       </footer>
     </div>
@@ -195,9 +208,27 @@ import { PreferencesService } from './core/storage/preferences.service';
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 0.5rem;
+      gap: 0.5rem 1rem;
       font-size: 0.8rem;
       color: var(--fx-text-muted);
+    }
+
+    .fx-footer__meta {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .fx-footer__link {
+      color: var(--fx-text);
+      font-weight: 600;
+      text-decoration: none;
+
+      &:hover {
+        color: var(--fx-accent);
+        text-decoration: underline;
+      }
     }
 
     @media (max-width: 720px) {
@@ -218,6 +249,7 @@ export class AppComponent {
   readonly capabilities = inject(BrowserCapabilitiesService);
   readonly preferences = inject(PreferencesService);
   readonly devMode = isDevMode();
+  readonly currentYear = new Date().getFullYear();
 
   readonly themeTooltip = computed(() => {
     const t = this.preferences.theme();
