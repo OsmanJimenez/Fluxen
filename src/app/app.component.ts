@@ -87,7 +87,7 @@ import { PreferencesService } from './core/storage/preferences.service';
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                Osman Jiménez
+                Osman Jimenez
               </a>
             </span>
             <span class="fx-mono">v0.2.0</span>
