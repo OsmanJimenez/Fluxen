@@ -104,13 +104,112 @@ const ENGINE_DESCRIPTORS: readonly EngineDescriptor[] = [
   {
     id: 'file-inspector',
     name: 'Fluxen Binary Magic Inspector',
-    version: '0.1.0',
+    version: '0.2.0',
     license: 'MIT',
     runtime: 'native',
     requiresCrossOriginIsolation: false,
     offlineCapable: true,
-    estimatedDownloadKb: 5,
-    description: 'Detección de firmas binarias, discrepancias de extensión y volcado hexadecimal de cabecera.',
+    estimatedDownloadKb: 8,
+    description: 'Detección de firmas binarias, visor hexadecimal, comparador binario y detector de duplicados.',
+  },
+  {
+    id: 'dev-text',
+    name: 'Fluxen Developer & Text Engine',
+    version: '1.0.0',
+    license: 'MIT',
+    runtime: 'js',
+    requiresCrossOriginIsolation: false,
+    offlineCapable: true,
+    estimatedDownloadKb: 18,
+    description: 'Motor local para 160+ herramientas de desarrollo, JSON, YAML, XML, SQL, Regex, Diff, Encoders y Markdown.',
+  },
+  {
+    id: 'calculator',
+    name: 'Fluxen Declarative Calculator Engine',
+    version: '1.0.0',
+    license: 'MIT',
+    runtime: 'js',
+    requiresCrossOriginIsolation: false,
+    offlineCapable: true,
+    estimatedDownloadKb: 14,
+    description: 'Motor declarativo para calculadoras financieras, matemáticas, unidades, fechas, red/CIDR y estadística.',
+  },
+  {
+    id: 'barcode',
+    name: 'Fluxen QR & Barcode SVG Engine',
+    version: '1.0.0',
+    license: 'MIT',
+    runtime: 'js',
+    requiresCrossOriginIsolation: false,
+    offlineCapable: true,
+    estimatedDownloadKb: 6,
+    description: 'Generación vectorial SVG local de códigos QR, Wi-Fi QR, vCard QR y códigos de barras lineales.',
+  },
+  {
+    id: 'business-doc',
+    name: 'Fluxen Business PDF Engine',
+    version: '1.0.0',
+    license: 'MIT',
+    runtime: 'js',
+    requiresCrossOriginIsolation: false,
+    offlineCapable: true,
+    estimatedDownloadKb: 380,
+    description: 'Generación local de facturas, recibos, cotizaciones, órdenes de compra y notas crédito en PDF.',
+  },
+  {
+    id: 'design-social',
+    name: 'Fluxen Design & Social Engine',
+    version: '1.0.0',
+    license: 'MIT',
+    runtime: 'js',
+    requiresCrossOriginIsolation: false,
+    offlineCapable: true,
+    estimatedDownloadKb: 10,
+    description: 'Colorimetría, contraste WCAG, gradientes, sombras CSS, optimizador SVG y plantillas sociales.',
+  },
+  {
+    id: 'data-studio',
+    name: 'Fluxen Data Studio Engine',
+    version: '1.0.0',
+    license: 'MIT',
+    runtime: 'js',
+    requiresCrossOriginIsolation: false,
+    offlineCapable: true,
+    estimatedDownloadKb: 24,
+    description: 'Análisis, limpieza, deduplicación, filtrado, SQL y generación sintética de datos CSV/JSON.',
+  },
+  {
+    id: 'web-audio',
+    name: 'Web Audio DSP & Synth Engine',
+    version: 'Native',
+    license: 'Web Standard',
+    runtime: 'native',
+    requiresCrossOriginIsolation: false,
+    offlineCapable: true,
+    estimatedDownloadKb: 6,
+    description: 'Procesamiento DSP de audio (recorte, volumen, fade, normalización, reversa, mono) y sintetizadores.',
+  },
+  {
+    id: 'media-capture',
+    name: 'MediaDevices Capture Engine',
+    version: 'Native',
+    license: 'Web Standard',
+    runtime: 'native',
+    requiresCrossOriginIsolation: false,
+    offlineCapable: true,
+    estimatedDownloadKb: 2,
+    description: 'Captura local bajo permiso explícito de pantalla, cámara web, voz y escaneo de códigos.',
+  },
+  {
+    id: 'http-client',
+    name: 'Browser Fetch HTTP Client',
+    version: 'Native',
+    license: 'Web Standard',
+    runtime: 'native',
+    requiresCrossOriginIsolation: false,
+    offlineCapable: true,
+    estimatedDownloadKb: 4,
+    description: 'Cliente HTTP explícito iniciado por el usuario con generación de fragmentos cURL y Fetch.',
   },
 ];
 
@@ -182,6 +281,42 @@ export class EngineRegistryService {
       case 'file-inspector': {
         const mod = await import('../../engines/utilities/file-inspector.engine');
         return new mod.FileInspectorEngine(descriptor);
+      }
+      case 'dev-text': {
+        const mod = await import('../../engines/dev/dev-text.engine');
+        return new mod.DevTextEngine(descriptor);
+      }
+      case 'calculator': {
+        const mod = await import('../../engines/utilities/calculator.engine');
+        return new mod.CalculatorEngine(descriptor);
+      }
+      case 'barcode': {
+        const mod = await import('../../engines/utilities/barcode.engine');
+        return new mod.BarcodeEngine(descriptor);
+      }
+      case 'business-doc': {
+        const mod = await import('../../engines/business/business-doc.engine');
+        return new mod.BusinessDocEngine(descriptor);
+      }
+      case 'design-social': {
+        const mod = await import('../../engines/design/design-social.engine');
+        return new mod.DesignSocialEngine(descriptor);
+      }
+      case 'data-studio': {
+        const mod = await import('../../engines/data/data-studio.engine');
+        return new mod.DataStudioEngine(descriptor);
+      }
+      case 'web-audio': {
+        const mod = await import('../../engines/media/web-audio.engine');
+        return new mod.WebAudioEngine(descriptor);
+      }
+      case 'media-capture': {
+        const mod = await import('../../engines/media/media-capture.engine');
+        return new mod.MediaCaptureEngine(descriptor);
+      }
+      case 'http-client': {
+        const mod = await import('../../engines/dev/http-client.engine');
+        return new mod.HttpClientEngine(descriptor);
       }
     }
   }

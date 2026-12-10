@@ -32,6 +32,11 @@ import { DataPreviewComponent } from './previews/data-preview.component';
 import { ImageStudioPreviewComponent } from './previews/image-studio-preview.component';
 import { MediaPreviewComponent } from './previews/media-preview.component';
 import { PdfOrganizerMode, PdfOrganizerPreviewComponent } from './previews/pdf-organizer-preview.component';
+import { AudioSynthRecorderWorkspaceComponent } from './archetypes/audio-synth-recorder-workspace.component';
+import { BusinessDocWorkspaceComponent } from './archetypes/business-doc-workspace.component';
+import { CalculatorWorkspaceComponent } from './archetypes/calculator-workspace.component';
+import { GeneratorWorkspaceComponent } from './archetypes/generator-workspace.component';
+import { TextTransformWorkspaceComponent } from './archetypes/text-transform-workspace.component';
 import { WorkspaceHandoffService } from './workspace-handoff.service';
 
 @Component({
@@ -52,6 +57,11 @@ import { WorkspaceHandoffService } from './workspace-handoff.service';
     MediaPreviewComponent,
     DataPreviewComponent,
     ArchiveExplorerPreviewComponent,
+    TextTransformWorkspaceComponent,
+    CalculatorWorkspaceComponent,
+    GeneratorWorkspaceComponent,
+    BusinessDocWorkspaceComponent,
+    AudioSynthRecorderWorkspaceComponent,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
@@ -104,6 +114,17 @@ import { WorkspaceHandoffService } from './workspace-handoff.service';
           </div>
         }
 
+        @if (currentTool.archetype === 'text-transform' || currentTool.archetype === 'playground' || currentTool.archetype === 'http-client') {
+          <fx-text-transform-workspace [tool]="currentTool" />
+        } @else if (currentTool.archetype === 'calculator') {
+          <fx-calculator-workspace [tool]="currentTool" />
+        } @else if (currentTool.archetype === 'generator') {
+          <fx-generator-workspace [tool]="currentTool" />
+        } @else if (currentTool.archetype === 'business-doc') {
+          <fx-business-doc-workspace [tool]="currentTool" />
+        } @else if (currentTool.archetype === 'audio-synth' || currentTool.archetype === 'recorder') {
+          <fx-audio-synth-recorder-workspace [tool]="currentTool" />
+        } @else {
         <div class="fx-ws-grid" [class.fx-ws-grid--wide]="hasVisualPreview()">
           <section class="fx-card fx-stack">
             <div class="fx-section-head">
@@ -485,6 +506,7 @@ import { WorkspaceHandoffService } from './workspace-handoff.service';
               </div>
             </section>
           }
+        }
         }
       }
     </div>

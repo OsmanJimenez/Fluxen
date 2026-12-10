@@ -1,10 +1,14 @@
-import { ChangeDetectionStrategy, Component, computed, inject, isDevMode } from '@angular/core';
-import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import { ChangeDetectionStrategy, Component, computed, inject, isDevMode, signal } from '@angular/core';
+import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { AtralumeBadge } from '@osmanjimenez/atralume/badge';
+import { AtralumeButton } from '@osmanjimenez/atralume/button';
+import { AtralumeCommand, AtralumeCommandPalette } from '@osmanjimenez/atralume/command-palette';
 import { AtralumeIcon } from '@osmanjimenez/atralume/icon';
 import { AtralumeIconButton } from '@osmanjimenez/atralume/icon-button';
+import { AtralumeKbd } from '@osmanjimenez/atralume/kbd';
 import { AtralumeTooltip } from '@osmanjimenez/atralume/tooltip';
 import { BrowserCapabilitiesService } from './core/capabilities/browser-capabilities.service';
+import { ToolRegistryService } from './core/registries/tool-registry.service';
 import { PreferencesService } from './core/storage/preferences.service';
 
 @Component({
@@ -14,10 +18,13 @@ import { PreferencesService } from './core/storage/preferences.service';
     RouterOutlet,
     RouterLink,
     RouterLinkActive,
+    AtralumeButton,
     AtralumeIcon,
     AtralumeIconButton,
     AtralumeTooltip,
     AtralumeBadge,
+    AtralumeKbd,
+    AtralumeCommandPalette,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
@@ -36,6 +43,9 @@ import { PreferencesService } from './core/storage/preferences.service';
             <a routerLink="/" routerLinkActive="is-active" [routerLinkActiveOptions]="{ exact: true }">
               Herramientas
             </a>
+            <a routerLink="/pipelines" routerLinkActive="is-active">
+              Flujos
+            </a>
             <a routerLink="/storage" routerLinkActive="is-active">
               Almacenamiento
             </a>
@@ -47,6 +57,19 @@ import { PreferencesService } from './core/storage/preferences.service';
           </nav>
 
           <div class="fx-topbar__actions">
+            <button
+              type="button"
+              atrButton
+              appearance="outlined"
+              size="small"
+              aria-label="Abrir paleta de comandos (Ctrl+K)"
+              (click)="paletteOpened.set(true)"
+            >
+              <atr-icon name="fx-search" />
+              <span class="fx-cmd-label">Buscar</span>
+              <kbd atrKbd size="small">Ctrl+K</kbd>
+            </button>
+
             <atr-badge
               [tone]="capabilities.online() ? 'success' : 'warning'"
               appearance="soft"
@@ -90,10 +113,18 @@ import { PreferencesService } from './core/storage/preferences.service';
                 Osman Jimenez
               </a>
             </span>
-            <span class="fx-mono">v0.2.0</span>
+            <span class="fx-mono">v1.0.0</span>
           </span>
         </div>
       </footer>
+
+      <atr-command-palette
+        label="Buscar entre {{ registry.getAvailableTools().length }} herramientas de Fluxen"
+        [commands]="paletteCommands()"
+        [(opened)]="paletteOpened"
+        [shortcut]="{ key: 'k', modifier: 'either' }"
+        (invoked)="onCommandInvoked($event)"
+      />
     </div>
   `,
   styles: `
@@ -248,8 +279,25 @@ import { PreferencesService } from './core/storage/preferences.service';
 export class AppComponent {
   readonly capabilities = inject(BrowserCapabilitiesService);
   readonly preferences = inject(PreferencesService);
+  readonly registry = inject(ToolRegistryService);
+  private readonly router = inject(Router);
   readonly devMode = isDevMode();
   readonly currentYear = new Date().getFullYear();
+  readonly paletteOpened = signal(false);
+
+  readonly paletteCommands = computed<readonly AtralumeCommand<string>[]>(() =>
+    this.registry.getAvailableTools().map((t) => ({
+      id: t.id,
+      label: t.name,
+      value: `/tool/${t.id}`,
+      group: this.registry.getCategoryMeta(t.category)?.label ?? t.category,
+      keywords: [...t.keywords, t.shortDescription],
+    }))
+  );
+
+  onCommandInvoked(cmd: AtralumeCommand<string>): void {
+    void this.router.navigateByUrl(cmd.value);
+  }
 
   readonly themeTooltip = computed(() => {
     const t = this.preferences.theme();

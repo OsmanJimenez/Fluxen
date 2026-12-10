@@ -1,11 +1,14 @@
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { RouterLink } from '@angular/router';
 import { AtralumeBadge } from '@osmanjimenez/atralume/badge';
 import { AtralumeButton } from '@osmanjimenez/atralume/button';
 import { AtralumeCopyButton } from '@osmanjimenez/atralume/copy-button';
 import { AtralumeEmptyState } from '@osmanjimenez/atralume/empty-state';
 import { AtralumeFileUpload } from '@osmanjimenez/atralume/file-upload';
+import { AtralumeKbd } from '@osmanjimenez/atralume/kbd';
 import { AtralumeProgressBar } from '@osmanjimenez/atralume/progress';
+import { EngineRegistryService } from '../core/registries/engine-registry.service';
 import { FormatRegistryService } from '../core/registries/format-registry.service';
 import { ToolRegistryService } from '../core/registries/tool-registry.service';
 import { PreferencesService } from '../core/storage/preferences.service';
@@ -15,12 +18,14 @@ import { PreferencesService } from '../core/storage/preferences.service';
   standalone: true,
   imports: [
     FormsModule,
+    RouterLink,
     AtralumeButton,
     AtralumeBadge,
     AtralumeProgressBar,
     AtralumeEmptyState,
     AtralumeFileUpload,
     AtralumeCopyButton,
+    AtralumeKbd,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
@@ -97,6 +102,26 @@ import { PreferencesService } from '../core/storage/preferences.service';
           title="Estado vacío de ejemplo"
           description="Valida contraste, tipografía y espaciado en modo claro y oscuro."
         />
+      </section>
+
+      <section class="fx-card fx-stack">
+        <h2>Suite Universal Fluxen ({{ tools.getAvailableTools().length }} herramientas · {{ engines.descriptors.length }} motores)</h2>
+        <div class="fx-row">
+          @for (cat of tools.categories; track cat.id) {
+            <atr-badge tone="info" appearance="soft" size="small">
+              {{ cat.label }}: {{ tools.getByCategory(cat.id).length }}
+            </atr-badge>
+          }
+        </div>
+        <div class="fx-row">
+          <a routerLink="/tool/json-formatter" atrButton appearance="outlined" size="small">Probar JSON Formatter</a>
+          <a routerLink="/tool/compound-interest" atrButton appearance="outlined" size="small">Probar Calculadora Interés</a>
+          <a routerLink="/tool/qr-generator" atrButton appearance="outlined" size="small">Probar Generador QR</a>
+          <a routerLink="/tool/invoice-generator" atrButton appearance="outlined" size="small">Probar Factura PDF</a>
+          <a routerLink="/tool/gradient-generator" atrButton appearance="outlined" size="small">Probar Gradiente CSS</a>
+          <a routerLink="/pipelines" atrButton appearance="filled" size="small">Probar Pipelines</a>
+          <kbd atrKbd size="small">Ctrl+K</kbd>
+        </div>
       </section>
 
       <section class="fx-card fx-stack">
@@ -180,6 +205,7 @@ export class PlaygroundComponent {
   readonly preferences = inject(PreferencesService);
   readonly formats = inject(FormatRegistryService);
   readonly tools = inject(ToolRegistryService);
+  readonly engines = inject(EngineRegistryService);
 
   readonly sampleProgress = signal(64);
   readonly demoFiles = signal<readonly File[]>([]);

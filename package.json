@@ -1,6 +1,6 @@
 {
   "name": "fluxen",
-  "version": "0.2.0",
+  "version": "1.0.0",
   "private": true,
   "description": "Fluxen — Universal Local File Processing Suite. A free, privacy-first file processing suite directly in your browser.",
   "license": "MIT",

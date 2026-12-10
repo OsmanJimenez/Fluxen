@@ -6,7 +6,13 @@ export type FileCategory =
   | 'audio'
   | 'archives'
   | 'data'
-  | 'utilities';
+  | 'utilities'
+  | 'developer'
+  | 'text'
+  | 'design'
+  | 'business'
+  | 'social'
+  | 'security';
 
 export interface FileFormatDefinition {
   readonly id: string;

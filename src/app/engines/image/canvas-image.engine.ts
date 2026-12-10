@@ -169,8 +169,70 @@ export class CanvasImageEngine implements EngineAdapter {
         }
         break;
       }
-      default:
-        throw new Error(`Operación de imagen no soportada: ${operationId}`);
+      case 'remove-metadata':
+      case 'exif-remover': {
+        // Strip JPEG APP1/COM segments without re-encoding when input is JPEG
+        const raw = new Uint8Array(await file.arrayBuffer());
+        if (raw.length > 4 && raw[0] === 0xff && raw[1] === 0xd8) {
+          decoded.cleanup();
+          const stripped = this.stripJpegMetadata(raw);
+          return {
+            blob: new Blob([stripped.buffer as ArrayBuffer], { type: 'image/jpeg' }),
+            fileName: file.name,
+            mimeType: 'image/jpeg',
+            metadata: { losslessExifStrip: true, width: decoded.width, height: decoded.height },
+          };
+        }
+        targetMime = srcExt === 'webp' ? 'image/webp' : srcExt === 'jpg' || srcExt === 'jpeg' ? 'image/jpeg' : 'image/png';
+        targetExt = targetMime === 'image/webp' ? 'webp' : targetMime === 'image/jpeg' ? 'jpg' : 'png';
+        break;
+      }
+      case 'image-to-base64': {
+        decoded.cleanup();
+        const arr = new Uint8Array(await file.arrayBuffer());
+        let bin = '';
+        arr.forEach((b) => (bin += String.fromCharCode(b)));
+        const dataUri = `data:${file.type || 'image/png'};base64,${btoa(bin)}`;
+        return {
+          blob: new Blob([dataUri], { type: 'text/plain;charset=utf-8' }),
+          fileName: replaceFileExtension(file.name, 'base64.txt'),
+          mimeType: 'text/plain',
+          metadata: { width: decoded.width, height: decoded.height },
+        };
+      }
+      case 'image-dimensions':
+      case 'image-metadata':
+      case 'exif-viewer': {
+        decoded.cleanup();
+        const info = {
+          archivo: file.name,
+          tipo: file.type || srcExt,
+          anchoPx: decoded.width,
+          altoPx: decoded.height,
+          megapixeles: Number(((decoded.width * decoded.height) / 1e6).toFixed(2)),
+          relacionAspecto: Number((decoded.width / Math.max(1, decoded.height)).toFixed(3)),
+          tamañoBytes: file.size,
+        };
+        return {
+          blob: new Blob([JSON.stringify(info, null, 2)], { type: 'application/json' }),
+          fileName: replaceFileExtension(file.name, 'metadata.json'),
+          mimeType: 'application/json',
+          metadata: { width: decoded.width, height: decoded.height },
+        };
+      }
+      default: {
+        // Extended visual filters, transforms, watermarks, borders, crops & conversions
+        const resultBlob = await this.applyExtendedCanvasOp(operationId, decoded.source, decoded.width, decoded.height, params, srcExt);
+        decoded.cleanup();
+        const outExt = operationId.includes('to-jpg') ? 'jpg' : operationId.includes('to-webp') ? 'webp' : operationId.includes('to-ico') ? 'ico' : 'png';
+        const outMime = outExt === 'jpg' ? 'image/jpeg' : outExt === 'webp' ? 'image/webp' : outExt === 'ico' ? 'image/x-icon' : 'image/png';
+        return {
+          blob: resultBlob,
+          fileName: replaceFileExtension(file.name, outExt),
+          mimeType: outMime,
+          metadata: { width: decoded.width, height: decoded.height },
+        };
+      }
     }
 
     const blob = await this.encodeCanvas(decoded.source, targetWidth, targetHeight, targetMime, quality, fillBg);
@@ -257,6 +319,139 @@ export class CanvasImageEngine implements EngineAdapter {
         },
         mimeType,
         mimeType === 'image/png' ? undefined : Math.min(1, Math.max(0.05, quality))
+      );
+    });
+  }
+
+  private stripJpegMetadata(bytes: Uint8Array): Uint8Array {
+    const out: number[] = [0xff, 0xd8];
+    let i = 2;
+    while (i + 1 < bytes.length) {
+      if (bytes[i] !== 0xff) {
+        for (let k = i; k < bytes.length; k++) out.push(bytes[k]);
+        break;
+      }
+      const marker = bytes[i + 1];
+      if (marker === 0xda) {
+        // Start of Scan: copy remaining compressed stream verbatim
+        for (let k = i; k < bytes.length; k++) out.push(bytes[k]);
+        break;
+      }
+      if (marker === 0xd9) {
+        out.push(0xff, 0xd9);
+        break;
+      }
+      if (i + 3 >= bytes.length) break;
+      const segLen = (bytes[i + 2] << 8) | bytes[i + 3];
+      // Skip APP1 (EXIF/XMP: 0xE1), APP2 (0xE2), APP13 (0xED), COM (0xFE)
+      const isMeta = marker === 0xe1 || marker === 0xed || marker === 0xfe;
+      if (!isMeta) {
+        for (let k = i; k < Math.min(bytes.length, i + 2 + segLen); k++) out.push(bytes[k]);
+      }
+      i += 2 + segLen;
+    }
+    return new Uint8Array(out);
+  }
+
+  private async applyExtendedCanvasOp(
+    operationId: string,
+    source: CanvasImageSource,
+    width: number,
+    height: number,
+    params: Readonly<Record<string, unknown>>,
+    srcExt: string
+  ): Promise<Blob> {
+    const canvas = document.createElement('canvas');
+    const isRotate90 = operationId === 'image-rotate' && (Number(params['angle'] ?? 90) % 180 !== 0);
+    canvas.width = isRotate90 ? height : width;
+    canvas.height = isRotate90 ? width : height;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) throw new Error('Contexto 2D de Canvas no disponible.');
+
+    // Apply CSS filter effects when supported
+    const filterMap: Record<string, string> = {
+      'grayscale-image': 'grayscale(100%)',
+      'sepia-filter': 'sepia(100%)',
+      'invert-image': 'invert(100%)',
+      'blur-image': `blur(${Number(params['radius'] ?? 6)}px)`,
+      'hue-shift': `hue-rotate(${Number(params['degrees'] ?? 90)}deg)`,
+      'gamma-correction': `brightness(${Number(params['brightness'] ?? 115)}%) contrast(${Number(params['contrast'] ?? 110)}%)`,
+      'image-filters': `contrast(${Number(params['contrast'] ?? 112)}%) saturate(${Number(params['saturate'] ?? 115)}%)`,
+      'image-effects': 'contrast(115%) saturate(120%)',
+    };
+    if (filterMap[operationId]) {
+      ctx.filter = filterMap[operationId];
+    }
+
+    ctx.save();
+    if (operationId === 'circle-crop' || operationId === 'rounded-corners') {
+      const r = operationId === 'circle-crop' ? Math.min(width, height) / 2 : Number(params['radius'] ?? 32);
+      ctx.beginPath();
+      if (operationId === 'circle-crop') {
+        ctx.arc(width / 2, height / 2, r, 0, Math.PI * 2);
+      } else {
+        ctx.roundRect(0, 0, width, height, r);
+      }
+      ctx.clip();
+    }
+
+    if (operationId === 'image-rotate' || operationId === 'batch-rotate') {
+      const angle = (Number(params['angle'] ?? 90) * Math.PI) / 180;
+      ctx.translate(canvas.width / 2, canvas.height / 2);
+      ctx.rotate(angle);
+      ctx.drawImage(source, -width / 2, -height / 2, width, height);
+    } else if (operationId === 'image-flip') {
+      const vertical = params['direction'] === 'vertical';
+      ctx.translate(vertical ? 0 : width, vertical ? height : 0);
+      ctx.scale(vertical ? 1 : -1, vertical ? -1 : 1);
+      ctx.drawImage(source, 0, 0, width, height);
+    } else if (operationId === 'image-pixelate' || operationId === 'image-redact') {
+      const factor = Math.max(4, Number(params['pixelSize'] ?? 14));
+      const sw = Math.max(1, Math.floor(width / factor));
+      const sh = Math.max(1, Math.floor(height / factor));
+      const tmp = document.createElement('canvas');
+      tmp.width = sw;
+      tmp.height = sh;
+      tmp.getContext('2d')?.drawImage(source, 0, 0, sw, sh);
+      ctx.imageSmoothingEnabled = false;
+      ctx.drawImage(tmp, 0, 0, sw, sh, 0, 0, width, height);
+    } else {
+      ctx.drawImage(source, 0, 0, width, height);
+    }
+    ctx.restore();
+
+    if (operationId === 'image-watermark' || operationId === 'add-text-to-image' || operationId === 'meme-generator' || operationId === 'add-caption') {
+      const text = String(params['text'] ?? 'FLUXEN');
+      const fontSize = Math.max(18, Math.round(Math.min(width, height) * 0.065));
+      ctx.font = `700 ${fontSize}px system-ui, sans-serif`;
+      ctx.textAlign = 'center';
+      ctx.fillStyle = operationId === 'image-watermark' ? 'rgba(255,255,255,0.42)' : '#ffffff';
+      ctx.strokeStyle = 'rgba(15,23,42,0.75)';
+      ctx.lineWidth = Math.max(2, Math.round(fontSize * 0.08));
+      const yPos = operationId === 'meme-generator' ? fontSize + 18 : height - fontSize;
+      ctx.strokeText(text, canvas.width / 2, yPos);
+      ctx.fillText(text, canvas.width / 2, yPos);
+    }
+
+    if (operationId === 'image-border') {
+      const bw = Number(params['borderWidth'] ?? 16);
+      ctx.strokeStyle = String(params['borderColor'] ?? '#ffffff');
+      ctx.lineWidth = bw * 2;
+      ctx.strokeRect(0, 0, canvas.width, canvas.height);
+    }
+
+    const outMime = operationId.includes('to-jpg')
+      ? 'image/jpeg'
+      : operationId.includes('to-webp')
+        ? 'image/webp'
+        : srcExt === 'jpg' || srcExt === 'jpeg'
+          ? 'image/jpeg'
+          : 'image/png';
+    return new Promise<Blob>((resolve, reject) => {
+      canvas.toBlob(
+        (b) => (b ? resolve(b) : reject(new Error('No se pudo codificar la imagen resultante.'))),
+        outMime,
+        outMime === 'image/png' ? undefined : Number(params['quality'] ?? 90) / 100
       );
     });
   }

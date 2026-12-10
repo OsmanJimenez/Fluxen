@@ -167,10 +167,11 @@ import { WorkspaceHandoffService } from '../../workspace/workspace-handoff.servi
                 [class.is-active]="selectedCategory() === cat.id"
                 [attr.aria-selected]="selectedCategory() === cat.id"
                 [style.--cat-color]="cat.color"
-                (click)="selectedCategory.set(cat.id)"
+                (click)="selectCategory(cat.id)"
               >
                 <span class="fx-cat-dot" [style.background]="cat.color" aria-hidden="true"></span>
                 <span>{{ cat.label }}</span>
+                <span class="fx-cat-count">{{ registry.getByCategory(cat.id).length }}</span>
               </button>
             }
           </div>
@@ -212,7 +213,7 @@ import { WorkspaceHandoffService } from '../../workspace/workspace-handoff.servi
           </atr-empty-state>
         } @else {
           <div class="fx-tools-grid">
-            @for (tool of filteredTools(); track tool.id) {
+            @for (tool of visibleTools(); track tool.id) {
               <article
                 class="fx-tool-card"
                 [style.--card-accent]="categoryColor(tool.category)"
@@ -252,6 +253,17 @@ import { WorkspaceHandoffService } from '../../workspace/workspace-handoff.servi
               </article>
             }
           </div>
+
+          @if (hasMoreTools()) {
+            <div class="fx-load-more">
+              <span class="fx-muted">
+                Mostrando {{ visibleTools().length }} de {{ filteredTools().length }} herramientas
+              </span>
+              <button type="button" atrButton appearance="outlined" (click)="showMore()">
+                Mostrar más herramientas
+              </button>
+            </div>
+          }
         }
       </section>
     </div>
@@ -540,6 +552,7 @@ export class HomeComponent {
   readonly categories = FLUXEN_CATEGORIES;
   readonly searchQuery = signal('');
   readonly selectedCategory = signal<FileCategory | 'all'>('all');
+  readonly visibleLimit = signal(36);
 
   readonly droppedFiles = signal<readonly File[]>([]);
   readonly detectedFiles = signal<readonly DetectedFileInfo[]>([]);
@@ -553,6 +566,14 @@ export class HomeComponent {
 
   readonly filteredTools = computed(() =>
     this.registry.search(this.searchQuery(), this.selectedCategory())
+  );
+
+  readonly visibleTools = computed(() =>
+    this.filteredTools().slice(0, this.visibleLimit())
+  );
+
+  readonly hasMoreTools = computed(() =>
+    this.filteredTools().length > this.visibleLimit()
   );
 
   readonly matchingShortcuts = computed(() =>
@@ -611,9 +632,19 @@ export class HomeComponent {
     this.preferences.toggleFavorite(toolId);
   }
 
+  selectCategory(category: FileCategory | 'all'): void {
+    this.selectedCategory.set(category);
+    this.visibleLimit.set(48);
+  }
+
+  showMore(): void {
+    this.visibleLimit.update((v) => v + 48);
+  }
+
   resetSearch(): void {
     this.searchQuery.set('');
     this.selectedCategory.set('all');
+    this.visibleLimit.set(36);
   }
 
   categoryLabel(category: FileCategory): string {

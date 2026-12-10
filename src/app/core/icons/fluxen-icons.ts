@@ -139,4 +139,93 @@ export const FLUXEN_ICONS: readonly AtralumeIconDefinition[] = [
       'M12 19l-7-7 7-7',
     ],
   },
+  {
+    name: 'fx-dev',
+    category: 'actions',
+    paths: [
+      'M16 18l6-6-6-6',
+      'M8 6l-6 6 6 6',
+      'M14 4l-4 16',
+    ],
+  },
+  {
+    name: 'fx-text',
+    category: 'actions',
+    paths: [
+      'M4 7V4h16v3',
+      'M9 20h6',
+      'M12 4v16',
+    ],
+  },
+  {
+    name: 'fx-design',
+    category: 'actions',
+    paths: [
+      'M12 2a10 10 0 1 0 10 10c0-1.1-.9-2-2-2h-2.5a1.5 1.5 0 0 1 0-3H20',
+      'M7.5 10.5a1 1 0 1 0 0-2 1 1 0 0 0 0 2z',
+      'M12 7.5a1 1 0 1 0 0-2 1 1 0 0 0 0 2z',
+      'M8.5 15.5a1 1 0 1 0 0-2 1 1 0 0 0 0 2z',
+    ],
+  },
+  {
+    name: 'fx-business',
+    category: 'files',
+    paths: [
+      'M3 7h18v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z',
+      'M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2',
+      'M3 13h18',
+    ],
+  },
+  {
+    name: 'fx-social',
+    category: 'actions',
+    paths: [
+      'M18 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6z',
+      'M6 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z',
+      'M18 22a3 3 0 1 0 0-6 3 3 0 0 0 0 6z',
+      'M8.59 13.51l6.83 3.98',
+      'M15.41 6.51l-6.82 3.98',
+    ],
+  },
+  {
+    name: 'fx-security',
+    category: 'security',
+    paths: [
+      'M5 11h14v10H5z',
+      'M7 11V7a5 5 0 0 1 10 0v4',
+      'M12 15v2',
+    ],
+  },
+  {
+    name: 'fx-pipeline',
+    category: 'actions',
+    paths: [
+      'M4 6h5v5H4z',
+      'M15 13h5v5h-5z',
+      'M9 8.5h4a2 2 0 0 1 2 2V13',
+    ],
+  },
+  {
+    name: 'fx-calculator',
+    category: 'actions',
+    paths: [
+      'M4 2h16v20H4z',
+      'M8 6h8v4H8z',
+      'M8 14h2',
+      'M14 14h2',
+      'M8 18h2',
+      'M14 18h2',
+    ],
+  },
+  {
+    name: 'fx-qr',
+    category: 'actions',
+    paths: [
+      'M3 3h7v7H3z',
+      'M14 3h7v7h-7z',
+      'M3 14h7v7H3z',
+      'M14 14h3v3h-3z',
+      'M18 18h3v3h-3z',
+    ],
+  },
 ];

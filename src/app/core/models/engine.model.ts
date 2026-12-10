@@ -8,7 +8,16 @@ export type EngineId =
   | 'papaparse'
   | 'ooxml-csv'
   | 'web-crypto'
-  | 'file-inspector';
+  | 'file-inspector'
+  | 'dev-text'
+  | 'calculator'
+  | 'barcode'
+  | 'business-doc'
+  | 'design-social'
+  | 'data-studio'
+  | 'web-audio'
+  | 'media-capture'
+  | 'http-client';
 
 export interface EngineDescriptor {
   readonly id: EngineId;

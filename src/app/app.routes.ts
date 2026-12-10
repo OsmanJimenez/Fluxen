@@ -15,6 +15,12 @@ export const routes: Routes = [
     title: 'Espacio de trabajo — Fluxen',
   },
   {
+    path: 'pipelines',
+    loadComponent: () =>
+      import('./features/pipelines/pipeline-studio.component').then((m) => m.PipelineStudioComponent),
+    title: 'Flujos combinables — Fluxen',
+  },
+  {
     path: 'storage',
     loadComponent: () =>
       import('./features/storage/storage-page.component').then((m) => m.StoragePageComponent),

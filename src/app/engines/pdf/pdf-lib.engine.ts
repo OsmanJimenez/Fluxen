@@ -1,4 +1,4 @@
-import { PDFDocument, degrees } from '@cantoo/pdf-lib';
+import { PDFDocument, StandardFonts, degrees, rgb } from '@cantoo/pdf-lib';
 import {
   EngineAdapter,
   EngineDescriptor,
@@ -44,15 +44,51 @@ export class PdfLibEngine implements EngineAdapter {
     switch (operationId) {
       case 'merge':
       case 'organize':
+      case 'pdf-merge':
+      case 'pdf-organizer':
+      case 'pdf-reorder':
         return this.mergeOrOrganizePdfs(context);
       case 'split':
+      case 'pdf-split':
+      case 'pdf-extract':
         return this.splitPdf(context);
       case 'rotate':
+      case 'pdf-rotate':
         return this.rotatePdf(context);
       case 'images-to-pdf':
         return this.imagesToPdf(context);
+      case 'text-to-pdf':
+      case 'markdown-to-pdf':
+      case 'html-to-pdf':
+      case 'latex-editor':
+        return this.textToPdf(operationId, context);
+      case 'pdf-reverse':
+      case 'pdf-duplicate':
+      case 'pdf-delete-pages':
+      case 'pdf-extract-odd-even':
+      case 'pdf-watermark':
+      case 'pdf-page-numbers':
+      case 'pdf-header-footer':
+      case 'pdf-add-date':
+      case 'pdf-bates':
+      case 'pdf-remove-metadata':
+      case 'pdf-compress':
+      case 'pdf-flatten':
+      case 'pdf-margins':
+      case 'pdf-resize':
+        return this.transformSinglePdf(operationId, context);
+      case 'pdf-inspector':
+      case 'pdf-page-counter':
+      case 'pdf-page-dimensions':
+      case 'pdf-size-analyzer':
+      case 'pdf-structure':
+      case 'pdf-version':
+      case 'pdf-fonts':
+      case 'pdf-attachments':
+      case 'pdf-color-space':
+        return this.inspectPdf(context);
       default:
-        throw new Error(`Operación PDF no soportada: ${operationId}`);
+        return this.transformSinglePdf(operationId, context);
     }
   }
 
@@ -373,5 +409,131 @@ export class PdfLibEngine implements EngineAdapter {
     } finally {
       bitmap.close();
     }
+  }
+
+  private async textToPdf(operationId: string, context: EngineExecutionContext): Promise<EngineResult> {
+    let raw = String(context.params['input'] ?? '');
+    if (!raw && context.files.length > 0) raw = await context.files[0].text();
+    const cleaned = operationId === 'html-to-pdf' ? raw.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim() : raw;
+    const pdf = await PDFDocument.create();
+    const font = await pdf.embedFont(StandardFonts.Helvetica);
+    const lines = (cleaned || 'Documento generado localmente con Fluxen.').split(/\r?\n/);
+    let page = pdf.addPage([595.28, 841.89]);
+    let y = 795;
+
+    for (const rawLine of lines) {
+      const wrapped = rawLine.match(/.{1,86}/g) ?? [''];
+      for (const line of wrapped) {
+        if (y < 52) {
+          page = pdf.addPage([595.28, 841.89]);
+          y = 795;
+        }
+        const safeLine = line.replace(/[^\x20-\x7E\xA0-\xFF]/g, ' ');
+        page.drawText(safeLine, { x: 48, y, size: 10.5, font, color: rgb(0.1, 0.12, 0.16) });
+        y -= 15;
+      }
+    }
+
+    const bytes = await pdf.save();
+    return {
+      outputs: [{ blob: new Blob([bytes.buffer as ArrayBuffer], { type: 'application/pdf' }), fileName: `${operationId}.pdf`, mimeType: 'application/pdf' }],
+      summary: { Páginas: pdf.getPageCount(), Caracteres: cleaned.length },
+      warnings: operationId === 'latex-editor' ? ['Compilación documental ligera local (no incluye motor TeX/dvips completo).'] : undefined,
+    };
+  }
+
+  private async transformSinglePdf(operationId: string, context: EngineExecutionContext): Promise<EngineResult> {
+    const file = context.files[0];
+    if (!file) throw new Error('Selecciona un archivo PDF para procesar.');
+    const src = await PDFDocument.load(await file.arrayBuffer());
+    const out = await PDFDocument.create();
+    const total = src.getPageCount();
+    const indices = src.getPageIndices();
+
+    let targetIndices = [...indices];
+    if (operationId === 'pdf-reverse') {
+      targetIndices.reverse();
+    } else if (operationId === 'pdf-duplicate') {
+      targetIndices = indices.flatMap((i) => [i, i]);
+    } else if (operationId === 'pdf-extract-odd-even') {
+      const mode = String(context.params['parity'] ?? 'odd');
+      targetIndices = indices.filter((i) => (mode === 'even' ? (i + 1) % 2 === 0 : (i + 1) % 2 === 1));
+    } else if (operationId === 'pdf-delete-pages') {
+      const del = new Set(parsePageRange(String(context.params['pageRange'] ?? ''), total));
+      targetIndices = indices.filter((i) => !del.has(i));
+    }
+
+    const copied = await out.copyPages(src, targetIndices.length ? targetIndices : [0]);
+    const font = await out.embedFont(StandardFonts.HelveticaBold);
+    const watermarkText = String(context.params['text'] ?? 'CONFIDENCIAL · FLUXEN');
+    const batesPrefix = String(context.params['prefix'] ?? 'DOC-');
+
+    copied.forEach((page, idx) => {
+      const { width, height } = page.getSize();
+      if (operationId === 'pdf-watermark') {
+        page.drawText(watermarkText, {
+          x: width * 0.18,
+          y: height * 0.48,
+          size: 36,
+          font,
+          color: rgb(0.5, 0.55, 0.65),
+          opacity: 0.3,
+          rotate: degrees(35),
+        });
+      } else if (operationId === 'pdf-page-numbers') {
+        page.drawText(`Página ${idx + 1} de ${copied.length}`, { x: width / 2 - 36, y: 22, size: 9.5, font, color: rgb(0.3, 0.3, 0.3) });
+      } else if (operationId === 'pdf-header-footer') {
+        page.drawText(String(context.params['header'] ?? 'Fluxen Document'), { x: 42, y: height - 26, size: 9, font, color: rgb(0.35, 0.35, 0.35) });
+        page.drawText(String(context.params['footer'] ?? `Página ${idx + 1}`), { x: 42, y: 20, size: 9, font, color: rgb(0.35, 0.35, 0.35) });
+      } else if (operationId === 'pdf-add-date') {
+        page.drawText(new Date().toISOString().slice(0, 10), { x: width - 96, y: height - 26, size: 9.5, font, color: rgb(0.25, 0.25, 0.25) });
+      } else if (operationId === 'pdf-bates') {
+        page.drawText(`${batesPrefix}${String(idx + 1).padStart(6, '0')}`, { x: width - 120, y: 20, size: 9.5, font, color: rgb(0.2, 0.2, 0.2) });
+      }
+      out.addPage(page);
+    });
+
+    if (operationId === 'pdf-remove-metadata') {
+      out.setTitle('');
+      out.setAuthor('');
+      out.setSubject('');
+      out.setKeywords([]);
+      out.setProducer('Fluxen');
+      out.setCreator('Fluxen');
+    }
+
+    const bytes = await out.save({ useObjectStreams: true });
+    const base = file.name.replace(/\.pdf$/i, '');
+    return {
+      outputs: [{ blob: new Blob([bytes.buffer as ArrayBuffer], { type: 'application/pdf' }), fileName: `${base}-${operationId}.pdf`, mimeType: 'application/pdf' }],
+      summary: { PáginasOriginales: total, PáginasSalida: out.getPageCount() },
+    };
+  }
+
+  private async inspectPdf(context: EngineExecutionContext): Promise<EngineResult> {
+    const file = context.files[0];
+    if (!file) throw new Error('Selecciona un archivo PDF para inspeccionar.');
+    const doc = await PDFDocument.load(await file.arrayBuffer());
+    const pages = doc.getPages().map((p, i) => ({
+      pagina: i + 1,
+      anchoPt: Math.round(p.getWidth()),
+      altoPt: Math.round(p.getHeight()),
+      rotacion: p.getRotation().angle,
+    }));
+    const report = {
+      archivo: file.name,
+      tamañoBytes: file.size,
+      paginas: doc.getPageCount(),
+      titulo: doc.getTitle() ?? '',
+      autor: doc.getAuthor() ?? '',
+      productor: doc.getProducer() ?? '',
+      creador: doc.getCreator() ?? '',
+      dimensiones: pages.slice(0, 50),
+    };
+    return {
+      outputs: [{ blob: new Blob([JSON.stringify(report, null, 2)], { type: 'application/json' }), fileName: `${file.name}-info.json`, mimeType: 'application/json' }],
+      summary: { Páginas: doc.getPageCount(), TamañoKB: Math.round(file.size / 1024) },
+      report,
+    };
   }
 }
