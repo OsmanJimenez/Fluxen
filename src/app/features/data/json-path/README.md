@@ -1,5 +1,9 @@
-# `json-path`
+# JSONPath Tester (`json-path`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Evalúa consultas JSONPath (`$.a.b`, `[*]`, `[0]`, `$..prop`) localmente sobre cualquier documento JSON.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Archivos de la slice
+- `json-path.definition.ts`, `json-path.logic.ts`, `json-path.component.{ts,html,scss}`, `json-path.spec.ts`.
+
+## Limitaciones reales
+- Soporta navegación por propiedades, comodines `[*]`, índices `[n]` y descenso recursivo `$..clave`; no evalúa expresiones de filtro arbitrarias `[?(...)]`.

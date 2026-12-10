@@ -1,0 +1,13 @@
+<fx-feature-page-shell [definition]="definition">
+  <section class="data-tool">
+    <div class="data-tool__toolbar">
+      <label class="data-tool__field"><span>Nombre de tabla</span><input type="text" [value]="tableName()" (input)="onTable($event)" /></label>
+      <label class="data-tool__check"><input type="checkbox" [checked]="includeCreate()" (change)="includeCreate.set(!includeCreate())" /> Incluir CREATE TABLE</label>
+      <button type="button" atrCopyButton [text]="sqlOutput()">Copiar SQL</button>
+    </div>
+    <div class="data-tool__grid">
+      <textarea class="data-tool__textarea" rows="10" [value]="rawCsv()" (input)="onInput($event)"></textarea>
+      <textarea class="data-tool__textarea" rows="10" readonly [value]="sqlOutput()"></textarea>
+    </div>
+  </section>
+</fx-feature-page-shell>

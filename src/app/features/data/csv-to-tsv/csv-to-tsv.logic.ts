@@ -1,0 +1,7 @@
+import { parseCsvTable, unparseCsvTable } from '../../../infrastructure/data/csv-helpers';
+
+export function convertCsvToTsv(rawCsv: string): string {
+  const table = parseCsvTable(rawCsv, ',');
+  if (table.headers.length === 0) return '';
+  return unparseCsvTable(table.headers, table.rows, { delimiter: '\t' });
+}

@@ -1,0 +1,20 @@
+<fx-feature-page-shell [definition]="definition">
+  <section class="data-tool">
+    <div class="data-tool__toolbar">
+      <input type="search" placeholder="Filtrar nodos por ruta o valor..." [value]="query()" (input)="onQuery($event)" />
+      <atr-badge tone="info" appearance="soft" size="small">{{ state().rows.length }} nodos</atr-badge>
+    </div>
+    @if (state().error; as err) { <p class="data-tool__error" role="alert">{{ err }}</p> }
+    <div class="data-tool__grid">
+      <textarea class="data-tool__textarea" rows="12" [value]="raw()" (input)="onJson($event)"></textarea>
+      <ul class="data-tool__tree">
+        @for (row of state().rows.slice(0, 200); track row.path) {
+          <li class="data-tool__tree-row" [style.margin-left.rem]="row.depth * 1">
+            <strong>{{ row.key }}</strong>: {{ row.preview }}
+            <atr-badge tone="neutral" appearance="soft" size="small">{{ row.type }}</atr-badge>
+          </li>
+        }
+      </ul>
+    </div>
+  </section>
+</fx-feature-page-shell>

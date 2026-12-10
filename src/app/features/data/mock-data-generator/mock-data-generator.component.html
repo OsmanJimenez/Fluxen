@@ -1,0 +1,11 @@
+<fx-feature-page-shell [definition]="definition">
+  <section class="data-tool">
+    <div class="data-tool__toolbar">
+      <label class="data-tool__field"><span>Registros: <strong>{{ count() }}</strong></span><input type="range" min="1" max="100" [value]="count()" (input)="onCount($event)" /></label>
+      <button type="button" atrButton appearance="filled" size="small" (click)="regenerate()">Regenerar JSON</button>
+      <button type="button" atrCopyButton [text]="jsonOutput()">Copiar JSON</button>
+      <button type="button" atrButton appearance="outlined" size="small" (click)="download()">Descargar .json</button>
+    </div>
+    <textarea class="data-tool__textarea" rows="12" readonly [value]="jsonOutput()"></textarea>
+  </section>
+</fx-feature-page-shell>

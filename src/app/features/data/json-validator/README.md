@@ -1,5 +1,9 @@
-# `json-validator`
+# JSON Validator (`json-validator`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Valida sintaxis JSON RFC 8259 en tiempo real reportando el conteo de claves o la línea y columna exacta del error de parseo.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Archivos de la slice
+- `json-validator.definition.ts`, `json-validator.logic.ts`, `json-validator.component.{ts,html,scss}`, `json-validator.spec.ts`.
+
+## Limitaciones reales
+- La extracción de línea/columna depende del formato de mensaje de `JSON.parse` del motor JS del navegador.

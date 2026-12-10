@@ -1,5 +1,9 @@
-# `csv-analyzer`
+# CSV Analyzer (`csv-analyzer`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Analiza columnas CSV infiriendo tipos (`number`, `boolean`, `date`, `string`), valores únicos, celdas faltantes, media, mediana, mínimo/máximo y valores atípicos mediante rango intercuartílico (IQR).
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Archivos de la slice
+- `csv-analyzer.definition.ts`, `csv-analyzer.logic.ts`, `csv-analyzer.component.{ts,html,scss}`, `csv-analyzer.spec.ts`.
+
+## Limitaciones reales
+- Detección de outliers aplicada mediante regla clásica `1.5 × IQR` en columnas numéricas.

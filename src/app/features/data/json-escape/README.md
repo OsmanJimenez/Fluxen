@@ -1,5 +1,9 @@
-# `json-escape`
+# JSON Escape (`json-escape`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Convierte texto plano multilínea con comillas o caracteres de control en un literal de cadena JSON válido.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Archivos de la slice
+- `json-escape.definition.ts`, `json-escape.logic.ts`, `json-escape.component.{ts,html,scss}`, `json-escape.spec.ts`.
+
+## Limitaciones reales
+- Usa serialización estándar ECMAScript `JSON.stringify`.

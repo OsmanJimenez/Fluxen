@@ -1,15 +1,20 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
+import { AtralumeBadge } from '@osmanjimenez/atralume/badge';
 import { FeaturePageShellComponent } from '../../../shared/shells/feature-page-shell.component';
-import { TextTransformWorkspaceComponent } from '../../../workspace/archetypes/text-transform-workspace.component';
 import { JSON_VALIDATOR_DEFINITION } from './json-validator.definition';
+import { validateJsonWithLocation } from './json-validator.logic';
 
 @Component({
   selector: 'fx-feat-json-validator',
   standalone: true,
-  imports: [FeaturePageShellComponent, TextTransformWorkspaceComponent],
+  imports: [AtralumeBadge, FeaturePageShellComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<fx-feature-page-shell [definition]="definition"><fx-text-transform-workspace [tool]="definition" /></fx-feature-page-shell>`,
+  templateUrl: './json-validator.component.html',
+  styleUrl: './json-validator.component.scss',
 })
 export class JsonValidatorComponent {
   readonly definition = JSON_VALIDATOR_DEFINITION;
+  readonly raw = signal('{\n  "ok": true,\n  "count": 42\n}');
+  readonly report = computed(() => validateJsonWithLocation(this.raw()));
+  onInput(e: Event): void { this.raw.set((e.target as HTMLTextAreaElement).value); }
 }

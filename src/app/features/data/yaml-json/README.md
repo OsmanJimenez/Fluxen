@@ -1,5 +1,9 @@
-# `yaml-json`
+# YAML ⇄ JSON (`yaml-json`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Conversor bidireccional local entre YAML y JSON con soporte para objetos anidados, listas, cadenas, números, booleanos y `null`.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Archivos de la slice
+- `yaml-json.definition.ts`, `yaml-json.logic.ts`, `yaml-json.component.{ts,html,scss}`, `yaml-json.spec.ts`.
+
+## Limitaciones reales
+- Soporta el subconjunto estándar de YAML basado en indentación (no soporta anclas `&alias` ni etiquetas personalizadas YAML 1.2).

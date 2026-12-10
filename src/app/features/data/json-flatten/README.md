@@ -1,5 +1,9 @@
-# `json-flatten`
+# JSON Flatten (`json-flatten`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Aplana objetos y arreglos JSON anidados a claves de ruta separadas por punto (`user.address.city`) o separador personalizado.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Archivos de la slice
+- `json-flatten.definition.ts`, `json-flatten.logic.ts`, `json-flatten.component.{ts,html,scss}`, `json-flatten.spec.ts`.
+
+## Limitaciones reales
+- Preserva objetos `{}` y arreglos `[]` vacíos como hojas.

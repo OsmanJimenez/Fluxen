@@ -1,5 +1,9 @@
-# `csv-split-column`
+# Column Splitter (`csv-split-column`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Divide una columna de un CSV por cualquier delimitador (espacio, guion, barra, etc.) en nuevas columnas numeradas.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Archivos de la slice
+- `csv-split-column.definition.ts`, `csv-split-column.logic.ts`, `csv-split-column.component.{ts,html,scss}`, `csv-split-column.spec.ts`.
+
+## Limitaciones reales
+- Rellena con cadena vacía las filas que tengan menos partes que el máximo detectado.

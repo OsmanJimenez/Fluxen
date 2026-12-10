@@ -1,5 +1,9 @@
-# `mock-data-generator`
+# Mock Data Generator (`mock-data-generator`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Genera registros JSON sintéticos (usuarios con ID, nombre, correo, rol, puntuación y estado) listos para poblar entornos de desarrollo y pruebas.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Archivos de la slice
+- `mock-data-generator.definition.ts`, `mock-data-generator.logic.ts`, `mock-data-generator.component.{ts,html,scss}`, `mock-data-generator.spec.ts`.
+
+## Limitaciones reales
+- Utiliza `crypto.getRandomValues` para aleatorización local sin semillas deterministas.

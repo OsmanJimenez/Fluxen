@@ -1,5 +1,9 @@
-# `json-diff`
+# JSON Diff (`json-diff`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Compara semánticamente dos documentos JSON ignorando el orden de claves y listando rutas `added`, `removed` y `changed`.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Archivos de la slice
+- `json-diff.definition.ts`, `json-diff.logic.ts`, `json-diff.component.{ts,html,scss}`, `json-diff.spec.ts`.
+
+## Limitaciones reales
+- Compara arreglos por índice posicional.

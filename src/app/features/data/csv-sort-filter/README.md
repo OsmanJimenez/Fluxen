@@ -1,5 +1,9 @@
-# `csv-sort-filter`
+# Sort & Filter Data (`csv-sort-filter`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Ordena cualquier columna CSV numérica o alfabéticamente (ascendente/descendente) y filtra filas por texto en tiempo real.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Archivos de la slice
+- `csv-sort-filter.definition.ts`, `csv-sort-filter.logic.ts`, `csv-sort-filter.component.{ts,html,scss}`, `csv-sort-filter.spec.ts`.
+
+## Limitaciones reales
+- El filtro busca coincidencias de subcadena insensibles a mayúsculas en cualquier celda de la fila.

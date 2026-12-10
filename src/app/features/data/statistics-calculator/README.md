@@ -1,5 +1,9 @@
-# `statistics-calculator`
+# Statistics Calculator (`statistics-calculator`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Calculadora de estadística descriptiva completa: conteo, suma, media, mediana, moda(s), mínimo, máximo, rango y desviación estándar muestral.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Archivos de la slice
+- `statistics-calculator.definition.ts`, `statistics-calculator.logic.ts`, `statistics-calculator.component.{ts,html,scss}`, `statistics-calculator.spec.ts`.
+
+## Limitaciones reales
+- Soporta conjuntos multimodales e indica "Sin moda" cuando todos los valores tienen frecuencia 1.

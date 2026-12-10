@@ -1,5 +1,9 @@
-# `json-studio`
+# JSON Studio (`json-studio`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Entorno integrado para validar, formatear (2/4 espacios), minificar y descargar documentos JSON localmente.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Archivos de la slice
+- `json-studio.definition.ts`, `json-studio.logic.ts`, `json-studio.component.{ts,html,scss}`, `json-studio.spec.ts`.
+
+## Limitaciones reales
+- Utiliza el parser JSON estricto RFC 8259 (no admite comentarios JSON5).

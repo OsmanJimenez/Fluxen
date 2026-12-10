@@ -1,0 +1,20 @@
+<fx-feature-page-shell [definition]="definition">
+  <section class="data-tool">
+    <div class="data-tool__toolbar">
+      <label class="data-tool__field">
+        <span>Delimitador destino</span>
+        <select [value]="targetDelimiter()" (change)="onDelim($event)">
+          <option value=";">Punto y coma (;)</option>
+          <option value=",">Coma (,)</option>
+          <option value="&#9;">Tabulador (TSV)</option>
+          <option value="|">Barra vertical (|)</option>
+        </select>
+      </label>
+      <button type="button" atrCopyButton [text]="output()">Copiar resultado</button>
+    </div>
+    <div class="data-tool__grid">
+      <textarea class="data-tool__textarea" rows="9" [value]="rawCsv()" (input)="onInput($event)"></textarea>
+      <textarea class="data-tool__textarea" rows="9" readonly [value]="output()"></textarea>
+    </div>
+  </section>
+</fx-feature-page-shell>

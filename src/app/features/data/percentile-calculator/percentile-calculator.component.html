@@ -1,0 +1,20 @@
+<fx-feature-page-shell [definition]="definition">
+  <section class="data-tool">
+    <textarea class="data-tool__textarea" rows="4" [value]="rawNumbers()" (input)="onInput($event)"></textarea>
+    <label class="data-tool__field">
+      <span>Percentil personalizado (P{{ customP() }})</span>
+      <input type="range" min="1" max="99" [value]="customP()" (input)="onP($event)" />
+    </label>
+    @if (evalState().error; as err) { <p class="data-tool__error" role="alert">{{ err }}</p> }
+    @if (evalState().data; as r) {
+      <div class="data-tool__cards">
+        <div class="data-tool__card"><span>P{{ customP() }}</span><strong>{{ r.customValue }}</strong></div>
+        <div class="data-tool__card"><span>Q1 (P25)</span><strong>{{ r.q1 }}</strong></div>
+        <div class="data-tool__card"><span>Mediana (P50)</span><strong>{{ r.median }}</strong></div>
+        <div class="data-tool__card"><span>Q3 (P75)</span><strong>{{ r.q3 }}</strong></div>
+        <div class="data-tool__card"><span>IQR (Q3 − Q1)</span><strong>{{ r.iqr }}</strong></div>
+        <div class="data-tool__card"><span>P10 / P90 / P95 / P99</span><strong>{{ r.p10 }} / {{ r.p90 }} / {{ r.p95 }} / {{ r.p99 }}</strong></div>
+      </div>
+    }
+  </section>
+</fx-feature-page-shell>

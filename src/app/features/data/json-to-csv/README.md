@@ -1,5 +1,9 @@
-# `json-to-csv`
+# JSON a CSV (`json-to-csv`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Convierte arreglos de objetos JSON a CSV RFC 4180 reuniendo la unión de todas las claves presentes.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Archivos de la slice
+- `json-to-csv.definition.ts`, `json-to-csv.logic.ts`, `json-to-csv.component.{ts,html,scss}`, `json-to-csv.spec.ts`.
+
+## Limitaciones reales
+- Propiedades anidadas se serializan como JSON en su celda correspondiente.

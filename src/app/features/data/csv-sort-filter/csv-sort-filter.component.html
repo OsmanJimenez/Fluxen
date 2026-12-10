@@ -1,0 +1,28 @@
+<fx-feature-page-shell [definition]="definition">
+  <section class="data-tool">
+    <div class="data-tool__controls">
+      <label class="data-tool__field">
+        <span>Ordenar por</span>
+        <select [value]="sortCol()" (change)="onCol($event)">
+          @for (h of headers(); track h + $index) { <option [value]="$index">{{ h }}</option> }
+        </select>
+      </label>
+      <label class="data-tool__field">
+        <span>Dirección</span>
+        <select [value]="direction()" (change)="onDir($event)">
+          <option value="asc">Ascendente</option>
+          <option value="desc">Descendente</option>
+        </select>
+      </label>
+      <label class="data-tool__field"><span>Filtrar filas</span><input type="search" placeholder="Texto a buscar..." [value]="filterQuery()" (input)="onFilter($event)" /></label>
+    </div>
+    <div class="data-tool__toolbar">
+      <atr-badge tone="info" appearance="soft" size="small">{{ result().matchedRows }} filas</atr-badge>
+      <button type="button" atrCopyButton [text]="result().output">Copiar CSV</button>
+    </div>
+    <div class="data-tool__grid">
+      <textarea class="data-tool__textarea" rows="8" [value]="rawCsv()" (input)="onInput($event)"></textarea>
+      <textarea class="data-tool__textarea" rows="8" readonly [value]="result().output"></textarea>
+    </div>
+  </section>
+</fx-feature-page-shell>

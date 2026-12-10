@@ -1,0 +1,25 @@
+<fx-feature-page-shell [definition]="definition">
+  <section class="data-tool">
+    <div class="data-tool__controls">
+      <label class="data-tool__field">
+        <span>Columna A</span>
+        <select [value]="colA()" (change)="onNum(colA, $event)">
+          @for (h of headers(); track h + $index) { <option [value]="$index">{{ h }}</option> }
+        </select>
+      </label>
+      <label class="data-tool__field">
+        <span>Columna B</span>
+        <select [value]="colB()" (change)="onNum(colB, $event)">
+          @for (h of headers(); track h + $index) { <option [value]="$index">{{ h }}</option> }
+        </select>
+      </label>
+      <label class="data-tool__field"><span>Separador</span><input type="text" [value]="separator()" (input)="onStr(separator, $event)" /></label>
+      <label class="data-tool__field"><span>Nuevo encabezado</span><input type="text" [value]="newHeader()" (input)="onStr(newHeader, $event)" /></label>
+    </div>
+    <div class="data-tool__toolbar"><button type="button" atrCopyButton [text]="output()">Copiar CSV</button></div>
+    <div class="data-tool__grid">
+      <textarea class="data-tool__textarea" rows="8" [value]="rawCsv()" (input)="onInput($event)"></textarea>
+      <textarea class="data-tool__textarea" rows="8" readonly [value]="output()"></textarea>
+    </div>
+  </section>
+</fx-feature-page-shell>

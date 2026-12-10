@@ -1,5 +1,9 @@
-# `csv-delimiter-converter`
+# CSV Delimiter Converter (`csv-delimiter-converter`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Autodetecta el delimitador de entrada con `papaparse` y convierte el archivo a coma (`,`), punto y coma (`;`), tabulador (`\t`) o barra vertical (`|`).
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Archivos de la slice
+- `csv-delimiter-converter.definition.ts`, `csv-delimiter-converter.logic.ts`, `csv-delimiter-converter.component.{ts,html,scss}`, `csv-delimiter-converter.spec.ts`.
+
+## Limitaciones reales
+- Preserva entrecomillado RFC 4180 cuando una celda contiene el nuevo delimitador.

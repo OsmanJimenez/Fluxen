@@ -1,5 +1,9 @@
-# `csv-missing`
+# Missing Value Analyzer (`csv-missing`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Identifica celdas vacías o solo con espacios por columna y calcula el porcentaje de valores faltantes en un CSV.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Archivos de la slice
+- `csv-missing.definition.ts`, `csv-missing.logic.ts`, `csv-missing.component.{ts,html,scss}`, `csv-missing.spec.ts`.
+
+## Limitaciones reales
+- Considera faltante toda celda vacía tras `trim()`.

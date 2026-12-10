@@ -1,5 +1,9 @@
-# `json-schema`
+# JSON Schema Generator (`json-schema`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Infiere un esquema JSON Schema Draft 2020-12 (`type`, `properties`, `required`, `items`) a partir de cualquier ejemplo JSON.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Archivos de la slice
+- `json-schema.definition.ts`, `json-schema.logic.ts`, `json-schema.component.{ts,html,scss}`, `json-schema.spec.ts`.
+
+## Limitaciones reales
+- Infiere el esquema de elementos de arreglos a partir del primer elemento de muestra.

@@ -1,5 +1,9 @@
-# `csv-to-sql`
+# CSV to SQL INSERT (`csv-to-sql`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Genera sentencias `CREATE TABLE` e `INSERT INTO` estándar SQL a partir de un CSV, escapando comillas simples y tipando columnas numéricas/booleanas.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Archivos de la slice
+- `csv-to-sql.definition.ts`, `csv-to-sql.logic.ts`, `csv-to-sql.component.{ts,html,scss}`, `csv-to-sql.spec.ts`.
+
+## Limitaciones reales
+- Emite tipos ANSI SQL genéricos (`TEXT`, `NUMERIC`, `BOOLEAN`).

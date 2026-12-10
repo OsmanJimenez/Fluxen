@@ -1,0 +1,17 @@
+<fx-feature-page-shell [definition]="definition">
+  <section class="data-tool">
+    <textarea class="data-tool__textarea" rows="4" [value]="rawNumbers()" (input)="onInput($event)"></textarea>
+    @if (evalState().error; as err) { <p class="data-tool__error" role="alert">{{ err }}</p> }
+    @if (evalState().data; as r) {
+      <div class="data-tool__cards">
+        <div class="data-tool__card"><span>Conteo (N)</span><strong>{{ r.count }}</strong></div>
+        <div class="data-tool__card"><span>Suma</span><strong>{{ r.sum }}</strong></div>
+        <div class="data-tool__card"><span>Media</span><strong>{{ r.mean }}</strong></div>
+        <div class="data-tool__card"><span>Mediana</span><strong>{{ r.median }}</strong></div>
+        <div class="data-tool__card"><span>Moda</span><strong>{{ r.modes.length ? r.modes.join(', ') : 'Sin moda' }}</strong></div>
+        <div class="data-tool__card"><span>Mín / Máx (Rango)</span><strong>{{ r.min }} / {{ r.max }} ({{ r.range }})</strong></div>
+        <div class="data-tool__card"><span>Desv. estándar (s)</span><strong>{{ r.stdDevSample ?? 'N/A' }}</strong></div>
+      </div>
+    }
+  </section>
+</fx-feature-page-shell>

@@ -1,5 +1,9 @@
-# `xlsx-to-csv`
+# XLSX a CSV (`xlsx-to-csv`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Extrae las hojas de un archivo Excel `.xlsx` directamente en el navegador y convierte la hoja seleccionada a CSV estándar.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Archivos de la slice
+- `xlsx-to-csv.definition.ts`, `xlsx-to-csv.logic.ts`, `xlsx-to-csv.component.{ts,html,scss}`, `xlsx-to-csv.spec.ts`.
+
+## Limitaciones reales
+- Exporta los valores almacenados en el XML de las hojas; no recalcula fórmulas sin valor cacheado.

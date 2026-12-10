@@ -1,5 +1,9 @@
-# `json-unflatten`
+# JSON Unflatten (`json-unflatten`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Reconstruye objetos y arreglos JSON anidados a partir de claves planas separadas por punto (`a.b`, `arr.0`).
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Archivos de la slice
+- `json-unflatten.definition.ts`, `json-unflatten.logic.ts`, `json-unflatten.component.{ts,html,scss}`, `json-unflatten.spec.ts`.
+
+## Limitaciones reales
+- Segmentos puramente numéricos reconstruyen arreglos JavaScript.

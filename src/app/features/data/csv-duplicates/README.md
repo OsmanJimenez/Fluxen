@@ -1,5 +1,9 @@
-# `csv-duplicates`
+# Duplicate Row Finder (`csv-duplicates`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Cuenta filas exactamente duplicadas en un CSV y genera la versión deduplicada preservando la primera aparición.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Archivos de la slice
+- `csv-duplicates.definition.ts`, `csv-duplicates.logic.ts`, `csv-duplicates.component.{ts,html,scss}`, `csv-duplicates.spec.ts`.
+
+## Limitaciones reales
+- Compara filas completas con distinción de mayúsculas/minúsculas.

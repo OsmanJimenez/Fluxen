@@ -1,5 +1,9 @@
-# `json-to-sql`
+# JSON to SQL INSERT (`json-to-sql`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Convierte arreglos de objetos JSON en sentencias `INSERT INTO` SQL con escape de comillas y soporte para `NULL`, booleanos y números.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Archivos de la slice
+- `json-to-sql.definition.ts`, `json-to-sql.logic.ts`, `json-to-sql.component.{ts,html,scss}`, `json-to-sql.spec.ts`.
+
+## Limitaciones reales
+- Sanitiza nombres de tabla y columna a caracteres alfanuméricos y guion bajo.

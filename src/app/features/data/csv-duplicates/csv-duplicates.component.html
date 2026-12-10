@@ -1,0 +1,13 @@
+<fx-feature-page-shell [definition]="definition">
+  <section class="data-tool">
+    <div class="data-tool__toolbar">
+      <atr-badge tone="warning" appearance="soft" size="small">{{ report().duplicateCount }} duplicados detectados</atr-badge>
+      <atr-badge tone="success" appearance="soft" size="small">{{ report().uniqueRows }} filas únicas</atr-badge>
+      <button type="button" atrCopyButton [text]="report().deduplicatedCsv">Copiar CSV sin duplicados</button>
+    </div>
+    <div class="data-tool__grid">
+      <textarea class="data-tool__textarea" rows="9" [value]="rawCsv()" (input)="onInput($event)"></textarea>
+      <textarea class="data-tool__textarea" rows="9" readonly [value]="report().deduplicatedCsv"></textarea>
+    </div>
+  </section>
+</fx-feature-page-shell>

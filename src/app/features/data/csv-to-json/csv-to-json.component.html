@@ -1,0 +1,13 @@
+<fx-feature-page-shell [definition]="definition">
+  <section class="data-tool">
+    <div class="data-tool__toolbar">
+      <label class="data-tool__check"><input type="checkbox" [checked]="autoType()" (change)="autoType.set(!autoType())" /> Inferir números y booleanos</label>
+      <button type="button" atrCopyButton [text]="jsonOutput()">Copiar JSON</button>
+      <button type="button" atrButton appearance="outlined" size="small" (click)="download()">Descargar JSON</button>
+    </div>
+    <div class="data-tool__grid">
+      <textarea class="data-tool__textarea" rows="10" [value]="rawCsv()" (input)="onInput($event)"></textarea>
+      <textarea class="data-tool__textarea" rows="10" readonly [value]="jsonOutput()"></textarea>
+    </div>
+  </section>
+</fx-feature-page-shell>

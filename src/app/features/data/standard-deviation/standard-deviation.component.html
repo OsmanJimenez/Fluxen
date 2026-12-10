@@ -1,0 +1,15 @@
+<fx-feature-page-shell [definition]="definition">
+  <section class="data-tool">
+    <textarea class="data-tool__textarea" rows="4" [value]="rawNumbers()" (input)="onInput($event)"></textarea>
+    @if (evalState().error; as err) { <p class="data-tool__error" role="alert">{{ err }}</p> }
+    @if (evalState().data; as r) {
+      <div class="data-tool__cards">
+        <div class="data-tool__card"><span>Media (μ)</span><strong>{{ r.mean }}</strong></div>
+        <div class="data-tool__card"><span>Desv. estándar población (σ)</span><strong>{{ r.populationStdDev }}</strong></div>
+        <div class="data-tool__card"><span>Varianza población (σ²)</span><strong>{{ r.populationVariance }}</strong></div>
+        <div class="data-tool__card"><span>Desv. estándar muestra (s)</span><strong>{{ r.sampleStdDev ?? 'N/A (n<2)' }}</strong></div>
+        <div class="data-tool__card"><span>Varianza muestra (s²)</span><strong>{{ r.sampleVariance ?? 'N/A (n<2)' }}</strong></div>
+      </div>
+    }
+  </section>
+</fx-feature-page-shell>

@@ -1,5 +1,9 @@
-# `json-minifier`
+# JSON Minifier (`json-minifier`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Compacta documentos JSON eliminando espacios y saltos de línea innecesarios y mostrando el ahorro exacto en bytes y porcentaje.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Archivos de la slice
+- `json-minifier.definition.ts`, `json-minifier.logic.ts`, `json-minifier.component.{ts,html,scss}`, `json-minifier.spec.ts`.
+
+## Limitaciones reales
+- Valida estrictamente la sintaxis JSON antes de minificar.

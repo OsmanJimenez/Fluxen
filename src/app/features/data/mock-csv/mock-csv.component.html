@@ -1,0 +1,11 @@
+<fx-feature-page-shell [definition]="definition">
+  <section class="data-tool">
+    <div class="data-tool__toolbar">
+      <label class="data-tool__field"><span>Filas (1–500): <strong>{{ rows() }}</strong></span><input type="range" min="1" max="200" [value]="rows()" (input)="onRows($event)" /></label>
+      <button type="button" atrButton appearance="filled" size="small" (click)="regenerate()">Regenerar</button>
+      <button type="button" atrCopyButton [text]="csvOutput()">Copiar CSV</button>
+      <button type="button" atrButton appearance="outlined" size="small" (click)="download()">Descargar .csv</button>
+    </div>
+    <textarea class="data-tool__textarea" rows="12" readonly [value]="csvOutput()"></textarea>
+  </section>
+</fx-feature-page-shell>

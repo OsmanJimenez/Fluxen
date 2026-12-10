@@ -1,5 +1,9 @@
-# `json-unescape`
+# JSON Unescape (`json-unescape`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Decodifica cadenas JSON escapadas (`\n`, `\t`, `\"`, `\uXXXX`) de vuelta a texto legible.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Archivos de la slice
+- `json-unescape.definition.ts`, `json-unescape.logic.ts`, `json-unescape.component.{ts,html,scss}`, `json-unescape.spec.ts`.
+
+## Limitaciones reales
+- Reporta error explícito si la secuencia de escape JSON está malformada.

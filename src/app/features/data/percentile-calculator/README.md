@@ -1,5 +1,9 @@
-# `percentile-calculator`
+# Percentile Calculator (`percentile-calculator`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Calcula cuartiles (`Q1`, `Mediana`, `Q3`), rango intercuartílico (`IQR`), `P10`, `P90`, `P95`, `P99` y cualquier percentil personalizado mediante interpolación lineal (método R-7).
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Archivos de la slice
+- `percentile-calculator.definition.ts`, `percentile-calculator.logic.ts`, `percentile-calculator.component.{ts,html,scss}`, `percentile-calculator.spec.ts`.
+
+## Limitaciones reales
+- Utiliza el método estándar de interpolación lineal `pos = (p/100) * (n - 1)`.

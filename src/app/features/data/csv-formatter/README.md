@@ -1,5 +1,9 @@
-# `csv-formatter`
+# CSV Formatter (`csv-formatter`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Normaliza el entrecomillado, recorte de celdas y saltos de línea (LF o CRLF) de cualquier CSV.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Archivos de la slice
+- `csv-formatter.definition.ts`, `csv-formatter.logic.ts`, `csv-formatter.component.{ts,html,scss}`, `csv-formatter.spec.ts`.
+
+## Limitaciones reales
+- Utiliza serialización RFC 4180 mediante `papaparse`.

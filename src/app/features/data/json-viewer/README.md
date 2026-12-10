@@ -1,5 +1,9 @@
-# `json-viewer`
+# JSON Viewer (`json-viewer`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Explorador estructural en árbol para documentos JSON con tipos por nodo, rutas completas y filtro interactivo.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Archivos de la slice
+- `json-viewer.definition.ts`, `json-viewer.logic.ts`, `json-viewer.component.{ts,html,scss}`, `json-viewer.spec.ts`.
+
+## Limitaciones reales
+- Muestra los primeros 200 nodos filtrados para garantizar fluidez en documentos muy extensos.

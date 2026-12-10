@@ -1,0 +1,14 @@
+<fx-feature-page-shell [definition]="definition">
+  <section class="data-tool">
+    <div class="data-tool__toolbar">
+      <label class="data-tool__field" style="flex:1"><span>Expresión JSONPath (ej. $.store.book[*].title o $..price)</span><input type="text" [value]="expr()" (input)="onExpr($event)" /></label>
+      <atr-badge tone="info" appearance="soft" size="small">{{ state().count }} coincidencias</atr-badge>
+      <button type="button" atrCopyButton [text]="state().output">Copiar resultado</button>
+    </div>
+    @if (state().error; as err) { <p class="data-tool__error" role="alert">{{ err }}</p> }
+    <div class="data-tool__grid">
+      <textarea class="data-tool__textarea" rows="9" [value]="raw()" (input)="onJson($event)"></textarea>
+      <textarea class="data-tool__textarea" rows="9" readonly [value]="state().output"></textarea>
+    </div>
+  </section>
+</fx-feature-page-shell>

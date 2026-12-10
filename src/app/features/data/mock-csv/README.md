@@ -1,5 +1,9 @@
-# `mock-csv`
+# Mock CSV Generator (`mock-csv`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Genera conjuntos de datos sintéticos en formato CSV (1 a 500 filas) con nombres, correos, ciudades, montos y banderas booleanas aleatorias.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Archivos de la slice
+- `mock-csv.definition.ts`, `mock-csv.logic.ts`, `mock-csv.component.{ts,html,scss}`, `mock-csv.spec.ts`.
+
+## Limitaciones reales
+- Datos ficticios pensados únicamente para pruebas y prototipos locales.

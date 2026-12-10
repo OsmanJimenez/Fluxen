@@ -1,5 +1,9 @@
-# `json-sort-keys`
+# JSON Sort Keys (`json-sort-keys`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Ordena alfabéticamente (A→Z o Z→A) todas las claves de un objeto JSON en todos los niveles de anidamiento.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Archivos de la slice
+- `json-sort-keys.definition.ts`, `json-sort-keys.logic.ts`, `json-sort-keys.component.{ts,html,scss}`, `json-sort-keys.spec.ts`.
+
+## Limitaciones reales
+- Mantiene intacto el orden de los elementos dentro de arreglos JSON.

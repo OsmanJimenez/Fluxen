@@ -1,5 +1,9 @@
-# `standard-deviation`
+# Standard Deviation Calculator (`standard-deviation`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Calcula media, varianza y desviación estándar tanto poblacional (`÷ N`) como muestral (`÷ (N - 1)`) para cualquier conjunto numérico.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Archivos de la slice
+- `standard-deviation.definition.ts`, `standard-deviation.logic.ts`, `standard-deviation.component.{ts,html,scss}`, `standard-deviation.spec.ts`.
+
+## Limitaciones reales
+- Para `N = 1`, la varianza y desviación muestral se indican como `N/A`.

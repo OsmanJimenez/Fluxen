@@ -1,0 +1,24 @@
+<fx-feature-page-shell [definition]="definition">
+  <section class="data-tool">
+    <div class="data-tool__toolbar">
+      <atr-badge tone="info" appearance="soft" size="small">{{ report().rowCount }} filas · {{ report().profiles.length }} columnas</atr-badge>
+    </div>
+    <textarea class="data-tool__textarea" rows="6" [value]="rawCsv()" (input)="onInput($event)"></textarea>
+    <table class="data-tool__table">
+      <thead><tr><th>Columna</th><th>Tipo</th><th>Únicos</th><th>Faltantes</th><th>Min / Max</th><th>Media / Mediana</th><th>Outliers (IQR)</th></tr></thead>
+      <tbody>
+        @for (p of report().profiles; track p.name + $index) {
+          <tr>
+            <td><strong>{{ p.name }}</strong></td>
+            <td><atr-badge tone="neutral" appearance="soft" size="small">{{ p.kind }}</atr-badge></td>
+            <td>{{ p.unique }}</td>
+            <td>{{ p.missing }}</td>
+            <td>{{ p.min !== null ? p.min + ' / ' + p.max : '—' }}</td>
+            <td>{{ p.mean !== null ? p.mean + ' / ' + p.median : '—' }}</td>
+            <td>{{ p.outlierCount }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </section>
+</fx-feature-page-shell>

@@ -1,0 +1,24 @@
+<fx-feature-page-shell [definition]="definition">
+  <section class="data-tool">
+    <div class="data-tool__toolbar">
+      <label class="data-tool__picker">
+        <input type="file" accept=".xlsx" (change)="onFile($event)" />
+        <span>Seleccionar archivo XLSX</span>
+      </label>
+      @for (s of sheets(); track s.name) {
+        <button type="button" atrButton [appearance]="activeIndex() === $index ? 'filled' : 'outlined'" size="small" (click)="activeIndex.set($index)">
+          {{ s.name }} ({{ s.rows.length }})
+        </button>
+      }
+      @if (csvOutput()) {
+        <atr-badge tone="success" appearance="soft" size="small">CSV listo</atr-badge>
+        <button type="button" atrCopyButton [text]="csvOutput()">Copiar CSV</button>
+        <button type="button" atrButton appearance="filled" size="small" (click)="download()">Descargar CSV</button>
+      }
+    </div>
+    @if (errorMessage(); as err) { <p class="data-tool__error" role="alert">{{ err }}</p> }
+    @if (csvOutput()) {
+      <textarea class="data-tool__textarea" rows="10" readonly [value]="csvOutput()"></textarea>
+    }
+  </section>
+</fx-feature-page-shell>

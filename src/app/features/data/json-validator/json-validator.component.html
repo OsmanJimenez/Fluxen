@@ -1,0 +1,14 @@
+<fx-feature-page-shell [definition]="definition">
+  <section class="data-tool">
+    <div class="data-tool__toolbar">
+      <atr-badge [tone]="report().valid ? 'success' : 'error'" appearance="soft" size="small">
+        {{ report().valid ? 'Válido (' + report().keyCount + ' claves)' : 'Inválido' }}
+      </atr-badge>
+      @if (report().line) {
+        <atr-badge tone="warning" appearance="soft" size="small">Línea {{ report().line }}, Columna {{ report().column }}</atr-badge>
+      }
+    </div>
+    <p>{{ report().message }}</p>
+    <textarea class="data-tool__textarea" rows="10" [value]="raw()" (input)="onInput($event)"></textarea>
+  </section>
+</fx-feature-page-shell>

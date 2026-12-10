@@ -1,5 +1,9 @@
-# `csv-cleaner`
+# CSV Cleaner (`csv-cleaner`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Limpia conjuntos CSV recortando espacios, eliminando filas vacías o duplicadas y normalizando encabezados a `snake_case`.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Archivos de la slice
+- `csv-cleaner.definition.ts`, `csv-cleaner.logic.ts`, `csv-cleaner.component.{ts,html,scss}`, `csv-cleaner.spec.ts`.
+
+## Limitaciones reales
+- Deduplicación basada en coincidencia exacta de fila tras aplicar recorte de espacios.

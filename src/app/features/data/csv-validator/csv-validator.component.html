@@ -1,0 +1,24 @@
+<fx-feature-page-shell [definition]="definition">
+  <section class="data-tool">
+    <div class="data-tool__toolbar">
+      <atr-badge [tone]="report().valid ? 'success' : 'error'" appearance="soft" size="small">
+        {{ report().valid ? 'CSV estructuralmente válido' : report().issues.length + ' incidencias encontradas' }}
+      </atr-badge>
+    </div>
+    <textarea class="data-tool__textarea" rows="7" [value]="rawCsv()" (input)="onInput($event)"></textarea>
+    @if (report().issues.length > 0) {
+      <table class="data-tool__table">
+        <thead><tr><th>Fila</th><th>Severidad</th><th>Detalle</th></tr></thead>
+        <tbody>
+          @for (iss of report().issues; track $index) {
+            <tr>
+              <td>#{{ iss.row }}</td>
+              <td><atr-badge [tone]="iss.severity === 'error' ? 'error' : 'warning'" appearance="soft" size="small">{{ iss.severity }}</atr-badge></td>
+              <td>{{ iss.message }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    }
+  </section>
+</fx-feature-page-shell>

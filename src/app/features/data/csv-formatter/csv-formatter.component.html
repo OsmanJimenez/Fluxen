@@ -1,0 +1,17 @@
+<fx-feature-page-shell [definition]="definition">
+  <section class="data-tool">
+    <div class="data-tool__toolbar">
+      <label class="data-tool__check"><input type="checkbox" [checked]="quoteAll()" (change)="quoteAll.set(!quoteAll())" /> Entrecomillar todas las celdas</label>
+      <label class="data-tool__check"><input type="checkbox" [checked]="trimCells()" (change)="trimCells.set(!trimCells())" /> Recortar espacios</label>
+      <select [value]="newline()" (change)="onNl($event)">
+        <option value="&#10;">LF (Unix)</option>
+        <option value="&#13;&#10;">CRLF (Windows / RFC 4180)</option>
+      </select>
+      <button type="button" atrCopyButton [text]="output()">Copiar CSV</button>
+    </div>
+    <div class="data-tool__grid">
+      <textarea class="data-tool__textarea" rows="9" [value]="rawCsv()" (input)="onInput($event)"></textarea>
+      <textarea class="data-tool__textarea" rows="9" readonly [value]="output()"></textarea>
+    </div>
+  </section>
+</fx-feature-page-shell>

@@ -1,15 +1,20 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
+import { AtralumeBadge } from '@osmanjimenez/atralume/badge';
 import { FeaturePageShellComponent } from '../../../shared/shells/feature-page-shell.component';
-import { TextTransformWorkspaceComponent } from '../../../workspace/archetypes/text-transform-workspace.component';
 import { CSV_VALIDATOR_DEFINITION } from './csv-validator.definition';
+import { validateCsvSyntax } from './csv-validator.logic';
 
 @Component({
   selector: 'fx-feat-csv-validator',
   standalone: true,
-  imports: [FeaturePageShellComponent, TextTransformWorkspaceComponent],
+  imports: [AtralumeBadge, FeaturePageShellComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<fx-feature-page-shell [definition]="definition"><fx-text-transform-workspace [tool]="definition" /></fx-feature-page-shell>`,
+  templateUrl: './csv-validator.component.html',
+  styleUrl: './csv-validator.component.scss',
 })
 export class CsvValidatorComponent {
   readonly definition = CSV_VALIDATOR_DEFINITION;
+  readonly rawCsv = signal('id,nombre,nombre\n1,Ana,Extra\n2,SoloDos');
+  readonly report = computed(() => validateCsvSyntax(this.rawCsv()));
+  onInput(e: Event): void { this.rawCsv.set((e.target as HTMLTextAreaElement).value); }
 }

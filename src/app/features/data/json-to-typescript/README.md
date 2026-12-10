@@ -1,5 +1,9 @@
-# `json-to-typescript`
+# JSON to TypeScript (`json-to-typescript`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Infiere interfaces TypeScript `readonly` anidadas a partir de cualquier payload JSON de muestra.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Archivos de la slice
+- `json-to-typescript.definition.ts`, `json-to-typescript.logic.ts`, `json-to-typescript.component.{ts,html,scss}`, `json-to-typescript.spec.ts`.
+
+## Limitaciones reales
+- Infiere el tipo de arreglos homogéneos a partir del primer elemento.

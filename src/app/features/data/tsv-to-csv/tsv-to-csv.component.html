@@ -1,0 +1,9 @@
+<fx-feature-page-shell [definition]="definition">
+  <section class="data-tool">
+    <div class="data-tool__toolbar"><button type="button" atrCopyButton [text]="csvOutput()">Copiar CSV</button></div>
+    <div class="data-tool__grid">
+      <textarea class="data-tool__textarea" rows="9" [value]="rawTsv()" (input)="onInput($event)"></textarea>
+      <textarea class="data-tool__textarea" rows="9" readonly [value]="csvOutput()"></textarea>
+    </div>
+  </section>
+</fx-feature-page-shell>

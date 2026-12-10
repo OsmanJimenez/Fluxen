@@ -1,5 +1,9 @@
-# `csv-to-tsv`
+# CSV to TSV (`csv-to-tsv`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Convierte datos separados por comas (CSV) a valores separados por tabulador (TSV) respetando celdas entrecomilladas.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Archivos de la slice
+- `csv-to-tsv.definition.ts`, `csv-to-tsv.logic.ts`, `csv-to-tsv.component.{ts,html,scss}`, `csv-to-tsv.spec.ts`.
+
+## Limitaciones reales
+- Asume coma (`,`) como delimitador de origen.

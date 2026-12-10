@@ -1,5 +1,9 @@
-# `csv-validator`
+# CSV Validator (`csv-validator`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Valida archivos CSV detectando filas con número incorrecto de columnas, encabezados vacíos o duplicados y errores de parseo RFC 4180.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Archivos de la slice
+- `csv-validator.definition.ts`, `csv-validator.logic.ts`, `csv-validator.component.{ts,html,scss}`, `csv-validator.spec.ts`.
+
+## Limitaciones reales
+- Verifica consistencia estructural frente a la primera fila de encabezados.

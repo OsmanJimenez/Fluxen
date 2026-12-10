@@ -1,0 +1,18 @@
+<fx-feature-page-shell [definition]="definition">
+  <section class="data-tool">
+    <textarea class="data-tool__textarea" rows="6" [value]="rawCsv()" (input)="onInput($event)"></textarea>
+    <table class="data-tool__table">
+      <thead><tr><th>Columna</th><th>Faltantes</th><th>Total filas</th><th>% Vacías</th></tr></thead>
+      <tbody>
+        @for (s of stats(); track s.column + $index) {
+          <tr>
+            <td><strong>{{ s.column }}</strong></td>
+            <td>{{ s.missing }}</td>
+            <td>{{ s.total }}</td>
+            <td><atr-badge [tone]="s.missing > 0 ? 'warning' : 'success'" appearance="soft" size="small">{{ s.missingPercent }}%</atr-badge></td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </section>
+</fx-feature-page-shell>

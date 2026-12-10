@@ -1,5 +1,9 @@
-# `csv-chart`
+# CSV Charts (`csv-chart`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Genera gráficos vectoriales SVG de barras o líneas a partir de cualquier par de columnas etiqueta/valor de un CSV y permite descargar el archivo `.svg`.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Archivos de la slice
+- `csv-chart.definition.ts`, `csv-chart.logic.ts`, `csv-chart.component.{ts,html,scss}`, `csv-chart.spec.ts`.
+
+## Limitaciones reales
+- Grafica valores no negativos en vista SVG de 640×280.

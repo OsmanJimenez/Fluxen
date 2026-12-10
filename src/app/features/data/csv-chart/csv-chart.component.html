@@ -1,0 +1,23 @@
+<fx-feature-page-shell [definition]="definition">
+  <section class="data-tool">
+    <div class="data-tool__toolbar">
+      <button type="button" atrButton [appearance]="chartType() === 'bar' ? 'filled' : 'outlined'" size="small" (click)="chartType.set('bar')">Barras</button>
+      <button type="button" atrButton [appearance]="chartType() === 'line' ? 'filled' : 'outlined'" size="small" (click)="chartType.set('line')">Línea</button>
+      <label class="data-tool__field">
+        <span>Etiqueta (X)</span>
+        <select [value]="labelCol()" (change)="onNum(labelCol, $event)">
+          @for (h of headers(); track h + $index) { <option [value]="$index">{{ h }}</option> }
+        </select>
+      </label>
+      <label class="data-tool__field">
+        <span>Valor numérico (Y)</span>
+        <select [value]="valueCol()" (change)="onNum(valueCol, $event)">
+          @for (h of headers(); track h + $index) { <option [value]="$index">{{ h }}</option> }
+        </select>
+      </label>
+      <button type="button" atrButton appearance="outlined" size="small" (click)="downloadSvg()">Descargar SVG</button>
+    </div>
+    <div class="data-tool__chart" [innerHTML]="safeSvg()"></div>
+    <textarea class="data-tool__textarea" rows="6" [value]="rawCsv()" (input)="onInput($event)"></textarea>
+  </section>
+</fx-feature-page-shell>
