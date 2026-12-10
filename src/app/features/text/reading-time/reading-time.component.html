@@ -1,0 +1,14 @@
+<fx-feature-page-shell [definition]="definition">
+  <section class="txt-tool">
+    <div class="txt-tool__controls">
+      <label class="txt-tool__field"><span>Velocidad lectura (ppm): <strong>{{ wpmRead() }}</strong></span><input type="range" min="120" max="400" step="10" [value]="wpmRead()" (input)="onNum(wpmRead, $event)" /></label>
+      <label class="txt-tool__field"><span>Velocidad locución (ppm): <strong>{{ wpmSpeak() }}</strong></span><input type="range" min="90" max="220" step="5" [value]="wpmSpeak()" (input)="onNum(wpmSpeak, $event)" /></label>
+    </div>
+    <div class="txt-tool__cards">
+      <div class="txt-tool__card"><span>Palabras</span><strong>{{ result().words }}</strong></div>
+      <div class="txt-tool__card"><span>Tiempo de lectura</span><strong>{{ result().readLabel }}</strong></div>
+      <div class="txt-tool__card"><span>Tiempo en voz alta</span><strong>{{ result().speakLabel }}</strong></div>
+    </div>
+    <textarea class="txt-tool__textarea" rows="8" [value]="text()" (input)="onInput($event)"></textarea>
+  </section>
+</fx-feature-page-shell>

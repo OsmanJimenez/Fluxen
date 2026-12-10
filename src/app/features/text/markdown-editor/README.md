@@ -1,5 +1,9 @@
-# `markdown-editor`
+# Markdown Editor (`markdown-editor`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Editor y previsualizador Markdown local en vivo con sanitización XSS y descarga `.md`.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Archivos de la slice
+- `markdown-editor.definition.ts`, `markdown-editor.logic.ts`, `markdown-editor.component.{ts,html,scss}`, `markdown-editor.spec.ts`.
+
+## Limitaciones reales
+- Escapa HTML embebido para seguridad.

@@ -1,5 +1,9 @@
-# `html-to-markdown`
+# HTML to Markdown (`html-to-markdown`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Convierte HTML sanitizado (encabezados `h1–h3`, negritas, cursivas, código, enlaces y listas) a sintaxis Markdown limpia.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Archivos de la slice
+- `html-to-markdown.definition.ts`, `html-to-markdown.logic.ts`, `html-to-markdown.component.{ts,html,scss}`, `html-to-markdown.spec.ts`.
+
+## Limitaciones reales
+- Elimina `<script>` y etiquetas desconocidas; tablas HTML complejas no se convierten automáticamente.

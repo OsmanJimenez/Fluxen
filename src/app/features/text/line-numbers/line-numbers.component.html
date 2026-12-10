@@ -1,0 +1,16 @@
+<fx-feature-page-shell [definition]="definition">
+  <section class="txt-tool">
+    <div class="txt-tool__toolbar">
+      <button type="button" atrButton [appearance]="mode() === 'add' ? 'filled' : 'outlined'" size="small" (click)="mode.set('add')">Añadir números</button>
+      <button type="button" atrButton [appearance]="mode() === 'remove' ? 'filled' : 'outlined'" size="small" (click)="mode.set('remove')">Quitar números</button>
+      @if (mode() === 'add') {
+        <label class="txt-tool__field"><span>Inicio</span><input type="number" min="0" [value]="startAt()" (input)="onStart($event)" style="width:5rem" /></label>
+      }
+      <button type="button" atrCopyButton [text]="output()">Copiar</button>
+    </div>
+    <div class="txt-tool__grid">
+      <textarea class="txt-tool__textarea" rows="8" [value]="text()" (input)="onInput($event)"></textarea>
+      <textarea class="txt-tool__textarea" rows="8" readonly [value]="output()"></textarea>
+    </div>
+  </section>
+</fx-feature-page-shell>

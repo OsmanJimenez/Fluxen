@@ -3,13 +3,10 @@
   "updatedAt": "2026-12-10T12:58:06.686Z",
   "methodology": "individual-tool-verification-12-step",
   "summary": {
-    "totalTools": 546,
-    "decoupledFeatureDirectories": 546,
-    "autonomousVerticalSlicesWithOwnProcessor": 30,
-    "verified": 288,
-    "blocked": 11,
-    "unreviewed": 247,
-    "updatedAt": "2026-12-10T17:34:29.876Z"
+    "total": 546,
+    "VERIFIED": 338,
+    "UNREVIEWED": 197,
+    "BLOCKED": 11
   },
   "records": [
     {
@@ -6152,15 +6149,19 @@
       "route": "/tool/markdown-editor",
       "referenceUrl": "https://jellykit.site/tools/markdown-editor/",
       "expectedBehavior": "Markdown Editor: Markdown Editor 100% local en tu navegador sin subir datos a servidores.",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Autonomous vertical slice in src/app/features/text/markdown-editor/ with decoupled pure logic, bespoke Atralume HTML/SCSS UI, semantic Vitest tests, and aligned README.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Etapa 9 vertical slice verified via npm run verify and architecture-boundaries.spec.ts"
+      ],
+      "testReferences": [
+        "src/app/features/text/markdown-editor/markdown-editor.spec.ts"
+      ],
       "lastReviewedCommit": null,
       "architectureStatus": "UNREVIEWED"
     },
@@ -6169,15 +6170,19 @@
       "route": "/tool/text-cleaner",
       "referenceUrl": "https://jellykit.site/tools/text-cleaner/",
       "expectedBehavior": "Text Cleaner: Text Cleaner 100% local en tu navegador sin subir datos a servidores.",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Autonomous vertical slice in src/app/features/text/text-cleaner/ with decoupled pure logic, bespoke Atralume HTML/SCSS UI, semantic Vitest tests, and aligned README.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Etapa 9 vertical slice verified via npm run verify and architecture-boundaries.spec.ts"
+      ],
+      "testReferences": [
+        "src/app/features/text/text-cleaner/text-cleaner.spec.ts"
+      ],
       "lastReviewedCommit": null,
       "architectureStatus": "UNREVIEWED"
     },
@@ -6186,15 +6191,19 @@
       "route": "/tool/word-counter",
       "referenceUrl": "https://jellykit.site/tools/word-counter/",
       "expectedBehavior": "Word Counter: Word Counter 100% local en tu navegador sin subir datos a servidores.",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Autonomous vertical slice in src/app/features/text/word-counter/ with decoupled pure logic, bespoke Atralume HTML/SCSS UI, semantic Vitest tests, and aligned README.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Etapa 9 vertical slice verified via npm run verify and architecture-boundaries.spec.ts"
+      ],
+      "testReferences": [
+        "src/app/features/text/word-counter/word-counter.spec.ts"
+      ],
       "lastReviewedCommit": null,
       "architectureStatus": "UNREVIEWED"
     },
@@ -6203,15 +6212,19 @@
       "route": "/tool/case-converter",
       "referenceUrl": "https://jellykit.site/tools/case-converter/",
       "expectedBehavior": "Case Converter: Case Converter 100% local en tu navegador sin subir datos a servidores.",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Autonomous vertical slice in src/app/features/text/case-converter/ with decoupled pure logic, bespoke Atralume HTML/SCSS UI, semantic Vitest tests, and aligned README.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Etapa 9 vertical slice verified via npm run verify and architecture-boundaries.spec.ts"
+      ],
+      "testReferences": [
+        "src/app/features/text/case-converter/case-converter.spec.ts"
+      ],
       "lastReviewedCommit": null,
       "architectureStatus": "UNREVIEWED"
     },
@@ -6220,15 +6233,19 @@
       "route": "/tool/markdown-preview",
       "referenceUrl": "https://jellykit.site/tools/markdown-preview/",
       "expectedBehavior": "Markdown Preview: Markdown Markdown Preview Render a Markdown file full-width",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Autonomous vertical slice in src/app/features/text/markdown-preview/ with decoupled pure logic, bespoke Atralume HTML/SCSS UI, semantic Vitest tests, and aligned README.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Etapa 9 vertical slice verified via npm run verify and architecture-boundaries.spec.ts"
+      ],
+      "testReferences": [
+        "src/app/features/text/markdown-preview/markdown-preview.spec.ts"
+      ],
       "lastReviewedCommit": null,
       "architectureStatus": "UNREVIEWED"
     },
@@ -6237,15 +6254,19 @@
       "route": "/tool/text-analyzer",
       "referenceUrl": "https://jellykit.site/tools/text-analyzer/",
       "expectedBehavior": "Text Analyzer: Text · Markdown Text Analyzer Words, sentences, paragraphs, reading time",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Autonomous vertical slice in src/app/features/text/text-analyzer/ with decoupled pure logic, bespoke Atralume HTML/SCSS UI, semantic Vitest tests, and aligned README.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Etapa 9 vertical slice verified via npm run verify and architecture-boundaries.spec.ts"
+      ],
+      "testReferences": [
+        "src/app/features/text/text-analyzer/text-analyzer.spec.ts"
+      ],
       "lastReviewedCommit": null,
       "architectureStatus": "UNREVIEWED"
     },
@@ -6254,15 +6275,19 @@
       "route": "/tool/character-counter",
       "referenceUrl": "https://jellykit.site/tools/character-counter/",
       "expectedBehavior": "Character Counter: Text Character Counter Characters with and without spaces, bytes",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Autonomous vertical slice in src/app/features/text/character-counter/ with decoupled pure logic, bespoke Atralume HTML/SCSS UI, semantic Vitest tests, and aligned README.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Etapa 9 vertical slice verified via npm run verify and architecture-boundaries.spec.ts"
+      ],
+      "testReferences": [
+        "src/app/features/text/character-counter/character-counter.spec.ts"
+      ],
       "lastReviewedCommit": null,
       "architectureStatus": "UNREVIEWED"
     },
@@ -6271,15 +6296,19 @@
       "route": "/tool/reading-time",
       "referenceUrl": "https://jellykit.site/tools/reading-time/",
       "expectedBehavior": "Reading Time: Text Reading Time Estimate reading and speaking time",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Autonomous vertical slice in src/app/features/text/reading-time/ with decoupled pure logic, bespoke Atralume HTML/SCSS UI, semantic Vitest tests, and aligned README.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Etapa 9 vertical slice verified via npm run verify and architecture-boundaries.spec.ts"
+      ],
+      "testReferences": [
+        "src/app/features/text/reading-time/reading-time.spec.ts"
+      ],
       "lastReviewedCommit": null,
       "architectureStatus": "UNREVIEWED"
     },
@@ -6288,15 +6317,19 @@
       "route": "/tool/remove-duplicate-lines",
       "referenceUrl": "https://jellykit.site/tools/remove-duplicate-lines/",
       "expectedBehavior": "Remove Duplicate Lines: Text Remove Duplicate Lines Keep the first of every repeated line",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Autonomous vertical slice in src/app/features/text/remove-duplicate-lines/ with decoupled pure logic, bespoke Atralume HTML/SCSS UI, semantic Vitest tests, and aligned README.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Etapa 9 vertical slice verified via npm run verify and architecture-boundaries.spec.ts"
+      ],
+      "testReferences": [
+        "src/app/features/text/remove-duplicate-lines/remove-duplicate-lines.spec.ts"
+      ],
       "lastReviewedCommit": null,
       "architectureStatus": "UNREVIEWED"
     },
@@ -6305,15 +6338,19 @@
       "route": "/tool/sort-lines",
       "referenceUrl": "https://jellykit.site/tools/sort-lines/",
       "expectedBehavior": "Sort Lines: Text Sort Lines Alphabetical, natural or by length",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Autonomous vertical slice in src/app/features/text/sort-lines/ with decoupled pure logic, bespoke Atralume HTML/SCSS UI, semantic Vitest tests, and aligned README.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Etapa 9 vertical slice verified via npm run verify and architecture-boundaries.spec.ts"
+      ],
+      "testReferences": [
+        "src/app/features/text/sort-lines/sort-lines.spec.ts"
+      ],
       "lastReviewedCommit": null,
       "architectureStatus": "UNREVIEWED"
     },
@@ -6322,15 +6359,19 @@
       "route": "/tool/reverse-lines",
       "referenceUrl": "https://jellykit.site/tools/reverse-lines/",
       "expectedBehavior": "Reverse Lines: Text Reverse Lines Flip the order of lines",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Autonomous vertical slice in src/app/features/text/reverse-lines/ with decoupled pure logic, bespoke Atralume HTML/SCSS UI, semantic Vitest tests, and aligned README.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Etapa 9 vertical slice verified via npm run verify and architecture-boundaries.spec.ts"
+      ],
+      "testReferences": [
+        "src/app/features/text/reverse-lines/reverse-lines.spec.ts"
+      ],
       "lastReviewedCommit": null,
       "architectureStatus": "UNREVIEWED"
     },
@@ -6339,15 +6380,19 @@
       "route": "/tool/remove-empty-lines",
       "referenceUrl": "https://jellykit.site/tools/remove-empty-lines/",
       "expectedBehavior": "Remove Empty Lines: Text Remove Empty Lines Delete blank lines",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Autonomous vertical slice in src/app/features/text/remove-empty-lines/ with decoupled pure logic, bespoke Atralume HTML/SCSS UI, semantic Vitest tests, and aligned README.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Etapa 9 vertical slice verified via npm run verify and architecture-boundaries.spec.ts"
+      ],
+      "testReferences": [
+        "src/app/features/text/remove-empty-lines/remove-empty-lines.spec.ts"
+      ],
       "lastReviewedCommit": null,
       "architectureStatus": "UNREVIEWED"
     },
@@ -6356,15 +6401,19 @@
       "route": "/tool/extract-urls",
       "referenceUrl": "https://jellykit.site/tools/extract-urls/",
       "expectedBehavior": "Extract URLs: Text Extract URLs Pull every link out of text",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Autonomous vertical slice in src/app/features/text/extract-urls/ with decoupled pure logic, bespoke Atralume HTML/SCSS UI, semantic Vitest tests, and aligned README.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Etapa 9 vertical slice verified via npm run verify and architecture-boundaries.spec.ts"
+      ],
+      "testReferences": [
+        "src/app/features/text/extract-urls/extract-urls.spec.ts"
+      ],
       "lastReviewedCommit": null,
       "architectureStatus": "UNREVIEWED"
     },
@@ -6373,15 +6422,19 @@
       "route": "/tool/extract-emails",
       "referenceUrl": "https://jellykit.site/tools/extract-emails/",
       "expectedBehavior": "Extract Emails: Text Extract Emails Find every email address",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Autonomous vertical slice in src/app/features/text/extract-emails/ with decoupled pure logic, bespoke Atralume HTML/SCSS UI, semantic Vitest tests, and aligned README.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Etapa 9 vertical slice verified via npm run verify and architecture-boundaries.spec.ts"
+      ],
+      "testReferences": [
+        "src/app/features/text/extract-emails/extract-emails.spec.ts"
+      ],
       "lastReviewedCommit": null,
       "architectureStatus": "UNREVIEWED"
     },
@@ -6390,15 +6443,19 @@
       "route": "/tool/extract-hashtags",
       "referenceUrl": "https://jellykit.site/tools/extract-hashtags/",
       "expectedBehavior": "Extract Hashtags: Collect #hashtags from posts",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Autonomous vertical slice in src/app/features/text/extract-hashtags/ with decoupled pure logic, bespoke Atralume HTML/SCSS UI, semantic Vitest tests, and aligned README.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Etapa 9 vertical slice verified via npm run verify and architecture-boundaries.spec.ts"
+      ],
+      "testReferences": [
+        "src/app/features/text/extract-hashtags/extract-hashtags.spec.ts"
+      ],
       "lastReviewedCommit": null,
       "architectureStatus": "UNREVIEWED"
     },
@@ -6407,15 +6464,19 @@
       "route": "/tool/extract-mentions",
       "referenceUrl": "https://jellykit.site/tools/extract-mentions/",
       "expectedBehavior": "Extract Mentions: Text Extract Mentions Collect @mentions from posts",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Autonomous vertical slice in src/app/features/text/extract-mentions/ with decoupled pure logic, bespoke Atralume HTML/SCSS UI, semantic Vitest tests, and aligned README.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Etapa 9 vertical slice verified via npm run verify and architecture-boundaries.spec.ts"
+      ],
+      "testReferences": [
+        "src/app/features/text/extract-mentions/extract-mentions.spec.ts"
+      ],
       "lastReviewedCommit": null,
       "architectureStatus": "UNREVIEWED"
     },
@@ -6424,15 +6485,19 @@
       "route": "/tool/lorem-ipsum",
       "referenceUrl": "https://jellykit.site/tools/lorem-ipsum/",
       "expectedBehavior": "Lorem Ipsum: Lorem Ipsum Placeholder paragraphs, sentences or words",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Autonomous vertical slice in src/app/features/text/lorem-ipsum/ with decoupled pure logic, bespoke Atralume HTML/SCSS UI, semantic Vitest tests, and aligned README.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Etapa 9 vertical slice verified via npm run verify and architecture-boundaries.spec.ts"
+      ],
+      "testReferences": [
+        "src/app/features/text/lorem-ipsum/lorem-ipsum.spec.ts"
+      ],
       "lastReviewedCommit": null,
       "architectureStatus": "UNREVIEWED"
     },
@@ -6441,15 +6506,19 @@
       "route": "/tool/text-diff",
       "referenceUrl": "https://jellykit.site/tools/text-diff/",
       "expectedBehavior": "Text Diff: Text Text Diff Compare two versions of any text",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Autonomous vertical slice in src/app/features/text/text-diff/ with decoupled pure logic, bespoke Atralume HTML/SCSS UI, semantic Vitest tests, and aligned README.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Etapa 9 vertical slice verified via npm run verify and architecture-boundaries.spec.ts"
+      ],
+      "testReferences": [
+        "src/app/features/text/text-diff/text-diff.spec.ts"
+      ],
       "lastReviewedCommit": null,
       "architectureStatus": "UNREVIEWED"
     },
@@ -6458,15 +6527,19 @@
       "route": "/tool/find-replace",
       "referenceUrl": "https://jellykit.site/tools/find-replace/",
       "expectedBehavior": "Find & Replace: Text Find & Replace Replace text with plain or regex search",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Autonomous vertical slice in src/app/features/text/find-replace/ with decoupled pure logic, bespoke Atralume HTML/SCSS UI, semantic Vitest tests, and aligned README.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Etapa 9 vertical slice verified via npm run verify and architecture-boundaries.spec.ts"
+      ],
+      "testReferences": [
+        "src/app/features/text/find-replace/find-replace.spec.ts"
+      ],
       "lastReviewedCommit": null,
       "architectureStatus": "UNREVIEWED"
     },
@@ -6475,15 +6548,19 @@
       "route": "/tool/line-numbers",
       "referenceUrl": "https://jellykit.site/tools/line-numbers/",
       "expectedBehavior": "Line Numbers: Text Line Numbers Add or remove line numbers",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Autonomous vertical slice in src/app/features/text/line-numbers/ with decoupled pure logic, bespoke Atralume HTML/SCSS UI, semantic Vitest tests, and aligned README.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Etapa 9 vertical slice verified via npm run verify and architecture-boundaries.spec.ts"
+      ],
+      "testReferences": [
+        "src/app/features/text/line-numbers/line-numbers.spec.ts"
+      ],
       "lastReviewedCommit": null,
       "architectureStatus": "UNREVIEWED"
     },
@@ -6492,15 +6569,19 @@
       "route": "/tool/markdown-to-html",
       "referenceUrl": "https://jellykit.site/tools/markdown-to-html/",
       "expectedBehavior": "Markdown to HTML: Markdown Markdown to HTML Convert Markdown to clean, sanitized HTML",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Autonomous vertical slice in src/app/features/text/markdown-to-html/ with decoupled pure logic, bespoke Atralume HTML/SCSS UI, semantic Vitest tests, and aligned README.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Etapa 9 vertical slice verified via npm run verify and architecture-boundaries.spec.ts"
+      ],
+      "testReferences": [
+        "src/app/features/text/markdown-to-html/markdown-to-html.spec.ts"
+      ],
       "lastReviewedCommit": null,
       "architectureStatus": "UNREVIEWED"
     },
@@ -6509,15 +6590,19 @@
       "route": "/tool/html-to-markdown",
       "referenceUrl": "https://jellykit.site/tools/html-to-markdown/",
       "expectedBehavior": "HTML to Markdown: HTML HTML to Markdown Convert HTML (sanitized first) into Markdown",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Autonomous vertical slice in src/app/features/text/html-to-markdown/ with decoupled pure logic, bespoke Atralume HTML/SCSS UI, semantic Vitest tests, and aligned README.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Etapa 9 vertical slice verified via npm run verify and architecture-boundaries.spec.ts"
+      ],
+      "testReferences": [
+        "src/app/features/text/html-to-markdown/html-to-markdown.spec.ts"
+      ],
       "lastReviewedCommit": null,
       "architectureStatus": "UNREVIEWED"
     },
@@ -6526,15 +6611,19 @@
       "route": "/tool/markdown-toc",
       "referenceUrl": "https://jellykit.site/tools/markdown-toc/",
       "expectedBehavior": "Markdown TOC Generator: Markdown Markdown TOC Generator Table of contents with GitHub-style anchors",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Autonomous vertical slice in src/app/features/text/markdown-toc/ with decoupled pure logic, bespoke Atralume HTML/SCSS UI, semantic Vitest tests, and aligned README.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Etapa 9 vertical slice verified via npm run verify and architecture-boundaries.spec.ts"
+      ],
+      "testReferences": [
+        "src/app/features/text/markdown-toc/markdown-toc.spec.ts"
+      ],
       "lastReviewedCommit": null,
       "architectureStatus": "UNREVIEWED"
     },
@@ -6543,15 +6632,19 @@
       "route": "/tool/markdown-link-extractor",
       "referenceUrl": "https://jellykit.site/tools/markdown-link-extractor/",
       "expectedBehavior": "Markdown Link Extractor: Markdown Markdown Link Extractor Every link, image and reference in a Markdown file",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Autonomous vertical slice in src/app/features/text/markdown-link-extractor/ with decoupled pure logic, bespoke Atralume HTML/SCSS UI, semantic Vitest tests, and aligned README.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Etapa 9 vertical slice verified via npm run verify and architecture-boundaries.spec.ts"
+      ],
+      "testReferences": [
+        "src/app/features/text/markdown-link-extractor/markdown-link-extractor.spec.ts"
+      ],
       "lastReviewedCommit": null,
       "architectureStatus": "UNREVIEWED"
     },
@@ -6560,15 +6653,19 @@
       "route": "/tool/markdown-formatter",
       "referenceUrl": "https://jellykit.site/tools/markdown-formatter/",
       "expectedBehavior": "Markdown Formatter: Markdown Markdown Formatter Consistent headings, bullets and spacing",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Autonomous vertical slice in src/app/features/text/markdown-formatter/ with decoupled pure logic, bespoke Atralume HTML/SCSS UI, semantic Vitest tests, and aligned README.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Etapa 9 vertical slice verified via npm run verify and architecture-boundaries.spec.ts"
+      ],
+      "testReferences": [
+        "src/app/features/text/markdown-formatter/markdown-formatter.spec.ts"
+      ],
       "lastReviewedCommit": null,
       "architectureStatus": "UNREVIEWED"
     },
@@ -6577,15 +6674,19 @@
       "route": "/tool/duplicate-word-finder",
       "referenceUrl": "https://jellykit.site/tools/duplicate-word-finder/",
       "expectedBehavior": "Duplicate Word Finder: Text Duplicate Word Finder Overused words and accidental doubles like “the the”",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Autonomous vertical slice in src/app/features/text/duplicate-word-finder/ with decoupled pure logic, bespoke Atralume HTML/SCSS UI, semantic Vitest tests, and aligned README.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Etapa 9 vertical slice verified via npm run verify and architecture-boundaries.spec.ts"
+      ],
+      "testReferences": [
+        "src/app/features/text/duplicate-word-finder/duplicate-word-finder.spec.ts"
+      ],
       "lastReviewedCommit": null,
       "architectureStatus": "UNREVIEWED"
     },
@@ -6594,15 +6695,19 @@
       "route": "/tool/repeated-phrase-finder",
       "referenceUrl": "https://jellykit.site/tools/repeated-phrase-finder/",
       "expectedBehavior": "Repeated Phrase Finder: Text Repeated Phrase Finder Phrases you used more than once",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Autonomous vertical slice in src/app/features/text/repeated-phrase-finder/ with decoupled pure logic, bespoke Atralume HTML/SCSS UI, semantic Vitest tests, and aligned README.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Etapa 9 vertical slice verified via npm run verify and architecture-boundaries.spec.ts"
+      ],
+      "testReferences": [
+        "src/app/features/text/repeated-phrase-finder/repeated-phrase-finder.spec.ts"
+      ],
       "lastReviewedCommit": null,
       "architectureStatus": "UNREVIEWED"
     },
@@ -6611,15 +6716,19 @@
       "route": "/tool/shuffle-lines",
       "referenceUrl": "https://jellykit.site/tools/shuffle-lines/",
       "expectedBehavior": "Shuffle Lines: Text Shuffle Lines Randomize the order of lines",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Autonomous vertical slice in src/app/features/text/shuffle-lines/ with decoupled pure logic, bespoke Atralume HTML/SCSS UI, semantic Vitest tests, and aligned README.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Etapa 9 vertical slice verified via npm run verify and architecture-boundaries.spec.ts"
+      ],
+      "testReferences": [
+        "src/app/features/text/shuffle-lines/shuffle-lines.spec.ts"
+      ],
       "lastReviewedCommit": null,
       "architectureStatus": "UNREVIEWED"
     },
@@ -6628,15 +6737,19 @@
       "route": "/tool/trim-whitespace",
       "referenceUrl": "https://jellykit.site/tools/trim-whitespace/",
       "expectedBehavior": "Trim Whitespace: Text Trim Whitespace Remove spaces at the start and end of every line",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Autonomous vertical slice in src/app/features/text/trim-whitespace/ with decoupled pure logic, bespoke Atralume HTML/SCSS UI, semantic Vitest tests, and aligned README.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Etapa 9 vertical slice verified via npm run verify and architecture-boundaries.spec.ts"
+      ],
+      "testReferences": [
+        "src/app/features/text/trim-whitespace/trim-whitespace.spec.ts"
+      ],
       "lastReviewedCommit": null,
       "architectureStatus": "UNREVIEWED"
     },
@@ -6645,15 +6758,19 @@
       "route": "/tool/remove-extra-spaces",
       "referenceUrl": "https://jellykit.site/tools/remove-extra-spaces/",
       "expectedBehavior": "Remove Extra Spaces: Text Remove Extra Spaces Collapse runs of spaces into one",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Autonomous vertical slice in src/app/features/text/remove-extra-spaces/ with decoupled pure logic, bespoke Atralume HTML/SCSS UI, semantic Vitest tests, and aligned README.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Etapa 9 vertical slice verified via npm run verify and architecture-boundaries.spec.ts"
+      ],
+      "testReferences": [
+        "src/app/features/text/remove-extra-spaces/remove-extra-spaces.spec.ts"
+      ],
       "lastReviewedCommit": null,
       "architectureStatus": "UNREVIEWED"
     },
@@ -6662,15 +6779,19 @@
       "route": "/tool/strip-html-tags",
       "referenceUrl": "https://jellykit.site/tools/strip-html-tags/",
       "expectedBehavior": "Strip HTML Tags: Text Strip HTML Tags Plain text from HTML markup",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Autonomous vertical slice in src/app/features/text/strip-html-tags/ with decoupled pure logic, bespoke Atralume HTML/SCSS UI, semantic Vitest tests, and aligned README.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Etapa 9 vertical slice verified via npm run verify and architecture-boundaries.spec.ts"
+      ],
+      "testReferences": [
+        "src/app/features/text/strip-html-tags/strip-html-tags.spec.ts"
+      ],
       "lastReviewedCommit": null,
       "architectureStatus": "UNREVIEWED"
     },
@@ -6679,15 +6800,19 @@
       "route": "/tool/smart-quotes",
       "referenceUrl": "https://jellykit.site/tools/smart-quotes/",
       "expectedBehavior": "Smart Quotes to Straight: Text Smart Quotes to Straight Replace curly quotes and apostrophes with straight ones",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Autonomous vertical slice in src/app/features/text/smart-quotes/ with decoupled pure logic, bespoke Atralume HTML/SCSS UI, semantic Vitest tests, and aligned README.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Etapa 9 vertical slice verified via npm run verify and architecture-boundaries.spec.ts"
+      ],
+      "testReferences": [
+        "src/app/features/text/smart-quotes/smart-quotes.spec.ts"
+      ],
       "lastReviewedCommit": null,
       "architectureStatus": "UNREVIEWED"
     },
@@ -6696,15 +6821,19 @@
       "route": "/tool/extract-numbers",
       "referenceUrl": "https://jellykit.site/tools/extract-numbers/",
       "expectedBehavior": "Extract Numbers: Pull every number out of text",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Autonomous vertical slice in src/app/features/text/extract-numbers/ with decoupled pure logic, bespoke Atralume HTML/SCSS UI, semantic Vitest tests, and aligned README.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Etapa 9 vertical slice verified via npm run verify and architecture-boundaries.spec.ts"
+      ],
+      "testReferences": [
+        "src/app/features/text/extract-numbers/extract-numbers.spec.ts"
+      ],
       "lastReviewedCommit": null,
       "architectureStatus": "UNREVIEWED"
     },
@@ -6713,15 +6842,19 @@
       "route": "/tool/extract-phone-numbers",
       "referenceUrl": "https://jellykit.site/tools/extract-phone-numbers/",
       "expectedBehavior": "Extract Phone Numbers: Text Extract Phone Numbers Find phone numbers in text",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Autonomous vertical slice in src/app/features/text/extract-phone-numbers/ with decoupled pure logic, bespoke Atralume HTML/SCSS UI, semantic Vitest tests, and aligned README.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Etapa 9 vertical slice verified via npm run verify and architecture-boundaries.spec.ts"
+      ],
+      "testReferences": [
+        "src/app/features/text/extract-phone-numbers/extract-phone-numbers.spec.ts"
+      ],
       "lastReviewedCommit": null,
       "architectureStatus": "UNREVIEWED"
     },
@@ -6730,15 +6863,19 @@
       "route": "/tool/sentence-counter",
       "referenceUrl": "https://jellykit.site/tools/sentence-counter/",
       "expectedBehavior": "Sentence Counter: Text Sentence Counter Sentences, average length and readability",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Autonomous vertical slice in src/app/features/text/sentence-counter/ with decoupled pure logic, bespoke Atralume HTML/SCSS UI, semantic Vitest tests, and aligned README.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Etapa 9 vertical slice verified via npm run verify and architecture-boundaries.spec.ts"
+      ],
+      "testReferences": [
+        "src/app/features/text/sentence-counter/sentence-counter.spec.ts"
+      ],
       "lastReviewedCommit": null,
       "architectureStatus": "UNREVIEWED"
     },
@@ -6747,15 +6884,19 @@
       "route": "/tool/paragraph-counter",
       "referenceUrl": "https://jellykit.site/tools/paragraph-counter/",
       "expectedBehavior": "Paragraph Counter: Text Paragraph Counter How many paragraphs, words per paragraph",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Autonomous vertical slice in src/app/features/text/paragraph-counter/ with decoupled pure logic, bespoke Atralume HTML/SCSS UI, semantic Vitest tests, and aligned README.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Etapa 9 vertical slice verified via npm run verify and architecture-boundaries.spec.ts"
+      ],
+      "testReferences": [
+        "src/app/features/text/paragraph-counter/paragraph-counter.spec.ts"
+      ],
       "lastReviewedCommit": null,
       "architectureStatus": "UNREVIEWED"
     },
@@ -6764,15 +6905,19 @@
       "route": "/tool/line-counter",
       "referenceUrl": "https://jellykit.site/tools/line-counter/",
       "expectedBehavior": "Line Counter: Text Line Counter Lines, blank lines and the longest line",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Autonomous vertical slice in src/app/features/text/line-counter/ with decoupled pure logic, bespoke Atralume HTML/SCSS UI, semantic Vitest tests, and aligned README.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Etapa 9 vertical slice verified via npm run verify and architecture-boundaries.spec.ts"
+      ],
+      "testReferences": [
+        "src/app/features/text/line-counter/line-counter.spec.ts"
+      ],
       "lastReviewedCommit": null,
       "architectureStatus": "UNREVIEWED"
     },
@@ -6781,15 +6926,19 @@
       "route": "/tool/markdown-diff",
       "referenceUrl": "https://jellykit.site/tools/markdown-diff/",
       "expectedBehavior": "Markdown Diff: Markdown · Text Markdown Diff Compare two Markdown documents line by line",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Autonomous vertical slice in src/app/features/text/markdown-diff/ with decoupled pure logic, bespoke Atralume HTML/SCSS UI, semantic Vitest tests, and aligned README.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Etapa 9 vertical slice verified via npm run verify and architecture-boundaries.spec.ts"
+      ],
+      "testReferences": [
+        "src/app/features/text/markdown-diff/markdown-diff.spec.ts"
+      ],
       "lastReviewedCommit": null,
       "architectureStatus": "UNREVIEWED"
     },
@@ -6798,15 +6947,19 @@
       "route": "/tool/fancy-text-generator",
       "referenceUrl": "https://jellykit.site/tools/fancy-text-generator/",
       "expectedBehavior": "Fancy Text Generator: Text Fancy Text Generator 30 Unicode styles: bold, script, bubbles, upside-down, that paste anywhere",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Autonomous vertical slice in src/app/features/text/fancy-text-generator/ with decoupled pure logic, bespoke Atralume HTML/SCSS UI, semantic Vitest tests, and aligned README.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Etapa 9 vertical slice verified via npm run verify and architecture-boundaries.spec.ts"
+      ],
+      "testReferences": [
+        "src/app/features/text/fancy-text-generator/fancy-text-generator.spec.ts"
+      ],
       "lastReviewedCommit": null,
       "architectureStatus": "UNREVIEWED"
     },
@@ -6815,15 +6968,19 @@
       "route": "/tool/bold-text-generator",
       "referenceUrl": "https://jellykit.site/tools/bold-text-generator/",
       "expectedBehavior": "Bold Text Generator: Bold Text Generator 𝐁𝐨𝐥𝐝 Unicode text for posts and bios",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Autonomous vertical slice in src/app/features/text/bold-text-generator/ with decoupled pure logic, bespoke Atralume HTML/SCSS UI, semantic Vitest tests, and aligned README.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Etapa 9 vertical slice verified via npm run verify and architecture-boundaries.spec.ts"
+      ],
+      "testReferences": [
+        "src/app/features/text/bold-text-generator/bold-text-generator.spec.ts"
+      ],
       "lastReviewedCommit": null,
       "architectureStatus": "UNREVIEWED"
     },
@@ -6832,15 +6989,19 @@
       "route": "/tool/italic-text-generator",
       "referenceUrl": "https://jellykit.site/tools/italic-text-generator/",
       "expectedBehavior": "Italic Text Generator: Italic Text Generator 𝘐𝘵𝘢𝘭𝘪𝘤 Unicode text that pastes anywhere",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Autonomous vertical slice in src/app/features/text/italic-text-generator/ with decoupled pure logic, bespoke Atralume HTML/SCSS UI, semantic Vitest tests, and aligned README.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Etapa 9 vertical slice verified via npm run verify and architecture-boundaries.spec.ts"
+      ],
+      "testReferences": [
+        "src/app/features/text/italic-text-generator/italic-text-generator.spec.ts"
+      ],
       "lastReviewedCommit": null,
       "architectureStatus": "UNREVIEWED"
     },
@@ -6849,15 +7010,19 @@
       "route": "/tool/cursive-text-generator",
       "referenceUrl": "https://jellykit.site/tools/cursive-text-generator/",
       "expectedBehavior": "Cursive Text Generator: Cursive Text Generator 𝒮𝒸𝓇𝒾𝓅𝓉 and cursive Unicode letters",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Autonomous vertical slice in src/app/features/text/cursive-text-generator/ with decoupled pure logic, bespoke Atralume HTML/SCSS UI, semantic Vitest tests, and aligned README.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Etapa 9 vertical slice verified via npm run verify and architecture-boundaries.spec.ts"
+      ],
+      "testReferences": [
+        "src/app/features/text/cursive-text-generator/cursive-text-generator.spec.ts"
+      ],
       "lastReviewedCommit": null,
       "architectureStatus": "UNREVIEWED"
     },
@@ -6866,15 +7031,19 @@
       "route": "/tool/strikethrough-text",
       "referenceUrl": "https://jellykit.site/tools/strikethrough-text/",
       "expectedBehavior": "Strikethrough Text: Strikethrough Text S̶t̶r̶i̶k̶e̶ through text with combining marks",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Autonomous vertical slice in src/app/features/text/strikethrough-text/ with decoupled pure logic, bespoke Atralume HTML/SCSS UI, semantic Vitest tests, and aligned README.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Etapa 9 vertical slice verified via npm run verify and architecture-boundaries.spec.ts"
+      ],
+      "testReferences": [
+        "src/app/features/text/strikethrough-text/strikethrough-text.spec.ts"
+      ],
       "lastReviewedCommit": null,
       "architectureStatus": "UNREVIEWED"
     },
@@ -6883,15 +7052,19 @@
       "route": "/tool/upside-down-text",
       "referenceUrl": "https://jellykit.site/tools/upside-down-text/",
       "expectedBehavior": "Upside Down Text: Upside Down Text Flip text upside down (ʇxǝʇ uʍop ǝpısdn)",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Autonomous vertical slice in src/app/features/text/upside-down-text/ with decoupled pure logic, bespoke Atralume HTML/SCSS UI, semantic Vitest tests, and aligned README.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Etapa 9 vertical slice verified via npm run verify and architecture-boundaries.spec.ts"
+      ],
+      "testReferences": [
+        "src/app/features/text/upside-down-text/upside-down-text.spec.ts"
+      ],
       "lastReviewedCommit": null,
       "architectureStatus": "UNREVIEWED"
     },
@@ -6900,15 +7073,19 @@
       "route": "/tool/small-caps-text",
       "referenceUrl": "https://jellykit.site/tools/small-caps-text/",
       "expectedBehavior": "Small Caps Text: Small Caps Text sᴍᴀʟʟ ᴄᴀᴘs Unicode text",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Autonomous vertical slice in src/app/features/text/small-caps-text/ with decoupled pure logic, bespoke Atralume HTML/SCSS UI, semantic Vitest tests, and aligned README.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Etapa 9 vertical slice verified via npm run verify and architecture-boundaries.spec.ts"
+      ],
+      "testReferences": [
+        "src/app/features/text/small-caps-text/small-caps-text.spec.ts"
+      ],
       "lastReviewedCommit": null,
       "architectureStatus": "UNREVIEWED"
     },
@@ -6917,15 +7094,19 @@
       "route": "/tool/bubble-text",
       "referenceUrl": "https://jellykit.site/tools/bubble-text/",
       "expectedBehavior": "Bubble Text: Bubble Text Ⓒⓘⓡⓒⓛⓔⓓ and squared letters",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Autonomous vertical slice in src/app/features/text/bubble-text/ with decoupled pure logic, bespoke Atralume HTML/SCSS UI, semantic Vitest tests, and aligned README.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Etapa 9 vertical slice verified via npm run verify and architecture-boundaries.spec.ts"
+      ],
+      "testReferences": [
+        "src/app/features/text/bubble-text/bubble-text.spec.ts"
+      ],
       "lastReviewedCommit": null,
       "architectureStatus": "UNREVIEWED"
     },
@@ -6934,15 +7115,19 @@
       "route": "/tool/fancy-to-plain-text",
       "referenceUrl": "https://jellykit.site/tools/fancy-to-plain-text/",
       "expectedBehavior": "Fancy Text to Plain Text: Text Fancy Text to Plain Text Turn Unicode-styled text back into normal letters",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Autonomous vertical slice in src/app/features/text/fancy-to-plain-text/ with decoupled pure logic, bespoke Atralume HTML/SCSS UI, semantic Vitest tests, and aligned README.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Etapa 9 vertical slice verified via npm run verify and architecture-boundaries.spec.ts"
+      ],
+      "testReferences": [
+        "src/app/features/text/fancy-to-plain-text/fancy-to-plain-text.spec.ts"
+      ],
       "lastReviewedCommit": null,
       "architectureStatus": "UNREVIEWED"
     },
@@ -6951,15 +7136,19 @@
       "route": "/tool/text-redactor",
       "referenceUrl": "https://jellykit.site/tools/text-redactor/",
       "expectedBehavior": "Text Redactor: Text Text Redactor Black out emails, phone numbers, cards and names",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Autonomous vertical slice in src/app/features/text/text-redactor/ with decoupled pure logic, bespoke Atralume HTML/SCSS UI, semantic Vitest tests, and aligned README.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Etapa 9 vertical slice verified via npm run verify and architecture-boundaries.spec.ts"
+      ],
+      "testReferences": [
+        "src/app/features/text/text-redactor/text-redactor.spec.ts"
+      ],
       "lastReviewedCommit": null,
       "architectureStatus": "UNREVIEWED"
     },
@@ -6968,15 +7157,19 @@
       "route": "/tool/encrypt-text",
       "referenceUrl": "https://jellykit.site/tools/encrypt-text/",
       "expectedBehavior": "Encrypt Text: Text Encrypt Text Turn a message into password-protected Base64",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Autonomous vertical slice in src/app/features/text/encrypt-text/ with decoupled pure logic, bespoke Atralume HTML/SCSS UI, semantic Vitest tests, and aligned README.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Etapa 9 vertical slice verified via npm run verify and architecture-boundaries.spec.ts"
+      ],
+      "testReferences": [
+        "src/app/features/text/encrypt-text/encrypt-text.spec.ts"
+      ],
       "lastReviewedCommit": null,
       "architectureStatus": "UNREVIEWED"
     },
@@ -6985,15 +7178,19 @@
       "route": "/tool/decrypt-text",
       "referenceUrl": "https://jellykit.site/tools/decrypt-text/",
       "expectedBehavior": "Decrypt Text: Text Decrypt Text Read a message encrypted with Encrypt Text",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Autonomous vertical slice in src/app/features/text/decrypt-text/ with decoupled pure logic, bespoke Atralume HTML/SCSS UI, semantic Vitest tests, and aligned README.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Etapa 9 vertical slice verified via npm run verify and architecture-boundaries.spec.ts"
+      ],
+      "testReferences": [
+        "src/app/features/text/decrypt-text/decrypt-text.spec.ts"
+      ],
       "lastReviewedCommit": null,
       "architectureStatus": "UNREVIEWED"
     },

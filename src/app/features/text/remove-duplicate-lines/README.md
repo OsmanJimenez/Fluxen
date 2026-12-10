@@ -1,5 +1,9 @@
-# `remove-duplicate-lines`
+# Remove Duplicate Lines (`remove-duplicate-lines`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Elimina líneas repetidas conservando únicamente la primera aparición en orden original.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Archivos de la slice
+- `remove-duplicate-lines.definition.ts`, `remove-duplicate-lines.logic.ts`, `remove-duplicate-lines.component.{ts,html,scss}`, `remove-duplicate-lines.spec.ts`.
+
+## Limitaciones reales
+- Comparación exacta sensible a mayúsculas.

@@ -1,0 +1,13 @@
+<fx-feature-page-shell [definition]="definition">
+  <section class="txt-tool">
+    <div class="txt-tool__toolbar">
+      <label class="txt-tool__check"><input type="checkbox" [checked]="deduplicate()" (change)="deduplicate.set(!deduplicate())" /> Eliminar duplicados</label>
+      <atr-badge tone="info" appearance="soft" size="small">{{ items().length }} encontrados</atr-badge>
+      <button type="button" atrCopyButton [text]="joined()">Copiar lista</button>
+    </div>
+    <div class="txt-tool__grid">
+      <textarea class="txt-tool__textarea" rows="8" [value]="input()" (input)="onInput($event)"></textarea>
+      <textarea class="txt-tool__textarea" rows="8" readonly [value]="joined()"></textarea>
+    </div>
+  </section>
+</fx-feature-page-shell>

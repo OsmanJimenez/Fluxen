@@ -1,0 +1,12 @@
+<fx-feature-page-shell [definition]="definition">
+  <section class="txt-tool">
+    <div class="txt-tool__toolbar">
+      <button type="button" atrButton appearance="filled" size="small" (click)="reshuffle()">Barajar de nuevo</button>
+      <button type="button" atrCopyButton [text]="output()">Copiar resultado</button>
+    </div>
+    <div class="txt-tool__grid">
+      <textarea class="txt-tool__textarea" rows="8" [value]="text()" (input)="onInput($event)"></textarea>
+      <textarea class="txt-tool__textarea" rows="8" readonly [value]="output()"></textarea>
+    </div>
+  </section>
+</fx-feature-page-shell>

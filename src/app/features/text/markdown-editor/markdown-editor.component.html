@@ -1,0 +1,12 @@
+<fx-feature-page-shell [definition]="definition">
+  <section class="txt-tool">
+    <div class="txt-tool__toolbar">
+      <button type="button" atrCopyButton [text]="markdown()">Copiar Markdown</button>
+      <button type="button" atrButton appearance="outlined" size="small" (click)="downloadMd()">Descargar .md</button>
+    </div>
+    <div class="txt-tool__grid">
+      <textarea class="txt-tool__textarea" rows="12" [value]="markdown()" (input)="onInput($event)"></textarea>
+      <article class="txt-tool__preview" [innerHTML]="renderedHtml()"></article>
+    </div>
+  </section>
+</fx-feature-page-shell>

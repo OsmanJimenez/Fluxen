@@ -1,0 +1,16 @@
+<fx-feature-page-shell [definition]="definition">
+  <section class="txt-tool">
+    <label class="txt-tool__field">
+      <span>Texto base</span>
+      <input type="text" [value]="input()" (input)="onInput($event)" />
+    </label>
+    <ul class="txt-tool__list">
+      @for (v of variants(); track v.name) {
+        <li class="txt-tool__row">
+          <div><small>{{ v.name }}</small><br /><strong>{{ v.value }}</strong></div>
+          <button type="button" atrCopyButton [text]="v.value">Copiar</button>
+        </li>
+      }
+    </ul>
+  </section>
+</fx-feature-page-shell>

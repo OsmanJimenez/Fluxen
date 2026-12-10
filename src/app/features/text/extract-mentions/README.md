@@ -1,5 +1,9 @@
-# `extract-mentions`
+# Extract Mentions (`extract-mentions`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Extrae automáticamente todas las coincidencias de cualquier texto con opción de deduplicación y copia rápida.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Archivos de la slice
+- `extract-mentions.definition.ts`, `extract-mentions.logic.ts`, `extract-mentions.component.{ts,html,scss}`, `extract-mentions.spec.ts`.
+
+## Limitaciones reales
+- Basado en expresiones regulares estándar; limpia signos de puntuación finales como comas o puntos.

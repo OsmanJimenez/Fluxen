@@ -1,5 +1,9 @@
-# `case-converter`
+# Case Converter (`case-converter`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Convierte texto entre 9 convenciones de mayúsculas/minúsculas y nombrado de código (`UPPER`, `lower`, `Title`, `Sentence`, `camelCase`, `PascalCase`, `snake_case`, `kebab-case`, `CONSTANT_CASE`).
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Archivos de la slice
+- `case-converter.definition.ts`, `case-converter.logic.ts`, `case-converter.component.{ts,html,scss}`, `case-converter.spec.ts`.
+
+## Limitaciones reales
+- Los modos de identificador (`camelCase`, `snake_case`, etc.) colapsan espacios y guiones en separadores uniformes.

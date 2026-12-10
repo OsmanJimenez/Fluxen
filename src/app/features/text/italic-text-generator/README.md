@@ -1,5 +1,9 @@
-# `italic-text-generator`
+# Italic Text Generator (`italic-text-generator`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Transforma texto ASCII a letras Unicode en cursiva (`𝘏𝘪`).
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Archivos de la slice
+- `italic-text-generator.definition.ts`, `italic-text-generator.logic.ts`, `italic-text-generator.component.{ts,html,scss}`, `italic-text-generator.spec.ts`.
+
+## Limitaciones reales
+- Solo transforma letras latinas sin tilde (A–Z, a–z).

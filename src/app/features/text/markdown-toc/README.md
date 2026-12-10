@@ -1,5 +1,9 @@
-# `markdown-toc`
+# Markdown TOC Generator (`markdown-toc`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Genera una tabla de contenidos anidada con anclas compatibles con GitHub a partir de encabezados `#` a `######`.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Archivos de la slice
+- `markdown-toc.definition.ts`, `markdown-toc.logic.ts`, `markdown-toc.component.{ts,html,scss}`, `markdown-toc.spec.ts`.
+
+## Limitaciones reales
+- Ignora líneas dentro de bloques de código si no comienzan con `# `.

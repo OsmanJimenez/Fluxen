@@ -1,5 +1,9 @@
-# `small-caps-text`
+# Small Caps Text (`small-caps-text`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Convierte minúsculas a versalitas Unicode (`Hᴇʟʟᴏ`).
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Archivos de la slice
+- `small-caps-text.definition.ts`, `small-caps-text.logic.ts`, `small-caps-text.component.{ts,html,scss}`, `small-caps-text.spec.ts`.
+
+## Limitaciones reales
+- Las mayúsculas originales se conservan intactas para mantener la jerarquía tipográfica.

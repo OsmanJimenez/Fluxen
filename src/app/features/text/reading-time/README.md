@@ -1,5 +1,9 @@
-# `reading-time`
+# Reading Time (`reading-time`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Estima el tiempo de lectura silenciosa y de locución en voz alta con velocidades ajustables en palabras por minuto (ppm).
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Archivos de la slice
+- `reading-time.definition.ts`, `reading-time.logic.ts`, `reading-time.component.{ts,html,scss}`, `reading-time.spec.ts`.
+
+## Limitaciones reales
+- Estimación lineal basada en conteo de palabras.

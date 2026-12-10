@@ -1,5 +1,9 @@
-# `repeated-phrase-finder`
+# Repeated Phrase Finder (`repeated-phrase-finder`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Detecta n-gramas (frases de 2 a 6 palabras) repetidos dentro de un texto para mejorar la variedad estilística.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Archivos de la slice
+- `repeated-phrase-finder.definition.ts`, `repeated-phrase-finder.logic.ts`, `repeated-phrase-finder.component.{ts,html,scss}`, `repeated-phrase-finder.spec.ts`.
+
+## Limitaciones reales
+- Normaliza a minúsculas y muestra las 20 frases más repetidas.

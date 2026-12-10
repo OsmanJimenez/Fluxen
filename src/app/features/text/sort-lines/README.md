@@ -1,5 +1,9 @@
-# `sort-lines`
+# Sort Lines (`sort-lines`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Ordena líneas alfabéticamente (con orden natural para números `2 < 10`) o por longitud ascendente/descendente.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Archivos de la slice
+- `sort-lines.definition.ts`, `sort-lines.logic.ts`, `sort-lines.component.{ts,html,scss}`, `sort-lines.spec.ts`.
+
+## Limitaciones reales
+- Preserva todas las líneas incluyendo duplicados.

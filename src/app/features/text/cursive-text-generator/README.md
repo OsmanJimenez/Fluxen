@@ -1,5 +1,9 @@
-# `cursive-text-generator`
+# Cursive Text Generator (`cursive-text-generator`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Convierte texto a caligrafía Unicode Mathematical Bold Script (`𝓐𝓫`).
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Archivos de la slice
+- `cursive-text-generator.definition.ts`, `cursive-text-generator.logic.ts`, `cursive-text-generator.component.{ts,html,scss}`, `cursive-text-generator.spec.ts`.
+
+## Limitaciones reales
+- Conserva intactos números y signos sin equivalente script.

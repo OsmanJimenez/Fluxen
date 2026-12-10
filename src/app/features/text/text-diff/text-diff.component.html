@@ -1,0 +1,26 @@
+<fx-feature-page-shell [definition]="definition">
+  <section class="txt-tool">
+    <div class="txt-tool__toolbar">
+      <atr-badge [tone]="diffCount() === 0 ? 'success' : 'warning'" appearance="soft" size="small">
+        {{ diffCount() === 0 ? 'Idénticos' : diffCount() + ' líneas con diferencias' }}
+      </atr-badge>
+    </div>
+    <div class="txt-tool__grid">
+      <textarea class="txt-tool__textarea" rows="7" [value]="left()" (input)="onLeft($event)"></textarea>
+      <textarea class="txt-tool__textarea" rows="7" [value]="right()" (input)="onRight($event)"></textarea>
+    </div>
+    <table class="txt-tool__table">
+      <thead><tr><th>#</th><th>Original</th><th>Modificado</th><th>Estado</th></tr></thead>
+      <tbody>
+        @for (row of rows(); track row.line) {
+          <tr [class.txt-tool__diff-add]="row.kind === 'added'" [class.txt-tool__diff-del]="row.kind === 'removed' || row.kind === 'changed'">
+            <td>{{ row.line }}</td>
+            <td><code>{{ row.left }}</code></td>
+            <td><code>{{ row.right }}</code></td>
+            <td>{{ row.kind }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </section>
+</fx-feature-page-shell>

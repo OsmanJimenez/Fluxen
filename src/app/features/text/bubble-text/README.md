@@ -1,5 +1,9 @@
-# `bubble-text`
+# Bubble Text (`bubble-text`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Convierte letras ASCII a caracteres encerrados en círculo (`Ⓐⓑ`).
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Archivos de la slice
+- `bubble-text.definition.ts`, `bubble-text.logic.ts`, `bubble-text.component.{ts,html,scss}`, `bubble-text.spec.ts`.
+
+## Limitaciones reales
+- Aplica al alfabeto latino básico A–Z / a–z.

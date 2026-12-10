@@ -1,0 +1,12 @@
+<fx-feature-page-shell [definition]="definition">
+  <section class="txt-tool">
+    <div class="txt-tool__toolbar">
+      <button type="button" atrButton [appearance]="unit() === 'paragraphs' ? 'filled' : 'outlined'" size="small" (click)="unit.set('paragraphs')">Párrafos</button>
+      <button type="button" atrButton [appearance]="unit() === 'sentences' ? 'filled' : 'outlined'" size="small" (click)="unit.set('sentences')">Oraciones</button>
+      <button type="button" atrButton [appearance]="unit() === 'words' ? 'filled' : 'outlined'" size="small" (click)="unit.set('words')">Palabras</button>
+      <label class="txt-tool__field"><span>Cantidad: <strong>{{ count() }}</strong></span><input type="range" min="1" max="50" [value]="count()" (input)="onCount($event)" /></label>
+      <button type="button" atrCopyButton [text]="output()">Copiar texto</button>
+    </div>
+    <textarea class="txt-tool__textarea" rows="10" readonly [value]="output()"></textarea>
+  </section>
+</fx-feature-page-shell>

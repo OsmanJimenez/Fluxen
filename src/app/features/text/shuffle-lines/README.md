@@ -1,5 +1,9 @@
-# `shuffle-lines`
+# Shuffle Lines (`shuffle-lines`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Baraja aleatoriamente las líneas de una lista mediante Fisher-Yates respaldado por `crypto.getRandomValues`.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Archivos de la slice
+- `shuffle-lines.definition.ts`, `shuffle-lines.logic.ts`, `shuffle-lines.component.{ts,html,scss}`, `shuffle-lines.spec.ts`.
+
+## Limitaciones reales
+- No utiliza semilla determinista.

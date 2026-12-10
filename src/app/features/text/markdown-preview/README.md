@@ -1,5 +1,9 @@
-# `markdown-preview`
+# Markdown Preview (`markdown-preview`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Editor y previsualizador Markdown local en vivo con sanitización XSS y descarga `.md`.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Archivos de la slice
+- `markdown-preview.definition.ts`, `markdown-preview.logic.ts`, `markdown-preview.component.{ts,html,scss}`, `markdown-preview.spec.ts`.
+
+## Limitaciones reales
+- Escapa HTML embebido para seguridad.

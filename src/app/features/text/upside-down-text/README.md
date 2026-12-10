@@ -1,5 +1,9 @@
-# `upside-down-text`
+# Upside Down Text (`upside-down-text`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Invierte el orden de los caracteres y sustituye cada letra por su glifo Unicode invertido (`¡ollǝɥ`).
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Archivos de la slice
+- `upside-down-text.definition.ts`, `upside-down-text.logic.ts`, `upside-down-text.component.{ts,html,scss}`, `upside-down-text.spec.ts`.
+
+## Limitaciones reales
+- Convierte letras latinas básicas y puntuación común.

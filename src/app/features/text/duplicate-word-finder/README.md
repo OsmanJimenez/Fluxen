@@ -1,5 +1,9 @@
-# `duplicate-word-finder`
+# Duplicate Word Finder (`duplicate-word-finder`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Detecta palabras duplicadas consecutivas accidentales (`"the the"`) y lista las palabras más repetidas del texto.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Archivos de la slice
+- `duplicate-word-finder.definition.ts`, `duplicate-word-finder.logic.ts`, `duplicate-word-finder.component.{ts,html,scss}`, `duplicate-word-finder.spec.ts`.
+
+## Limitaciones reales
+- El ranking de palabras sobreutilizadas analiza palabras de 3 o más letras.

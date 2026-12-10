@@ -1,5 +1,9 @@
-# `trim-whitespace`
+# Trim Whitespace (`trim-whitespace`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Elimina espacios y tabuladores al inicio y al final de cada línea conservando los espacios internos.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Archivos de la slice
+- `trim-whitespace.definition.ts`, `trim-whitespace.logic.ts`, `trim-whitespace.component.{ts,html,scss}`, `trim-whitespace.spec.ts`.
+
+## Limitaciones reales
+- No colapsa espacios múltiples internos (usa `remove-extra-spaces` para ello).

@@ -1,5 +1,9 @@
-# `line-numbers`
+# Line Numbers (`line-numbers`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Añade numeración alineada a cada línea o elimina prefijos numéricos existentes.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Archivos de la slice
+- `line-numbers.definition.ts`, `line-numbers.logic.ts`, `line-numbers.component.{ts,html,scss}`, `line-numbers.spec.ts`.
+
+## Limitaciones reales
+- Al eliminar números reconoce prefijos con punto, paréntesis, dos puntos o espacio.

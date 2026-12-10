@@ -1,5 +1,9 @@
-# `lorem-ipsum`
+# Lorem Ipsum (`lorem-ipsum`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Genera texto de relleno clásico en párrafos, oraciones o cantidad exacta de palabras.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Archivos de la slice
+- `lorem-ipsum.definition.ts`, `lorem-ipsum.logic.ts`, `lorem-ipsum.component.{ts,html,scss}`, `lorem-ipsum.spec.ts`.
+
+## Limitaciones reales
+- Generación determinista basada en un corpus latino clásico.

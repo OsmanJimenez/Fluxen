@@ -1,5 +1,9 @@
-# `reverse-lines`
+# Reverse Lines (`reverse-lines`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Invierte el orden de todas las líneas de un texto (de la última a la primera).
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Archivos de la slice
+- `reverse-lines.definition.ts`, `reverse-lines.logic.ts`, `reverse-lines.component.{ts,html,scss}`, `reverse-lines.spec.ts`.
+
+## Limitaciones reales
+- Invierte el orden de líneas completas, no los caracteres internos de cada línea.

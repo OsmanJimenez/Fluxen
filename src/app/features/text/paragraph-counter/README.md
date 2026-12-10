@@ -1,5 +1,9 @@
-# `paragraph-counter`
+# Paragraph Counter (`paragraph-counter`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Cuenta párrafos separados por líneas en blanco, promedio de palabras por párrafo y longitud máxima.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Archivos de la slice
+- `paragraph-counter.definition.ts`, `paragraph-counter.logic.ts`, `paragraph-counter.component.{ts,html,scss}`, `paragraph-counter.spec.ts`.
+
+## Limitaciones reales
+- Los párrafos se delimitan por una o más líneas vacías.

@@ -1,5 +1,9 @@
-# `remove-empty-lines`
+# Remove Empty Lines (`remove-empty-lines`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Elimina líneas vacías o compuestas únicamente por espacios y tabuladores.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Archivos de la slice
+- `remove-empty-lines.definition.ts`, `remove-empty-lines.logic.ts`, `remove-empty-lines.component.{ts,html,scss}`, `remove-empty-lines.spec.ts`.
+
+## Limitaciones reales
+- Normaliza saltos de línea a `LF`.

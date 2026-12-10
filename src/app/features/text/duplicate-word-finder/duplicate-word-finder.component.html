@@ -1,0 +1,21 @@
+<fx-feature-page-shell [definition]="definition">
+  <section class="txt-tool">
+    <div class="txt-tool__toolbar">
+      <atr-badge [tone]="report().consecutiveDoubles.length ? 'warning' : 'success'" appearance="soft" size="small">
+        {{ report().consecutiveDoubles.length }} dobles seguidos ("the the")
+      </atr-badge>
+      @for (d of report().consecutiveDoubles; track d + $index) {
+        <atr-badge tone="error" appearance="soft" size="small">{{ d }}</atr-badge>
+      }
+    </div>
+    <textarea class="txt-tool__textarea" rows="6" [value]="text()" (input)="onInput($event)"></textarea>
+    <table class="txt-tool__table">
+      <thead><tr><th>Palabra repetida</th><th>Apariciones</th></tr></thead>
+      <tbody>
+        @for (o of report().overused; track o.word) {
+          <tr><td>{{ o.word }}</td><td>{{ o.count }}</td></tr>
+        }
+      </tbody>
+    </table>
+  </section>
+</fx-feature-page-shell>

@@ -1,5 +1,9 @@
-# `strikethrough-text`
+# Strikethrough Text (`strikethrough-text`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Aplica tachado Unicode combinando cada carácter con `U+0336` para pegar texto tachado donde no hay formato enriquecido.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Archivos de la slice
+- `strikethrough-text.definition.ts`, `strikethrough-text.logic.ts`, `strikethrough-text.component.{ts,html,scss}`, `strikethrough-text.spec.ts`.
+
+## Limitaciones reales
+- La alineación visual depende de la fuente tipográfica del dispositivo receptor.

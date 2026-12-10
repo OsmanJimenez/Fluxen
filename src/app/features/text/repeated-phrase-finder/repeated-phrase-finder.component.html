@@ -1,0 +1,14 @@
+<fx-feature-page-shell [definition]="definition">
+  <section class="txt-tool">
+    <label class="txt-tool__field"><span>Longitud de frase (palabras): <strong>{{ nGram() }}</strong></span><input type="range" min="2" max="6" [value]="nGram()" (input)="onN($event)" /></label>
+    <textarea class="txt-tool__textarea" rows="6" [value]="text()" (input)="onInput($event)"></textarea>
+    <table class="txt-tool__table">
+      <thead><tr><th>Frase repetida</th><th>Repeticiones</th></tr></thead>
+      <tbody>
+        @for (p of phrases(); track p.phrase) {
+          <tr><td>{{ p.phrase }}</td><td>{{ p.count }}</td></tr>
+        }
+      </tbody>
+    </table>
+  </section>
+</fx-feature-page-shell>

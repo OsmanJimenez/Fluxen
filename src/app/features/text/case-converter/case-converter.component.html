@@ -1,0 +1,14 @@
+<fx-feature-page-shell [definition]="definition">
+  <section class="txt-tool">
+    <div class="txt-tool__toolbar">
+      @for (m of modes; track m.id) {
+        <button type="button" atrButton [appearance]="mode() === m.id ? 'filled' : 'outlined'" size="small" (click)="mode.set(m.id)">{{ m.label }}</button>
+      }
+      <button type="button" atrCopyButton [text]="output()">Copiar</button>
+    </div>
+    <div class="txt-tool__grid">
+      <textarea class="txt-tool__textarea" rows="8" [value]="input()" (input)="onInput($event)"></textarea>
+      <textarea class="txt-tool__textarea" rows="8" readonly [value]="output()"></textarea>
+    </div>
+  </section>
+</fx-feature-page-shell>

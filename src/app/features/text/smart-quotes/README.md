@@ -1,5 +1,9 @@
-# `smart-quotes`
+# Smart Quotes to Straight (`smart-quotes`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Sustituye comillas tipográficas curvas (`“”`, `‘’`, `«»`), puntos suspensivos (`…`) y rayas (`—`, `–`) por equivalentes ASCII rectos.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Archivos de la slice
+- `smart-quotes.definition.ts`, `smart-quotes.logic.ts`, `smart-quotes.component.{ts,html,scss}`, `smart-quotes.spec.ts`.
+
+## Limitaciones reales
+- Útil para pegar código o JSON copiado desde procesadores de texto.

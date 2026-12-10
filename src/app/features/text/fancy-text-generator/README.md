@@ -1,5 +1,9 @@
-# `fancy-text-generator`
+# Fancy Text Generator (`fancy-text-generator`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Genera simultáneamente 10 estilos Unicode distintos (Serif Bold, Sans Bold, Italic, Script, Monospace, Bubbles, Small Caps, Strikethrough, Underline y Upside Down) con copia individual.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Archivos de la slice
+- `fancy-text-generator.definition.ts`, `fancy-text-generator.logic.ts`, `fancy-text-generator.component.{ts,html,scss}`, `fancy-text-generator.spec.ts`.
+
+## Limitaciones reales
+- Los estilos basados en bloques matemáticos Unicode se aplican a letras latinas ASCII.

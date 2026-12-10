@@ -1,5 +1,9 @@
-# `find-replace`
+# Find & Replace (`find-replace`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Busca y reemplaza subcadenas o expresiones regulares en texto plano con conteo exacto de coincidencias.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Archivos de la slice
+- `find-replace.definition.ts`, `find-replace.logic.ts`, `find-replace.component.{ts,html,scss}`, `find-replace.spec.ts`.
+
+## Limitaciones reales
+- Valida la sintaxis de expresiones regulares antes de aplicar el reemplazo.

@@ -1,0 +1,14 @@
+<fx-feature-page-shell [definition]="definition">
+  <section class="txt-tool">
+    <div class="txt-tool__toolbar">
+      <label class="txt-tool__field" style="flex:1"><span>Contraseña (derivada con PBKDF2-SHA256 100k iteraciones)</span><input type="password" [value]="password()" (input)="onPwd($event)" /></label>
+      <button type="button" atrButton appearance="filled" size="small" (click)="run()">Cifrar (AES-256-GCM)</button>
+      @if (output()) { <button type="button" atrCopyButton [text]="output()">Copiar texto cifrado</button> }
+    </div>
+    @if (errorMessage(); as err) { <p class="txt-tool__error" role="alert">{{ err }}</p> }
+    <div class="txt-tool__grid">
+      <textarea class="txt-tool__textarea" rows="8" [value]="plaintext()" (input)="onText($event)"></textarea>
+      <textarea class="txt-tool__textarea" rows="8" readonly [value]="output()"></textarea>
+    </div>
+  </section>
+</fx-feature-page-shell>

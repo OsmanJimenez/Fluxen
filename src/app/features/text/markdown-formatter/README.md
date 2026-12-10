@@ -1,5 +1,9 @@
-# `markdown-formatter`
+# Markdown Formatter (`markdown-formatter`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Normaliza encabezados ATX (`# Título`), unifica viñetas `*`/`+` a `-`, limpia espacios finales y colapsa saltos de línea excesivos.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Archivos de la slice
+- `markdown-formatter.definition.ts`, `markdown-formatter.logic.ts`, `markdown-formatter.component.{ts,html,scss}`, `markdown-formatter.spec.ts`.
+
+## Limitaciones reales
+- Formateo estructural rápido; no reformatea tablas ni bloques de código internos.

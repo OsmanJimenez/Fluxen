@@ -1,5 +1,9 @@
-# `encrypt-text`
+# Encrypt Text (`encrypt-text`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Cifra mensajes de texto localmente con **AES-256-GCM** y derivación de clave **PBKDF2-SHA256** (100 000 iteraciones, salt de 16 bytes e IV aleatorio de 12 bytes) mediante Web Crypto API.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Archivos de la slice
+- `encrypt-text.definition.ts`, `encrypt-text.logic.ts`, `encrypt-text.component.{ts,html,scss}`, `encrypt-text.spec.ts`.
+
+## Limitaciones reales
+- Si pierdes la contraseña no es posible recuperar el mensaje; compatible directamente con `decrypt-text`.

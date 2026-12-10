@@ -1,5 +1,9 @@
-# `fancy-to-plain-text`
+# Fancy Text to Plain Text (`fancy-to-plain-text`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Normaliza texto estilizado con Unicode (negrita matemática, cursiva, burbujas, versalitas, tachado) de vuelta a texto plano legible y accesible.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Archivos de la slice
+- `fancy-to-plain-text.definition.ts`, `fancy-to-plain-text.logic.ts`, `fancy-to-plain-text.component.{ts,html,scss}`, `fancy-to-plain-text.spec.ts`.
+
+## Limitaciones reales
+- Aplica descomposición `NFKD` y limpieza de marcas combinadas de tachado/subrayado.

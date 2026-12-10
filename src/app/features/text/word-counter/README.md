@@ -1,5 +1,9 @@
-# `word-counter`
+# Word Counter (`word-counter`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Cuenta palabras Unicode, vocabulario único, longitud media de palabra y caracteres en tiempo real.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Archivos de la slice
+- `word-counter.definition.ts`, `word-counter.logic.ts`, `word-counter.component.{ts,html,scss}`, `word-counter.spec.ts`.
+
+## Limitaciones reales
+- Tokeniza palabras Unicode alfanuméricas ignorando signos de puntuación.

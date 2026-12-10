@@ -1,5 +1,9 @@
-# `bold-text-generator`
+# Bold Text Generator (`bold-text-generator`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Convierte letras y dígitos ASCII en caracteres Unicode Mathematical Bold (`𝐀𝐛𝟏`) listos para copiar en biografías y publicaciones.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Archivos de la slice
+- `bold-text-generator.definition.ts`, `bold-text-generator.logic.ts`, `bold-text-generator.component.{ts,html,scss}`, `bold-text-generator.spec.ts`.
+
+## Limitaciones reales
+- Los lectores de pantalla pueden omitir o deletrear símbolos matemáticos Unicode; úsalo con moderación.

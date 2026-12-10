@@ -1,0 +1,11 @@
+<fx-feature-page-shell [definition]="definition">
+  <section class="txt-tool">
+    <div class="txt-tool__cards">
+      <div class="txt-tool__card"><span>Con espacios</span><strong>{{ stats().withSpaces }}</strong></div>
+      <div class="txt-tool__card"><span>Sin espacios</span><strong>{{ stats().withoutSpaces }}</strong></div>
+      <div class="txt-tool__card"><span>Bytes UTF-8</span><strong>{{ stats().utf8Bytes }} B</strong></div>
+      <div class="txt-tool__card"><span>Palabras</span><strong>{{ stats().words }}</strong></div>
+    </div>
+    <textarea class="txt-tool__textarea" rows="8" [value]="text()" (input)="onInput($event)"></textarea>
+  </section>
+</fx-feature-page-shell>

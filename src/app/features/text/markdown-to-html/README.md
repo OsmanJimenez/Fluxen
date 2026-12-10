@@ -1,5 +1,9 @@
-# `markdown-to-html`
+# Markdown to HTML (`markdown-to-html`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Convierte Markdown a HTML escapado y seguro para encabezados, énfasis, código en línea, listas y enlaces HTTP/HTTPS.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Archivos de la slice
+- `markdown-to-html.definition.ts`, `markdown-to-html.logic.ts`, `markdown-to-html.component.{ts,html,scss}`, `markdown-to-html.spec.ts`.
+
+## Limitaciones reales
+- Escapa HTML crudo de entrada para evitar inyección XSS.

@@ -1,5 +1,9 @@
-# `markdown-link-extractor`
+# Markdown Link Extractor (`markdown-link-extractor`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Extrae todos los enlaces `[texto](url)` e imágenes `![alt](url)` de un documento Markdown.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Archivos de la slice
+- `markdown-link-extractor.definition.ts`, `markdown-link-extractor.logic.ts`, `markdown-link-extractor.component.{ts,html,scss}`, `markdown-link-extractor.spec.ts`.
+
+## Limitaciones reales
+- Extrae enlaces en línea estándar Markdown.

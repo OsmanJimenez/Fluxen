@@ -1,0 +1,14 @@
+<fx-feature-page-shell [definition]="definition">
+  <section class="txt-tool">
+    <div class="txt-tool__toolbar">
+      <label class="txt-tool__field" style="flex:1"><span>Contraseña</span><input type="password" [value]="password()" (input)="onPwd($event)" /></label>
+      <button type="button" atrButton appearance="filled" size="small" (click)="run()">Descifrar mensaje</button>
+      @if (output()) { <button type="button" atrCopyButton [text]="output()">Copiar texto plano</button> }
+    </div>
+    @if (errorMessage(); as err) { <p class="txt-tool__error" role="alert">{{ err }}</p> }
+    <div class="txt-tool__grid">
+      <textarea class="txt-tool__textarea" rows="8" placeholder="Pega el bloque FX1:... generado por Encrypt Text" [value]="payload()" (input)="onPayload($event)"></textarea>
+      <textarea class="txt-tool__textarea" rows="8" readonly [value]="output()"></textarea>
+    </div>
+  </section>
+</fx-feature-page-shell>

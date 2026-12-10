@@ -1,5 +1,9 @@
-# `line-counter`
+# Line Counter (`line-counter`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Cuenta líneas totales, líneas no vacías, líneas en blanco y la longitud de la línea más extensa.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Archivos de la slice
+- `line-counter.definition.ts`, `line-counter.logic.ts`, `line-counter.component.{ts,html,scss}`, `line-counter.spec.ts`.
+
+## Limitaciones reales
+- Normaliza saltos `CRLF` y `LF`.

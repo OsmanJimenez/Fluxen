@@ -1,5 +1,9 @@
-# `extract-phone-numbers`
+# Extract Phone Numbers (`extract-phone-numbers`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Extrae automáticamente todas las coincidencias de cualquier texto con opción de deduplicación y copia rápida.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Archivos de la slice
+- `extract-phone-numbers.definition.ts`, `extract-phone-numbers.logic.ts`, `extract-phone-numbers.component.{ts,html,scss}`, `extract-phone-numbers.spec.ts`.
+
+## Limitaciones reales
+- Basado en expresiones regulares estándar; limpia signos de puntuación finales como comas o puntos.

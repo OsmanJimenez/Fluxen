@@ -1,5 +1,9 @@
-# `character-counter`
+# Character Counter (`character-counter`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Cuenta puntos de código Unicode con y sin espacios, bytes UTF-8 reales y palabras.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Archivos de la slice
+- `character-counter.definition.ts`, `character-counter.logic.ts`, `character-counter.component.{ts,html,scss}`, `character-counter.spec.ts`.
+
+## Limitaciones reales
+- Cuenta puntos de código Unicode (`Array.from`); emojis compuestos con ZWJ pueden contar más de un punto de código.

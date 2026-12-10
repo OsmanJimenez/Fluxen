@@ -1,5 +1,9 @@
-# `extract-urls`
+# Extract URLs (`extract-urls`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Extrae automáticamente todas las coincidencias de cualquier texto con opción de deduplicación y copia rápida.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Archivos de la slice
+- `extract-urls.definition.ts`, `extract-urls.logic.ts`, `extract-urls.component.{ts,html,scss}`, `extract-urls.spec.ts`.
+
+## Limitaciones reales
+- Basado en expresiones regulares estándar; limpia signos de puntuación finales como comas o puntos.

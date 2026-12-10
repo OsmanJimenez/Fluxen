@@ -1,0 +1,15 @@
+<fx-feature-page-shell [definition]="definition">
+  <section class="txt-tool">
+    <div class="txt-tool__toolbar">
+      <button type="button" atrButton [appearance]="mode() === 'alpha-asc' ? 'filled' : 'outlined'" size="small" (click)="mode.set('alpha-asc')">A → Z (natural)</button>
+      <button type="button" atrButton [appearance]="mode() === 'alpha-desc' ? 'filled' : 'outlined'" size="small" (click)="mode.set('alpha-desc')">Z → A</button>
+      <button type="button" atrButton [appearance]="mode() === 'length-asc' ? 'filled' : 'outlined'" size="small" (click)="mode.set('length-asc')">Más corta</button>
+      <button type="button" atrButton [appearance]="mode() === 'length-desc' ? 'filled' : 'outlined'" size="small" (click)="mode.set('length-desc')">Más larga</button>
+      <button type="button" atrCopyButton [text]="output()">Copiar</button>
+    </div>
+    <div class="txt-tool__grid">
+      <textarea class="txt-tool__textarea" rows="8" [value]="text()" (input)="onInput($event)"></textarea>
+      <textarea class="txt-tool__textarea" rows="8" readonly [value]="output()"></textarea>
+    </div>
+  </section>
+</fx-feature-page-shell>

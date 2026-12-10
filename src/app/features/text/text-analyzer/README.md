@@ -1,5 +1,9 @@
-# `text-analyzer`
+# Text Analyzer (`text-analyzer`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Analizador integral de texto: palabras, caracteres, oraciones, párrafos, tiempo de lectura y palabras más frecuentes.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Archivos de la slice
+- `text-analyzer.definition.ts`, `text-analyzer.logic.ts`, `text-analyzer.component.{ts,html,scss}`, `text-analyzer.spec.ts`.
+
+## Limitaciones reales
+- El ranking de frecuencia considera palabras de 3 o más caracteres.

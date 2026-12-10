@@ -1,0 +1,11 @@
+<fx-feature-page-shell [definition]="definition">
+  <section class="txt-tool">
+    <div class="txt-tool__cards">
+      <div class="txt-tool__card"><span>Palabras totales</span><strong>{{ stats().words }}</strong></div>
+      <div class="txt-tool__card"><span>Palabras únicas</span><strong>{{ stats().uniqueWords }}</strong></div>
+      <div class="txt-tool__card"><span>Longitud media</span><strong>{{ stats().avgWordLength }} chars</strong></div>
+      <div class="txt-tool__card"><span>Caracteres</span><strong>{{ stats().characters }}</strong></div>
+    </div>
+    <textarea class="txt-tool__textarea" rows="8" [value]="text()" (input)="onInput($event)"></textarea>
+  </section>
+</fx-feature-page-shell>

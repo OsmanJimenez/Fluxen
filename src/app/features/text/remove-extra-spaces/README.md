@@ -1,5 +1,9 @@
-# `remove-extra-spaces`
+# Remove Extra Spaces (`remove-extra-spaces`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Colapsa secuencias múltiples de espacios o tabuladores en un único espacio por línea y recorta los extremos.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Archivos de la slice
+- `remove-extra-spaces.definition.ts`, `remove-extra-spaces.logic.ts`, `remove-extra-spaces.component.{ts,html,scss}`, `remove-extra-spaces.spec.ts`.
+
+## Limitaciones reales
+- Preserva los saltos de línea existentes.

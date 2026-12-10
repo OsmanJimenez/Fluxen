@@ -1,5 +1,9 @@
-# `text-redactor`
+# Text Redactor (`text-redactor`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Enmascara automáticamente correos electrónicos, tarjetas de 13–16 dígitos, teléfonos y direcciones IPv4 en texto plano antes de compartir registros o capturas.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Archivos de la slice
+- `text-redactor.definition.ts`, `text-redactor.logic.ts`, `text-redactor.component.{ts,html,scss}`, `text-redactor.spec.ts`.
+
+## Limitaciones reales
+- La detección está basada en patrones regex; revisa manualmente nombres propios o datos contextuales antes de publicar.

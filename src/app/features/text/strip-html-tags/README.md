@@ -1,5 +1,9 @@
-# `strip-html-tags`
+# Strip HTML Tags (`strip-html-tags`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Extrae texto plano limpio desde marcado HTML eliminando etiquetas, `<script>`, `<style>` y decodificando entidades comunes.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Archivos de la slice
+- `strip-html-tags.definition.ts`, `strip-html-tags.logic.ts`, `strip-html-tags.component.{ts,html,scss}`, `strip-html-tags.spec.ts`.
+
+## Limitaciones reales
+- Decodifica entidades HTML principales (`&amp;`, `&lt;`, `&gt;`, `&quot;`, `&nbsp;`).

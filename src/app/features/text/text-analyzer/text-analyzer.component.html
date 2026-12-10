@@ -1,0 +1,17 @@
+<fx-feature-page-shell [definition]="definition">
+  <section class="txt-tool">
+    <div class="txt-tool__cards">
+      <div class="txt-tool__card"><span>Palabras</span><strong>{{ report().words }}</strong></div>
+      <div class="txt-tool__card"><span>Caracteres</span><strong>{{ report().characters }}</strong></div>
+      <div class="txt-tool__card"><span>Oraciones</span><strong>{{ report().sentences }}</strong></div>
+      <div class="txt-tool__card"><span>Párrafos</span><strong>{{ report().paragraphs }}</strong></div>
+      <div class="txt-tool__card"><span>Lectura aprox.</span><strong>{{ report().readingMinutes }} min</strong></div>
+    </div>
+    <div class="txt-tool__toolbar">
+      @for (tw of report().topWords; track tw.word) {
+        <atr-badge tone="info" appearance="soft" size="small">{{ tw.word }} ({{ tw.count }})</atr-badge>
+      }
+    </div>
+    <textarea class="txt-tool__textarea" rows="8" [value]="text()" (input)="onInput($event)"></textarea>
+  </section>
+</fx-feature-page-shell>

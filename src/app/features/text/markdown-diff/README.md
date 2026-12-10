@@ -1,5 +1,9 @@
-# `markdown-diff`
+# Markdown Diff (`markdown-diff`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Compara dos textos línea por línea destacando coincidencias, modificaciones, líneas añadidas y eliminadas.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Archivos de la slice
+- `markdown-diff.definition.ts`, `markdown-diff.logic.ts`, `markdown-diff.component.{ts,html,scss}`, `markdown-diff.spec.ts`.
+
+## Limitaciones reales
+- Comparación posicional por número de línea.

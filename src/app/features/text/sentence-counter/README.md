@@ -1,5 +1,9 @@
-# `sentence-counter`
+# Sentence Counter (`sentence-counter`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Cuenta oraciones delimitadas por `.`, `!` y `?`, calcula el promedio de palabras por oración y evalúa la densidad de lectura.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Archivos de la slice
+- `sentence-counter.definition.ts`, `sentence-counter.logic.ts`, `sentence-counter.component.{ts,html,scss}`, `sentence-counter.spec.ts`.
+
+## Limitaciones reales
+- Abreviaturas con punto (ej. `Dr.`) pueden contarse como separadores de oración.
