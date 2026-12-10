@@ -64,6 +64,130 @@ interface IndexedTool {
   readonly tokens: readonly string[];
 }
 
+function isFuzzyMatch(queryTerm: string, token: string): boolean {
+  if (Math.abs(queryTerm.length - token.length) > 1) return false;
+  if (queryTerm[0] !== token[0]) return false;
+  let i = 0; let j = 0; let edits = 0;
+  while (i < queryTerm.length && j < token.length) {
+    if (queryTerm[i] === token[j]) { i++; j++; continue; }
+    edits++;
+    if (edits > 1) return false;
+    if (queryTerm.length > token.length) i++;
+    else if (token.length > queryTerm.length) j++;
+    else { i++; j++; }
+  }
+  if (i < queryTerm.length || j < token.length) edits++;
+  return edits <= 1;
+}
+
+export function indexToolsForSearch(
+  tools: readonly ToolDefinition[],
+  getCategoryLabel: (cat: FileCategory) => string,
+): readonly IndexedTool[] {
+  return tools.map((tool) => {
+    const idNorm = normalizeSearchText(tool.id.replace(/-/g, ' '));
+    const nameNorm = normalizeSearchText(tool.name);
+    const descNorm = normalizeSearchText(`${tool.shortDescription} ${tool.description}`);
+    const keywordsNorm = normalizeSearchText(
+      [...tool.keywords, ...tool.inputFormats, ...tool.outputFormats, tool.operationType].join(' '),
+    );
+    const catNorm = normalizeSearchText(`${tool.category} ${getCategoryLabel(tool.category)}`);
+    const allNorm = `${idNorm} ${nameNorm} ${keywordsNorm} ${catNorm} ${descNorm}`;
+    const tokens = Array.from(new Set(allNorm.split(/\s+/).filter((t) => t.length >= 3)));
+    return { tool, idNorm, nameNorm, descNorm, keywordsNorm, catNorm, allNorm, tokens };
+  });
+}
+
+export function rankIndexedTools(
+  query: string,
+  index: readonly IndexedTool[],
+  poolIds: ReadonlySet<string>,
+  opts?: {
+    readonly isFavorite?: (id: string) => boolean;
+    readonly getUsageCount?: (id: string) => number;
+    readonly limit?: number;
+  },
+): readonly ToolSearchResult[] {
+  const qNorm = normalizeSearchText(query);
+  if (!qNorm) {
+    return index.filter((e) => poolIds.has(e.tool.id)).map((e) => ({ tool: e.tool, score: 1 }));
+  }
+
+  const rawTerms = qNorm.split(/\s+/).filter(Boolean);
+  const meaningfulTerms = rawTerms.filter((t) => !STOP_WORDS.has(t));
+  const terms = meaningfulTerms.length > 0 ? meaningfulTerms : rawTerms;
+
+  const dirMatch = qNorm.match(/\b(png|jpg|jpeg|webp|avif|svg|pdf|csv|json|yaml|xml|html|md|markdown|docx|xlsx|pptx|mp4|webm|mp3|wav)\s+(?:a|to|->|en)?\s*(png|jpg|jpeg|webp|avif|svg|pdf|csv|json|yaml|xml|html|md|markdown|docx|xlsx|pptx|mp4|webm|mp3|wav)\b/);
+  const srcFmt = dirMatch ? dirMatch[1].replace('jpeg', 'jpg').replace('markdown', 'md') : null;
+  const dstFmt = dirMatch ? dirMatch[2].replace('jpeg', 'jpg').replace('markdown', 'md') : null;
+
+  const results: ToolSearchResult[] = [];
+
+  for (const entry of index) {
+    if (!poolIds.has(entry.tool.id)) continue;
+
+    let score = 0;
+
+    if (entry.idNorm === qNorm || entry.nameNorm === qNorm) score += 160;
+    else if (entry.nameNorm.startsWith(qNorm) || entry.idNorm.startsWith(qNorm)) score += 95;
+    else if (entry.nameNorm.includes(qNorm)) score += 70;
+
+    if (srcFmt && dstFmt && srcFmt !== dstFmt) {
+      const expectedSlug = `${srcFmt}-to-${dstFmt}`;
+      const reverseSlug = `${dstFmt}-to-${srcFmt}`;
+      if (entry.idNorm === expectedSlug || entry.idNorm.includes(expectedSlug)) {
+        score += 130;
+      } else if (entry.idNorm === reverseSlug || entry.idNorm.includes(reverseSlug)) {
+        score -= 80;
+      } else {
+        const hasIn = entry.tool.inputFormats.includes(srcFmt);
+        const hasOut = entry.tool.outputFormats.includes(dstFmt);
+        if (hasIn && hasOut) score += 65;
+      }
+    }
+
+    let matchedTerms = 0;
+    for (const term of terms) {
+      const variants = [term, ...(SYNONYM_MAP[term] ?? [])];
+      let termBest = 0;
+
+      for (let vi = 0; vi < variants.length; vi++) {
+        const v = variants[vi];
+        const weight = vi === 0 ? 1 : 0.72;
+        if (entry.nameNorm.includes(v) || entry.idNorm.includes(v)) {
+          termBest = Math.max(termBest, 34 * weight);
+        } else if (entry.keywordsNorm.includes(v)) {
+          termBest = Math.max(termBest, 24 * weight);
+        } else if (entry.catNorm.includes(v)) {
+          termBest = Math.max(termBest, 18 * weight);
+        } else if (entry.descNorm.includes(v)) {
+          termBest = Math.max(termBest, 14 * weight);
+        } else if (v.length >= 4 && entry.tokens.some((tok) => isFuzzyMatch(v, tok))) {
+          termBest = Math.max(termBest, 10 * weight);
+        }
+      }
+
+      if (termBest > 0) {
+        matchedTerms++;
+        score += termBest;
+      }
+    }
+
+    const minRequired = terms.length <= 3 ? terms.length : Math.ceil(terms.length * 0.65);
+    if (matchedTerms < minRequired || score <= 0) continue;
+
+    if (matchedTerms === terms.length) score += 20;
+    if (opts?.isFavorite?.(entry.tool.id)) score += 6;
+    const uses = opts?.getUsageCount?.(entry.tool.id) ?? 0;
+    if (uses > 0) score += Math.min(8, uses * 2);
+
+    results.push({ tool: entry.tool, score });
+  }
+
+  results.sort((a, b) => b.score - a.score || a.tool.name.localeCompare(b.tool.name, 'es'));
+  return opts?.limit ? results.slice(0, opts.limit) : results;
+}
+
 @Injectable({ providedIn: 'root' })
 export class ToolSearchService {
   private readonly registry = inject(ToolRegistryService);
@@ -83,129 +207,21 @@ export class ToolSearchService {
         ? this.registry.getByCategory(opts.category)
         : this.registry.getAvailableTools()
     );
-
-    const qNorm = normalizeSearchText(query);
-    if (!qNorm) {
-      return pool.map((tool) => ({ tool, score: 1 }));
-    }
-
-    const index = this.getIndex();
     const poolIds = new Set(pool.map((t) => t.id));
-    const rawTerms = qNorm.split(/\s+/).filter(Boolean);
-    const meaningfulTerms = rawTerms.filter((t) => !STOP_WORDS.has(t));
-    const terms = meaningfulTerms.length > 0 ? meaningfulTerms : rawTerms;
-
-    // Detect directional conversion intent like "png a jpg" or "jpg to png" or "jpg png"
-    const dirMatch = qNorm.match(/\b(png|jpg|jpeg|webp|avif|svg|pdf|csv|json|yaml|xml|html|md|markdown|docx|xlsx|pptx|mp4|webm|mp3|wav)\s+(?:a|to|->|en)?\s*(png|jpg|jpeg|webp|avif|svg|pdf|csv|json|yaml|xml|html|md|markdown|docx|xlsx|pptx|mp4|webm|mp3|wav)\b/);
-    const srcFmt = dirMatch ? dirMatch[1].replace('jpeg', 'jpg').replace('markdown', 'md') : null;
-    const dstFmt = dirMatch ? dirMatch[2].replace('jpeg', 'jpg').replace('markdown', 'md') : null;
-
-    const results: ToolSearchResult[] = [];
-
-    for (const entry of index) {
-      if (!poolIds.has(entry.tool.id)) continue;
-
-      let score = 0;
-
-      // Exact & prefix matches on title / id
-      if (entry.idNorm === qNorm || entry.nameNorm === qNorm) score += 160;
-      else if (entry.nameNorm.startsWith(qNorm) || entry.idNorm.startsWith(qNorm)) score += 95;
-      else if (entry.nameNorm.includes(qNorm)) score += 70;
-
-      // Directional conversion boost / penalty
-      if (srcFmt && dstFmt && srcFmt !== dstFmt) {
-        const expectedSlug = `${srcFmt}-to-${dstFmt}`;
-        const reverseSlug = `${dstFmt}-to-${srcFmt}`;
-        if (entry.idNorm === expectedSlug || entry.idNorm.includes(expectedSlug)) {
-          score += 130;
-        } else if (entry.idNorm === reverseSlug || entry.idNorm.includes(reverseSlug)) {
-          score -= 80;
-        } else {
-          const hasIn = entry.tool.inputFormats.includes(srcFmt);
-          const hasOut = entry.tool.outputFormats.includes(dstFmt);
-          if (hasIn && hasOut) score += 65;
-        }
-      }
-
-      // Per-term weighted scoring with synonym expansion
-      let matchedTerms = 0;
-      for (const term of terms) {
-        const variants = [term, ...(SYNONYM_MAP[term] ?? [])];
-        let termBest = 0;
-
-        for (let vi = 0; vi < variants.length; vi++) {
-          const v = variants[vi];
-          const weight = vi === 0 ? 1 : 0.72;
-          if (entry.nameNorm.includes(v) || entry.idNorm.includes(v)) {
-            termBest = Math.max(termBest, 34 * weight);
-          } else if (entry.keywordsNorm.includes(v)) {
-            termBest = Math.max(termBest, 24 * weight);
-          } else if (entry.catNorm.includes(v)) {
-            termBest = Math.max(termBest, 18 * weight);
-          } else if (entry.descNorm.includes(v)) {
-            termBest = Math.max(termBest, 14 * weight);
-          } else if (v.length >= 4 && entry.tokens.some((tok) => this.isFuzzyMatch(v, tok))) {
-            termBest = Math.max(termBest, 10 * weight);
-          }
-        }
-
-        if (termBest > 0) {
-          matchedTerms++;
-          score += termBest;
-        }
-      }
-
-      // Require all meaningful terms to match when query has <= 3 terms, or >= 65% for longer natural phrases
-      const minRequired = terms.length <= 3 ? terms.length : Math.ceil(terms.length * 0.65);
-      if (matchedTerms < minRequired || score <= 0) continue;
-
-      if (matchedTerms === terms.length) score += 20;
-
-      // Subtle local personalization boost (strictly local, zero telemetry)
-      if (this.preferences.isFavorite(entry.tool.id)) score += 6;
-      const uses = this.preferences.getUsageCount(entry.tool.id);
-      if (uses > 0) score += Math.min(8, uses * 2);
-
-      results.push({ tool: entry.tool, score });
-    }
-
-    results.sort((a, b) => b.score - a.score || a.tool.name.localeCompare(b.tool.name, 'es'));
-    return opts?.limit ? results.slice(0, opts.limit) : results;
+    return rankIndexedTools(query, this.getIndex(), poolIds, {
+      isFavorite: (id) => this.preferences.isFavorite(id),
+      getUsageCount: (id) => this.preferences.getUsageCount(id),
+      limit: opts?.limit,
+    });
   }
 
   private getIndex(): readonly IndexedTool[] {
-    if (this.indexCache) return this.indexCache;
-    this.indexCache = this.registry.tools.map((tool) => {
-      const idNorm = normalizeSearchText(tool.id.replace(/-/g, ' '));
-      const nameNorm = normalizeSearchText(tool.name);
-      const descNorm = normalizeSearchText(`${tool.shortDescription} ${tool.description}`);
-      const keywordsNorm = normalizeSearchText(
-        [...tool.keywords, ...tool.inputFormats, ...tool.outputFormats, tool.operationType].join(' '),
+    if (!this.indexCache) {
+      this.indexCache = indexToolsForSearch(
+        this.registry.tools,
+        (cat) => this.registry.getCategoryMeta(cat)?.label ?? cat,
       );
-      const catNorm = normalizeSearchText(
-        `${tool.category} ${this.registry.getCategoryMeta(tool.category)?.label ?? ''}`,
-      );
-      const allNorm = `${idNorm} ${nameNorm} ${keywordsNorm} ${catNorm} ${descNorm}`;
-      const tokens = Array.from(new Set(allNorm.split(/\s+/).filter((t) => t.length >= 3)));
-      return { tool, idNorm, nameNorm, descNorm, keywordsNorm, catNorm, allNorm, tokens };
-    });
-    return this.indexCache;
-  }
-
-  /** Lightweight 1-edit Damerau-Levenshtein check for typo tolerance on tokens >= 4 chars. */
-  private isFuzzyMatch(queryTerm: string, token: string): boolean {
-    if (Math.abs(queryTerm.length - token.length) > 1) return false;
-    if (queryTerm[0] !== token[0]) return false;
-    let i = 0; let j = 0; let edits = 0;
-    while (i < queryTerm.length && j < token.length) {
-      if (queryTerm[i] === token[j]) { i++; j++; continue; }
-      edits++;
-      if (edits > 1) return false;
-      if (queryTerm.length > token.length) i++;
-      else if (token.length > queryTerm.length) j++;
-      else { i++; j++; }
     }
-    if (i < queryTerm.length || j < token.length) edits++;
-    return edits <= 1;
+    return this.indexCache;
   }
 }
