@@ -1,6 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { AtralumeButton } from '@osmanjimenez/atralume/button';
 import { AtralumeCopyButton } from '@osmanjimenez/atralume/copy-button';
 import { FeaturePageShellComponent } from '../../../shared/shells/feature-page-shell.component';
 import { QR_SCANNER_DEFINITION } from './qr-scanner.definition';
@@ -8,7 +7,7 @@ import { isBarcodeDetectorSupported, scanQrFromImageFile } from './qr-scanner.lo
 @Component({
   selector: 'fx-qr-scanner',
   standalone: true,
-  imports: [FormsModule, AtralumeButton, AtralumeCopyButton, FeaturePageShellComponent],
+  imports: [FormsModule, AtralumeCopyButton, FeaturePageShellComponent],
   templateUrl: './qr-scanner.component.html',
   styleUrl: './qr-scanner.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

@@ -1,14 +1,12 @@
 import { ChangeDetectionStrategy, Component, computed, signal, OnDestroy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { AtralumeButton } from '@osmanjimenez/atralume/button';
-import { AtralumeCopyButton } from '@osmanjimenez/atralume/copy-button';
 import { FeaturePageShellComponent } from '../../../shared/shells/feature-page-shell.component';
 import { COUNTDOWN_TIMER_DEFINITION } from './countdown-timer.definition';
 import { computeCountdownParts } from './countdown-timer.logic';
 @Component({
   selector: 'fx-countdown-timer',
   standalone: true,
-  imports: [FormsModule, AtralumeButton, AtralumeCopyButton, FeaturePageShellComponent],
+  imports: [FormsModule, FeaturePageShellComponent],
   templateUrl: './countdown-timer.component.html',
   styleUrl: './countdown-timer.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

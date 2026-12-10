@@ -1,14 +1,13 @@
 import { ChangeDetectionStrategy, Component, computed, signal, OnDestroy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { AtralumeButton } from '@osmanjimenez/atralume/button';
-import { AtralumeCopyButton } from '@osmanjimenez/atralume/copy-button';
 import { FeaturePageShellComponent } from '../../../shared/shells/feature-page-shell.component';
 import { NOISE_GENERATOR_DEFINITION } from './noise-generator.definition';
 import { generateNoiseSamples, NoiseColor } from './noise-generator.logic';
 @Component({
   selector: 'fx-noise-generator',
   standalone: true,
-  imports: [FormsModule, AtralumeButton, AtralumeCopyButton, FeaturePageShellComponent],
+  imports: [FormsModule, AtralumeButton, FeaturePageShellComponent],
   templateUrl: './noise-generator.component.html',
   styleUrl: './noise-generator.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

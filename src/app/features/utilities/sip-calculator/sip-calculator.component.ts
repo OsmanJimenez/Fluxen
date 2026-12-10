@@ -1,7 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { AtralumeButton } from '@osmanjimenez/atralume/button';
-import { AtralumeCopyButton } from '@osmanjimenez/atralume/copy-button';
 import { FeaturePageShellComponent } from '../../../shared/shells/feature-page-shell.component';
 import { SIP_CALCULATOR_DEFINITION } from './sip-calculator.definition';
 import { computeSip } from './sip-calculator.logic';
@@ -9,7 +7,7 @@ import { computeSip } from './sip-calculator.logic';
 @Component({
   selector: 'fx-sip-calculator',
   standalone: true,
-  imports: [FormsModule, AtralumeButton, AtralumeCopyButton, FeaturePageShellComponent],
+  imports: [FormsModule, FeaturePageShellComponent],
   templateUrl: './sip-calculator.component.html',
   styleUrl: './sip-calculator.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

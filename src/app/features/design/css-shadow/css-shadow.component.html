@@ -40,7 +40,7 @@
 
       <div class="fx-cs-layer-tabs">
         @for (layer of layers(); track layer.id; let idx = $index) {
-          <div class="fx-cs-layer-pill" [class.is-active]="activeLayer()?.id === layer.id">
+          <div class="fx-cs-layer-pill" [class.is-active]="activeLayer().id === layer.id">
             <button type="button" class="fx-cs-layer-select" (click)="activeLayerId.set(layer.id)">
               Capa {{ idx + 1 }} {{ layer.inset ? '(inset)' : '' }}
             </button>

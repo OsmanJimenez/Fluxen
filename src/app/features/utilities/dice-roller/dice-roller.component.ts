@@ -1,14 +1,13 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { AtralumeButton } from '@osmanjimenez/atralume/button';
-import { AtralumeCopyButton } from '@osmanjimenez/atralume/copy-button';
 import { FeaturePageShellComponent } from '../../../shared/shells/feature-page-shell.component';
 import { DICE_ROLLER_DEFINITION } from './dice-roller.definition';
 import { flipCoin, rollDice } from './dice-roller.logic';
 @Component({
   selector: 'fx-dice-roller',
   standalone: true,
-  imports: [FormsModule, AtralumeButton, AtralumeCopyButton, FeaturePageShellComponent],
+  imports: [FormsModule, AtralumeButton, FeaturePageShellComponent],
   templateUrl: './dice-roller.component.html',
   styleUrl: './dice-roller.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

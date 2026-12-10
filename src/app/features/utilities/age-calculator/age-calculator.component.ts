@@ -1,7 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { AtralumeButton } from '@osmanjimenez/atralume/button';
-import { AtralumeCopyButton } from '@osmanjimenez/atralume/copy-button';
 import { FeaturePageShellComponent } from '../../../shared/shells/feature-page-shell.component';
 import { AGE_CALCULATOR_DEFINITION } from './age-calculator.definition';
 import { computeExactAge } from './age-calculator.logic';
@@ -9,7 +7,7 @@ import { computeExactAge } from './age-calculator.logic';
 @Component({
   selector: 'fx-age-calculator',
   standalone: true,
-  imports: [FormsModule, AtralumeButton, AtralumeCopyButton, FeaturePageShellComponent],
+  imports: [FormsModule, FeaturePageShellComponent],
   templateUrl: './age-calculator.component.html',
   styleUrl: './age-calculator.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

@@ -1,7 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { AtralumeButton } from '@osmanjimenez/atralume/button';
-import { AtralumeCopyButton } from '@osmanjimenez/atralume/copy-button';
 import { FeaturePageShellComponent } from '../../../shared/shells/feature-page-shell.component';
 import { ENCRYPT_FILE_DEFINITION } from './encrypt-file.definition';
 import { triggerBlobDownload } from '../../../infrastructure/files/file-download';
@@ -9,7 +8,7 @@ import { encryptFilePayload } from './encrypt-file.logic';
 @Component({
   selector: 'fx-encrypt-file',
   standalone: true,
-  imports: [FormsModule, AtralumeButton, AtralumeCopyButton, FeaturePageShellComponent],
+  imports: [FormsModule, AtralumeButton, FeaturePageShellComponent],
   templateUrl: './encrypt-file.component.html',
   styleUrl: './encrypt-file.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

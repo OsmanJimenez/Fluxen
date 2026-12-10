@@ -1,14 +1,13 @@
 import { ChangeDetectionStrategy, Component, computed, signal, OnDestroy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { AtralumeButton } from '@osmanjimenez/atralume/button';
-import { AtralumeCopyButton } from '@osmanjimenez/atralume/copy-button';
 import { FeaturePageShellComponent } from '../../../shared/shells/feature-page-shell.component';
 import { STOPWATCH_DEFINITION } from './stopwatch.definition';
 import { formatStopwatchMs } from './stopwatch.logic';
 @Component({
   selector: 'fx-stopwatch',
   standalone: true,
-  imports: [FormsModule, AtralumeButton, AtralumeCopyButton, FeaturePageShellComponent],
+  imports: [FormsModule, AtralumeButton, FeaturePageShellComponent],
   templateUrl: './stopwatch.component.html',
   styleUrl: './stopwatch.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

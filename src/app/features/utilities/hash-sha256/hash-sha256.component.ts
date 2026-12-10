@@ -1,6 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { AtralumeButton } from '@osmanjimenez/atralume/button';
 import { AtralumeCopyButton } from '@osmanjimenez/atralume/copy-button';
 import { FeaturePageShellComponent } from '../../../shared/shells/feature-page-shell.component';
 import { HASH_SHA256_DEFINITION } from './hash-sha256.definition';
@@ -8,7 +7,7 @@ import { computeDigestHex, DigestAlg } from './hash-sha256.logic';
 @Component({
   selector: 'fx-hash-sha256',
   standalone: true,
-  imports: [FormsModule, AtralumeButton, AtralumeCopyButton, FeaturePageShellComponent],
+  imports: [FormsModule, AtralumeCopyButton, FeaturePageShellComponent],
   templateUrl: './hash-sha256.component.html',
   styleUrl: './hash-sha256.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

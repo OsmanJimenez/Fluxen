@@ -1,14 +1,12 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { AtralumeButton } from '@osmanjimenez/atralume/button';
-import { AtralumeCopyButton } from '@osmanjimenez/atralume/copy-button';
 import { FeaturePageShellComponent } from '../../../shared/shells/feature-page-shell.component';
 import { DUPLICATE_FILES_DEFINITION } from './duplicate-files.definition';
 import { FileHashEntry, groupDuplicateEntries, hashBytesSha256 } from './duplicate-files.logic';
 @Component({
   selector: 'fx-duplicate-files',
   standalone: true,
-  imports: [FormsModule, AtralumeButton, AtralumeCopyButton, FeaturePageShellComponent],
+  imports: [FormsModule, FeaturePageShellComponent],
   templateUrl: './duplicate-files.component.html',
   styleUrl: './duplicate-files.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

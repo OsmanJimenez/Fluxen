@@ -61,7 +61,7 @@
 
       <div class="fx-tsg-tabs">
         @for (layer of layers(); track layer.id; let idx = $index) {
-          <div class="fx-tsg-pill" [class.is-active]="activeLayer()?.id === layer.id">
+          <div class="fx-tsg-pill" [class.is-active]="activeLayer().id === layer.id">
             <button type="button" (click)="activeId.set(layer.id)">Capa {{ idx + 1 }}</button>
             <button type="button" [disabled]="layers().length <= 1" (click)="removeLayer(layer.id)" aria-label="Eliminar capa">×</button>
           </div>

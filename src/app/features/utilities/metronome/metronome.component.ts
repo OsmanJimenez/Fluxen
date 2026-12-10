@@ -1,14 +1,13 @@
 import { ChangeDetectionStrategy, Component, computed, signal, OnDestroy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { AtralumeButton } from '@osmanjimenez/atralume/button';
-import { AtralumeCopyButton } from '@osmanjimenez/atralume/copy-button';
 import { FeaturePageShellComponent } from '../../../shared/shells/feature-page-shell.component';
 import { METRONOME_DEFINITION } from './metronome.definition';
 import { bpmToIntervalMs } from './metronome.logic';
 @Component({
   selector: 'fx-metronome',
   standalone: true,
-  imports: [FormsModule, AtralumeButton, AtralumeCopyButton, FeaturePageShellComponent],
+  imports: [FormsModule, AtralumeButton, FeaturePageShellComponent],
   templateUrl: './metronome.component.html',
   styleUrl: './metronome.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

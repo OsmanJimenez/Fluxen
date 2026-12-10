@@ -1,14 +1,13 @@
 import { ChangeDetectionStrategy, Component, computed, signal, OnDestroy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { AtralumeButton } from '@osmanjimenez/atralume/button';
-import { AtralumeCopyButton } from '@osmanjimenez/atralume/copy-button';
 import { FeaturePageShellComponent } from '../../../shared/shells/feature-page-shell.component';
 import { TONE_GENERATOR_DEFINITION } from './tone-generator.definition';
 import { frequencyToNoteName } from './tone-generator.logic';
 @Component({
   selector: 'fx-tone-generator',
   standalone: true,
-  imports: [FormsModule, AtralumeButton, AtralumeCopyButton, FeaturePageShellComponent],
+  imports: [FormsModule, AtralumeButton, FeaturePageShellComponent],
   templateUrl: './tone-generator.component.html',
   styleUrl: './tone-generator.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

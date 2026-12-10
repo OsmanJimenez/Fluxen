@@ -1,7 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { AtralumeButton } from '@osmanjimenez/atralume/button';
-import { AtralumeCopyButton } from '@osmanjimenez/atralume/copy-button';
 import { FeaturePageShellComponent } from '../../../shared/shells/feature-page-shell.component';
 import { TEMPERATURE_CONVERTER_DEFINITION } from './temperature-converter.definition';
 import { convertAllTemp } from './temperature-converter.logic';
@@ -9,7 +7,7 @@ import { convertAllTemp } from './temperature-converter.logic';
 @Component({
   selector: 'fx-temperature-converter',
   standalone: true,
-  imports: [FormsModule, AtralumeButton, AtralumeCopyButton, FeaturePageShellComponent],
+  imports: [FormsModule, FeaturePageShellComponent],
   templateUrl: './temperature-converter.component.html',
   styleUrl: './temperature-converter.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

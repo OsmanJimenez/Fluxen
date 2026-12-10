@@ -1,7 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { AtralumeButton } from '@osmanjimenez/atralume/button';
-import { AtralumeCopyButton } from '@osmanjimenez/atralume/copy-button';
 import { FeaturePageShellComponent } from '../../../shared/shells/feature-page-shell.component';
 import { TIP_CALCULATOR_DEFINITION } from './tip-calculator.definition';
 import { computeTip } from './tip-calculator.logic';
@@ -9,7 +8,7 @@ import { computeTip } from './tip-calculator.logic';
 @Component({
   selector: 'fx-tip-calculator',
   standalone: true,
-  imports: [FormsModule, AtralumeButton, AtralumeCopyButton, FeaturePageShellComponent],
+  imports: [FormsModule, AtralumeButton, FeaturePageShellComponent],
   templateUrl: './tip-calculator.component.html',
   styleUrl: './tip-calculator.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

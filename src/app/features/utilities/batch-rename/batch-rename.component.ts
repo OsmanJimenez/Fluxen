@@ -1,7 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { AtralumeButton } from '@osmanjimenez/atralume/button';
-import { AtralumeCopyButton } from '@osmanjimenez/atralume/copy-button';
 import { FeaturePageShellComponent } from '../../../shared/shells/feature-page-shell.component';
 import { BATCH_RENAME_DEFINITION } from './batch-rename.definition';
 import { createZipBlob } from '../../../infrastructure/archives/zip-builder';
@@ -10,7 +9,7 @@ import { computeRenamedNames } from './batch-rename.logic';
 @Component({
   selector: 'fx-batch-rename',
   standalone: true,
-  imports: [FormsModule, AtralumeButton, AtralumeCopyButton, FeaturePageShellComponent],
+  imports: [FormsModule, AtralumeButton, FeaturePageShellComponent],
   templateUrl: './batch-rename.component.html',
   styleUrl: './batch-rename.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

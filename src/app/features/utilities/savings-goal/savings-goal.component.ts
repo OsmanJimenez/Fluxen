@@ -1,7 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { AtralumeButton } from '@osmanjimenez/atralume/button';
-import { AtralumeCopyButton } from '@osmanjimenez/atralume/copy-button';
 import { FeaturePageShellComponent } from '../../../shared/shells/feature-page-shell.component';
 import { SAVINGS_GOAL_DEFINITION } from './savings-goal.definition';
 import { computeSavingsGoal } from './savings-goal.logic';
@@ -9,7 +7,7 @@ import { computeSavingsGoal } from './savings-goal.logic';
 @Component({
   selector: 'fx-savings-goal',
   standalone: true,
-  imports: [FormsModule, AtralumeButton, AtralumeCopyButton, FeaturePageShellComponent],
+  imports: [FormsModule, FeaturePageShellComponent],
   templateUrl: './savings-goal.component.html',
   styleUrl: './savings-goal.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

@@ -1,7 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { AtralumeButton } from '@osmanjimenez/atralume/button';
-import { AtralumeCopyButton } from '@osmanjimenez/atralume/copy-button';
 import { FeaturePageShellComponent } from '../../../shared/shells/feature-page-shell.component';
 import { WORKING_DAYS_DEFINITION } from './working-days.definition';
 import { computeWorkingDays } from './working-days.logic';
@@ -9,7 +7,7 @@ import { computeWorkingDays } from './working-days.logic';
 @Component({
   selector: 'fx-working-days',
   standalone: true,
-  imports: [FormsModule, AtralumeButton, AtralumeCopyButton, FeaturePageShellComponent],
+  imports: [FormsModule, FeaturePageShellComponent],
   templateUrl: './working-days.component.html',
   styleUrl: './working-days.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

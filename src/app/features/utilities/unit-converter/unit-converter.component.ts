@@ -1,7 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { AtralumeButton } from '@osmanjimenez/atralume/button';
-import { AtralumeCopyButton } from '@osmanjimenez/atralume/copy-button';
 import { FeaturePageShellComponent } from '../../../shared/shells/feature-page-shell.component';
 import { UNIT_CONVERTER_DEFINITION } from './unit-converter.definition';
 import { CATEGORIES, convertCategory } from './unit-converter.logic';
@@ -9,7 +7,7 @@ import { CATEGORIES, convertCategory } from './unit-converter.logic';
 @Component({
   selector: 'fx-unit-converter',
   standalone: true,
-  imports: [FormsModule, AtralumeButton, AtralumeCopyButton, FeaturePageShellComponent],
+  imports: [FormsModule, FeaturePageShellComponent],
   templateUrl: './unit-converter.component.html',
   styleUrl: './unit-converter.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

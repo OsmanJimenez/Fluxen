@@ -1,14 +1,13 @@
 import { ChangeDetectionStrategy, Component, computed, signal, OnDestroy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { AtralumeButton } from '@osmanjimenez/atralume/button';
-import { AtralumeCopyButton } from '@osmanjimenez/atralume/copy-button';
 import { FeaturePageShellComponent } from '../../../shared/shells/feature-page-shell.component';
 import { TIMER_DEFINITION } from './timer.definition';
 import { formatTimerSeconds } from './timer.logic';
 @Component({
   selector: 'fx-timer',
   standalone: true,
-  imports: [FormsModule, AtralumeButton, AtralumeCopyButton, FeaturePageShellComponent],
+  imports: [FormsModule, AtralumeButton, FeaturePageShellComponent],
   templateUrl: './timer.component.html',
   styleUrl: './timer.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

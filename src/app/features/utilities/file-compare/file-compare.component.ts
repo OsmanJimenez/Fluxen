@@ -1,14 +1,12 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { AtralumeButton } from '@osmanjimenez/atralume/button';
-import { AtralumeCopyButton } from '@osmanjimenez/atralume/copy-button';
 import { FeaturePageShellComponent } from '../../../shared/shells/feature-page-shell.component';
 import { FILE_COMPARE_DEFINITION } from './file-compare.definition';
 import { compareBinaryBuffers } from './file-compare.logic';
 @Component({
   selector: 'fx-file-compare',
   standalone: true,
-  imports: [FormsModule, AtralumeButton, AtralumeCopyButton, FeaturePageShellComponent],
+  imports: [FormsModule, FeaturePageShellComponent],
   templateUrl: './file-compare.component.html',
   styleUrl: './file-compare.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

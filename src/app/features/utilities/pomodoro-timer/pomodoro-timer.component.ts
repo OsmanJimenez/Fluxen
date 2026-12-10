@@ -1,14 +1,13 @@
 import { ChangeDetectionStrategy, Component, computed, signal, OnDestroy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { AtralumeButton } from '@osmanjimenez/atralume/button';
-import { AtralumeCopyButton } from '@osmanjimenez/atralume/copy-button';
 import { FeaturePageShellComponent } from '../../../shared/shells/feature-page-shell.component';
 import { POMODORO_TIMER_DEFINITION } from './pomodoro-timer.definition';
 import { formatPomodoro, getPomodoroDuration, PomodoroPhase } from './pomodoro-timer.logic';
 @Component({
   selector: 'fx-pomodoro-timer',
   standalone: true,
-  imports: [FormsModule, AtralumeButton, AtralumeCopyButton, FeaturePageShellComponent],
+  imports: [FormsModule, AtralumeButton, FeaturePageShellComponent],
   templateUrl: './pomodoro-timer.component.html',
   styleUrl: './pomodoro-timer.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
