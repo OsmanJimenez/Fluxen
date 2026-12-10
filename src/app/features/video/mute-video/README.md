@@ -1,5 +1,9 @@
-# `mute-video`
+# Remove Audio from Video (`mute-video`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Elimina completamente la pista de audio de un video (`audio: { discard: true }`) usando `mediabunny` + WebCodecs.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Archivos de la slice
+- `mute-video.definition.ts`, `mute-video.logic.ts`, `mute-video.component.{ts,html,scss}`, `mute-video.spec.ts`.
+
+## Limitaciones reales
+- Requiere soporte WebCodecs en el navegador.

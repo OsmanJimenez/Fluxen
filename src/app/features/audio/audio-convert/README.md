@@ -1,5 +1,9 @@
-# `audio-convert`
+# Convertir audio (`audio-convert`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Convierte pistas de audio localmente entre WAV, OGG y M4A usando `mediabunny` + WebCodecs con reproductor previo a la descarga.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Archivos de la slice
+- `audio-convert.definition.ts`, `audio-convert.logic.ts`, `audio-convert.component.{ts,html,scss}`, `audio-convert.spec.ts`.
+
+## Limitaciones reales
+- La disponibilidad de códecs M4A/OGG depende del soporte WebCodecs del navegador actual.

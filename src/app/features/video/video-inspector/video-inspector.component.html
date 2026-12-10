@@ -1,0 +1,21 @@
+<fx-feature-page-shell [definition]="definition">
+  <section class="media-tool">
+    <div class="media-tool__toolbar">
+      <label class="media-tool__picker">
+        <input type="file" accept="video/*" (change)="onFile($event)" />
+        <span>Seleccionar video</span>
+      </label>
+    </div>
+    @if (errorMessage(); as err) { <p class="media-tool__error" role="alert">{{ err }}</p> }
+    @if (meta(); as m) {
+      <div class="media-tool__cards">
+        <div class="media-tool__card"><span>Contenedor</span><strong>{{ m.formatName }}</strong></div>
+        <div class="media-tool__card"><span>Duración</span><strong>{{ m.durationSeconds }} s</strong></div>
+        <div class="media-tool__card"><span>Resolución</span><strong>{{ m.width ? m.width + ' × ' + m.height : 'N/A' }}</strong></div>
+        <div class="media-tool__card"><span>Códec video</span><strong>{{ m.videoCodec ?? 'Ninguno' }}</strong></div>
+        <div class="media-tool__card"><span>Códec audio</span><strong>{{ m.audioCodec ?? 'Ninguno' }}</strong></div>
+        <div class="media-tool__card"><span>Audio</span><strong>{{ m.sampleRate ? m.sampleRate + ' Hz · ' + m.channels + ' ch' : 'N/A' }}</strong></div>
+      </div>
+    }
+  </section>
+</fx-feature-page-shell>

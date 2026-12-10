@@ -1,5 +1,9 @@
-# `video-resize`
+# Resize Video (`video-resize`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Escala videos a dimensiones pares compatibles con H.264/VP9 mediante `mediabunny`.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Archivos de la slice
+- `video-resize.definition.ts`, `video-resize.logic.ts`, `video-resize.component.{ts,html,scss}`, `video-resize.spec.ts`.
+
+## Limitaciones reales
+- Redondea ancho y alto al múltiplo de 2 más cercano requerido por códecs de video YUV420.

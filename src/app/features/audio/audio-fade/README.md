@@ -1,5 +1,9 @@
-# `audio-fade`
+# Audio Fade In / Out (`audio-fade`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Aplica rampas de entrada y salida suaves sobre los canales PCM de un audio y exporta el resultado en WAV con reproductor integrado.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Archivos de la slice
+- `audio-fade.definition.ts`, `audio-fade.logic.ts`, `audio-fade.component.{ts,html,scss}`, `audio-fade.spec.ts`.
+
+## Limitaciones reales
+- Exporta PCM WAV sin pérdida (16-bit).

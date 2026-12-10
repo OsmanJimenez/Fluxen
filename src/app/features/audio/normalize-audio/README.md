@@ -1,5 +1,9 @@
-# `normalize-audio`
+# Normalize Audio (`normalize-audio`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Normaliza el nivel máximo (Peak Normalization) de un audio al techo dBFS elegido sin alterar su rango dinámico.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Archivos de la slice
+- `normalize-audio.definition.ts`, `normalize-audio.logic.ts`, `normalize-audio.component.{ts,html,scss}`, `normalize-audio.spec.ts`.
+
+## Limitaciones reales
+- Normalización por pico (Peak), no por sonoridad perceptual LUFS (EBU R128).

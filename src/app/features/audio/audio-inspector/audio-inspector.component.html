@@ -1,0 +1,21 @@
+<fx-feature-page-shell [definition]="definition">
+  <section class="media-tool">
+    <div class="media-tool__toolbar">
+      <label class="media-tool__picker">
+        <input type="file" accept="audio/*" (change)="onFile($event)" />
+        <span>Seleccionar archivo de audio</span>
+      </label>
+    </div>
+    @if (errorMessage(); as err) { <p class="media-tool__error" role="alert">{{ err }}</p> }
+    @if (report(); as r) {
+      <div class="media-tool__cards">
+        <div class="media-tool__card"><span>Duración</span><strong>{{ r.durationSec }} s</strong></div>
+        <div class="media-tool__card"><span>Frecuencia</span><strong>{{ r.sampleRate }} Hz</strong></div>
+        <div class="media-tool__card"><span>Canales</span><strong>{{ r.channels === 1 ? 'Mono (1)' : r.channels === 2 ? 'Estéreo (2)' : r.channels }}</strong></div>
+        <div class="media-tool__card"><span>Pico máximo</span><strong>{{ r.peakDb }} dBFS</strong></div>
+        <div class="media-tool__card"><span>Nivel RMS</span><strong>{{ r.rmsDb }} dBFS</strong></div>
+        <div class="media-tool__card"><span>Tamaño</span><strong>{{ (r.byteSize / 1024).toFixed(1) }} KB</strong></div>
+      </div>
+    }
+  </section>
+</fx-feature-page-shell>

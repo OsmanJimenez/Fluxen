@@ -1,5 +1,9 @@
-# `binaural-beats`
+# Binaural Beats (`binaural-beats`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Sintetizador estéreo local que genera dos senoides independientes (izquierda `f`, derecha `f + Δf`) en formato WAV 16-bit.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Archivos de la slice
+- `binaural-beats.definition.ts`, `binaural-beats.logic.ts`, `binaural-beats.component.{ts,html,scss}`, `binaural-beats.spec.ts`.
+
+## Limitaciones reales
+- El efecto binaural requiere auriculares estéreo para separar ambos canales.

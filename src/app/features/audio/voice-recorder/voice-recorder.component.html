@@ -1,0 +1,17 @@
+<fx-feature-page-shell [definition]="definition">
+  <section class="media-tool">
+    <div class="media-tool__toolbar">
+      @if (!recording()) {
+        <button type="button" atrButton appearance="filled" size="small" (click)="start()">Grabar micrófono</button>
+      } @else {
+        <button type="button" atrButton appearance="filled" size="small" (click)="stop()">Detener grabación</button>
+      }
+      <atr-badge [tone]="recording() ? 'error' : 'neutral'" appearance="soft" size="small">
+        {{ recording() ? 'REC · ' : '' }}{{ formatTimer(elapsedSec()) }}
+      </atr-badge>
+      @if (recordedBlob()) { <button type="button" atrButton appearance="outlined" size="small" (click)="download()">Descargar audio</button> }
+    </div>
+    @if (errorMessage(); as err) { <p class="media-tool__error" role="alert">{{ err }}</p> }
+    @if (previewUrl(); as url) { <audio class="media-tool__player" controls [src]="url"></audio> }
+  </section>
+</fx-feature-page-shell>

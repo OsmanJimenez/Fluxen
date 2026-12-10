@@ -1,5 +1,9 @@
-# `screen-recorder`
+# Screen Recorder (`screen-recorder`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Graba tu pantalla, ventana o pestaña junto con audio mediante `getDisplayMedia` y `MediaRecorder`, 100 % local.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Archivos de la slice
+- `screen-recorder.definition.ts`, `screen-recorder.logic.ts`, `screen-recorder.component.{ts,html,scss}`, `screen-recorder.spec.ts`.
+
+## Limitaciones reales
+- Requiere permiso explícito del usuario y contexto seguro (`https://` o `localhost`).

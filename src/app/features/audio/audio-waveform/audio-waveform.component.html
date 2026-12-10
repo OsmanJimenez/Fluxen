@@ -1,0 +1,13 @@
+<fx-feature-page-shell [definition]="definition">
+  <section class="media-tool">
+    <div class="media-tool__toolbar">
+      <label class="media-tool__picker">
+        <input type="file" accept="audio/*" (change)="onFile($event)" />
+        <span>Seleccionar audio</span>
+      </label>
+      @if (svgMarkup()) { <button type="button" atrButton appearance="outlined" size="small" (click)="downloadSvg()">Descargar SVG</button> }
+    </div>
+    @if (errorMessage(); as err) { <p class="media-tool__error" role="alert">{{ err }}</p> }
+    @if (svgMarkup()) { <div class="media-tool__svg-box" [innerHTML]="safeSvg()"></div> }
+  </section>
+</fx-feature-page-shell>

@@ -1,0 +1,14 @@
+<fx-feature-page-shell [definition]="definition">
+  <section class="media-tool">
+    <div class="media-tool__controls">
+      <label class="media-tool__field"><span>Frecuencia inicial (Hz)</span><input type="number" min="20" max="20000" [value]="startHz()" (input)="onNum(startHz, $event)" /></label>
+      <label class="media-tool__field"><span>Frecuencia final (Hz)</span><input type="number" min="20" max="20000" [value]="endHz()" (input)="onNum(endHz, $event)" /></label>
+      <label class="media-tool__field"><span>Duración (seg): <strong>{{ durationSec() }}</strong></span><input type="range" min="1" max="20" [value]="durationSec()" (input)="onNum(durationSec, $event)" /></label>
+    </div>
+    <div class="media-tool__toolbar">
+      <button type="button" atrButton appearance="filled" size="small" (click)="generate()">Generar barrido de frecuencia</button>
+      @if (blob()) { <button type="button" atrButton appearance="outlined" size="small" (click)="download()">Descargar WAV</button> }
+    </div>
+    @if (previewUrl(); as url) { <audio class="media-tool__audio" controls [src]="url"></audio> }
+  </section>
+</fx-feature-page-shell>

@@ -1,5 +1,9 @@
-# `video-rotate`
+# Rotate / Flip Video (`video-rotate`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Rota videos 90°, 180° o 270° localmente mediante `mediabunny`.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Archivos de la slice
+- `video-rotate.definition.ts`, `video-rotate.logic.ts`, `video-rotate.component.{ts,html,scss}`, `video-rotate.spec.ts`.
+
+## Limitaciones reales
+- Soporta rotaciones exactas de 90°, 180° y 270°.

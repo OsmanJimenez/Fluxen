@@ -1,5 +1,9 @@
-# `video-trim`
+# Video Trim (`video-trim`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Recorta un rango temporal `[inicio, fin]` en segundos de un video local mediante `mediabunny`.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Archivos de la slice
+- `video-trim.definition.ts`, `video-trim.logic.ts`, `video-trim.component.{ts,html,scss}`, `video-trim.spec.ts`.
+
+## Limitaciones reales
+- Requiere WebCodecs para re-codificar el fragmento recortado con precisión de cuadro.

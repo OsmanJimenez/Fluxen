@@ -1,5 +1,9 @@
-# `reverse-audio`
+# Reverse Audio (`reverse-audio`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Invierte el orden de todas las muestras PCM en cada canal para reproducir cualquier grabación al revés.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Archivos de la slice
+- `reverse-audio.definition.ts`, `reverse-audio.logic.ts`, `reverse-audio.component.{ts,html,scss}`, `reverse-audio.spec.ts`.
+
+## Limitaciones reales
+- Exporta el resultado en formato WAV sin pérdida.

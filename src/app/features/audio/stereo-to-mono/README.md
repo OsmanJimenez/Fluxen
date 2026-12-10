@@ -1,5 +1,9 @@
-# `stereo-to-mono`
+# Stereo ↔ Mono (`stereo-to-mono`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Convierte entre audio estéreo y mono, intercambia canales izquierdo/derecho o extrae un único canal como pista mono.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Archivos de la slice
+- `stereo-to-mono.definition.ts`, `stereo-to-mono.logic.ts`, `stereo-to-mono.component.{ts,html,scss}`, `stereo-to-mono.spec.ts`.
+
+## Limitaciones reales
+- Exporta el resultado en WAV PCM 16-bit.

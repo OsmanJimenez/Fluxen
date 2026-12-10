@@ -1,5 +1,9 @@
-# `video-inspector`
+# Video Metadata (`video-inspector`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Inspecciona el contenedor, duración, resolución, rotación y códecs de video y audio directamente desde el archivo local usando `mediabunny`.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Archivos de la slice
+- `video-inspector.definition.ts`, `video-inspector.logic.ts`, `video-inspector.component.{ts,html,scss}`, `video-inspector.spec.ts`.
+
+## Limitaciones reales
+- Soporta contenedores compatibles con `mediabunny` (MP4, WebM, MOV, MKV, etc.).

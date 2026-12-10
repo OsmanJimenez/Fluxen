@@ -1,0 +1,23 @@
+<fx-feature-page-shell [definition]="definition">
+  <section class="media-tool">
+    <div class="media-tool__toolbar">
+      <label class="media-tool__picker">
+        <input type="file" accept="video/*" (change)="onFile($event)" />
+        <span>Seleccionar video</span>
+      </label>
+      @if (videoUrl()) {
+        <button type="button" atrButton appearance="filled" size="small" (click)="captureCurrentFrame()">Capturar fotograma actual (PNG)</button>
+        <atr-badge tone="info" appearance="soft" size="small">{{ frames().length }} capturas</atr-badge>
+      }
+    </div>
+    @if (videoUrl(); as url) { <video #vid class="media-tool__player" controls [src]="url"></video> }
+    <div class="media-tool__thumbs">
+      @for (fr of frames(); track fr.time + $index) {
+        <div>
+          <img [src]="fr.dataUrl" [alt]="'Frame ' + fr.time" />
+          <button type="button" atrButton appearance="outlined" size="small" (click)="downloadFrame(fr)">Descargar {{ fr.time }}</button>
+        </div>
+      }
+    </div>
+  </section>
+</fx-feature-page-shell>

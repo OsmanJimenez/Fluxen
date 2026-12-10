@@ -1,5 +1,9 @@
-# `audio-spectrogram`
+# Audio Spectrogram (`audio-spectrogram`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Calcula la Transformada Discreta de Fourier (DFT con ventana Hann) del audio para visualizar su espectro de frecuencias y estimar el tono dominante en Hz.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Archivos de la slice
+- `audio-spectrogram.definition.ts`, `audio-spectrogram.logic.ts`, `audio-spectrogram.component.{ts,html,scss}`, `audio-spectrogram.spec.ts`.
+
+## Limitaciones reales
+- Analiza una ventana representativa de 512 muestras con resolución espectral `sampleRate / 512 Hz`.

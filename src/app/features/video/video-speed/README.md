@@ -1,5 +1,9 @@
-# `video-speed`
+# Change Video Speed (`video-speed`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Ajusta la velocidad de reproducción de un video entre `0.25×` y `4×` con preservación de tono y cálculo de duración ajustada.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Archivos de la slice
+- `video-speed.definition.ts`, `video-speed.logic.ts`, `video-speed.component.{ts,html,scss}`, `video-speed.spec.ts`.
+
+## Limitaciones reales
+- Aplica el cambio de velocidad en tiempo real mediante `HTMLVideoElement.playbackRate` sin re-codificación destructiva.

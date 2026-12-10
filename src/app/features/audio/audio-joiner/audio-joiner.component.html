@@ -1,0 +1,19 @@
+<fx-feature-page-shell [definition]="definition">
+  <section class="media-tool">
+    <div class="media-tool__toolbar">
+      <label class="media-tool__picker">
+        <input type="file" accept="audio/*" multiple (change)="onFiles($event)" />
+        <span>Añadir pistas de audio</span>
+      </label>
+      <label class="media-tool__field"><span>Pausa entre pistas (ms)</span><input type="number" min="0" max="5000" [value]="gapMs()" (input)="onGap($event)" style="width:7rem" /></label>
+      <atr-badge tone="info" appearance="soft" size="small">{{ files().length }} pistas</atr-badge>
+      <button type="button" atrButton appearance="filled" size="small" [disabled]="files().length < 2 || busy()" (click)="join()">{{ busy() ? 'Uniendo...' : 'Unir audios' }}</button>
+      @if (outputBlob()) { <button type="button" atrButton appearance="outlined" size="small" (click)="download()">Descargar WAV</button> }
+    </div>
+    @if (errorMessage(); as err) { <p class="media-tool__error" role="alert">{{ err }}</p> }
+    @for (f of files(); track f.name + $index) {
+      <div class="media-tool__toolbar"><span>{{ $index + 1 }}. {{ f.name }}</span><button type="button" atrButton appearance="text" size="small" (click)="remove($index)">Quitar</button></div>
+    }
+    @if (previewUrl(); as url) { <audio class="media-tool__player" controls [src]="url"></audio> }
+  </section>
+</fx-feature-page-shell>

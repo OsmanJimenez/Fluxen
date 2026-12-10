@@ -1,5 +1,9 @@
-# `audio-joiner`
+# Audio Joiner (`audio-joiner`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Concatena 2 o más archivos de audio con una pausa de silencio configurable entre pistas y exporta el resultado en WAV.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Archivos de la slice
+- `audio-joiner.definition.ts`, `audio-joiner.logic.ts`, `audio-joiner.component.{ts,html,scss}`, `audio-joiner.spec.ts`.
+
+## Limitaciones reales
+- Utiliza la frecuencia de muestreo del primer clip como referencia de salida.

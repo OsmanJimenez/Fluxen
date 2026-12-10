@@ -1,5 +1,9 @@
-# `video-compress`
+# Comprimir video (`video-compress`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Comprime videos localmente ajustando el bitrate de video (kbps) y la altura máxima mediante `mediabunny` + WebCodecs.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Archivos de la slice
+- `video-compress.definition.ts`, `video-compress.logic.ts`, `video-compress.component.{ts,html,scss}`, `video-compress.spec.ts`.
+
+## Limitaciones reales
+- Requiere soporte WebCodecs del navegador.

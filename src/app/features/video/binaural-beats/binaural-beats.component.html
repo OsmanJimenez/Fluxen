@@ -1,0 +1,16 @@
+<fx-feature-page-shell [definition]="definition">
+  <section class="media-tool">
+    <p class="media-tool__intro">Sintetiza ondas binaurales estéreo reales: canal izquierdo a <strong>{{ baseHz() }} Hz</strong> y canal derecho a <strong>{{ baseHz() + beatHz() }} Hz</strong> (usa auriculares).</p>
+    <div class="media-tool__controls">
+      <label class="media-tool__field"><span>Frecuencia base (Hz): <strong>{{ baseHz() }}</strong></span><input type="range" min="80" max="600" [value]="baseHz()" (input)="onNum(baseHz, $event)" /></label>
+      <label class="media-tool__field"><span>Diferencia binaural (Hz): <strong>{{ beatHz() }}</strong></span><input type="range" min="1" max="40" step="0.5" [value]="beatHz()" (input)="onNum(beatHz, $event)" /></label>
+      <label class="media-tool__field"><span>Duración (seg): <strong>{{ durationSec() }}</strong></span><input type="range" min="2" max="30" [value]="durationSec()" (input)="onNum(durationSec, $event)" /></label>
+    </div>
+    <div class="media-tool__toolbar">
+      <button type="button" atrButton appearance="filled" size="small" (click)="generate()">Generar audio binaural</button>
+      <atr-badge tone="info" appearance="soft" size="small">L: {{ baseHz() }} Hz · R: {{ baseHz() + beatHz() }} Hz</atr-badge>
+      @if (blob()) { <button type="button" atrButton appearance="outlined" size="small" (click)="download()">Descargar WAV estéreo</button> }
+    </div>
+    @if (previewUrl(); as url) { <audio class="media-tool__audio" controls [src]="url"></audio> }
+  </section>
+</fx-feature-page-shell>

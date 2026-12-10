@@ -1,5 +1,9 @@
-# `audio-inspector`
+# Audio Inspector (`audio-inspector`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Inspecciona propiedades reales de un archivo de audio: duración, frecuencia de muestreo, canales, nivel pico (dBFS) y nivel RMS.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Archivos de la slice
+- `audio-inspector.definition.ts`, `audio-inspector.logic.ts`, `audio-inspector.component.{ts,html,scss}`, `audio-inspector.spec.ts`.
+
+## Limitaciones reales
+- Depende de los códecs de audio soportados por `AudioContext.decodeAudioData` del navegador.

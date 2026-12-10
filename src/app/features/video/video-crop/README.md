@@ -1,5 +1,9 @@
-# `video-crop`
+# Crop Video (`video-crop`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Calcula el recorte centrado en píxeles pares para relaciones `1:1`, `9:16`, `4:5` o `16:9` y aplica el recorte real mediante `mediabunny`.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Archivos de la slice
+- `video-crop.definition.ts`, `video-crop.logic.ts`, `video-crop.component.{ts,html,scss}`, `video-crop.spec.ts`.
+
+## Limitaciones reales
+- Aplica recorte centrado respecto a las dimensiones originales del video.

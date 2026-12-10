@@ -1,5 +1,9 @@
-# `video-thumbnails`
+# Video Thumbnails (`video-thumbnails`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Extrae una cuadrícula de N miniaturas uniformemente espaciadas a lo largo de la duración de un video local.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Archivos de la slice
+- `video-thumbnails.definition.ts`, `video-thumbnails.logic.ts`, `video-thumbnails.component.{ts,html,scss}`, `video-thumbnails.spec.ts`.
+
+## Limitaciones reales
+- Utiliza búsqueda de fotogramas (`video.currentTime`) y renderizado Canvas en el navegador.

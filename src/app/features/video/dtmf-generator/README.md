@@ -1,5 +1,9 @@
-# `dtmf-generator`
+# DTMF Tone Generator (`dtmf-generator`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Sintetiza secuencias de tonos telefónicos DTMF estándar ITU-T Q.23 (`0–9`, `*`, `#`, `A–D`) en formato WAV reproducible y descargable.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Archivos de la slice
+- `dtmf-generator.definition.ts`, `dtmf-generator.logic.ts`, `dtmf-generator.component.{ts,html,scss}`, `dtmf-generator.spec.ts`.
+
+## Limitaciones reales
+- Ignora guiones o espacios en la cadena de entrada para facilitar el pegado de números telefónicos.

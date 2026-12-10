@@ -1,5 +1,9 @@
-# `frequency-sweep`
+# Frequency Sweep (`frequency-sweep`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Genera un barrido senoidal logarítmico de frecuencia (`20 Hz` a `20 000 Hz`) para probar altavoces, auriculares y respuesta acústica.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Archivos de la slice
+- `frequency-sweep.definition.ts`, `frequency-sweep.logic.ts`, `frequency-sweep.component.{ts,html,scss}`, `frequency-sweep.spec.ts`.
+
+## Limitaciones reales
+- Mantén un volumen moderado al reproducir frecuencias altas.

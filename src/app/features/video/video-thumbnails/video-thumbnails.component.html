@@ -1,0 +1,21 @@
+<fx-feature-page-shell [definition]="definition">
+  <section class="media-tool">
+    <div class="media-tool__toolbar">
+      <label class="media-tool__field"><span>Miniaturas: <strong>{{ count() }}</strong></span><input type="range" min="2" max="16" [value]="count()" (input)="onCount($event)" /></label>
+      <label class="media-tool__picker">
+        <input type="file" accept="video/*" (change)="onFile($event)" />
+        <span>{{ busy() ? 'Extrayendo...' : 'Seleccionar video' }}</span>
+      </label>
+      @if (thumbs().length > 0) { <atr-badge tone="success" appearance="soft" size="small">{{ thumbs().length }} miniaturas listas</atr-badge> }
+    </div>
+    @if (errorMessage(); as err) { <p class="media-tool__error" role="alert">{{ err }}</p> }
+    <div class="media-tool__thumbs">
+      @for (t of thumbs(); track t.time) {
+        <div>
+          <img [src]="t.dataUrl" [alt]="'Miniatura ' + t.time + 's'" />
+          <button type="button" atrButton appearance="outlined" size="small" (click)="downloadOne(t)">Guardar {{ t.time }}s</button>
+        </div>
+      }
+    </div>
+  </section>
+</fx-feature-page-shell>

@@ -1,5 +1,9 @@
-# `audio-waveform`
+# Waveform Viewer (`audio-waveform`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Renderiza la envolvente de picos de cualquier audio como imagen vectorial SVG lista para visualizar y descargar.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Archivos de la slice
+- `audio-waveform.definition.ts`, `audio-waveform.logic.ts`, `audio-waveform.component.{ts,html,scss}`, `audio-waveform.spec.ts`.
+
+## Limitaciones reales
+- Analiza el primer canal (`channels[0]`) del audio decodificado.

@@ -1,5 +1,9 @@
-# `audio-volume`
+# Change Audio Volume (`audio-volume`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Ajusta la ganancia lineal de un audio entre `-24 dB` y `+24 dB` y muestra el nivel pico resultante en dBFS.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Archivos de la slice
+- `audio-volume.definition.ts`, `audio-volume.logic.ts`, `audio-volume.component.{ts,html,scss}`, `audio-volume.spec.ts`.
+
+## Limitaciones reales
+- Aplica recorte estricto en `[-1, 1]` si la ganancia supera `0 dBFS`.

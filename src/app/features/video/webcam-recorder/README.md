@@ -1,5 +1,9 @@
-# `webcam-recorder`
+# Webcam Recorder (`webcam-recorder`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Graba video y audio desde tu cámara y micrófono locales mediante `getUserMedia` y `MediaRecorder`.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Archivos de la slice
+- `webcam-recorder.definition.ts`, `webcam-recorder.logic.ts`, `webcam-recorder.component.{ts,html,scss}`, `webcam-recorder.spec.ts`.
+
+## Limitaciones reales
+- Requiere permisos de cámara y micrófono otorgados por el usuario.

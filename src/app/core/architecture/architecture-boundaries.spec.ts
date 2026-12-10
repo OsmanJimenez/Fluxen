@@ -313,8 +313,42 @@ describe('Architectural Boundaries & 546 Decoupled Features Integrity', () => {
       'features/data/yaml-json',
       'features/data/mock-csv',
       'features/data/mock-data-generator',
+      // Etapa 8 — Audio (17/17) & Video (16/16 non-blocked) complete
+      'features/audio/audio-convert',
+      'features/audio/audio-fade',
+      'features/audio/audio-inspector',
+      'features/audio/audio-joiner',
+      'features/audio/audio-pitch',
+      'features/audio/audio-spectrogram',
+      'features/audio/audio-speed',
+      'features/audio/audio-tempo',
+      'features/audio/audio-trimmer',
+      'features/audio/audio-volume',
+      'features/audio/audio-waveform',
+      'features/audio/normalize-audio',
+      'features/audio/remove-silence',
+      'features/audio/reverse-audio',
+      'features/audio/stereo-to-mono',
+      'features/audio/video-extract-audio',
+      'features/audio/voice-recorder',
+      'features/video/binaural-beats',
+      'features/video/dtmf-generator',
+      'features/video/frequency-sweep',
+      'features/video/mute-video',
+      'features/video/screen-recorder',
+      'features/video/video-compress',
+      'features/video/video-convert',
+      'features/video/video-crop',
+      'features/video/video-frames',
+      'features/video/video-inspector',
+      'features/video/video-resize',
+      'features/video/video-rotate',
+      'features/video/video-speed',
+      'features/video/video-thumbnails',
+      'features/video/video-trim',
+      'features/video/webcam-recorder',
     ];
-    expect(bespokeDirs.length).toBe(246);
+    expect(bespokeDirs.length).toBe(279);
 
     for (const rel of bespokeDirs) {
       const dirPath = path.join(APP_ROOT, rel);

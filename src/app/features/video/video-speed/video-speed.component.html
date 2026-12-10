@@ -1,0 +1,18 @@
+<fx-feature-page-shell [definition]="definition">
+  <section class="media-tool">
+    <p class="media-tool__intro">Controla la velocidad de reproducción del video (0.25× a 4×) conservando el tono de voz nativo del navegador y calculando la duración resultante.</p>
+    <div class="media-tool__toolbar">
+      <label class="media-tool__picker">
+        <input type="file" accept="video/*" (change)="onFile($event)" />
+        <span>Seleccionar video</span>
+      </label>
+      <label class="media-tool__field"><span>Velocidad: <strong>{{ rate() }}×</strong></span><input type="range" min="0.25" max="4" step="0.25" [value]="rate()" (input)="onRate($event)" /></label>
+      @if (origDuration() > 0) {
+        <atr-badge tone="info" appearance="soft" size="small">{{ origDuration().toFixed(1) }}s → {{ adjustedDuration() }}s</atr-badge>
+      }
+    </div>
+    @if (videoUrl(); as url) {
+      <video #vid class="media-tool__player" controls [src]="url" (loadedmetadata)="onMetadata($event)"></video>
+    }
+  </section>
+</fx-feature-page-shell>

@@ -1,5 +1,9 @@
-# `voice-recorder`
+# Voice Recorder (`voice-recorder`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Grabador de voz local mediante `MediaDevices.getUserMedia` y `MediaRecorder`, con temporizador en vivo, reproducción inmediata y descarga sin servidores.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Archivos de la slice
+- `voice-recorder.definition.ts`, `voice-recorder.logic.ts`, `voice-recorder.component.{ts,html,scss}`, `voice-recorder.spec.ts`.
+
+## Limitaciones reales
+- Requiere permiso de micrófono del usuario en contexto seguro (`https://` o `localhost`).

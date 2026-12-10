@@ -1,5 +1,9 @@
-# `audio-pitch`
+# Pitch Shifter (`audio-pitch`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Desplaza el tono de un audio entre `-12` y `+12` semitonos combinando estiramiento temporal OLA y remuestreo compensado para conservar la duración.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Archivos de la slice
+- `audio-pitch.definition.ts`, `audio-pitch.logic.ts`, `audio-pitch.component.{ts,html,scss}`, `audio-pitch.spec.ts`.
+
+## Limitaciones reales
+- Utiliza DSP OLA en navegador sin librerías nativas de phase vocoder.

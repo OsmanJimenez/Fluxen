@@ -1,5 +1,9 @@
-# `audio-speed`
+# Change Audio Speed (`audio-speed`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Cambia la velocidad de reproducción (`0.5×` a `2.0×`) mediante remuestreo lineal (el tono acompaña a la velocidad).
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Archivos de la slice
+- `audio-speed.definition.ts`, `audio-speed.logic.ts`, `audio-speed.component.{ts,html,scss}`, `audio-speed.spec.ts`.
+
+## Limitaciones reales
+- Para mantener el tono original al cambiar velocidad, usa `audio-tempo`.

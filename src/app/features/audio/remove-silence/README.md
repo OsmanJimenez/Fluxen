@@ -1,5 +1,9 @@
-# `remove-silence`
+# Remove Silence (`remove-silence`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Elimina silencios y pausas cuya amplitud pico en ventanas de 20 ms esté por debajo del umbral configurable (`-60` a `-15 dBFS`).
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Archivos de la slice
+- `remove-silence.definition.ts`, `remove-silence.logic.ts`, `remove-silence.component.{ts,html,scss}`, `remove-silence.spec.ts`.
+
+## Limitaciones reales
+- Si todo el archivo queda bajo el umbral elegido, informa el error en lugar de generar un WAV vacío.

@@ -1,0 +1,16 @@
+<fx-feature-page-shell [definition]="definition">
+  <section class="media-tool">
+    <div class="media-tool__toolbar">
+      <label class="media-tool__picker">
+        <input type="file" accept="audio/*" (change)="onFile($event)" />
+        <span>Seleccionar audio</span>
+      </label>
+      @if (result(); as r) {
+        <atr-badge tone="info" appearance="soft" size="small">Frecuencia dominante: ~{{ r.dominantFrequencyHz }} Hz</atr-badge>
+        <atr-badge tone="neutral" appearance="soft" size="small">Fs: {{ r.sampleRate }} Hz</atr-badge>
+      }
+    </div>
+    @if (errorMessage(); as err) { <p class="media-tool__error" role="alert">{{ err }}</p> }
+    @if (result()) { <div class="media-tool__svg-box" [innerHTML]="safeSvg()"></div> }
+  </section>
+</fx-feature-page-shell>
