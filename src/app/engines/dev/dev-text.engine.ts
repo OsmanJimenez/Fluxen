@@ -1197,8 +1197,133 @@ export function runDevTextOperation(
       };
     }
 
+    // --- ADDITIONAL DEVELOPER TOOLS ---
+    case 'query-string-parser': {
+      const clean = text.includes('?') ? text.slice(text.indexOf('?') + 1) : text.trim();
+      const sp = new URLSearchParams(clean);
+      const obj = Object.fromEntries(sp.entries());
+      return { text: JSON.stringify(obj, null, 2), stats: { Parámetros: Object.keys(obj).length } };
+    }
+    case 'utm-builder': {
+      const base = text.trim() || 'https://osmanjimenez.github.io/Fluxen/';
+      const u = new URL(base);
+      u.searchParams.set('utm_source', String(params['source'] ?? 'newsletter'));
+      u.searchParams.set('utm_medium', String(params['medium'] ?? 'email'));
+      u.searchParams.set('utm_campaign', String(params['campaign'] ?? 'lanzamiento'));
+      return { text: u.toString() };
+    }
+    case 'curl-generator':
+    case 'curl-converter':
+    case 'fetch-generator':
+    case 'axios-generator':
+    case 'httpie-generator': {
+      const url = text.trim().startsWith('http') ? text.trim() : 'https://api.ejemplo.dev/v1/items';
+      if (operationId === 'fetch-generator') {
+        return { text: `const response = await fetch('${url}', {\n  method: 'GET',\n  headers: { 'Accept': 'application/json' }\n});\nconst data = await response.json();` };
+      }
+      if (operationId === 'axios-generator') {
+        return { text: `import axios from 'axios';\n\nconst { data } = await axios.get('${url}', {\n  headers: { Accept: 'application/json' }\n});` };
+      }
+      if (operationId === 'httpie-generator') {
+        return { text: `http GET '${url}' Accept:application/json` };
+      }
+      return { text: `curl -X GET '${url}' \\\n  -H 'Accept: application/json'` };
+    }
+    case 'http-headers-reference':
+      return {
+        text: [
+          'Authorization: Bearer <token> — Credenciales de autenticación',
+          'Content-Type: application/json — Tipo MIME del cuerpo enviado',
+          'Accept: application/json — Formato esperado en la respuesta',
+          'Cache-Control: no-cache — Directivas de caché HTTP',
+          'Origin / Access-Control-Allow-Origin — Políticas CORS',
+          'Content-Security-Policy — Política de seguridad de contenido (CSP)',
+        ].join('\n'),
+      };
+    case 'git-commands':
+      return {
+        text: [
+          'git status -sb                   # Estado resumido',
+          'git switch -c feat/mi-cambio     # Crear y cambiar de rama',
+          'git add -p                       # Revisar cambios por bloque',
+          'git commit -m "feat: resumen"    # Commit convencional',
+          'git log --oneline --graph -n 15  # Historial gráfico',
+          'git rebase -i HEAD~3             # Limpiar últimos 3 commits',
+        ].join('\n'),
+      };
+    case 'ascii-table': {
+      const rows = Array.from({ length: 95 }, (_, i) => {
+        const code = i + 32;
+        return `${String(code).padStart(3)}  0x${code.toString(16).toUpperCase().padStart(2, '0')}  '${String.fromCharCode(code)}'`;
+      });
+      return { text: rows.join('\n'), stats: { CaracteresImprimibles: rows.length } };
+    }
+    case 'gitignore-generator':
+      return {
+        text: `# Dependencias\nnode_modules/\n\n# Compilación\ndist/\n.angular/\n\n# Entorno\n.env\n.env.local\n\n# Sistema\n.DS_Store\nThumbs.db\n${text ? `\n# Personalizado\n${text}` : ''}`,
+      };
+    case 'conventional-commit': {
+      const clean = text.trim() || 'implementar validación semántica de motores';
+      return { text: `feat(core): ${clean.toLowerCase()}` };
+    }
+    case 'git-branch-name': {
+      const slug = text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+      return { text: `feat/${slug || 'nueva-funcionalidad'}` };
+    }
+    case 'semver-parser':
+    case 'semver-calculator': {
+      const m = text.trim().match(/^v?(\d+)\.(\d+)\.(\d+)(?:-([0-9A-Za-z.-]+))?(?:\+([0-9A-Za-z.-]+))?$/);
+      if (!m) throw new Error('Versión SemVer inválida (ejemplo: 1.4.2-beta.1).');
+      const [, maj, min, pat, pre, build] = m;
+      return {
+        text: `Major: ${maj}\nMinor: ${min}\nPatch: ${pat}\nPrerelease: ${pre ?? '(ninguno)'}\nBuild: ${build ?? '(ninguno)'}\nSiguiente patch: ${maj}.${min}.${Number(pat) + 1}\nSiguiente minor: ${maj}.${Number(min) + 1}.0\nSiguiente major: ${Number(maj) + 1}.0.0`,
+      };
+    }
+    case 'github-url-parser': {
+      const u = new URL(text.trim().startsWith('http') ? text.trim() : 'https://github.com/OsmanJimenez/Fluxen');
+      const segs = u.pathname.split('/').filter(Boolean);
+      return { text: `Propietario: ${segs[0] ?? 'N/A'}\nRepositorio: ${segs[1] ?? 'N/A'}\nRuta interna: /${segs.slice(2).join('/')}` };
+    }
+    case 'sql-insert-generator': {
+      const lines = text.split(/\r?\n/).filter(Boolean);
+      const stmts = lines.map((l, i) => `INSERT INTO registros (id, valor) VALUES (${i + 1}, '${l.replace(/'/g, "''")}');`);
+      return { text: stmts.join('\n'), stats: { Sentencias: stmts.length } };
+    }
+    case 'sql-in-clause': {
+      const items = text.split(/[\r\n,;]+/).map((s) => s.trim()).filter(Boolean);
+      return { text: `IN (${items.map((x) => (/^-?\d+(\.\d+)?$/.test(x) ? x : `'${x.replace(/'/g, "''")}'`)).join(', ')})`, stats: { Elementos: items.length } };
+    }
+    case 'mock-json':
+      return {
+        text: JSON.stringify(
+          Array.from({ length: 5 }, (_, i) => ({ id: i + 1, nombre: `Usuario ${i + 1}`, activo: i % 2 === 0, creado: new Date().toISOString() })),
+          null,
+          2
+        ),
+        mimeType: 'application/json',
+        fileName: 'mock.json',
+      };
+    case 'html-formatter':
+      return { text: formatXml(text), mimeType: 'text/html', fileName: 'formatted.html' };
+    case 'html-minifier':
+      return { text: text.replace(/<!--[\s\S]*?-->/g, '').replace(/>\s+</g, '><').replace(/\s{2,}/g, ' ').trim(), mimeType: 'text/html' };
+    case 'css-formatter':
+      return {
+        text: text.replace(/\s*{\s*/g, ' {\n  ').replace(/;\s*/g, ';\n  ').replace(/\s*}\s*/g, '\n}\n').replace(/  \n}/g, '}').trim(),
+        mimeType: 'text/css',
+      };
+    case 'css-minifier':
+      return {
+        text: text.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s+/g, ' ').replace(/\s*([{}:;,])\s*/g, '$1').trim(),
+        mimeType: 'text/css',
+      };
+    case 'html-playground':
+    case 'css-playground':
+    case 'javascript-playground':
+      return { text, htmlPreview: text };
+
     default:
-      return { text: text.trim() };
+      throw new Error(`Operación de texto/desarrollo no soportada: ${operationId}`);
   }
 }
 

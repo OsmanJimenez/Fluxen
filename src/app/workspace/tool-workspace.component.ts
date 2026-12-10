@@ -22,6 +22,13 @@ import { ProcessingOutputItem } from '../core/models/task.model';
 import { ToolDefinition } from '../core/models/tool.model';
 import { ProcessingOrchestratorService } from '../core/processing/processing-orchestrator.service';
 import { EngineRegistryService } from '../core/registries/engine-registry.service';
+import {
+  RecommendationEngineService,
+  RecommendationIntent,
+  RecommendedToolItem,
+  inferToolIntent,
+  intentLabel,
+} from '../core/registries/recommendation-engine.service';
 import { ToolRegistryService } from '../core/registries/tool-registry.service';
 import { formatBytes, inspectFileMagic } from '../core/utilities/file-magic';
 import { FileInspectionEntry } from '../engines/utilities/file-inspector.engine';
@@ -111,6 +118,18 @@ import { WorkspaceHandoffService } from './workspace-handoff.service';
         @if (currentTool.qualityLossWarning) {
           <div class="fx-alert fx-alert--warning" role="note">
             <span>{{ currentTool.qualityLossWarning }}</span>
+          </div>
+        }
+
+        @if (currentTool.availability === 'blocked') {
+          <div class="fx-alert fx-alert--warning" role="alert">
+            <strong>Limitación técnica documentada:</strong> {{ currentTool.limitations[0] }}
+          </div>
+        }
+
+        @if (paramsDirty() && taskState()?.status === 'completed') {
+          <div class="fx-alert fx-alert--info" role="status">
+            Has modificado los parámetros después del último procesamiento. Vuelve a procesar para actualizar el resultado antes de descargar.
           </div>
         }
 
@@ -372,24 +391,83 @@ import { WorkspaceHandoffService } from './workspace-handoff.service';
                 />
               }
 
-              @if (continuationTools().length > 0) {
+              @if (recommendedTools().length > 0 || continuationTools().length > 0) {
                 <div class="fx-continue-box">
                   <div class="fx-continue-head">
-                    <strong>Continuar con...</strong>
-                    <span class="fx-muted">Envía estos resultados directamente a otra herramienta sin descargar ni volver a cargar.</span>
-                  </div>
-                  <div class="fx-continue-list">
-                    @for (nextTool of continuationTools(); track nextTool.id) {
+                    <div>
+                      <strong>Siguientes pasos recomendados</strong>
+                      <span class="fx-muted"> · Seleccionados según el formato y operación recién ejecutada.</span>
+                    </div>
+                    @if (continuationTools().length > recommendedTools().length) {
                       <button
                         type="button"
-                        class="fx-continue-chip"
-                        (click)="continueWithTool(nextTool, state.outputs)"
+                        atrButton
+                        appearance="outlined"
+                        size="small"
+                        (click)="explorerOpen.set(!explorerOpen())"
                       >
-                        <atr-icon [name]="nextTool.icon" />
-                        <span>{{ nextTool.name }}</span>
+                        {{ explorerOpen() ? 'Cerrar explorador' : 'Continuar con otra herramienta (' + continuationTools().length + ')' }}
                       </button>
                     }
                   </div>
+
+                  @if (recommendedTools().length > 0) {
+                    <div class="fx-rec-grid">
+                      @for (rec of recommendedTools(); track rec.tool.id) {
+                        <button
+                          type="button"
+                          class="fx-rec-card"
+                          (click)="continueWithTool(rec.tool, state.outputs)"
+                        >
+                          <div class="fx-row" style="justify-content: space-between; width: 100%;">
+                            <span class="fx-row" style="gap: 0.4rem;">
+                              <atr-icon [name]="rec.tool.icon" />
+                              <strong>{{ rec.tool.name }}</strong>
+                            </span>
+                            <atr-badge tone="neutral" appearance="outlined" size="small">
+                              {{ getIntentLabel(rec.intent) }}
+                            </atr-badge>
+                          </div>
+                          <span class="fx-muted">{{ rec.reason }}</span>
+                        </button>
+                      }
+                    </div>
+                  }
+
+                  @if (explorerOpen()) {
+                    <div class="fx-explorer fx-stack">
+                      <div class="fx-row">
+                        <input
+                          type="search"
+                          class="fx-explorer__search"
+                          [ngModel]="explorerQuery()"
+                          (ngModelChange)="explorerQuery.set($event)"
+                          placeholder="Buscar entre {{ continuationTools().length }} herramientas compatibles..."
+                          aria-label="Buscar herramienta compatible"
+                        />
+                        <div class="fx-row">
+                          <button type="button" atrButton [appearance]="explorerIntent() === 'all' ? 'filled' : 'outlined'" size="small" (click)="explorerIntent.set('all')">Todas</button>
+                          @for (intent of allIntents; track intent) {
+                            <button type="button" atrButton [appearance]="explorerIntent() === intent ? 'filled' : 'outlined'" size="small" (click)="explorerIntent.set(intent)">
+                              {{ getIntentLabel(intent) }}
+                            </button>
+                          }
+                        </div>
+                      </div>
+                      <div class="fx-continue-list">
+                        @for (nextTool of filteredCompatibleTools(); track nextTool.id) {
+                          <button
+                            type="button"
+                            class="fx-continue-chip"
+                            (click)="continueWithTool(nextTool, state.outputs)"
+                          >
+                            <atr-icon [name]="nextTool.icon" />
+                            <span>{{ nextTool.name }}</span>
+                          </button>
+                        }
+                      </div>
+                    </div>
+                  }
                 </div>
               }
 
@@ -763,12 +841,56 @@ import { WorkspaceHandoffService } from './workspace-handoff.service';
         overflow-wrap: anywhere;
       }
     }
+
+    .fx-rec-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.6rem;
+    }
+
+    .fx-rec-card {
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+      padding: 0.7rem 0.85rem;
+      border-radius: var(--fx-radius-sm);
+      border: 1px solid var(--fx-border);
+      background: var(--fx-bg-elevated);
+      color: var(--fx-text);
+      cursor: pointer;
+      font: inherit;
+      font-size: 0.85rem;
+      transition: border-color 140ms ease, background 140ms ease;
+
+      &:hover {
+        border-color: var(--fx-accent);
+        background: var(--fx-accent-soft);
+      }
+    }
+
+    .fx-explorer {
+      margin-top: 0.65rem;
+      padding-top: 0.65rem;
+      border-top: 1px dashed var(--fx-border);
+    }
+
+    .fx-explorer__search {
+      flex: 1 1 240px;
+      padding: 0.45rem 0.7rem;
+      border-radius: var(--fx-radius-sm);
+      border: 1px solid var(--fx-border);
+      background: var(--fx-bg-elevated);
+      color: var(--fx-text);
+      font-size: 0.84rem;
+    }
   `,
 })
 export class ToolWorkspaceComponent implements OnInit, OnDestroy {
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
   private readonly toolRegistry = inject(ToolRegistryService);
+  private readonly recommendations = inject(RecommendationEngineService);
   private readonly engineRegistry = inject(EngineRegistryService);
   private readonly capabilities = inject(BrowserCapabilitiesService);
   private readonly handoff = inject(WorkspaceHandoffService);
@@ -788,7 +910,27 @@ export class ToolWorkspaceComponent implements OnInit, OnDestroy {
   readonly selectedSheetName = signal<string>('');
   readonly selectedZipPaths = signal<readonly string[]>([]);
   readonly continuationTools = signal<readonly ToolDefinition[]>([]);
+  readonly recommendedTools = signal<readonly RecommendedToolItem[]>([]);
+  readonly explorerOpen = signal(false);
+  readonly explorerQuery = signal('');
+  readonly explorerIntent = signal<RecommendationIntent | 'all'>('all');
+  readonly paramsDirty = signal(false);
   readonly generatedPdfFiles = signal<readonly File[]>([]);
+  readonly allIntents: readonly RecommendationIntent[] = ['edit', 'transform', 'convert', 'optimize', 'organize', 'analyze', 'protect', 'export'];
+
+  readonly filteredCompatibleTools = computed(() => {
+    const q = this.explorerQuery().trim().toLowerCase();
+    const intent = this.explorerIntent();
+    return this.continuationTools().filter((t) => {
+      if (intent !== 'all' && inferToolIntent(t) !== intent) return false;
+      if (!q) return true;
+      return t.name.toLowerCase().includes(q) || t.keywords.some((k) => k.toLowerCase().includes(q));
+    });
+  });
+
+  getIntentLabel(intent: RecommendationIntent): string {
+    return intentLabel(intent);
+  }
 
   readonly taskState = this.orchestrator.task;
   readonly isRunning = computed(() => this.taskState()?.status === 'running');
@@ -855,7 +997,7 @@ export class ToolWorkspaceComponent implements OnInit, OnDestroy {
 
   readonly canProcess = computed(() => {
     const t = this.tool();
-    if (!t || this.isRunning()) return false;
+    if (!t || this.isRunning() || t.availability === 'blocked') return false;
     if (this.missingCapabilities().length > 0) return false;
     return this.selectedFiles().length >= t.minFiles && this.selectedFiles().length <= t.maxFiles;
   });
@@ -895,11 +1037,15 @@ export class ToolWorkspaceComponent implements OnInit, OnDestroy {
 
   updateParam(key: string, value: unknown): void {
     this.paramValues.update((prev) => ({ ...prev, [key]: value }));
+    if (this.taskState()?.status === 'completed') {
+      this.paramsDirty.set(true);
+    }
   }
 
   async process(): Promise<void> {
     const t = this.tool();
     if (!t) return;
+    this.paramsDirty.set(false);
 
     const mergedParams: Record<string, unknown> = { ...this.paramValues() };
     if (this.pdfMode() === 'merge' || this.pdfMode() === 'rotate') {
@@ -1033,7 +1179,18 @@ export class ToolWorkspaceComponent implements OnInit, OnDestroy {
       detectedFormats.push(info.detectedFormatId);
     }
 
-    const nextTools = this.toolRegistry.findCompatibleToolsForFormats(detectedFormats, currentTool.id);
+    const nextTools = this.recommendations.getCompatibleTools(detectedFormats, currentTool.id);
     this.continuationTools.set(nextTools);
+    this.recommendedTools.set(
+      this.recommendations.getRecommendedTools({
+        sourceToolId: currentTool.id,
+        outputFormats: detectedFormats,
+        fileCount: outputs.length,
+        maxRecommendations: 4,
+      })
+    );
+    this.explorerOpen.set(false);
+    this.explorerQuery.set('');
+    this.explorerIntent.set('all');
   }
 }

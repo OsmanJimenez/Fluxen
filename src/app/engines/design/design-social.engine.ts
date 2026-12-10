@@ -250,10 +250,35 @@ export function runDesignSocialOperation(
       const svg = buildSocialSvg('Code Snapshot', text.slice(0, 64), '#0f172a', c1, 1000, 560);
       return { code: svg, svgPreview: svg, fileName: 'code-snapshot.svg', mimeType: 'image/svg+xml' };
     }
-    default: {
-      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 220" width="400" height="220"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${c1}"/><stop offset="100%" stop-color="${c2}"/></linearGradient></defs><rect width="400" height="220" rx="${radius}" fill="url(#g)"/></svg>`;
-      return { code: `/* ${operationId} */\nbackground: linear-gradient(${angle}deg, ${c1}, ${c2});\nborder-radius: ${radius}px;`, svgPreview: svg };
+    case 'pattern-generator':
+    case 'css-pattern-generator': {
+      const bg = `radial-gradient(${c1} 1.5px, transparent 1.5px), ${c2}22`;
+      const css = `background-color: ${c2}22;\nbackground-image: radial-gradient(${c1} 1.5px, transparent 1.5px);\nbackground-size: 20px 20px;`;
+      return { code: css, previewStyle: { background: bg, backgroundSize: '20px 20px' } };
     }
+    case 'noise-texture-generator':
+    case 'css-noise-generator': {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="260" height="160"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3"/></filter><rect width="100%" height="100%" fill="${c1}"/><rect width="100%" height="100%" filter="url(#n)" opacity="0.32"/></svg>`;
+      return { code: svg, svgPreview: svg, fileName: 'noise-texture.svg', mimeType: 'image/svg+xml' };
+    }
+    case 'css-button-generator': {
+      const css = `background: ${c1};\ncolor: #ffffff;\nborder: none;\nborder-radius: ${radius}px;\npadding: 0.7rem 1.4rem;\nfont-weight: 600;\ncursor: pointer;`;
+      return { code: css, previewStyle: { background: c1, color: '#ffffff', borderRadius: `${radius}px` } };
+    }
+    case 'css-blob-generator': {
+      const br = `${42 + (radius % 20)}% ${58 - (radius % 18)}% ${62 - (radius % 15)}% ${38 + (radius % 15)}% / ${48 + (radius % 14)}% ${36 + (radius % 18)}% ${64 - (radius % 18)}% ${52 - (radius % 14)}%`;
+      return { code: `border-radius: ${br};\nbackground: linear-gradient(${angle}deg, ${c1}, ${c2});`, previewStyle: { borderRadius: br, background: `linear-gradient(${angle}deg, ${c1}, ${c2})` } };
+    }
+    case 'font-pairing':
+      return {
+        code: `/* Combinaciones tipográficas recomendadas */\n1. Inter (UI) + JetBrains Mono (Código)\n2. Plus Jakarta Sans (Títulos) + Inter (Cuerpo)\n3. Fraunces (Editorial) + Source Sans 3 (Lectura)\n4. Space Grotesk (Display) + IBM Plex Sans (Cuerpo)`,
+      };
+    case 'font-inspector':
+      return {
+        code: `Familia de ejemplo: ${text || 'system-ui, -apple-system, sans-serif'}\nSoporte FontFace API: ${typeof FontFace !== 'undefined' ? 'Disponible' : 'No disponible'}`,
+      };
+    default:
+      throw new Error(`Operación de diseño no soportada: ${operationId}`);
   }
 }
 

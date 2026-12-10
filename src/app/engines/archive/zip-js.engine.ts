@@ -15,10 +15,10 @@ export class ZipJsEngine implements EngineAdapter {
   constructor(readonly descriptor: EngineDescriptor) {}
 
   async execute(operationId: string, context: EngineExecutionContext): Promise<EngineResult> {
-    if (operationId === 'create-zip') {
+    if (operationId === 'create-zip' || operationId === 'zip-tool') {
       return this.createZip(context);
     }
-    if (operationId === 'extract-zip') {
+    if (operationId === 'extract-zip' || operationId === 'zip-browser') {
       return this.extractZip(context);
     }
     throw new Error(`Operación de compresión no soportada: ${operationId}`);

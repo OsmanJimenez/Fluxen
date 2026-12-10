@@ -128,6 +128,33 @@ export class WebAudioEngine implements EngineAdapter {
         const startIdx = Math.min(decoded.length, Math.floor(startSec * sr));
         const endIdx = Math.min(decoded.length, Math.max(startIdx + 1, Math.floor(endSec * sr)));
         channels = channels.map((ch) => ch.slice(startIdx, endIdx));
+      } else if (operationId === 'audio-speed' || operationId === 'audio-tempo' || operationId === 'audio-pitch') {
+        const rate = Math.max(0.5, Math.min(2.5, Number(context.params['rate'] ?? 1.25)));
+        channels = channels.map((ch) => {
+          const newLen = Math.max(1, Math.floor(ch.length / rate));
+          const resampled = new Float32Array(newLen);
+          for (let i = 0; i < newLen; i++) {
+            const srcPos = i * rate;
+            const i0 = Math.floor(srcPos);
+            const i1 = Math.min(ch.length - 1, i0 + 1);
+            const frac = srcPos - i0;
+            resampled[i] = ch[i0] * (1 - frac) + ch[i1] * frac;
+          }
+          return resampled;
+        });
+      } else if (operationId === 'audio-joiner' && context.files.length > 1) {
+        const extraBuffers = await Promise.all(
+          context.files.slice(1).map(async (f) => ctx.decodeAudioData((await f.arrayBuffer()).slice(0)))
+        );
+        const totalLen = decoded.length + extraBuffers.reduce((s, b) => s + b.length, 0);
+        const joined = new Float32Array(totalLen);
+        joined.set(channels[0], 0);
+        let offset = decoded.length;
+        for (const b of extraBuffers) {
+          joined.set(b.getChannelData(0), offset);
+          offset += b.length;
+        }
+        channels = [joined];
       } else if (operationId === 'remove-silence') {
         const threshold = Number(context.params['threshold'] ?? 0.015);
         const keepIdx: number[] = [];

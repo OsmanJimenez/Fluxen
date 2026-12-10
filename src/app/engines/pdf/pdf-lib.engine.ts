@@ -76,7 +76,17 @@ export class PdfLibEngine implements EngineAdapter {
       case 'pdf-flatten':
       case 'pdf-margins':
       case 'pdf-resize':
+      case 'pdf-crop':
+      case 'pdf-n-up':
+      case 'pdf-booklet':
+      case 'pdf-sign':
+      case 'pdf-annotate':
+      case 'pdf-editor':
+      case 'pdf-studio':
         return this.transformSinglePdf(operationId, context);
+      case 'pdf-interleave':
+      case 'pdf-compare':
+        return this.multiPdfOp(operationId, context);
       case 'pdf-inspector':
       case 'pdf-page-counter':
       case 'pdf-page-dimensions':
@@ -87,8 +97,15 @@ export class PdfLibEngine implements EngineAdapter {
       case 'pdf-attachments':
       case 'pdf-color-space':
         return this.inspectPdf(context);
+      case 'pdf-protect':
+      case 'pdf-unlock':
+      case 'pdf-change-password':
+      case 'pdf-restrict':
+        throw new Error(
+          'El cifrado/desbloqueo nativo por contraseña de PDF requiere un motor WASM dedicado (ej. qpdf) no incluido en esta compilación. Para cifrado local real AES-256-GCM de archivos utiliza «Encrypt File».'
+        );
       default:
-        return this.transformSinglePdf(operationId, context);
+        throw new Error(`Operación PDF no soportada: ${operationId}`);
     }
   }
 
@@ -489,6 +506,20 @@ export class PdfLibEngine implements EngineAdapter {
         page.drawText(new Date().toISOString().slice(0, 10), { x: width - 96, y: height - 26, size: 9.5, font, color: rgb(0.25, 0.25, 0.25) });
       } else if (operationId === 'pdf-bates') {
         page.drawText(`${batesPrefix}${String(idx + 1).padStart(6, '0')}`, { x: width - 120, y: 20, size: 9.5, font, color: rgb(0.2, 0.2, 0.2) });
+      } else if (operationId === 'pdf-crop') {
+        const margin = Math.max(0, Math.min(Math.min(width, height) * 0.35, Number(context.params['cropMarginPt'] ?? 36)));
+        page.setCropBox(margin, margin, width - margin * 2, height - margin * 2);
+      } else if (operationId === 'pdf-margins') {
+        const pad = Math.max(0, Math.min(144, Number(context.params['marginPt'] ?? 36)));
+        page.setSize(width + pad * 2, height + pad * 2);
+        page.translateContent(pad, pad);
+      } else if (operationId === 'pdf-resize') {
+        const scale = Math.max(0.25, Math.min(3, Number(context.params['scale'] ?? 0.85)));
+        page.setSize(width * scale, height * scale);
+        page.scaleContent(scale, scale);
+      } else if (operationId === 'pdf-sign' || operationId === 'pdf-annotate') {
+        const label = String(context.params['text'] ?? 'Firmado visualmente (no criptográfico) · Fluxen');
+        page.drawText(label, { x: 42, y: 36, size: 10, font, color: rgb(0.1, 0.25, 0.65) });
       }
       out.addPage(page);
     });
@@ -534,6 +565,47 @@ export class PdfLibEngine implements EngineAdapter {
       outputs: [{ blob: new Blob([JSON.stringify(report, null, 2)], { type: 'application/json' }), fileName: `${file.name}-info.json`, mimeType: 'application/json' }],
       summary: { Páginas: doc.getPageCount(), TamañoKB: Math.round(file.size / 1024) },
       report,
+    };
+  }
+
+  private async multiPdfOp(operationId: string, context: EngineExecutionContext): Promise<EngineResult> {
+    if (context.files.length < 2) {
+      throw new Error('Selecciona al menos 2 archivos PDF para esta operación.');
+    }
+    const docA = await PDFDocument.load(await context.files[0].arrayBuffer());
+    const docB = await PDFDocument.load(await context.files[1].arrayBuffer());
+
+    if (operationId === 'pdf-compare') {
+      const report = {
+        archivoA: { nombre: context.files[0].name, paginas: docA.getPageCount(), bytes: context.files[0].size },
+        archivoB: { nombre: context.files[1].name, paginas: docB.getPageCount(), bytes: context.files[1].size },
+        mismoConteoPaginas: docA.getPageCount() === docB.getPageCount(),
+        diferenciaBytes: context.files[1].size - context.files[0].size,
+      };
+      return {
+        outputs: [{ blob: new Blob([JSON.stringify(report, null, 2)], { type: 'application/json' }), fileName: 'pdf-compare.json', mimeType: 'application/json' }],
+        summary: { PáginasA: docA.getPageCount(), PáginasB: docB.getPageCount() },
+        report,
+      };
+    }
+
+    // pdf-interleave: A1, B1, A2, B2...
+    const out = await PDFDocument.create();
+    const maxPages = Math.max(docA.getPageCount(), docB.getPageCount());
+    for (let i = 0; i < maxPages; i++) {
+      if (i < docA.getPageCount()) {
+        const [p] = await out.copyPages(docA, [i]);
+        out.addPage(p);
+      }
+      if (i < docB.getPageCount()) {
+        const [p] = await out.copyPages(docB, [i]);
+        out.addPage(p);
+      }
+    }
+    const bytes = await out.save();
+    return {
+      outputs: [{ blob: new Blob([bytes.buffer as ArrayBuffer], { type: 'application/pdf' }), fileName: 'pdf-intercalado.pdf', mimeType: 'application/pdf' }],
+      summary: { PáginasTotales: out.getPageCount() },
     };
   }
 }

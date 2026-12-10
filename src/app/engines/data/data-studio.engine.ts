@@ -149,7 +149,41 @@ export function runDataStudioOperation(
       );
       return { text: stmts.join('\n'), headers, rows, stats: { Sentencias: stmts.length }, fileName: `${table}.sql`, mimeType: 'text/sql' };
     }
-    default:
+    case 'csv-split-column': {
+      const col = Math.max(0, Math.min(headers.length - 1, Number(params['columnIndex'] ?? 0)));
+      const sep = String(params['splitSeparator'] ?? ' ');
+      const newHeaders = [...headers.slice(0, col), `${headers[col]}_1`, `${headers[col]}_2`, ...headers.slice(col + 1)];
+      const newRows = rows.map((r) => {
+        const parts = (r[col] ?? '').split(sep);
+        const first = parts[0] ?? '';
+        const rest = parts.slice(1).join(sep);
+        return [...r.slice(0, col), first, rest, ...r.slice(col + 1)];
+      });
+      return { text: unparseSafe(newHeaders, newRows), headers: newHeaders, rows: newRows, stats: { Columnas: newHeaders.length }, fileName: 'split-columns.csv', mimeType: 'text/csv' };
+    }
+    case 'csv-merge-columns': {
+      if (headers.length < 2) throw new Error('Se necesitan al menos 2 columnas para combinar.');
+      const sep = String(params['mergeSeparator'] ?? ' ');
+      const newHeaders = [`${headers[0]}_${headers[1]}`, ...headers.slice(2)];
+      const newRows = rows.map((r) => [`${r[0] ?? ''}${sep}${r[1] ?? ''}`.trim(), ...r.slice(2)]);
+      return { text: unparseSafe(newHeaders, newRows), headers: newHeaders, rows: newRows, stats: { Columnas: newHeaders.length }, fileName: 'merged-columns.csv', mimeType: 'text/csv' };
+    }
+    case 'csv-chart': {
+      const labelIdx = 0;
+      const valIdx = Math.min(headers.length - 1, 1);
+      const pts = rows.slice(0, 12).map((r) => ({ label: r[labelIdx] ?? '', val: Math.max(0, Number(r[valIdx]) || 0) }));
+      const maxVal = Math.max(1, ...pts.map((p) => p.val));
+      const bars = pts
+        .map((p, i) => {
+          const h = Math.round((p.val / maxVal) * 140);
+          return `<rect x="${20 + i * 38}" y="${165 - h}" width="26" height="${h}" rx="4" fill="#2563eb"/><text x="${33 + i * 38}" y="184" text-anchor="middle" font-size="9" fill="#475569">${p.label.slice(0, 6)}</text>`;
+        })
+        .join('');
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${Math.max(300, 40 + pts.length * 38)} 200">${bars}</svg>`;
+      return { text: svg, headers, rows, stats: { Barras: pts.length, Máximo: maxVal }, fileName: 'csv-chart.svg', mimeType: 'image/svg+xml' };
+    }
+    case 'csv-studio':
+    case 'csv-formatter':
       return {
         text: unparseSafe(headers, rows),
         headers,
@@ -158,6 +192,8 @@ export function runDataStudioOperation(
         fileName: `${operationId}.csv`,
         mimeType: 'text/csv',
       };
+    default:
+      throw new Error(`Operación de datos no soportada: ${operationId}`);
   }
 }
 

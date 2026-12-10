@@ -124,7 +124,11 @@ export class MediabunnyEngine implements EngineAdapter {
     onFileProgress: (ratio: number) => void
   ): Promise<EngineOutputFile> {
     const targetFormat =
-      operationId === 'video-compress'
+      operationId === 'video-compress' ||
+      operationId === 'mute-video' ||
+      operationId === 'video-resize' ||
+      operationId === 'video-rotate' ||
+      operationId === 'video-trim'
         ? 'mp4'
         : String(params['targetFormat'] ?? (operationId === 'video-convert' ? 'mp4' : 'wav'));
 
@@ -168,10 +172,29 @@ export class MediabunnyEngine implements EngineAdapter {
         output,
       };
 
+      if (operationId === 'video-inspector') {
+        const duration = await input.computeDuration();
+        const tracks = await input.getTracks();
+        const info = {
+          archivo: file.name,
+          tamañoBytes: file.size,
+          duracionSeg: Number(duration.toFixed(2)),
+          pistas: tracks.map((tr) => ({ id: tr.id, tipo: tr.type, codec: tr.codec })),
+        };
+        onFileProgress(1);
+        return {
+          blob: new Blob([JSON.stringify(info, null, 2)], { type: 'application/json' }),
+          fileName: replaceFileExtension(file.name, 'video-info.json'),
+          mimeType: 'application/json',
+        };
+      }
+
       if (operationId === 'video-convert') {
         if (params['discardAudio'] === true) {
           conversionOptions.audio = { discard: true };
         }
+      } else if (operationId === 'mute-video') {
+        conversionOptions.audio = { discard: true };
       } else if (operationId === 'video-compress') {
         const maxHeight = Number.parseInt(String(params['maxHeight'] ?? '720'), 10);
         const bitrateMbps = Number(params['bitrateMbps'] ?? 2);
@@ -180,8 +203,21 @@ export class MediabunnyEngine implements EngineAdapter {
           fit: 'contain',
           bitrate: Math.round(bitrateMbps * 1_000_000),
         };
+      } else if (operationId === 'video-resize') {
+        const maxHeight = Number.parseInt(String(params['height'] ?? '720'), 10);
+        conversionOptions.video = { height: maxHeight, fit: 'contain' };
+      } else if (operationId === 'video-rotate') {
+        const raw = Number(params['angle'] ?? 90);
+        const rotate: 0 | 90 | 180 | 270 = raw === 180 ? 180 : raw === 270 ? 270 : raw === 0 ? 0 : 90;
+        conversionOptions.video = { rotate };
+      } else if (operationId === 'video-trim') {
+        const start = Math.max(0, Number(params['startSeconds'] ?? 0));
+        const end = Number(params['endSeconds'] ?? 10);
+        conversionOptions.trim = { start, end: end > start ? end : start + 5 };
       } else if (operationId === 'extract-audio' || operationId === 'audio-convert') {
         conversionOptions.video = { discard: true };
+      } else {
+        throw new Error(`Operación de video no soportada por Mediabunny: ${operationId}`);
       }
 
       const conversion = await Conversion.init(conversionOptions);

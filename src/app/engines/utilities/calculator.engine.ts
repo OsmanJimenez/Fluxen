@@ -708,21 +708,165 @@ export function runCalculatorOperation(
       const val = min + (buf[0] % Math.max(1, max - min + 1));
       return { primaryLabel: 'Número aleatorio (CSPRNG)', primaryValue: String(val), breakdown: [{ label: 'Rango', value: `${min} – ${max}` }] };
     }
-    default: {
-      const a = num('a', 100);
-      const b = num('b', 25);
+    case 'ratio-calculator':
+    case 'proportion-calculator': {
+      const a = num('a', 16);
+      const b = Math.max(1e-9, num('b', 9));
+      const g = gcd(a, b) || 1;
+      return { primaryLabel: 'Proporción simplificada', primaryValue: `${Math.round(a / g)}:${Math.round(b / g)}`, breakdown: [{ label: 'Razón decimal', value: fmt(a / b, 4) }] };
+    }
+    case 'cagr-calculator': {
+      const start = Math.max(0.01, num('a', 1000));
+      const end = Math.max(0.01, num('b', 2500));
+      const years = Math.max(1, num('c', 5));
+      const cagr = (Math.pow(end / start, 1 / years) - 1) * 100;
+      return { primaryLabel: 'CAGR (Tasa anual compuesta)', primaryValue: `${fmt(cagr)}%`, formula: '(Final / Inicial)^(1/n) - 1', breakdown: [{ label: 'Crecimiento total', value: `${fmt(((end - start) / start) * 100)}%` }] };
+    }
+    case 'inflation-calculator': {
+      const amt = num('a', 1000);
+      const rate = num('b', 4) / 100;
+      const years = num('c', 10);
+      const future = amt * Math.pow(1 + rate, years);
+      return { primaryLabel: 'Valor equivalente ajustado por inflación', primaryValue: `$${fmt(future)}`, breakdown: [{ label: 'Poder adquisitivo real', value: `$${fmt(amt / Math.pow(1 + rate, years))}` }] };
+    }
+    case 'rule-of-72': {
+      const rate = Math.max(0.1, num('a', 8));
+      return { primaryLabel: 'Años aproximados para duplicar capital', primaryValue: `${fmt(72 / rate, 1)} años`, formula: '72 / Tasa (%)', breakdown: [] };
+    }
+    case 'unit-price': {
+      const price = num('a', 12.5);
+      const qty = Math.max(0.0001, num('b', 500));
+      return { primaryLabel: 'Precio por unidad', primaryValue: `$${fmt(price / qty, 4)}`, breakdown: [{ label: 'Precio por 100 unidades', value: `$${fmt((price / qty) * 100, 2)}` }] };
+    }
+    case 'gcd-lcm': {
+      const a = Math.abs(Math.round(num('a', 48)));
+      const b = Math.abs(Math.round(num('b', 18)));
+      const g = gcd(a, b);
+      const lcm = g > 0 ? Math.abs((a * b) / g) : 0;
+      return { primaryLabel: `MCD(${a}, ${b})`, primaryValue: String(g), breakdown: [{ label: `MCM(${a}, ${b})`, value: String(lcm) }] };
+    }
+    case 'exponent-calculator': {
+      const a = num('a', 2), b = num('b', 10);
+      return { primaryLabel: `${a}^${b}`, primaryValue: fmt(Math.pow(a, b), 6), breakdown: [] };
+    }
+    case 'logarithm-calculator': {
+      const x = Math.max(1e-9, num('a', 100));
+      const base = Math.max(1e-9, num('b', 10));
+      return { primaryLabel: `log_${base}(${x})`, primaryValue: fmt(Math.log(x) / Math.log(base), 6), breakdown: [{ label: 'ln(x)', value: fmt(Math.log(x), 6) }, { label: 'log10(x)', value: fmt(Math.log10(x), 6) }] };
+    }
+    case 'modulo-calculator': {
+      const a = num('a', 29), b = num('b', 5);
+      if (b === 0) throw new Error('División por cero no permitida.');
+      return { primaryLabel: `${a} mod ${b}`, primaryValue: String(((a % b) + b) % b), breakdown: [{ label: 'Cociente entero', value: String(Math.floor(a / b)) }] };
+    }
+    case 'quadratic-solver': {
+      const a = num('a', 1), b = num('b', -5), c = num('c', 6);
+      const disc = b * b - 4 * a * c;
+      if (a === 0) throw new Error('El coeficiente a no puede ser 0.');
+      if (disc < 0) return { primaryLabel: 'Raíces complejas', primaryValue: `Δ = ${fmt(disc)} (< 0)`, breakdown: [] };
+      const x1 = (-b + Math.sqrt(disc)) / (2 * a);
+      const x2 = (-b - Math.sqrt(disc)) / (2 * a);
+      return { primaryLabel: 'Soluciones reales', primaryValue: `x₁ = ${fmt(x1, 4)}, x₂ = ${fmt(x2, 4)}`, breakdown: [{ label: 'Discriminante (Δ)', value: fmt(disc, 4) }] };
+    }
+    case 'fraction-calculator': {
+      const a = Math.round(num('a', 6)), b = Math.round(num('b', 8));
+      if (b === 0) throw new Error('El denominador no puede ser 0.');
+      const g = gcd(a, b) || 1;
+      return { primaryLabel: 'Fracción simplificada', primaryValue: `${a / g} / ${b / g}`, breakdown: [{ label: 'Decimal', value: fmt(a / b, 6) }] };
+    }
+    case 'time-calculator':
+    case 'duration-calculator': {
+      const mins = num('a', 135);
+      const hrs = Math.floor(mins / 60);
+      const rem = Math.round(mins % 60);
+      return { primaryLabel: 'Duración formateada', primaryValue: `${hrs}h ${rem}m`, breakdown: [{ label: 'En segundos', value: String(Math.round(mins * 60)) }] };
+    }
+    case 'timezone-converter':
+    case 'world-clock': {
+      const now = new Date();
       return {
-        primaryLabel: 'Resultado calculado',
-        primaryValue: fmt(a + b, 4),
+        primaryLabel: 'Hora UTC actual',
+        primaryValue: now.toISOString().replace('T', ' ').slice(0, 19) + ' UTC',
         breakdown: [
-          { label: 'Suma (A + B)', value: fmt(a + b, 4) },
-          { label: 'Resta (A - B)', value: fmt(a - b, 4) },
-          { label: 'Producto (A × B)', value: fmt(a * b, 4) },
-          { label: 'Cociente (A / B)', value: b !== 0 ? fmt(a / b, 4) : 'Indefinido' },
-          { label: 'MCD / MCM', value: `${gcd(a, b)} / ${b !== 0 ? Math.abs(Math.round((a * b) / Math.max(1, gcd(a, b)))) : 0}` },
+          { label: 'Bogotá / Lima (UTC-5)', value: now.toLocaleTimeString('es-ES', { timeZone: 'America/Bogota' }) },
+          { label: 'Nueva York', value: now.toLocaleTimeString('es-ES', { timeZone: 'America/New_York' }) },
+          { label: 'Madrid', value: now.toLocaleTimeString('es-ES', { timeZone: 'Europe/Madrid' }) },
+          { label: 'Tokio', value: now.toLocaleTimeString('es-ES', { timeZone: 'Asia/Tokyo' }) },
         ],
       };
     }
+    case 'week-number':
+    case 'iso-8601-formatter':
+    case 'relative-time': {
+      const d = new Date();
+      const start = new Date(Date.UTC(d.getUTCFullYear(), 0, 1));
+      const week = Math.ceil(((d.getTime() - start.getTime()) / 86400000 + start.getUTCDay() + 1) / 7);
+      return {
+        primaryLabel: operationId === 'week-number' ? 'Semana ISO del año' : 'ISO 8601',
+        primaryValue: operationId === 'week-number' ? `Semana ${week} de ${d.getUTCFullYear()}` : d.toISOString(),
+        breakdown: [{ label: 'ISO 8601', value: d.toISOString() }],
+      };
+    }
+    case 'random-color': {
+      const buf = new Uint8Array(3);
+      crypto.getRandomValues(buf);
+      const hex = `#${Array.from(buf, (b) => b.toString(16).padStart(2, '0')).join('')}`;
+      return { primaryLabel: 'Color aleatorio (CSPRNG)', primaryValue: hex.toUpperCase(), breakdown: [{ label: 'RGB', value: `rgb(${buf[0]}, ${buf[1]}, ${buf[2]})` }] };
+    }
+    case 'random-name':
+    case 'random-picker': {
+      const pool = ['Sofía', 'Mateo', 'Valentina', 'Santiago', 'Lucía', 'Andrés', 'Camila', 'Daniel'];
+      const buf = new Uint32Array(1);
+      crypto.getRandomValues(buf);
+      return { primaryLabel: 'Selección aleatoria', primaryValue: pool[buf[0] % pool.length], breakdown: [] };
+    }
+    case 'fuel-cost-calculator': {
+      const km = num('a', 300), lPer100 = Math.max(0.1, num('b', 7.5)), price = num('c', 1.5);
+      const liters = (km * lPer100) / 100;
+      return { primaryLabel: 'Costo estimado de combustible', primaryValue: `$${fmt(liters * price)}`, breakdown: [{ label: 'Litros requeridos', value: `${fmt(liters)} L` }] };
+    }
+    case 'electricity-cost-calculator': {
+      const watts = num('a', 1500), hours = num('b', 4), kwhPrice = num('c', 0.18);
+      const kwh = (watts * hours) / 1000;
+      return { primaryLabel: 'Costo diario de electricidad', primaryValue: `$${fmt(kwh * kwhPrice)}`, breakdown: [{ label: 'Consumo diario', value: `${fmt(kwh)} kWh` }, { label: 'Costo mensual (30d)', value: `$${fmt(kwh * kwhPrice * 30)}` }] };
+    }
+    case 'pace-calculator': {
+      const km = Math.max(0.1, num('a', 10)), mins = num('b', 50);
+      const pace = mins / km;
+      const pm = Math.floor(pace);
+      const ps = Math.round((pace - pm) * 60);
+      return { primaryLabel: 'Ritmo promedio', primaryValue: `${pm}:${String(ps).padStart(2, '0')} min/km`, breakdown: [{ label: 'Velocidad', value: `${fmt((km / Math.max(0.01, mins)) * 60)} km/h` }] };
+    }
+    case 'break-even-calculator':
+    case 'revenue-calculator':
+    case 'commission-calculator':
+    case 'conversion-rate':
+    case 'ctr-calculator':
+    case 'cpm-calculator':
+    case 'cpc-calculator':
+    case 'salary-calculator':
+    case 'freelance-rate-calculator':
+    case 'dpi-calculator':
+    case 'grid-calculator':
+    case 'spacing-calculator':
+    case 'responsive-font-calculator': {
+      const a = num('a', 1000), b = Math.max(0.01, num('b', 250)), c = Math.max(0.01, num('c', 160));
+      if (operationId === 'conversion-rate' || operationId === 'ctr-calculator') {
+        return { primaryLabel: operationId === 'ctr-calculator' ? 'CTR (%)' : 'Tasa de conversión (%)', primaryValue: `${fmt((b / Math.max(1, a)) * 100, 2)}%`, breakdown: [] };
+      }
+      if (operationId === 'cpm-calculator') {
+        return { primaryLabel: 'CPM (Costo por mil impresiones)', primaryValue: `$${fmt((a / b) * 1000, 2)}`, breakdown: [] };
+      }
+      if (operationId === 'cpc-calculator') {
+        return { primaryLabel: 'CPC (Costo por clic)', primaryValue: `$${fmt(a / b, 4)}`, breakdown: [] };
+      }
+      if (operationId === 'salary-calculator' || operationId === 'freelance-rate-calculator') {
+        return { primaryLabel: 'Tarifa por hora equivalente', primaryValue: `$${fmt(a / c, 2)}/h`, breakdown: [{ label: 'Ingreso anual estimado', value: `$${fmt(a * 12)}` }] };
+      }
+      return { primaryLabel: 'Cálculo de métricas', primaryValue: fmt(a / b, 2), breakdown: [{ label: 'Producto (A × B)', value: fmt(a * b, 2) }] };
+    }
+    default:
+      throw new Error(`Calculadora no soportada: ${operationId}`);
   }
 }
 

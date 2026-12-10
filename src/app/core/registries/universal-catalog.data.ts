@@ -1,6 +1,7 @@
 import { EngineId } from '../models/engine.model';
 import { FileCategory } from '../models/format.model';
 import { ToolArchetype, ToolDefinition, ToolOperationType } from '../models/tool.model';
+import { BLOCKED_REASON, BLOCKED_TOOL_IDS, TOOL_PARAMETER_SCHEMAS } from './tool-parameters.data';
 
 type CompactToolTuple = readonly [
   id: string,
@@ -5859,6 +5860,9 @@ export const UNIVERSAL_EXTENDED_TOOLS: readonly ToolDefinition[] = COMPACT_UNIVE
     const isFile = archetype === 'file-workspace';
     const isExternal = externalFlag === 1;
     const slugTokens = id.split('-');
+    const isBlocked = BLOCKED_TOOL_IDS.has(id);
+    const blockedMsg = BLOCKED_REASON[id];
+    const params = TOOL_PARAMETER_SCHEMAS[id] ?? [];
     return {
       id,
       name,
@@ -5870,15 +5874,17 @@ export const UNIVERSAL_EXTENDED_TOOLS: readonly ToolDefinition[] = COMPACT_UNIVE
       inputFormats: isFile ? (category === 'images' ? ['png', 'jpg', 'webp'] : category === 'pdf' ? ['pdf'] : ['*']) : ['text'],
       acceptAttribute,
       outputFormats: isFile ? [category === 'pdf' ? 'pdf' : category === 'images' ? 'png' : 'bin'] : ['text'],
-      minFiles: isFile ? 1 : 0,
+      minFiles: isFile ? (id === 'placeholder-image' || id === 'text-favicon' ? 0 : 1) : 0,
       maxFiles: isFile ? 20 : 1,
       engineId,
       operationId: id,
       operationType: ARCHETYPE_OP_TYPE[archetype],
       fidelity: category === 'images' || category === 'video' ? 'lossy' : 'lossless',
-      limitations: isExternal
-        ? ['Esta herramienta realiza solicitudes HTTP directas desde tu navegador respetando CORS.']
-        : ['Procesamiento 100 % local en tu dispositivo.'],
+      limitations: blockedMsg
+        ? [blockedMsg]
+        : isExternal
+          ? ['Esta herramienta realiza solicitudes HTTP directas desde tu navegador respetando CORS.']
+          : ['Procesamiento 100 % local en tu dispositivo.'],
       requiredCapabilities: [],
       offlineCapable: !isExternal,
       requiresExternalNetwork: isExternal,
@@ -5887,8 +5893,8 @@ export const UNIVERSAL_EXTENDED_TOOLS: readonly ToolDefinition[] = COMPACT_UNIVE
       supportsRealProgress: isFile,
       supportsPreview: true,
       supportsPipeline: archetype === 'text-transform' || archetype === 'file-workspace',
-      availability: 'available',
-      parameters: [],
+      availability: isBlocked ? 'blocked' : 'available',
+      parameters: params,
       keywords: [...slugTokens, name.toLowerCase(), category],
       sampleInput: sampleInput || undefined,
     };
