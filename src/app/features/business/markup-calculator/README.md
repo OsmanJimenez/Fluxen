@@ -1,5 +1,15 @@
-# `markup-calculator`
+# Markup Calculator (`markup-calculator`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Calcula el precio de venta, la ganancia bruta y el margen bruto equivalente a partir del costo y el porcentaje de recargo (markup).
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Qué hace esta feature
+- Distingue explícitamente entre recargo sobre costo (`markup`) y margen bruto sobre precio de venta (`profit / price`).
+
+## Archivos de la slice
+- `markup-calculator.definition.ts`: definición y manifiesto lazy.
+- `markup-calculator.logic.ts`: fórmulas financieras puras y validación de bordes (división por cero / márgenes inválidos).
+- `markup-calculator.component.{ts,html,scss}`: calculadora reactiva con señales, tarjetas KPI y copia del resumen.
+- `markup-calculator.spec.ts`: pruebas unitarias con valores de referencia exactos.
+
+## Limitaciones reales
+- Cálculos puramente financieros/estadísticos locales sin redondeo fiscal específico por jurisdicción.

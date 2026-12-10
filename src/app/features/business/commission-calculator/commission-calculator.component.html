@@ -1,0 +1,43 @@
+<fx-feature-page-shell [definition]="definition">
+  <section class="biz-calc">
+    <p class="biz-calc__intro">Calcula comisiones por ventas, compensación total (base + comisión + bono) y tasa efectiva sobre el volumen vendido.</p>
+
+    <div class="biz-calc__inputs">
+      <label class="biz-calc__field">
+        <span>Volumen de ventas ($)</span>
+        <input type="number" min="0" step="500" [value]="salesAmount()" (input)="onNum(salesAmount, $event)" />
+      </label>
+      <label class="biz-calc__field">
+        <span>Tasa de comisión (%)</span>
+        <input type="number" min="0" step="0.5" [value]="commissionRate()" (input)="onNum(commissionRate, $event)" />
+      </label>
+      <label class="biz-calc__field">
+        <span>Salario base ($)</span>
+        <input type="number" min="0" step="100" [value]="baseSalary()" (input)="onNum(baseSalary, $event)" />
+      </label>
+      <label class="biz-calc__field">
+        <span>Bono adicional ($)</span>
+        <input type="number" min="0" step="50" [value]="bonus()" (input)="onNum(bonus, $event)" />
+      </label>
+    </div>
+
+    @if (evaluation().error; as err) {
+      <p class="biz-calc__error" role="alert">{{ err }}</p>
+    }
+
+    @if (evaluation().data; as res) {
+      <div class="biz-calc__toolbar">
+        <button type="button" atrCopyButton [text]="evaluation().summaryText">Copiar resumen</button>
+      </div>
+
+      <div class="biz-calc__metrics">
+        @for (m of res.metrics; track m.label) {
+          <article class="biz-calc__card" [class.biz-calc__card--highlight]="m.highlight">
+            <span class="biz-calc__label">{{ m.label }}</span>
+            <strong class="biz-calc__value">{{ m.value }}</strong>
+          </article>
+        }
+      </div>
+    }
+  </section>
+</fx-feature-page-shell>

@@ -1,5 +1,15 @@
-# `cpc-calculator`
+# CPC Calculator (`cpc-calculator`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Calcula el Costo Por Clic (CPC), los clics obtenidos por cada $100 invertidos y el presupuesto necesario para un objetivo de clics.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Qué hace esta feature
+- Calcula `CPC = inversión / clics` con 4 decimales de precisión, rendimiento por cada $100 y presupuesto proyectado.
+
+## Archivos de la slice
+- `cpc-calculator.definition.ts`: definición y manifiesto lazy.
+- `cpc-calculator.logic.ts`: fórmulas financieras puras y validación de bordes (división por cero / márgenes inválidos).
+- `cpc-calculator.component.{ts,html,scss}`: calculadora reactiva con señales, tarjetas KPI y copia del resumen.
+- `cpc-calculator.spec.ts`: pruebas unitarias con valores de referencia exactos.
+
+## Limitaciones reales
+- Cálculos puramente financieros/estadísticos locales sin redondeo fiscal específico por jurisdicción.

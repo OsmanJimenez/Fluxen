@@ -1,0 +1,176 @@
+<div class="cdoc">
+  <div class="cdoc__toolbar">
+    <atr-badge tone="info" appearance="soft" size="small">
+      {{ initialPayload().docTitle }} #{{ docNumber() }}
+    </atr-badge>
+
+    @if (initialPayload().kind !== 'packing-slip') {
+      <atr-badge tone="success" appearance="soft" size="small">
+        Total: {{ formatCurrency(totals().total) }}
+      </atr-badge>
+    } @else {
+      <atr-badge tone="success" appearance="soft" size="small">
+        {{ totals().totalShipped }} / {{ totals().totalQuantity }} unidades enviadas
+      </atr-badge>
+    }
+
+    <div class="cdoc__actions">
+      <button type="button" atrButton appearance="filled" size="small" (click)="printPdf()">
+        Imprimir / Guardar PDF
+      </button>
+      <button type="button" atrButton appearance="outlined" size="small" (click)="downloadHtml()">
+        Descargar HTML
+      </button>
+      <button type="button" atrButton appearance="outlined" size="small" (click)="downloadJson()">
+        Exportar JSON
+      </button>
+      <button type="button" atrCopyButton [text]="jsonExport()">Copiar JSON</button>
+    </div>
+  </div>
+
+  <div class="cdoc__grid">
+    <label class="cdoc__field">
+      <span>Número de documento</span>
+      <input type="text" [value]="docNumber()" (input)="onStr(docNumber, $event)" />
+    </label>
+    <label class="cdoc__field">
+      <span>Fecha de emisión</span>
+      <input type="date" [value]="issueDate()" (input)="onStr(issueDate, $event)" />
+    </label>
+    @if (initialPayload().secondaryDateLabel; as secLabel) {
+      <label class="cdoc__field">
+        <span>{{ secLabel }}</span>
+        <input type="date" [value]="secondaryDate()" (input)="onStr(secondaryDate, $event)" />
+      </label>
+    }
+    @if (initialPayload().extraMetaLabel; as extraLabel) {
+      <label class="cdoc__field">
+        <span>{{ extraLabel }}</span>
+        <input type="text" [value]="extraMetaValue()" (input)="onStr(extraMetaValue, $event)" />
+      </label>
+    }
+    @if (initialPayload().kind !== 'packing-slip') {
+      <label class="cdoc__field">
+        <span>Moneda</span>
+        <select [value]="currency()" (change)="onStr(currency, $event)">
+          <option value="USD">USD ($)</option>
+          <option value="EUR">EUR (€)</option>
+          <option value="MXN">MXN ($)</option>
+          <option value="COP">COP ($)</option>
+          <option value="GBP">GBP (£)</option>
+        </select>
+      </label>
+    }
+  </div>
+
+  <div class="cdoc__parties">
+    <div class="cdoc__party">
+      <h4>{{ initialPayload().fromLabel }}</h4>
+      <input type="text" placeholder="Nombre o empresa" [value]="fromName()" (input)="onStr(fromName, $event)" />
+      <textarea rows="2" placeholder="Dirección, NIF/RFC, correo..." [value]="fromDetails()" (input)="onStr(fromDetails, $event)"></textarea>
+    </div>
+    <div class="cdoc__party">
+      <h4>{{ initialPayload().toLabel }}</h4>
+      <input type="text" placeholder="Destinatario" [value]="toName()" (input)="onStr(toName, $event)" />
+      <textarea rows="2" placeholder="Dirección, contacto..." [value]="toDetails()" (input)="onStr(toDetails, $event)"></textarea>
+    </div>
+  </div>
+
+  <div class="cdoc__lines">
+    <div class="cdoc__lines-head">
+      <h4>Conceptos ({{ lines().length }})</h4>
+      <button type="button" atrButton appearance="outlined" size="small" (click)="addLine()">
+        + Añadir línea
+      </button>
+    </div>
+
+    @for (line of lines(); track $index) {
+      <div class="cdoc__line-row">
+        <input
+          type="text"
+          [placeholder]="initialPayload().kind === 'expense-report' ? 'Fecha / Categoría' : initialPayload().kind === 'timesheet' ? 'Fecha' : 'SKU / Ref'"
+          [value]="line.secondary ?? ''"
+          (input)="updateLineText($index, 'secondary', $event)"
+        />
+        <input
+          type="text"
+          placeholder="Descripción del concepto"
+          [value]="line.description"
+          (input)="updateLineText($index, 'description', $event)"
+        />
+
+        @if (initialPayload().kind !== 'expense-report') {
+          <input
+            type="number"
+            min="0"
+            step="0.5"
+            [placeholder]="initialPayload().kind === 'timesheet' ? 'Horas' : 'Cant.'"
+            [value]="line.quantity"
+            (input)="updateLineNum($index, 'quantity', $event)"
+          />
+        }
+
+        @if (initialPayload().kind === 'packing-slip') {
+          <input
+            type="number"
+            min="0"
+            step="1"
+            placeholder="Enviado"
+            [value]="line.shippedQuantity ?? line.quantity"
+            (input)="updateLineNum($index, 'shippedQuantity', $event)"
+          />
+        } @else {
+          <input
+            type="number"
+            min="0"
+            step="0.01"
+            [placeholder]="initialPayload().kind === 'timesheet' ? 'Tarifa/h' : 'Importe'"
+            [value]="line.unitPrice"
+            (input)="updateLineNum($index, 'unitPrice', $event)"
+          />
+        }
+
+        <button
+          type="button"
+          atrButton
+          appearance="text"
+          size="small"
+          (click)="removeLine($index)"
+        >
+          Eliminar
+        </button>
+      </div>
+    }
+  </div>
+
+  @if (initialPayload().kind !== 'packing-slip') {
+    <div class="cdoc__summary">
+      <div class="cdoc__rates">
+        <label class="cdoc__field">
+          <span>Descuento (%)</span>
+          <input type="number" min="0" max="100" step="0.5" [value]="discountPercent()" (input)="onNum(discountPercent, $event)" />
+        </label>
+        <label class="cdoc__field">
+          <span>Impuesto / IVA (%)</span>
+          <input type="number" min="0" max="100" step="0.5" [value]="taxPercent()" (input)="onNum(taxPercent, $event)" />
+        </label>
+      </div>
+
+      <dl class="cdoc__totals">
+        <div><dt>Subtotal</dt><dd>{{ formatCurrency(totals().subtotal) }}</dd></div>
+        @if (discountPercent() > 0) {
+          <div><dt>Descuento ({{ discountPercent() }}%)</dt><dd>-{{ formatCurrency(totals().discountAmount < 0 ? -totals().discountAmount : totals().discountAmount) }}</dd></div>
+        }
+        @if (taxPercent() > 0) {
+          <div><dt>Impuesto ({{ taxPercent() }}%)</dt><dd>{{ formatCurrency(totals().taxAmount) }}</dd></div>
+        }
+        <div class="cdoc__grand"><dt>Total</dt><dd>{{ formatCurrency(totals().total) }}</dd></div>
+      </dl>
+    </div>
+  }
+
+  <label class="cdoc__field">
+    <span>Notas y condiciones</span>
+    <textarea rows="3" [value]="notes()" (input)="onStr(notes, $event)"></textarea>
+  </label>
+</div>

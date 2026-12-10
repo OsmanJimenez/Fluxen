@@ -1,0 +1,39 @@
+<fx-feature-page-shell [definition]="definition">
+  <section class="biz-calc">
+    <p class="biz-calc__intro">Calcula el Costo Por Mil Impresiones (CPM), costo por impresión individual y presupuesto para alcanzar impresiones objetivo.</p>
+
+    <div class="biz-calc__inputs">
+      <label class="biz-calc__field">
+        <span>Inversión total ($)</span>
+        <input type="number" min="0" step="10" [value]="adSpend()" (input)="onNum(adSpend, $event)" />
+      </label>
+      <label class="biz-calc__field">
+        <span>Impresiones totales</span>
+        <input type="number" min="1" step="1000" [value]="impressions()" (input)="onNum(impressions, $event)" />
+      </label>
+      <label class="biz-calc__field">
+        <span>Impresiones objetivo</span>
+        <input type="number" min="0" step="10000" [value]="targetImpressions()" (input)="onNum(targetImpressions, $event)" />
+      </label>
+    </div>
+
+    @if (evaluation().error; as err) {
+      <p class="biz-calc__error" role="alert">{{ err }}</p>
+    }
+
+    @if (evaluation().data; as res) {
+      <div class="biz-calc__toolbar">
+        <button type="button" atrCopyButton [text]="evaluation().summaryText">Copiar resumen</button>
+      </div>
+
+      <div class="biz-calc__metrics">
+        @for (m of res.metrics; track m.label) {
+          <article class="biz-calc__card" [class.biz-calc__card--highlight]="m.highlight">
+            <span class="biz-calc__label">{{ m.label }}</span>
+            <strong class="biz-calc__value">{{ m.value }}</strong>
+          </article>
+        }
+      </div>
+    }
+  </section>
+</fx-feature-page-shell>

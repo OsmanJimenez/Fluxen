@@ -1,15 +1,18 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { CommercialDocStudioComponent } from '../../../shared/shells/commercial-doc-studio.component';
 import { FeaturePageShellComponent } from '../../../shared/shells/feature-page-shell.component';
-import { BusinessDocWorkspaceComponent } from '../../../workspace/archetypes/business-doc-workspace.component';
 import { RECEIPT_GENERATOR_DEFINITION } from './receipt-generator.definition';
+import { DEFAULT_PAYLOAD } from './receipt-generator.logic';
 
 @Component({
   selector: 'fx-feat-receipt-generator',
   standalone: true,
-  imports: [FeaturePageShellComponent, BusinessDocWorkspaceComponent],
+  imports: [CommercialDocStudioComponent, FeaturePageShellComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<fx-feature-page-shell [definition]="definition"><fx-business-doc-workspace [tool]="definition" /></fx-feature-page-shell>`,
+  templateUrl: './receipt-generator.component.html',
+  styleUrl: './receipt-generator.component.scss',
 })
 export class ReceiptGeneratorComponent {
   readonly definition = RECEIPT_GENERATOR_DEFINITION;
+  readonly initialPayload = DEFAULT_PAYLOAD;
 }

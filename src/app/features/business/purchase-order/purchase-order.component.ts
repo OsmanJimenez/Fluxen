@@ -1,15 +1,18 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { CommercialDocStudioComponent } from '../../../shared/shells/commercial-doc-studio.component';
 import { FeaturePageShellComponent } from '../../../shared/shells/feature-page-shell.component';
-import { BusinessDocWorkspaceComponent } from '../../../workspace/archetypes/business-doc-workspace.component';
 import { PURCHASE_ORDER_DEFINITION } from './purchase-order.definition';
+import { DEFAULT_PAYLOAD } from './purchase-order.logic';
 
 @Component({
   selector: 'fx-feat-purchase-order',
   standalone: true,
-  imports: [FeaturePageShellComponent, BusinessDocWorkspaceComponent],
+  imports: [CommercialDocStudioComponent, FeaturePageShellComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<fx-feature-page-shell [definition]="definition"><fx-business-doc-workspace [tool]="definition" /></fx-feature-page-shell>`,
+  templateUrl: './purchase-order.component.html',
+  styleUrl: './purchase-order.component.scss',
 })
 export class PurchaseOrderComponent {
   readonly definition = PURCHASE_ORDER_DEFINITION;
+  readonly initialPayload = DEFAULT_PAYLOAD;
 }

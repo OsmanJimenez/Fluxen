@@ -1,0 +1,43 @@
+<fx-feature-page-shell [definition]="definition">
+  <section class="biz-calc">
+    <p class="biz-calc__intro">Calcula el punto de equilibrio en unidades e ingresos necesarios para cubrir tus costos fijos y variables.</p>
+
+    <div class="biz-calc__inputs">
+      <label class="biz-calc__field">
+        <span>Costos fijos ($)</span>
+        <input type="number" min="0" step="100" [value]="fixedCosts()" (input)="onNum(fixedCosts, $event)" />
+      </label>
+      <label class="biz-calc__field">
+        <span>Precio de venta unitario ($)</span>
+        <input type="number" min="0.01" step="1" [value]="pricePerUnit()" (input)="onNum(pricePerUnit, $event)" />
+      </label>
+      <label class="biz-calc__field">
+        <span>Costo variable unitario ($)</span>
+        <input type="number" min="0" step="1" [value]="variableCost()" (input)="onNum(variableCost, $event)" />
+      </label>
+      <label class="biz-calc__field">
+        <span>Utilidad objetivo opcional ($)</span>
+        <input type="number" min="0" step="100" [value]="targetProfit()" (input)="onNum(targetProfit, $event)" />
+      </label>
+    </div>
+
+    @if (evaluation().error; as err) {
+      <p class="biz-calc__error" role="alert">{{ err }}</p>
+    }
+
+    @if (evaluation().data; as res) {
+      <div class="biz-calc__toolbar">
+        <button type="button" atrCopyButton [text]="evaluation().summaryText">Copiar resumen</button>
+      </div>
+
+      <div class="biz-calc__metrics">
+        @for (m of res.metrics; track m.label) {
+          <article class="biz-calc__card" [class.biz-calc__card--highlight]="m.highlight">
+            <span class="biz-calc__label">{{ m.label }}</span>
+            <strong class="biz-calc__value">{{ m.value }}</strong>
+          </article>
+        }
+      </div>
+    }
+  </section>
+</fx-feature-page-shell>

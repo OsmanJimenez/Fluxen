@@ -1,5 +1,15 @@
-# `profit-margin`
+# Profit Margin Calculator (`profit-margin`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Calcula margen bruto %, recargo (markup %) y utilidad neta a partir del costo y el precio de venta.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Qué hace esta feature
+- Calcula margen bruto (`(precio - costo) / precio`), markup (`(precio - costo) / costo`), utilidad unitaria y utilidad acumulada por volumen.
+
+## Archivos de la slice
+- `profit-margin.definition.ts`: definición y manifiesto lazy.
+- `profit-margin.logic.ts`: fórmulas financieras puras y validación de bordes (división por cero / márgenes inválidos).
+- `profit-margin.component.{ts,html,scss}`: calculadora reactiva con señales, tarjetas KPI y copia del resumen.
+- `profit-margin.spec.ts`: pruebas unitarias con valores de referencia exactos.
+
+## Limitaciones reales
+- Cálculos puramente financieros/estadísticos locales sin redondeo fiscal específico por jurisdicción.

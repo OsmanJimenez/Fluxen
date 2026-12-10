@@ -1,15 +1,18 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { CommercialDocStudioComponent } from '../../../shared/shells/commercial-doc-studio.component';
 import { FeaturePageShellComponent } from '../../../shared/shells/feature-page-shell.component';
-import { BusinessDocWorkspaceComponent } from '../../../workspace/archetypes/business-doc-workspace.component';
 import { PROFORMA_INVOICE_DEFINITION } from './proforma-invoice.definition';
+import { DEFAULT_PAYLOAD } from './proforma-invoice.logic';
 
 @Component({
   selector: 'fx-feat-proforma-invoice',
   standalone: true,
-  imports: [FeaturePageShellComponent, BusinessDocWorkspaceComponent],
+  imports: [CommercialDocStudioComponent, FeaturePageShellComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<fx-feature-page-shell [definition]="definition"><fx-business-doc-workspace [tool]="definition" /></fx-feature-page-shell>`,
+  templateUrl: './proforma-invoice.component.html',
+  styleUrl: './proforma-invoice.component.scss',
 })
 export class ProformaInvoiceComponent {
   readonly definition = PROFORMA_INVOICE_DEFINITION;
+  readonly initialPayload = DEFAULT_PAYLOAD;
 }

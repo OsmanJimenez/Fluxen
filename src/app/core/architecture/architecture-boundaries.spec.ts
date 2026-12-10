@@ -205,8 +205,29 @@ describe('Architectural Boundaries & 546 Decoupled Features Integrity', () => {
       'features/social/x-post-image',
       'features/social/youtube-banner-image',
       'features/social/youtube-thumbnail-image',
+      // Etapa 5 — Business (20/20 complete)
+      'features/business/bill-generator',
+      'features/business/break-even-calculator',
+      'features/business/commission-calculator',
+      'features/business/conversion-rate',
+      'features/business/cpc-calculator',
+      'features/business/cpm-calculator',
+      'features/business/credit-note',
+      'features/business/ctr-calculator',
+      'features/business/expense-report',
+      'features/business/invoice-generator',
+      'features/business/invoice-hours',
+      'features/business/markup-calculator',
+      'features/business/packing-slip',
+      'features/business/profit-margin',
+      'features/business/proforma-invoice',
+      'features/business/purchase-order',
+      'features/business/quote-generator',
+      'features/business/receipt-generator',
+      'features/business/revenue-calculator',
+      'features/business/roas-calculator',
     ];
-    expect(bespokeDirs.length).toBe(142);
+    expect(bespokeDirs.length).toBe(162);
 
     for (const rel of bespokeDirs) {
       const dirPath = path.join(APP_ROOT, rel);

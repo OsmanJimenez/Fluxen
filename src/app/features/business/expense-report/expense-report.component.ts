@@ -1,15 +1,18 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { CommercialDocStudioComponent } from '../../../shared/shells/commercial-doc-studio.component';
 import { FeaturePageShellComponent } from '../../../shared/shells/feature-page-shell.component';
-import { BusinessDocWorkspaceComponent } from '../../../workspace/archetypes/business-doc-workspace.component';
 import { EXPENSE_REPORT_DEFINITION } from './expense-report.definition';
+import { DEFAULT_PAYLOAD } from './expense-report.logic';
 
 @Component({
   selector: 'fx-feat-expense-report',
   standalone: true,
-  imports: [FeaturePageShellComponent, BusinessDocWorkspaceComponent],
+  imports: [CommercialDocStudioComponent, FeaturePageShellComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<fx-feature-page-shell [definition]="definition"><fx-business-doc-workspace [tool]="definition" /></fx-feature-page-shell>`,
+  templateUrl: './expense-report.component.html',
+  styleUrl: './expense-report.component.scss',
 })
 export class ExpenseReportComponent {
   readonly definition = EXPENSE_REPORT_DEFINITION;
+  readonly initialPayload = DEFAULT_PAYLOAD;
 }

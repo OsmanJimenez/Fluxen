@@ -1,15 +1,18 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { CommercialDocStudioComponent } from '../../../shared/shells/commercial-doc-studio.component';
 import { FeaturePageShellComponent } from '../../../shared/shells/feature-page-shell.component';
-import { BusinessDocWorkspaceComponent } from '../../../workspace/archetypes/business-doc-workspace.component';
 import { INVOICE_GENERATOR_DEFINITION } from './invoice-generator.definition';
+import { DEFAULT_PAYLOAD } from './invoice-generator.logic';
 
 @Component({
   selector: 'fx-feat-invoice-generator',
   standalone: true,
-  imports: [FeaturePageShellComponent, BusinessDocWorkspaceComponent],
+  imports: [CommercialDocStudioComponent, FeaturePageShellComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<fx-feature-page-shell [definition]="definition"><fx-business-doc-workspace [tool]="definition" /></fx-feature-page-shell>`,
+  templateUrl: './invoice-generator.component.html',
+  styleUrl: './invoice-generator.component.scss',
 })
 export class InvoiceGeneratorComponent {
   readonly definition = INVOICE_GENERATOR_DEFINITION;
+  readonly initialPayload = DEFAULT_PAYLOAD;
 }

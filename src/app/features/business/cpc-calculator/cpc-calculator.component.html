@@ -1,0 +1,39 @@
+<fx-feature-page-shell [definition]="definition">
+  <section class="biz-calc">
+    <p class="biz-calc__intro">Calcula el Costo Por Clic (CPC), los clics obtenidos por cada $100 invertidos y el presupuesto necesario para un objetivo de clics.</p>
+
+    <div class="biz-calc__inputs">
+      <label class="biz-calc__field">
+        <span>Inversión publicitaria ($)</span>
+        <input type="number" min="0" step="10" [value]="adSpend()" (input)="onNum(adSpend, $event)" />
+      </label>
+      <label class="biz-calc__field">
+        <span>Clics recibidos</span>
+        <input type="number" min="1" step="10" [value]="clicks()" (input)="onNum(clicks, $event)" />
+      </label>
+      <label class="biz-calc__field">
+        <span>Objetivo de clics</span>
+        <input type="number" min="0" step="100" [value]="targetClicks()" (input)="onNum(targetClicks, $event)" />
+      </label>
+    </div>
+
+    @if (evaluation().error; as err) {
+      <p class="biz-calc__error" role="alert">{{ err }}</p>
+    }
+
+    @if (evaluation().data; as res) {
+      <div class="biz-calc__toolbar">
+        <button type="button" atrCopyButton [text]="evaluation().summaryText">Copiar resumen</button>
+      </div>
+
+      <div class="biz-calc__metrics">
+        @for (m of res.metrics; track m.label) {
+          <article class="biz-calc__card" [class.biz-calc__card--highlight]="m.highlight">
+            <span class="biz-calc__label">{{ m.label }}</span>
+            <strong class="biz-calc__value">{{ m.value }}</strong>
+          </article>
+        }
+      </div>
+    }
+  </section>
+</fx-feature-page-shell>

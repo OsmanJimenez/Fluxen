@@ -1,0 +1,43 @@
+<fx-feature-page-shell [definition]="definition">
+  <section class="biz-calc">
+    <p class="biz-calc__intro">Calcula ingresos mensuales actuales y proyecta el crecimiento compuesto (CMGR) a N meses con ingresos acumulados.</p>
+
+    <div class="biz-calc__inputs">
+      <label class="biz-calc__field">
+        <span>Unidades / clientes mes 1</span>
+        <input type="number" min="0" step="5" [value]="unitsPerMonth()" (input)="onNum(unitsPerMonth, $event)" />
+      </label>
+      <label class="biz-calc__field">
+        <span>Precio promedio ($)</span>
+        <input type="number" min="0" step="1" [value]="pricePerUnit()" (input)="onNum(pricePerUnit, $event)" />
+      </label>
+      <label class="biz-calc__field">
+        <span>Crecimiento mensual (%)</span>
+        <input type="number" min="-50" step="1" [value]="monthlyGrowthPercent()" (input)="onNum(monthlyGrowthPercent, $event)" />
+      </label>
+      <label class="biz-calc__field">
+        <span>Horizonte (meses)</span>
+        <input type="number" min="1" step="1" [value]="months()" (input)="onNum(months, $event)" />
+      </label>
+    </div>
+
+    @if (evaluation().error; as err) {
+      <p class="biz-calc__error" role="alert">{{ err }}</p>
+    }
+
+    @if (evaluation().data; as res) {
+      <div class="biz-calc__toolbar">
+        <button type="button" atrCopyButton [text]="evaluation().summaryText">Copiar resumen</button>
+      </div>
+
+      <div class="biz-calc__metrics">
+        @for (m of res.metrics; track m.label) {
+          <article class="biz-calc__card" [class.biz-calc__card--highlight]="m.highlight">
+            <span class="biz-calc__label">{{ m.label }}</span>
+            <strong class="biz-calc__value">{{ m.value }}</strong>
+          </article>
+        }
+      </div>
+    }
+  </section>
+</fx-feature-page-shell>

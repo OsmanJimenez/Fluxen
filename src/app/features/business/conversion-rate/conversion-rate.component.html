@@ -1,0 +1,39 @@
+<fx-feature-page-shell [definition]="definition">
+  <section class="biz-calc">
+    <p class="biz-calc__intro">Mide la tasa de conversión (CR%), visitantes necesarios por conversión y proyecciones de resultados según tráfico objetivo.</p>
+
+    <div class="biz-calc__inputs">
+      <label class="biz-calc__field">
+        <span>Conversiones obtenidas</span>
+        <input type="number" min="0" step="1" [value]="conversions()" (input)="onNum(conversions, $event)" />
+      </label>
+      <label class="biz-calc__field">
+        <span>Visitantes / sesiones totales</span>
+        <input type="number" min="1" step="100" [value]="visitors()" (input)="onNum(visitors, $event)" />
+      </label>
+      <label class="biz-calc__field">
+        <span>Tráfico proyectado</span>
+        <input type="number" min="0" step="500" [value]="projectedVisitors()" (input)="onNum(projectedVisitors, $event)" />
+      </label>
+    </div>
+
+    @if (evaluation().error; as err) {
+      <p class="biz-calc__error" role="alert">{{ err }}</p>
+    }
+
+    @if (evaluation().data; as res) {
+      <div class="biz-calc__toolbar">
+        <button type="button" atrCopyButton [text]="evaluation().summaryText">Copiar resumen</button>
+      </div>
+
+      <div class="biz-calc__metrics">
+        @for (m of res.metrics; track m.label) {
+          <article class="biz-calc__card" [class.biz-calc__card--highlight]="m.highlight">
+            <span class="biz-calc__label">{{ m.label }}</span>
+            <strong class="biz-calc__value">{{ m.value }}</strong>
+          </article>
+        }
+      </div>
+    }
+  </section>
+</fx-feature-page-shell>
