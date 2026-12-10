@@ -1,26 +1,5 @@
-# XML Validator (`xml-validator`)
+# `xml-validator`
 
-## Propósito
-XML XML Validator Check that XML is well-formed
+> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
 
-## Ficha técnica
-- **ID:** `xml-validator`
-- **Dominio:** `developer`
-- **Ruta:** `/#/tool/xml-validator`
-- **Arquetipo:** `text-transform`
-- **Estado:** Disponible (100 % local)
-- **Fidelidad:** `lossless`
-- **Formatos de entrada:** `text`
-- **Formatos de salida:** `text`
-- **Procesamiento offline:** Sí
-
-## Funcionamiento y parámetros
-- Sin parámetros obligatorios adicionales (opera directamente sobre la entrada proporcionada).
-
-## Estructura de la feature
-- `xml-validator.definition.ts` — Metadatos, contrato `FeatureManifest` y carga diferida.
-- `xml-validator.component.ts` — Interfaz standalone Angular con `@osmanjimenez/atralume`.
-- `README.md` — Documentación de la feature.
-
-## Privacidad y limitaciones
-- Procesamiento 100 % local en tu dispositivo.
+Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.

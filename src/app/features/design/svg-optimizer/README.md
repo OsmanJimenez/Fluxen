@@ -1,26 +1,20 @@
 # SVG Optimizer (`svg-optimizer`)
 
-## Propósito
-SVG SVG Optimizer Minify SVG and strip editor metadata
+Optimizador y minificador local de archivos SVG con pasadas configurables para eliminar metadatos de editores, comentarios, prólogo XML y decimales excesivos.
 
-## Ficha técnica
-- **ID:** `svg-optimizer`
-- **Dominio:** `design`
-- **Ruta:** `/#/tool/svg-optimizer`
-- **Arquetipo:** `generator`
-- **Estado:** Disponible (100 % local)
-- **Fidelidad:** `lossless`
-- **Formatos de entrada:** `text`
-- **Formatos de salida:** `text`
-- **Procesamiento offline:** Sí
+## Funcionalidad real
 
-## Funcionamiento y parámetros
-- Sin parámetros obligatorios adicionales (opera directamente sobre la entrada proporcionada).
+- **6 pasadas configurables:** eliminación de comentarios `<!-- -->`, prólogo `<?xml?>`/`<!DOCTYPE>`, etiquetas `<metadata>`/`<desc>`, namespaces/atributos de editor (`inkscape:*`, `sodipodi:*`, `data-name`), redondeo de decimales y minificación de espacios.
+- **Métricas exactas en bytes:** calcula tamaño original, tamaño optimizado, bytes ahorrados y porcentaje de reducción usando `TextEncoder`.
+- **Vista previa segura y exportación:** renderiza el SVG optimizado en `<img>` aislado y permite copiar o descargar el `.svg`.
 
-## Estructura de la feature
-- `svg-optimizer.definition.ts` — Metadatos, contrato `FeatureManifest` y carga diferida.
-- `svg-optimizer.component.ts` — Interfaz standalone Angular con `@osmanjimenez/atralume`.
-- `README.md` — Documentación de la feature.
+## Estructura del Vertical Slice
 
-## Privacidad y limitaciones
-- Procesamiento 100 % local en tu dispositivo.
+- `svg-optimizer.definition.ts` — Registro y carga diferida.
+- `svg-optimizer.logic.ts` — `SAMPLE_DIRTY_SVG` y `optimizeSvg`.
+- `svg-optimizer.component.ts` / `.html` / `.scss` — Interfaz comparativa entrada/salida.
+- `svg-optimizer.spec.ts` — Pruebas de limpieza de metadatos, redondeo y reducción real de bytes.
+
+## Limitaciones reales
+
+- Realiza optimización léxica/estructural ligera sin simplificación geométrica de curvas Bézier (`path` merging como SVGO completo).

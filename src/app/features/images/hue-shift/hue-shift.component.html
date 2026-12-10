@@ -1,0 +1,9 @@
+    <fx-feature-page-shell [definition]="definition">
+      <fx-image-filter-studio
+        emptyTitle="Selecciona una imagen para rotar su espectro de color"
+        [transform]="transformFn"
+        [revision]="revision()"
+      >
+        <label class="fx-ctrl"><span>Ángulo de matiz: <strong>{{ degrees() }}°</strong></span><input type="range" min="0" max="360" [ngModel]="degrees()" (ngModelChange)="degrees.set(+$event); bump()" /></label>
+      </fx-image-filter-studio>
+    </fx-feature-page-shell>

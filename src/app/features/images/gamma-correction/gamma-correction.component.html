@@ -1,0 +1,9 @@
+    <fx-feature-page-shell [definition]="definition">
+      <fx-image-filter-studio
+        emptyTitle="Selecciona una imagen para ajustar la curva gamma"
+        [transform]="transformFn"
+        [revision]="revision()"
+      >
+        <label class="fx-ctrl"><span>Gamma (γ): <strong>{{ gamma() }}</strong></span><input type="range" min="0.2" max="3" step="0.1" [ngModel]="gamma()" (ngModelChange)="gamma.set(+$event); bump()" /></label>
+      </fx-image-filter-studio>
+    </fx-feature-page-shell>

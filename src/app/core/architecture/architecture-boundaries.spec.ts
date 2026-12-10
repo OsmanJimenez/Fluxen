@@ -55,7 +55,7 @@ describe('Architectural Boundaries & 546 Decoupled Features Integrity', () => {
     }
   });
 
-  it('enforces all 30 autonomous vertical slices never import monolithic engines or ToolWorkspaceComponent', () => {
+  it('enforces all 51 autonomous vertical slices have full DoD anatomy and zero monolithic imports', () => {
     const bespokeDirs = [
       'features/images/image-crop',
       'features/images/image-rotate',
@@ -87,10 +87,53 @@ describe('Architectural Boundaries & 546 Decoupled Features Integrity', () => {
       'features/images/signature-extractor',
       'features/utilities/percentage-calculator',
       'features/data/json-formatter',
+      // Etapa 1 — Design (21/21 complete)
+      'features/design/aspect-ratio',
+      'features/design/dpi-calculator',
+      'features/design/spacing-calculator',
+      'features/design/responsive-font-calculator',
+      'features/design/type-scale',
+      'features/design/font-pairing',
+      'features/design/font-inspector',
+      'features/design/gradient-generator',
+      'features/design/palette-generator',
+      'features/design/css-shadow',
+      'features/design/text-shadow-generator',
+      'features/design/border-radius',
+      'features/design/glassmorphism-generator',
+      'features/design/neumorphism-generator',
+      'features/design/neo-brutalism-generator',
+      'features/design/css-button-generator',
+      'features/design/css-blob-generator',
+      'features/design/css-noise-generator',
+      'features/design/svg-tools',
+      'features/design/svg-optimizer',
+      'features/design/svg-inspector',
     ];
+    expect(bespokeDirs.length).toBe(51);
+
     for (const rel of bespokeDirs) {
-      const files = walkTsFiles(path.join(APP_ROOT, rel));
-      expect(files.length).toBeGreaterThanOrEqual(4);
+      const dirPath = path.join(APP_ROOT, rel);
+      const id = path.basename(rel);
+      const files = walkTsFiles(dirPath);
+      expect(files.length, `${rel} must have >= 4 TS files`).toBeGreaterThanOrEqual(4);
+
+      expect(fs.existsSync(path.join(dirPath, `${id}.component.html`)), `${rel} missing .html`).toBe(true);
+      expect(fs.existsSync(path.join(dirPath, `${id}.component.scss`)), `${rel} missing .scss`).toBe(true);
+      expect(
+        fs.existsSync(path.join(dirPath, `${id}.logic.ts`)) ||
+          fs.existsSync(path.join(dirPath, `${id}.processor.ts`)),
+        `${rel} missing .logic.ts/.processor.ts`,
+      ).toBe(true);
+      expect(fs.existsSync(path.join(dirPath, `${id}.spec.ts`)), `${rel} missing .spec.ts`).toBe(true);
+
+      const compSrc = fs.readFileSync(path.join(dirPath, `${id}.component.ts`), 'utf8');
+      expect(compSrc, `${rel} must use templateUrl`).toContain(`templateUrl: './${id}.component.html'`);
+      expect(compSrc, `${rel} must use styleUrl`).toContain(`styleUrl: './${id}.component.scss'`);
+
+      const readme = fs.readFileSync(path.join(dirPath, 'README.md'), 'utf8');
+      expect(readme, `${rel} README must not be UNREVIEWED`).not.toContain('UNREVIEWED');
+
       for (const f of files) {
         const src = fs.readFileSync(f, 'utf8');
         expect(src).not.toMatch(/from\s+['"][^'"]*\/engines\//);

@@ -10,47 +10,8 @@ import { applyBlurImage } from './blur-image.processor';
   standalone: true,
   imports: [FormsModule, FeaturePageShellComponent, ImageFilterStudioComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `
-    <fx-feature-page-shell [definition]="definition">
-      <fx-image-filter-studio
-        emptyTitle="Selecciona una imagen para desenfocar"
-        [transform]="transformFn"
-        [revision]="revision()"
-      >
-        <label class="fx-ctrl">
-          <span>Radio de desenfoque: <strong>{{ radius() }} px</strong></span>
-          <input
-            type="range"
-            min="0"
-            max="20"
-            step="1"
-            [ngModel]="radius()"
-            (ngModelChange)="setRadius(+$event)"
-          />
-        </label>
-        <label class="fx-ctrl">
-          <span>Pasadas (suavizado): <strong>{{ passes() }}</strong></span>
-          <input
-            type="range"
-            min="1"
-            max="3"
-            step="1"
-            [ngModel]="passes()"
-            (ngModelChange)="setPasses(+$event)"
-          />
-        </label>
-      </fx-image-filter-studio>
-    </fx-feature-page-shell>
-  `,
-  styles: `
-    .fx-ctrl {
-      display: flex;
-      flex-direction: column;
-      gap: 0.25rem;
-      font-size: 0.84rem;
-      min-width: 180px;
-    }
-  `,
+  templateUrl: './blur-image.component.html',
+  styleUrl: './blur-image.component.scss',
 })
 export class BlurImageComponent {
   readonly definition = BLUR_IMAGE_DEFINITION;

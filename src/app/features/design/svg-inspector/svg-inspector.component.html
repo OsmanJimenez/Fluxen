@@ -1,0 +1,91 @@
+<fx-feature-page-shell [definition]="definition">
+  <section class="fx-si-layout">
+    <div class="fx-si-input-card">
+      <div class="fx-si-head">
+        <h3>SVG a inspeccionar</h3>
+        <label class="fx-si-upload">
+          <input type="file" accept=".svg,image/svg+xml" (change)="onFileSelected($event)" />
+          <span>Cargar .svg</span>
+        </label>
+      </div>
+      <textarea
+        class="fx-si-textarea"
+        rows="12"
+        [ngModel]="sourceSvg()"
+        (ngModelChange)="sourceSvg.set($event)"
+        spellcheck="false"
+        aria-label="Código SVG a inspeccionar"
+      ></textarea>
+    </div>
+
+    <div class="fx-si-report-col">
+      @if (errorMessage(); as err) {
+        <p class="fx-si-error" role="alert">{{ err }}</p>
+      } @else if (report(); as rep) {
+        <div class="fx-si-card">
+          <div class="fx-si-head">
+            <h3>Resumen estructural y seguridad</h3>
+            <div class="fx-si-head-actions">
+              <atr-badge
+                [tone]="rep.safetyStatus === 'safe' ? 'success' : rep.safetyStatus === 'warning' ? 'warning' : 'error'" appearance="soft"
+                size="small"
+                data-testid="svg-safety-badge"
+              >
+                {{ rep.safetyStatus === 'safe' ? 'Seguro' : rep.safetyStatus === 'warning' ? 'Advertencias' : 'Riesgo XSS' }}
+              </atr-badge>
+              <button type="button" atrCopyButton [text]="jsonReport()">Copiar JSON</button>
+            </div>
+          </div>
+
+          <div class="fx-si-summary">
+            <div class="fx-si-preview-box">
+              <img [src]="rep.dataUrl" alt="Vista previa segura del SVG" />
+            </div>
+            <div class="fx-si-stats">
+              <div><span>viewBox</span><strong>{{ rep.viewBox || 'No definido' }}</strong></div>
+              <div><span>Dimensiones</span><strong>{{ rep.width || 'auto' }} × {{ rep.height || 'auto' }}</strong></div>
+              <div><span>Tamaño</span><strong>{{ rep.byteSize }} bytes</strong></div>
+              <div><span>Nodos totales</span><strong>{{ rep.totalElements }}</strong></div>
+            </div>
+          </div>
+
+          @if (rep.findings.length > 0) {
+            <div class="fx-si-findings" data-testid="svg-findings">
+              @for (finding of rep.findings; track finding.rule) {
+                <div class="fx-si-finding" [class]="'fx-si-finding fx-si-finding--' + finding.severity">
+                  <strong>{{ finding.rule }}</strong>
+                  <span>{{ finding.detail }}</span>
+                </div>
+              }
+            </div>
+          } @else {
+            <p class="fx-si-safe-msg">No se detectaron scripts, manejadores inline ni referencias externas.</p>
+          }
+        </div>
+
+        <div class="fx-si-subgrid">
+          <div class="fx-si-card">
+            <h4>Elementos ({{ rep.elementCounts.length }} tipos)</h4>
+            <div class="fx-si-tags">
+              @for (item of rep.elementCounts; track item.tag) {
+                <atr-badge tone="neutral" appearance="soft" size="small">&lt;{{ item.tag }}&gt; × {{ item.count }}</atr-badge>
+              }
+            </div>
+          </div>
+
+          <div class="fx-si-card">
+            <h4>Colores detectados ({{ rep.colors.length }})</h4>
+            <div class="fx-si-colors">
+              @for (color of rep.colors; track color) {
+                <span class="fx-si-color-chip">
+                  <i [style.background]="color"></i>
+                  <code>{{ color }}</code>
+                </span>
+              }
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+  </section>
+</fx-feature-page-shell>

@@ -1,26 +1,5 @@
-# Change Audio Speed (`audio-speed`)
+# `audio-speed`
 
-## Propósito
-Audio · Video Change Audio Speed Speed up or slow down audio (pitch follows, like a tape)
+> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
 
-## Ficha técnica
-- **ID:** `audio-speed`
-- **Dominio:** `audio`
-- **Ruta:** `/#/tool/audio-speed`
-- **Arquetipo:** `file-workspace`
-- **Estado:** Disponible (100 % local)
-- **Fidelidad:** `lossless`
-- **Formatos de entrada:** `*`
-- **Formatos de salida:** `bin`
-- **Procesamiento offline:** Sí
-
-## Funcionamiento y parámetros
-- **Velocidad (x)** (`rate`, tipo `range`, valor por defecto: `1.25`, unidad: x)
-
-## Estructura de la feature
-- `audio-speed.definition.ts` — Metadatos, contrato `FeatureManifest` y carga diferida.
-- `audio-speed.component.ts` — Interfaz standalone Angular con `@osmanjimenez/atralume`.
-- `README.md` — Documentación de la feature.
-
-## Privacidad y limitaciones
-- Procesamiento 100 % local en tu dispositivo.
+Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.

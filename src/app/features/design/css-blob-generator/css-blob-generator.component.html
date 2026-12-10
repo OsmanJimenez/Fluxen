@@ -1,0 +1,64 @@
+<fx-feature-page-shell [definition]="definition">
+  <section class="fx-blob-layout">
+    <div class="fx-blob-preview-col">
+      <div class="fx-blob-stage">
+        <div
+          class="fx-blob-shape"
+          [style.width.px]="sizePx()"
+          [style.height.px]="sizePx()"
+          [style.background]="backgroundStyle()"
+          [style.border-radius]="blob().borderRadius"
+          data-testid="blob-preview"
+        ></div>
+      </div>
+
+      <div class="fx-blob-code-card">
+        <div class="fx-blob-head">
+          <h3>CSS puro</h3>
+          <button type="button" atrCopyButton [text]="cssCode()">Copiar CSS</button>
+        </div>
+        <pre class="fx-blob-code" data-testid="blob-css"><code>{{ cssCode() }}</code></pre>
+      </div>
+    </div>
+
+    <aside class="fx-blob-controls">
+      <div class="fx-blob-head">
+        <h3>Forma orgánica</h3>
+        <button atrButton type="button" size="small" appearance="filled" (click)="randomize()">
+          Nueva forma
+        </button>
+      </div>
+
+      <label>
+        <span>Semilla determinista</span>
+        <input type="number" min="1" [ngModel]="seed()" (ngModelChange)="seed.set(+$event || 1)" />
+      </label>
+      <label>
+        <span>Irregularidad ({{ irregularity() }}%)</span>
+        <input type="range" min="10" max="90" [ngModel]="irregularity()" (ngModelChange)="irregularity.set(+$event)" />
+      </label>
+      <label>
+        <span>Tamaño ({{ sizePx() }}px)</span>
+        <input type="range" min="120" max="320" [ngModel]="sizePx()" (ngModelChange)="sizePx.set(+$event)" />
+      </label>
+
+      <label class="fx-blob-check">
+        <input type="checkbox" [ngModel]="useGradient()" (ngModelChange)="useGradient.set(!!$event)" />
+        <span>Relleno con gradiente</span>
+      </label>
+
+      <div class="fx-blob-colors">
+        <label>
+          <span>Color 1</span>
+          <input type="color" [ngModel]="colorStart()" (ngModelChange)="colorStart.set($event)" />
+        </label>
+        @if (useGradient()) {
+          <label>
+            <span>Color 2</span>
+            <input type="color" [ngModel]="colorEnd()" (ngModelChange)="colorEnd.set($event)" />
+          </label>
+        }
+      </div>
+    </aside>
+  </section>
+</fx-feature-page-shell>

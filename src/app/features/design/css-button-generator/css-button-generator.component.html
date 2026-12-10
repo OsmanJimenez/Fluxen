@@ -1,0 +1,83 @@
+<fx-feature-page-shell [definition]="definition">
+  <section class="fx-btn-layout">
+    <div class="fx-btn-preview-col">
+      <div class="fx-btn-stage">
+        <button
+          type="button"
+          class="fx-btn-sample"
+          [style.background]="output().background"
+          [style.color]="output().color"
+          [style.border]="output().border"
+          [style.box-shadow]="output().boxShadow"
+          [style.padding]="output().padding"
+          [style.border-radius]="output().borderRadius"
+          [style.font-size]="output().fontSize"
+          data-testid="button-preview"
+        >
+          {{ label() || 'Botón' }}
+        </button>
+      </div>
+
+      <div class="fx-btn-code-card">
+        <div class="fx-btn-head">
+          <h3>CSS generado</h3>
+          <button type="button" atrCopyButton [text]="output().cssCode">Copiar CSS</button>
+        </div>
+        <pre class="fx-btn-code" data-testid="button-css"><code>{{ output().cssCode }}</code></pre>
+      </div>
+    </div>
+
+    <aside class="fx-btn-controls">
+      <label>
+        <span>Etiqueta</span>
+        <input type="text" [ngModel]="label()" (ngModelChange)="label.set($event)" />
+      </label>
+
+      <div class="fx-btn-group">
+        <span class="fx-btn-label">Variante</span>
+        <div class="fx-btn-pills">
+          <button atrButton type="button" size="small" [appearance]="variant() === 'solid' ? 'filled' : 'outlined'" (click)="variant.set('solid')">Sólido</button>
+          <button atrButton type="button" size="small" [appearance]="variant() === 'outline' ? 'filled' : 'outlined'" (click)="variant.set('outline')">Contorno</button>
+          <button atrButton type="button" size="small" [appearance]="variant() === 'soft' ? 'filled' : 'outlined'" (click)="variant.set('soft')">Suave</button>
+          <button atrButton type="button" size="small" [appearance]="variant() === 'neo-brutal' ? 'filled' : 'outlined'" (click)="variant.set('neo-brutal')">Neo-brutal</button>
+        </div>
+      </div>
+
+      <div class="fx-btn-colors">
+        <label>
+          <span>Color acento</span>
+          <input type="color" [ngModel]="accentHex()" (ngModelChange)="accentHex.set($event)" />
+        </label>
+        <label>
+          <span>Color texto</span>
+          <input type="color" [ngModel]="textHex()" (ngModelChange)="textHex.set($event)" />
+        </label>
+      </div>
+
+      <label>
+        <span>Padding vertical ({{ paddingY() }}px)</span>
+        <input type="range" min="4" max="28" [ngModel]="paddingY()" (ngModelChange)="paddingY.set(+$event)" />
+      </label>
+      <label>
+        <span>Padding horizontal ({{ paddingX() }}px)</span>
+        <input type="range" min="10" max="56" [ngModel]="paddingX()" (ngModelChange)="paddingX.set(+$event)" />
+      </label>
+      <label>
+        <span>Radio ({{ radiusPx() }}px)</span>
+        <input type="range" min="0" max="999" [ngModel]="radiusPx()" (ngModelChange)="radiusPx.set(+$event)" />
+      </label>
+      <label>
+        <span>Tamaño de fuente ({{ fontSizePx() }}px)</span>
+        <input type="range" min="12" max="24" [ngModel]="fontSizePx()" (ngModelChange)="fontSizePx.set(+$event)" />
+      </label>
+      <label>
+        <span>Efecto :hover</span>
+        <select [ngModel]="hoverEffect()" (ngModelChange)="hoverEffect.set($event)">
+          <option value="lift">Elevación (translateY)</option>
+          <option value="glow">Halo / Ring glow</option>
+          <option value="press">Presión táctil</option>
+        </select>
+      </label>
+    </aside>
+  </section>
+</fx-feature-page-shell>

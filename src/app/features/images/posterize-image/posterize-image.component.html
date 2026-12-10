@@ -1,0 +1,9 @@
+    <fx-feature-page-shell [definition]="definition">
+      <fx-image-filter-studio
+        emptyTitle="Selecciona una imagen para posterizar"
+        [transform]="transformFn"
+        [revision]="revision()"
+      >
+        <label class="fx-ctrl"><span>Niveles de color: <strong>{{ levels() }}</strong></span><input type="range" min="2" max="16" [ngModel]="levels()" (ngModelChange)="levels.set(+$event); bump()" /></label>
+      </fx-image-filter-studio>
+    </fx-feature-page-shell>

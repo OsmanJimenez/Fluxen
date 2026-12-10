@@ -1,0 +1,9 @@
+    <fx-feature-page-shell [definition]="definition">
+      <fx-image-filter-studio
+        emptyTitle="Selecciona una imagen para aplicar efecto duotono"
+        [transform]="transformFn"
+        [revision]="revision()"
+      >
+        <label class="fx-ctrl"><span>Sombras</span><input type="color" [ngModel]="darkColor()" (ngModelChange)="darkColor.set($event); bump()" /></label><label class="fx-ctrl"><span>Luces</span><input type="color" [ngModel]="lightColor()" (ngModelChange)="lightColor.set($event); bump()" /></label>
+      </fx-image-filter-studio>
+    </fx-feature-page-shell>

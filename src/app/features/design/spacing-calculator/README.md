@@ -1,26 +1,21 @@
 # Spacing Calculator (`spacing-calculator`)
 
-## Propósito
-Spacing Calculator px ⇄ rem and spacing scales as CSS tokens
+Calculadora bidireccional de unidades `px ⇄ rem` y generador de escalas de espaciado exportables como CSS Custom Properties o tokens JSON.
 
-## Ficha técnica
-- **ID:** `spacing-calculator`
-- **Dominio:** `design`
-- **Ruta:** `/#/tool/spacing-calculator`
-- **Arquetipo:** `calculator`
-- **Estado:** Disponible (100 % local)
-- **Fidelidad:** `lossless`
-- **Formatos de entrada:** `text`
-- **Formatos de salida:** `text`
-- **Procesamiento offline:** Sí
+## Funcionalidad real
 
-## Funcionamiento y parámetros
-- Sin parámetros obligatorios adicionales (opera directamente sobre la entrada proporcionada).
+- **Conversión bidireccional `px ⇄ rem`:** actualiza dinámicamente el valor en `rem` o `px` según el tamaño de fuente raíz configurado (`16px` por defecto, editable).
+- **Generador de escalas:** soporta cuatro progresiones matemáticas (`tailwind`, `linear`, `geometric ×1.5` y `fibonacci`) sobre cualquier unidad base (`4px`, `8px`, etc.), con prefijo CSS sanitizado y número configurable de pasos (4–20).
+- **Vista previa proporcional:** muestra cada token con su barra visual relativa, equivalencia en `px` y `rem`.
+- **Exportación directa:** alterna entre `:root { --space-*: ...rem; }` y JSON de tokens con copia en un clic.
 
-## Estructura de la feature
-- `spacing-calculator.definition.ts` — Metadatos, contrato `FeatureManifest` y carga diferida.
-- `spacing-calculator.component.ts` — Interfaz standalone Angular con `@osmanjimenez/atralume`.
-- `README.md` — Documentación de la feature.
+## Estructura del Vertical Slice
 
-## Privacidad y limitaciones
-- Procesamiento 100 % local en tu dispositivo.
+- `spacing-calculator.definition.ts` — Metadatos del catálogo y `loadComponent` diferido.
+- `spacing-calculator.logic.ts` — Funciones puras `pxToRem`, `remToPx`, `generateSpacingScale`, `formatSpacingCss` y `formatSpacingJson`.
+- `spacing-calculator.component.ts` / `.html` / `.scss` — Interfaz autónoma con `FeaturePageShellComponent` y componentes de `@osmanjimenez/atralume`.
+- `spacing-calculator.spec.ts` — Pruebas unitarias de conversión, progresiones y exportación CSS/JSON.
+
+## Limitaciones reales
+
+- El cálculo asume un tamaño raíz fijo (`html { font-size }`); no inspecciona hojas de estilo externas.

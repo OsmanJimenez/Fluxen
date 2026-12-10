@@ -1,0 +1,124 @@
+.fx-gm-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(270px, 0.9fr);
+  gap: 1rem;
+  align-items: start;
+}
+
+.fx-gm-preview-col {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.fx-gm-stage {
+  min-height: 290px;
+  border-radius: 16px;
+  display: grid;
+  place-items: center;
+  padding: 2rem;
+}
+
+.fx-gm-card {
+  width: min(320px, 100%);
+  padding: 1.5rem;
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+
+  h4 {
+    margin: 0;
+    font-size: 1.15rem;
+  }
+
+  p {
+    margin: 0;
+    font-size: 0.84rem;
+    opacity: 0.9;
+  }
+}
+
+.fx-gm-chip {
+  align-self: flex-start;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.fx-gm-backdrops {
+  display: flex;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+
+.fx-gm-bg-btn {
+  padding: 0.4rem 0.8rem;
+  border-radius: 999px;
+  border: 1px solid var(--fx-border, rgba(15, 23, 42, 0.14));
+  background: var(--fx-surface-card, #fff);
+  color: var(--fx-text, #0f172a);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+
+  &.is-active {
+    border-color: var(--fx-accent, #2563eb);
+    background: rgba(37, 99, 235, 0.08);
+  }
+}
+
+.fx-gm-code-card,
+.fx-gm-controls {
+  background: var(--fx-surface-card, #fff);
+  border: 1px solid var(--fx-border, rgba(15, 23, 42, 0.1));
+  border-radius: 14px;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+
+  h3 {
+    margin: 0;
+    font-size: 0.92rem;
+  }
+
+  label {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--fx-text-secondary, #475569);
+  }
+}
+
+.fx-gm-color {
+  flex-direction: row !important;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.fx-gm-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.fx-gm-code {
+  margin: 0;
+  padding: 0.85rem;
+  border-radius: 10px;
+  background: #0f172a;
+  color: #38bdf8;
+  font-size: 0.8rem;
+  overflow-x: auto;
+}
+
+@media (max-width: 860px) {
+  .fx-gm-layout {
+    grid-template-columns: 1fr;
+  }
+}

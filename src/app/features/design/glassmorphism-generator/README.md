@@ -1,26 +1,20 @@
 # Glassmorphism Generator (`glassmorphism-generator`)
 
-## Propósito
-Glassmorphism Generator Frosted-glass cards with backdrop blur
+Generador visual de tarjetas con efecto cristal esmerilado (`backdrop-filter: blur() saturate()`), tinte RGBA y borde translúcido.
 
-## Ficha técnica
-- **ID:** `glassmorphism-generator`
-- **Dominio:** `design`
-- **Ruta:** `/#/tool/glassmorphism-generator`
-- **Arquetipo:** `generator`
-- **Estado:** Disponible (100 % local)
-- **Fidelidad:** `lossless`
-- **Formatos de entrada:** `text`
-- **Formatos de salida:** `text`
-- **Procesamiento offline:** Sí
+## Funcionalidad real
 
-## Funcionamiento y parámetros
-- Sin parámetros obligatorios adicionales (opera directamente sobre la entrada proporcionada).
+- **Controles ópticos:** tinte de color, opacidad de fondo, desenfoque (`0–40px`), saturación (`100–240%`), opacidad de borde y radio de esquina.
+- **3 escenarios de fondo:** Océano, Atardecer y Aurora para verificar la legibilidad y refracción del cristal en tiempo real.
+- **CSS listo para producción:** incluye `backdrop-filter` estándar y prefijo `-webkit-backdrop-filter` para compatibilidad con Safari.
 
-## Estructura de la feature
-- `glassmorphism-generator.definition.ts` — Metadatos, contrato `FeatureManifest` y carga diferida.
-- `glassmorphism-generator.component.ts` — Interfaz standalone Angular con `@osmanjimenez/atralume`.
-- `README.md` — Documentación de la feature.
+## Estructura del Vertical Slice
 
-## Privacidad y limitaciones
-- Procesamiento 100 % local en tu dispositivo.
+- `glassmorphism-generator.definition.ts` — Registro y carga diferida.
+- `glassmorphism-generator.logic.ts` — `GLASS_BACKDROPS` y `buildGlassStyles`.
+- `glassmorphism-generator.component.ts` / `.html` / `.scss` — Estudio visual de glassmorfismo.
+- `glassmorphism-generator.spec.ts` — Pruebas de generación de estilos y prefijo WebKit.
+
+## Limitaciones reales
+
+- El desenfoque real depende del soporte de `backdrop-filter` en el navegador y del rendimiento de composición GPU.

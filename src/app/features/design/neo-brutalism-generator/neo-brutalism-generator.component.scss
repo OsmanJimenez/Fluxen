@@ -1,0 +1,138 @@
+.fx-nb-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(270px, 0.9fr);
+  gap: 1rem;
+  align-items: start;
+}
+
+.fx-nb-preview-col {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.fx-nb-stage {
+  min-height: 290px;
+  border-radius: 16px;
+  border: 1px solid var(--fx-border, rgba(15, 23, 42, 0.1));
+  background: radial-gradient(circle, rgba(15, 23, 42, 0.12) 1px, transparent 1px), #f8fafc;
+  background-size: 16px 16px;
+  display: grid;
+  place-items: center;
+  padding: 2rem;
+}
+
+.fx-nb-card {
+  width: min(320px, 100%);
+  padding: 1.35rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+
+  h4 {
+    margin: 0;
+    font-size: 1.15rem;
+    font-weight: 900;
+  }
+
+  p {
+    margin: 0;
+    font-size: 0.86rem;
+    font-weight: 600;
+  }
+}
+
+.fx-nb-tag {
+  align-self: flex-start;
+  font-size: 0.7rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  padding: 0.2rem 0.5rem;
+  background: #ffffff;
+  border: 2px solid currentColor;
+}
+
+.fx-nb-btn {
+  align-self: flex-start;
+  margin-top: 0.25rem;
+  padding: 0.5rem 0.95rem;
+  font-weight: 800;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.fx-nb-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.fx-nb-preset {
+  padding: 0.4rem 0.8rem;
+  border-radius: 999px;
+  border: 1px solid var(--fx-border, rgba(15, 23, 42, 0.14));
+  background: var(--fx-surface-card, #fff);
+  color: var(--fx-text, #0f172a);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.fx-nb-code-card,
+.fx-nb-controls {
+  background: var(--fx-surface-card, #fff);
+  border: 1px solid var(--fx-border, rgba(15, 23, 42, 0.1));
+  border-radius: 14px;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+
+  h3 {
+    margin: 0;
+    font-size: 0.92rem;
+  }
+
+  > label {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--fx-text-secondary, #475569);
+  }
+}
+
+.fx-nb-color,
+.fx-nb-check {
+  flex-direction: row !important;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.fx-nb-check {
+  justify-content: flex-start;
+  gap: 0.5rem;
+}
+
+.fx-nb-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.fx-nb-code {
+  margin: 0;
+  padding: 0.85rem;
+  border-radius: 10px;
+  background: #0f172a;
+  color: #fde047;
+  font-size: 0.8rem;
+  overflow-x: auto;
+}
+
+@media (max-width: 860px) {
+  .fx-nb-layout {
+    grid-template-columns: 1fr;
+  }
+}

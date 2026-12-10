@@ -1,26 +1,5 @@
-# Audio Inspector (`audio-inspector`)
+# `audio-inspector`
 
-## Propósito
-Audio Inspector 100% local en tu navegador sin subir datos a servidores.
+> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
 
-## Ficha técnica
-- **ID:** `audio-inspector`
-- **Dominio:** `audio`
-- **Ruta:** `/#/tool/audio-inspector`
-- **Arquetipo:** `file-workspace`
-- **Estado:** Disponible (100 % local)
-- **Fidelidad:** `lossless`
-- **Formatos de entrada:** `*`
-- **Formatos de salida:** `bin`
-- **Procesamiento offline:** Sí
-
-## Funcionamiento y parámetros
-- Sin parámetros obligatorios adicionales (opera directamente sobre la entrada proporcionada).
-
-## Estructura de la feature
-- `audio-inspector.definition.ts` — Metadatos, contrato `FeatureManifest` y carga diferida.
-- `audio-inspector.component.ts` — Interfaz standalone Angular con `@osmanjimenez/atralume`.
-- `README.md` — Documentación de la feature.
-
-## Privacidad y limitaciones
-- Procesamiento 100 % local en tu dispositivo.
+Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.

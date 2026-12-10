@@ -1,26 +1,5 @@
-# Markdown Diff (`markdown-diff`)
+# `markdown-diff`
 
-## Propósito
-Markdown · Text Markdown Diff Compare two Markdown documents line by line
+> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
 
-## Ficha técnica
-- **ID:** `markdown-diff`
-- **Dominio:** `text`
-- **Ruta:** `/#/tool/markdown-diff`
-- **Arquetipo:** `text-transform`
-- **Estado:** Disponible (100 % local)
-- **Fidelidad:** `lossless`
-- **Formatos de entrada:** `text`
-- **Formatos de salida:** `text`
-- **Procesamiento offline:** Sí
-
-## Funcionamiento y parámetros
-- Sin parámetros obligatorios adicionales (opera directamente sobre la entrada proporcionada).
-
-## Estructura de la feature
-- `markdown-diff.definition.ts` — Metadatos, contrato `FeatureManifest` y carga diferida.
-- `markdown-diff.component.ts` — Interfaz standalone Angular con `@osmanjimenez/atralume`.
-- `README.md` — Documentación de la feature.
-
-## Privacidad y limitaciones
-- Procesamiento 100 % local en tu dispositivo.
+Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.

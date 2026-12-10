@@ -1,26 +1,5 @@
-# Crop PDF (`pdf-crop`)
+# `pdf-crop`
 
-## Propósito
-PDF Crop PDF Trim page margins, with automatic white-space detection
+> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
 
-## Ficha técnica
-- **ID:** `pdf-crop`
-- **Dominio:** `pdf`
-- **Ruta:** `/#/tool/pdf-crop`
-- **Arquetipo:** `file-workspace`
-- **Estado:** Disponible (100 % local)
-- **Fidelidad:** `lossless`
-- **Formatos de entrada:** `pdf`
-- **Formatos de salida:** `pdf`
-- **Procesamiento offline:** Sí
-
-## Funcionamiento y parámetros
-- **Recorte por borde (pt)** (`cropMarginPt`, tipo `range`, valor por defecto: `36`, unidad: pt)
-
-## Estructura de la feature
-- `pdf-crop.definition.ts` — Metadatos, contrato `FeatureManifest` y carga diferida.
-- `pdf-crop.component.ts` — Interfaz standalone Angular con `@osmanjimenez/atralume`.
-- `README.md` — Documentación de la feature.
-
-## Privacidad y limitaciones
-- Procesamiento 100 % local en tu dispositivo.
+Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.

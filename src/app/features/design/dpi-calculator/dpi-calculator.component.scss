@@ -1,0 +1,9 @@
+.fx-dpi-grid { display: grid; grid-template-columns: minmax(280px, 390px) minmax(0, 1fr); gap: 1.15rem; align-items: start; }
+h2 { margin: 0; font-size: 0.98rem; }
+.fx-field { display: flex; flex-direction: column; gap: 0.3rem; span { font-size: 0.82rem; font-weight: 600; color: var(--fx-text-muted); } }
+.fx-input { padding: 0.5rem 0.7rem; border-radius: var(--fx-radius-sm); border: 1px solid var(--fx-border); background: var(--fx-bg-subtle); color: var(--fx-text); font-size: 0.92rem; }
+.fx-dpi-hero { padding: 1rem; border-radius: var(--fx-radius-md); background: var(--fx-accent-soft); display: flex; flex-direction: column; gap: 0.35rem; align-items: flex-start; }
+.fx-dpi-num { font-size: clamp(1.8rem, 3vw, 2.4rem); font-weight: 800; color: var(--fx-accent); }
+.fx-kv { display: flex; flex-direction: column; gap: 0.45rem; div { display: flex; justify-content: space-between; padding: 0.5rem 0.65rem; border-radius: var(--fx-radius-sm); background: var(--fx-bg-subtle); font-size: 0.86rem; } }
+.fx-muted { color: var(--fx-text-muted); font-size: 0.82rem; }
+@media (max-width: 820px) { .fx-dpi-grid { grid-template-columns: 1fr; } }

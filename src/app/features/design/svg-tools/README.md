@@ -1,26 +1,20 @@
 # SVG Viewer (`svg-tools`)
 
-## Propósito
-SVG Viewer 100% local en tu navegador sin subir datos a servidores.
+Visor seguro y editor rápido de archivos y fragmentos `.svg` con zoom interactivo, conmutador de fondos y copia de Data URL.
 
-## Ficha técnica
-- **ID:** `svg-tools`
-- **Dominio:** `design`
-- **Ruta:** `/#/tool/svg-tools`
-- **Arquetipo:** `generator`
-- **Estado:** Disponible (100 % local)
-- **Fidelidad:** `lossless`
-- **Formatos de entrada:** `text`
-- **Formatos de salida:** `text`
-- **Procesamiento offline:** Sí
+## Funcionalidad real
 
-## Funcionamiento y parámetros
-- Sin parámetros obligatorios adicionales (opera directamente sobre la entrada proporcionada).
+- **Renderizado aislado y seguro:** muestra el SVG dentro de un `<img>` con `data:image/svg+xml;charset=utf-8,...`, impidiendo la ejecución de scripts embebidos en el DOM principal.
+- **Inspección rápida:** inyecta `xmlns` automáticamente si falta y muestra tamaño en bytes, `viewBox` y dimensiones.
+- **Controles de visor:** zoom del `25%` al `300%`, fondo transparente (ajedrez), claro u oscuro, carga de `.svg` local y descarga.
 
-## Estructura de la feature
-- `svg-tools.definition.ts` — Metadatos, contrato `FeatureManifest` y carga diferida.
-- `svg-tools.component.ts` — Interfaz standalone Angular con `@osmanjimenez/atralume`.
-- `README.md` — Documentación de la feature.
+## Estructura del Vertical Slice
 
-## Privacidad y limitaciones
-- Procesamiento 100 % local en tu dispositivo.
+- `svg-tools.definition.ts` — Registro y carga diferida.
+- `svg-tools.logic.ts` — `SAMPLE_SVG`, `validateSvgMarkup` y `extractSvgMeta`.
+- `svg-tools.component.ts` / `.html` / `.scss` — Visor interactivo + editor de código.
+- `svg-tools.spec.ts` — Pruebas de extracción de metadatos, inyección de `xmlns` y rechazo de markup no SVG.
+
+## Limitaciones reales
+
+- El renderizado dentro de `<img>` desactiva deliberadamente animaciones por script y referencias externas por seguridad del navegador.

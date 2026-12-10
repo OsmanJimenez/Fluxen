@@ -1,0 +1,151 @@
+<fx-feature-page-shell [definition]="definition">
+  <section class="fx-fi-upload-card">
+    <div class="fx-fi-upload-copy">
+      <h3>Cargar archivo de fuente local</h3>
+      <p>Soporta <code>.ttf</code>, <code>.otf</code>, <code>.woff</code> y <code>.woff2</code> en memoria local mediante <code>FontFace</code>.</p>
+    </div>
+    <div class="fx-fi-upload-actions">
+      <label class="fx-fi-file-btn">
+        <input
+          type="file"
+          accept=".ttf,.otf,.woff,.woff2,font/ttf,font/otf,font/woff,font/woff2"
+          (change)="onFileSelected($event)"
+          data-testid="font-file-input"
+        />
+        <span>Seleccionar fuente…</span>
+      </label>
+      @if (metadata()) {
+        <button atrButton type="button" size="small" appearance="outlined" (click)="resetFont()">
+          Restablecer
+        </button>
+      }
+    </div>
+  </section>
+
+  @if (errorMessage(); as err) {
+    <p class="fx-fi-error" role="alert">{{ err }}</p>
+  }
+
+  @if (metadata(); as meta) {
+    <section class="fx-fi-meta-grid" data-testid="font-metadata">
+      <div class="fx-fi-meta-item">
+        <span>Archivo</span>
+        <strong>{{ meta.fileName }}</strong>
+      </div>
+      <div class="fx-fi-meta-item">
+        <span>Formato binario</span>
+        <strong>{{ meta.format }}</strong>
+      </div>
+      <div class="fx-fi-meta-item">
+        <span>Tamaño</span>
+        <strong>{{ formattedSize() }}</strong>
+      </div>
+      <div class="fx-fi-meta-item">
+        <span>Tablas SFNT</span>
+        <strong>{{ meta.numTables ?? 'N/D' }}</strong>
+      </div>
+      @if (meta.familyName) {
+        <div class="fx-fi-meta-item">
+          <span>Familia</span>
+          <strong>{{ meta.familyName }} {{ meta.subfamilyName || '' }}</strong>
+        </div>
+      }
+      @if (meta.version) {
+        <div class="fx-fi-meta-item">
+          <span>Versión</span>
+          <strong>{{ meta.version }}</strong>
+        </div>
+      }
+    </section>
+  }
+
+  <section class="fx-fi-workspace">
+    <div class="fx-fi-toolbar">
+      <div class="fx-fi-tabs">
+        <button
+          atrButton
+          type="button"
+          size="small"
+          [appearance]="activeTab() === 'specimen' ? 'filled' : 'outlined'"
+          (click)="activeTab.set('specimen')"
+        >
+          Espécimen
+        </button>
+        <button
+          atrButton
+          type="button"
+          size="small"
+          [appearance]="activeTab() === 'waterfall' ? 'filled' : 'outlined'"
+          (click)="activeTab.set('waterfall')"
+        >
+          Cascada
+        </button>
+        <button
+          atrButton
+          type="button"
+          size="small"
+          [appearance]="activeTab() === 'glyphs' ? 'filled' : 'outlined'"
+          (click)="activeTab.set('glyphs')"
+        >
+          Glifos
+        </button>
+      </div>
+
+      <atr-badge tone="neutral" appearance="soft" size="small">
+        {{ metadata()?.familyName || metadata()?.fileName || 'System UI (vista previa inicial)' }}
+      </atr-badge>
+    </div>
+
+    @if (activeTab() === 'specimen') {
+      <div class="fx-fi-sliders">
+        <label>
+          <span>Tamaño ({{ fontSizePx() }}px)</span>
+          <input type="range" min="14" max="96" [ngModel]="fontSizePx()" (ngModelChange)="fontSizePx.set(+$event)" />
+        </label>
+        <label>
+          <span>Tracking ({{ letterSpacingEm() }}em)</span>
+          <input type="range" min="-0.08" max="0.25" step="0.01" [ngModel]="letterSpacingEm()" (ngModelChange)="letterSpacingEm.set(+$event)" />
+        </label>
+        <label>
+          <span>Interlineado ({{ lineHeight() }})</span>
+          <input type="range" min="1" max="2.2" step="0.05" [ngModel]="lineHeight()" (ngModelChange)="lineHeight.set(+$event)" />
+        </label>
+      </div>
+      <textarea
+        class="fx-fi-specimen-box"
+        rows="4"
+        [ngModel]="previewText()"
+        (ngModelChange)="previewText.set($event)"
+        [style.font-family]="loadedFamily()"
+        [style.font-size.px]="fontSizePx()"
+        [style.letter-spacing.em]="letterSpacingEm()"
+        [style.line-height]="lineHeight()"
+        aria-label="Texto de espécimen"
+      ></textarea>
+    } @else if (activeTab() === 'waterfall') {
+      <div class="fx-fi-waterfall">
+        @for (sz of waterfallSizes; track sz) {
+          <div class="fx-fi-wf-row">
+            <span class="fx-fi-wf-size">{{ sz }}px</span>
+            <p class="fx-fi-wf-text" [style.font-family]="loadedFamily()" [style.font-size.px]="sz">
+              {{ previewText() }}
+            </p>
+          </div>
+        }
+      </div>
+    } @else {
+      <div class="fx-fi-glyphs">
+        @for (group of glyphGroups; track group.label) {
+          <div class="fx-fi-glyph-group">
+            <h4>{{ group.label }}</h4>
+            <div class="fx-fi-glyph-grid">
+              @for (ch of group.glyphs; track ch) {
+                <span class="fx-fi-glyph-cell" [style.font-family]="loadedFamily()">{{ ch }}</span>
+              }
+            </div>
+          </div>
+        }
+      </div>
+    }
+  </section>
+</fx-feature-page-shell>

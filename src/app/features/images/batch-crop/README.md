@@ -1,29 +1,5 @@
-# Batch Crop to Ratio (`batch-crop`)
+# `batch-crop`
 
-## Propósito
-Image Batch Crop to Ratio Crop many images to 1:1, 4:5, 16:9 and more
+> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
 
-## Ficha técnica
-- **ID:** `batch-crop`
-- **Dominio:** `images`
-- **Ruta:** `/#/tool/batch-crop`
-- **Arquetipo:** `file-workspace`
-- **Estado:** Disponible (100 % local)
-- **Fidelidad:** `lossy`
-- **Formatos de entrada:** `png`, `jpg`, `webp`
-- **Formatos de salida:** `png`
-- **Procesamiento offline:** Sí
-
-## Funcionamiento y parámetros
-- **Inicio X (%)** (`cropX`, tipo `range`, valor por defecto: `10`, unidad: %)
-- **Inicio Y (%)** (`cropY`, tipo `range`, valor por defecto: `10`, unidad: %)
-- **Ancho (%)** (`cropWidth`, tipo `range`, valor por defecto: `80`, unidad: %)
-- **Alto (%)** (`cropHeight`, tipo `range`, valor por defecto: `80`, unidad: %)
-
-## Estructura de la feature
-- `batch-crop.definition.ts` — Metadatos, contrato `FeatureManifest` y carga diferida.
-- `batch-crop.component.ts` — Interfaz standalone Angular con `@osmanjimenez/atralume`.
-- `README.md` — Documentación de la feature.
-
-## Privacidad y limitaciones
-- Procesamiento 100 % local en tu dispositivo.
+Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.

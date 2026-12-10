@@ -1,26 +1,5 @@
-# Rounded Corners (`rounded-corners`)
+# `rounded-corners`
 
-## Propósito
-Image Rounded Corners Round the corners of any image (transparent PNG)
+> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
 
-## Ficha técnica
-- **ID:** `rounded-corners`
-- **Dominio:** `images`
-- **Ruta:** `/#/tool/rounded-corners`
-- **Arquetipo:** `file-workspace`
-- **Estado:** Disponible (100 % local)
-- **Fidelidad:** `lossy`
-- **Formatos de entrada:** `png`, `jpg`, `webp`
-- **Formatos de salida:** `png`
-- **Procesamiento offline:** Sí
-
-## Funcionamiento y parámetros
-- **Radio de esquinas (px)** (`radius`, tipo `range`, valor por defecto: `32`, unidad: px)
-
-## Estructura de la feature
-- `rounded-corners.definition.ts` — Metadatos, contrato `FeatureManifest` y carga diferida.
-- `rounded-corners.component.ts` — Interfaz standalone Angular con `@osmanjimenez/atralume`.
-- `README.md` — Documentación de la feature.
-
-## Privacidad y limitaciones
-- Procesamiento 100 % local en tu dispositivo.
+Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.

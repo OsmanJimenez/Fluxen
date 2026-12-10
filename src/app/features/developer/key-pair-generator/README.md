@@ -1,26 +1,5 @@
-# Key Pair Generator (`key-pair-generator`)
+# `key-pair-generator`
 
-## Propósito
-Key Pair Generator Ed25519, RSA and ECDSA keys as OpenSSH, PEM and JWK
+> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
 
-## Ficha técnica
-- **ID:** `key-pair-generator`
-- **Dominio:** `developer`
-- **Ruta:** `/#/tool/key-pair-generator`
-- **Arquetipo:** `generator`
-- **Estado:** Disponible (100 % local)
-- **Fidelidad:** `lossless`
-- **Formatos de entrada:** `text`
-- **Formatos de salida:** `text`
-- **Procesamiento offline:** Sí
-
-## Funcionamiento y parámetros
-- Sin parámetros obligatorios adicionales (opera directamente sobre la entrada proporcionada).
-
-## Estructura de la feature
-- `key-pair-generator.definition.ts` — Metadatos, contrato `FeatureManifest` y carga diferida.
-- `key-pair-generator.component.ts` — Interfaz standalone Angular con `@osmanjimenez/atralume`.
-- `README.md` — Documentación de la feature.
-
-## Privacidad y limitaciones
-- Procesamiento 100 % local en tu dispositivo.
+Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.

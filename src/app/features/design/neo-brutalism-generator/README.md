@@ -1,26 +1,20 @@
 # Neo-Brutalism Generator (`neo-brutalism-generator`)
 
-## Propósito
-Neo-Brutalism Generator Thick borders, hard shadows and tactile states
+Generador de superficies y botones estilo Neo-Brutalism con bordes gruesos, sombras duras sin desenfoque y estados táctiles `:hover` / `:active`.
 
-## Ficha técnica
-- **ID:** `neo-brutalism-generator`
-- **Dominio:** `design`
-- **Ruta:** `/#/tool/neo-brutalism-generator`
-- **Arquetipo:** `generator`
-- **Estado:** Disponible (100 % local)
-- **Fidelidad:** `lossless`
-- **Formatos de entrada:** `text`
-- **Formatos de salida:** `text`
-- **Procesamiento offline:** Sí
+## Funcionalidad real
 
-## Funcionamiento y parámetros
-- Sin parámetros obligatorios adicionales (opera directamente sobre la entrada proporcionada).
+- **Controles completos:** color de relleno, color de tinta/borde, grosor de borde (`1–8px`), sombra dura `X`/`Y`, radio de esquina y conmutador de estados táctiles.
+- **Presets curados:** Amarillo Acid, Menta, Coral y Lavanda.
+- **Exportación CSS completa:** incluye transiciones y desplazamiento físico al presionar (`.neo-brutal:hover` y `.neo-brutal:active`).
 
-## Estructura de la feature
-- `neo-brutalism-generator.definition.ts` — Metadatos, contrato `FeatureManifest` y carga diferida.
-- `neo-brutalism-generator.component.ts` — Interfaz standalone Angular con `@osmanjimenez/atralume`.
-- `README.md` — Documentación de la feature.
+## Estructura del Vertical Slice
 
-## Privacidad y limitaciones
-- Procesamiento 100 % local en tu dispositivo.
+- `neo-brutalism-generator.definition.ts` — Registro y carga diferida.
+- `neo-brutalism-generator.logic.ts` — `NEO_BRUTAL_PRESETS` y `buildNeoBrutalStyles`.
+- `neo-brutalism-generator.component.ts` / `.html` / `.scss` — Estudio visual neo-brutalista.
+- `neo-brutalism-generator.spec.ts` — Pruebas de sombra dura y generación condicional de `:hover`/`:active`.
+
+## Limitaciones reales
+
+- Genera clases CSS listas para copiar; no exporta componentes específicos de frameworks externos.

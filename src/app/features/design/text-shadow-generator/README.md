@@ -1,26 +1,21 @@
 # Text Shadow Generator (`text-shadow-generator`)
 
-## Propósito
-Text Shadow Generator Layered, 3D and neo-brutal text shadows
+Generador visual multicapa de sombras tipográficas CSS `text-shadow` con presets de extrusión 3D, neo-brutalismo y brillo neón.
 
-## Ficha técnica
-- **ID:** `text-shadow-generator`
-- **Dominio:** `design`
-- **Ruta:** `/#/tool/text-shadow-generator`
-- **Arquetipo:** `generator`
-- **Estado:** Disponible (100 % local)
-- **Fidelidad:** `lossless`
-- **Formatos de entrada:** `text`
-- **Formatos de salida:** `text`
-- **Procesamiento offline:** Sí
+## Funcionalidad real
 
-## Funcionamiento y parámetros
-- Sin parámetros obligatorios adicionales (opera directamente sobre la entrada proporcionada).
+- **Hasta 8 capas acumulables:** permite construir sombras suaves, extrusiones 3D escalonadas o efectos de doble contorno.
+- **Controles por capa:** desplazamiento X/Y, desenfoque (`blur`), color y opacidad RGBA.
+- **Escenario tipográfico editable:** cambia el texto, tamaño de fuente, color de texto y fondo en tiempo real.
+- **Exportación CSS:** copia la declaración `text-shadow: ...;` lista para usar.
 
-## Estructura de la feature
-- `text-shadow-generator.definition.ts` — Metadatos, contrato `FeatureManifest` y carga diferida.
-- `text-shadow-generator.component.ts` — Interfaz standalone Angular con `@osmanjimenez/atralume`.
-- `README.md` — Documentación de la feature.
+## Estructura del Vertical Slice
 
-## Privacidad y limitaciones
-- Procesamiento 100 % local en tu dispositivo.
+- `text-shadow-generator.definition.ts` — Definición y carga diferida.
+- `text-shadow-generator.logic.ts` — `TEXT_SHADOW_PRESETS`, `buildTextShadowValue` y `buildTextShadowCss`.
+- `text-shadow-generator.component.ts` / `.html` / `.scss` — Estudio visual de sombras tipográficas.
+- `text-shadow-generator.spec.ts` — Pruebas de generación multicapa y presets.
+
+## Limitaciones reales
+
+- Genera únicamente `text-shadow` CSS estándar; no incluye trazos (`-webkit-text-stroke`) ni degradados de relleno de texto.

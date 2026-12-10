@@ -1,26 +1,5 @@
-# Base32 Encode / Decode (`base32-encoder`)
+# `base32-encoder`
 
-## Propósito
-Text Base32 Encode / Decode RFC 4648 Base32 (used by TOTP secrets)
+> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
 
-## Ficha técnica
-- **ID:** `base32-encoder`
-- **Dominio:** `developer`
-- **Ruta:** `/#/tool/base32-encoder`
-- **Arquetipo:** `text-transform`
-- **Estado:** Disponible (100 % local)
-- **Fidelidad:** `lossless`
-- **Formatos de entrada:** `text`
-- **Formatos de salida:** `text`
-- **Procesamiento offline:** Sí
-
-## Funcionamiento y parámetros
-- Sin parámetros obligatorios adicionales (opera directamente sobre la entrada proporcionada).
-
-## Estructura de la feature
-- `base32-encoder.definition.ts` — Metadatos, contrato `FeatureManifest` y carga diferida.
-- `base32-encoder.component.ts` — Interfaz standalone Angular con `@osmanjimenez/atralume`.
-- `README.md` — Documentación de la feature.
-
-## Privacidad y limitaciones
-- Procesamiento 100 % local en tu dispositivo.
+Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.

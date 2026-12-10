@@ -1,0 +1,91 @@
+    <div class="fx-page fx-stack">
+      <header class="fx-stack" style="gap: 0.35rem;">
+        <a routerLink="/" class="fx-back"><atr-icon name="fx-arrow-left" /><span>Todas las herramientas</span></a>
+        <div class="fx-row">
+          <h1 style="margin:0;">Recortar imagen</h1>
+          <atr-badge tone="success" appearance="soft" size="small">Editor visual interactivo</atr-badge>
+        </div>
+        <p class="fx-muted">Arrastra directamente sobre la imagen o elige una relación de aspecto para recortar la región exacta.</p>
+      </header>
+
+      @if (!sourceFile()) {
+        <section class="fx-card">
+          <fx-file-picker
+            [files]="[]"
+            accept=".png,.jpg,.jpeg,.webp,.avif,.bmp,image/*"
+            [multiple]="false"
+            [maxCount]="1"
+            emptyTitle="Selecciona una imagen para recortar"
+            hint="Procesamiento 100 % local en Canvas."
+            buttonLabel="Elegir imagen"
+            (filesChange)="onFileSelected($event)"
+          />
+        </section>
+      } @else {
+        <section class="fx-card fx-toolbar">
+          <div class="fx-row">
+            <button type="button" atrButton appearance="outlined" size="small" (click)="applyPreset(null)">Libre</button>
+            <button type="button" atrButton appearance="outlined" size="small" (click)="applyPreset(1)">1:1</button>
+            <button type="button" atrButton appearance="outlined" size="small" (click)="applyPreset(16 / 9)">16:9</button>
+            <button type="button" atrButton appearance="outlined" size="small" (click)="applyPreset(4 / 3)">4:3</button>
+            <button type="button" atrButton appearance="outlined" size="small" (click)="applyPreset(9 / 16)">9:16</button>
+          </div>
+          <div class="fx-row">
+            <select class="fx-select" [ngModel]="outputFormat()" (ngModelChange)="outputFormat.set($event)" aria-label="Formato de salida">
+              <option value="png">PNG (sin pérdida)</option>
+              <option value="webp">WebP</option>
+              <option value="jpg">JPG</option>
+            </select>
+            <button type="button" atrButton appearance="filled" size="small" [disabled]="processing()" (click)="applyCrop()">
+              {{ processing() ? 'Recortando...' : 'Aplicar recorte' }}
+            </button>
+            <button type="button" atrButton appearance="text" size="small" (click)="reset()">Cambiar imagen</button>
+          </div>
+        </section>
+
+        @if (errorMessage()) {
+          <div class="fx-alert fx-alert--danger" role="alert">{{ errorMessage() }}</div>
+        }
+
+        <div class="fx-crop-layout">
+          <section class="fx-card fx-stack">
+            <div class="fx-row" style="justify-content: space-between;">
+              <strong>Área de recorte (arrastra para seleccionar)</strong>
+              <span class="fx-mono fx-muted">
+                Original: {{ imageWidth() }}×{{ imageHeight() }} px · Selección: {{ cropRect().width }}×{{ cropRect().height }} px
+              </span>
+            </div>
+            <div class="fx-stage">
+              <div
+                #imgBox
+                class="fx-img-box"
+                (pointerdown)="onPointerDown($event)"
+                (pointermove)="onPointerMove($event)"
+                (pointerup)="onPointerUp()"
+              >
+                <img [src]="sourceUrl()!" alt="Imagen original a recortar" class="fx-img" draggable="false" />
+                <div
+                  class="fx-marquee"
+                  [style.left.%]="(cropRect().x / imageWidth()) * 100"
+                  [style.top.%]="(cropRect().y / imageHeight()) * 100"
+                  [style.width.%]="(cropRect().width / imageWidth()) * 100"
+                  [style.height.%]="(cropRect().height / imageHeight()) * 100"
+                ></div>
+              </div>
+            </div>
+          </section>
+
+          @if (resultUrl()) {
+            <section class="fx-card fx-stack">
+              <div class="fx-row" style="justify-content: space-between;">
+                <strong>Resultado recortado ({{ resultDims() }})</strong>
+                <button type="button" atrButton appearance="filled" size="small" (click)="download()">
+                  Descargar {{ outputFormat().toUpperCase() }}
+                </button>
+              </div>
+              <img [src]="resultUrl()!" alt="Imagen recortada" class="fx-result-img" />
+            </section>
+          }
+        </div>
+      }
+    </div>

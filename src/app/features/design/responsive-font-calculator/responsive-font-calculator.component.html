@@ -1,0 +1,120 @@
+<fx-feature-page-shell [definition]="definition">
+  <section class="fx-rfc-grid">
+    <div class="fx-rfc-card">
+      <h3>Parámetros de escala fluida</h3>
+      <div class="fx-rfc-inputs">
+        <label class="fx-rfc-field">
+          <span>Fuente mínima (px)</span>
+          <input
+            type="number"
+            min="8"
+            max="200"
+            [ngModel]="minFontPx()"
+            (ngModelChange)="minFontPx.set($event)"
+            data-testid="min-font-input"
+          />
+        </label>
+        <label class="fx-rfc-field">
+          <span>Fuente máxima (px)</span>
+          <input
+            type="number"
+            min="8"
+            max="240"
+            [ngModel]="maxFontPx()"
+            (ngModelChange)="maxFontPx.set($event)"
+            data-testid="max-font-input"
+          />
+        </label>
+        <label class="fx-rfc-field">
+          <span>Viewport mínimo (px)</span>
+          <input
+            type="number"
+            min="200"
+            max="3000"
+            [ngModel]="minViewportPx()"
+            (ngModelChange)="minViewportPx.set($event)"
+            data-testid="min-vw-input"
+          />
+        </label>
+        <label class="fx-rfc-field">
+          <span>Viewport máximo (px)</span>
+          <input
+            type="number"
+            min="201"
+            max="4000"
+            [ngModel]="maxViewportPx()"
+            (ngModelChange)="maxViewportPx.set($event)"
+            data-testid="max-vw-input"
+          />
+        </label>
+        <label class="fx-rfc-field">
+          <span>Raíz HTML (px)</span>
+          <input
+            type="number"
+            min="8"
+            max="64"
+            [ngModel]="rootFontPx()"
+            (ngModelChange)="rootFontPx.set($event)"
+          />
+        </label>
+      </div>
+    </div>
+
+    <div class="fx-rfc-card">
+      @if (errorMessage(); as err) {
+        <p class="fx-rfc-error" role="alert">{{ err }}</p>
+      } @else if (result(); as res) {
+        <div class="fx-rfc-head">
+          <h3>Expresión CSS generada</h3>
+          <button type="button" atrCopyButton [text]="res.cssRule">Copiar CSS</button>
+        </div>
+        <pre class="fx-rfc-code" data-testid="clamp-output"><code>{{ res.cssRule }}</code></pre>
+
+        <div class="fx-rfc-metrics">
+          <atr-badge tone="neutral" appearance="soft" size="small">Pendiente: {{ res.slopeVw }}vw</atr-badge>
+          <atr-badge tone="neutral" appearance="soft" size="small">Intercepto: {{ res.interceptRem }}rem</atr-badge>
+          <atr-badge tone="info" appearance="soft" size="small">{{ res.minRem }}rem → {{ res.maxRem }}rem</atr-badge>
+        </div>
+
+        <div class="fx-rfc-checkpoints">
+          @for (cp of checkpoints(); track cp.vw) {
+            <div class="fx-rfc-cp">
+              <span>{{ cp.vw }}px</span>
+              <strong>{{ cp.px }}px</strong>
+            </div>
+          }
+        </div>
+      }
+    </div>
+  </section>
+
+  @if (result()) {
+    <section class="fx-rfc-preview-card">
+      <div class="fx-rfc-preview-bar">
+        <label class="fx-rfc-slider">
+          <span>Simular ancho de viewport: <strong>{{ simulatedViewportPx() }}px</strong> → <strong>{{ previewFontPx() }}px</strong></span>
+          <input
+            type="range"
+            min="320"
+            max="1920"
+            step="4"
+            [ngModel]="simulatedViewportPx()"
+            (ngModelChange)="simulatedViewportPx.set(+$event)"
+          />
+        </label>
+        <input
+          class="fx-rfc-sample-input"
+          type="text"
+          [ngModel]="sampleText()"
+          (ngModelChange)="sampleText.set($event)"
+          aria-label="Texto de prueba"
+        />
+      </div>
+      <div class="fx-rfc-stage">
+        <p class="fx-rfc-specimen" [style.font-size.px]="previewFontPx()">
+          {{ sampleText() || 'Tipografía fluida' }}
+        </p>
+      </div>
+    </section>
+  }
+</fx-feature-page-shell>

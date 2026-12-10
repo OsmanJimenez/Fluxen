@@ -1,0 +1,9 @@
+    <fx-feature-page-shell [definition]="definition">
+      <fx-image-filter-studio
+        emptyTitle="Selecciona una imagen para aplicar censura irreversible"
+        [transform]="transformFn"
+        [revision]="revision()"
+      >
+        <label class="fx-ctrl"><span>Bloque de censura: <strong>{{ blockSize() }} px</strong></span><input type="range" min="8" max="64" step="4" [ngModel]="blockSize()" (ngModelChange)="blockSize.set(+$event); bump()" /></label>
+      </fx-image-filter-studio>
+    </fx-feature-page-shell>

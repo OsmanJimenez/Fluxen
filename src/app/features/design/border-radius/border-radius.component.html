@@ -1,0 +1,84 @@
+<fx-feature-page-shell [definition]="definition">
+  <section class="fx-br-layout">
+    <div class="fx-br-preview-col">
+      <div class="fx-br-stage">
+        <div
+          class="fx-br-shape"
+          [style.border-radius]="radiusValue()"
+          data-testid="border-radius-preview"
+        >
+          <span>{{ radiusValue() }}</span>
+        </div>
+      </div>
+
+      <div class="fx-br-presets">
+        <button type="button" (click)="applyPreset('card')">Tarjeta (16px)</button>
+        <button type="button" (click)="applyPreset('pill')">Cápsula (999px)</button>
+        <button type="button" (click)="applyPreset('drop')">Gota (50% 50% 50% 0)</button>
+        <button type="button" (click)="applyPreset('organic')">Orgánico (8 valores)</button>
+      </div>
+
+      <div class="fx-br-code-card">
+        <div class="fx-br-head">
+          <h3>CSS generado</h3>
+          <button type="button" atrCopyButton [text]="cssRule()">Copiar CSS</button>
+        </div>
+        <pre class="fx-br-code" data-testid="border-radius-css"><code>{{ cssRule() }}</code></pre>
+      </div>
+    </div>
+
+    <aside class="fx-br-controls">
+      <div class="fx-br-tabs">
+        <button atrButton type="button" size="small" [appearance]="mode() === 'simple' ? 'filled' : 'outlined'" (click)="mode.set('simple')">
+          4 Esquinas
+        </button>
+        <button atrButton type="button" size="small" [appearance]="mode() === 'elliptical' ? 'filled' : 'outlined'" (click)="mode.set('elliptical')">
+          8 Valores (Elíptico)
+        </button>
+      </div>
+
+      @if (mode() === 'simple') {
+        <div class="fx-br-row">
+          <div class="fx-br-tabs">
+            <button atrButton type="button" size="small" [appearance]="unit() === 'px' ? 'filled' : 'outlined'" (click)="unit.set('px')">px</button>
+            <button atrButton type="button" size="small" [appearance]="unit() === '%' ? 'filled' : 'outlined'" (click)="unit.set('%')">%</button>
+          </div>
+          <label class="fx-br-check">
+            <input type="checkbox" [ngModel]="linked()" (ngModelChange)="linked.set(!!$event)" />
+            <span>Vincular esquinas</span>
+          </label>
+        </div>
+
+        <div class="fx-br-sliders">
+          <label>
+            <span>Superior izquierda ({{ tl() }}{{ unit() }})</span>
+            <input type="range" min="0" [max]="unit() === '%' ? 50 : 120" [ngModel]="tl()" (ngModelChange)="setCorner('tl', +$event)" />
+          </label>
+          <label>
+            <span>Superior derecha ({{ tr() }}{{ unit() }})</span>
+            <input type="range" min="0" [max]="unit() === '%' ? 50 : 120" [ngModel]="tr()" (ngModelChange)="setCorner('tr', +$event)" />
+          </label>
+          <label>
+            <span>Inferior derecha ({{ br() }}{{ unit() }})</span>
+            <input type="range" min="0" [max]="unit() === '%' ? 50 : 120" [ngModel]="br()" (ngModelChange)="setCorner('br', +$event)" />
+          </label>
+          <label>
+            <span>Inferior izquierda ({{ bl() }}{{ unit() }})</span>
+            <input type="range" min="0" [max]="unit() === '%' ? 50 : 120" [ngModel]="bl()" (ngModelChange)="setCorner('bl', +$event)" />
+          </label>
+        </div>
+      } @else {
+        <div class="fx-br-sliders">
+          <label><span>Horizontal 1 ({{ h1() }}%)</span><input type="range" min="0" max="100" [ngModel]="h1()" (ngModelChange)="h1.set(+$event)" /></label>
+          <label><span>Horizontal 2 ({{ h2() }}%)</span><input type="range" min="0" max="100" [ngModel]="h2()" (ngModelChange)="h2.set(+$event)" /></label>
+          <label><span>Horizontal 3 ({{ h3() }}%)</span><input type="range" min="0" max="100" [ngModel]="h3()" (ngModelChange)="h3.set(+$event)" /></label>
+          <label><span>Horizontal 4 ({{ h4() }}%)</span><input type="range" min="0" max="100" [ngModel]="h4()" (ngModelChange)="h4.set(+$event)" /></label>
+          <label><span>Vertical 1 ({{ v1() }}%)</span><input type="range" min="0" max="100" [ngModel]="v1()" (ngModelChange)="v1.set(+$event)" /></label>
+          <label><span>Vertical 2 ({{ v2() }}%)</span><input type="range" min="0" max="100" [ngModel]="v2()" (ngModelChange)="v2.set(+$event)" /></label>
+          <label><span>Vertical 3 ({{ v3() }}%)</span><input type="range" min="0" max="100" [ngModel]="v3()" (ngModelChange)="v3.set(+$event)" /></label>
+          <label><span>Vertical 4 ({{ v4() }}%)</span><input type="range" min="0" max="100" [ngModel]="v4()" (ngModelChange)="v4.set(+$event)" /></label>
+        </div>
+      }
+    </aside>
+  </section>
+</fx-feature-page-shell>

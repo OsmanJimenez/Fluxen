@@ -1,0 +1,107 @@
+<fx-feature-page-shell [definition]="definition">
+  <section class="fx-cs-layout">
+    <div class="fx-cs-preview-col">
+      <div class="fx-cs-stage" [style.background]="canvasBg()">
+        <div
+          class="fx-cs-box"
+          [style.background]="cardBg()"
+          [style.box-shadow]="shadowValue()"
+          data-testid="shadow-preview"
+        >
+          <span>Vista previa</span>
+          <small>{{ layers().length }} capa(s)</small>
+        </div>
+      </div>
+
+      <div class="fx-cs-presets">
+        @for (preset of presets; track preset.name) {
+          <button type="button" class="fx-cs-preset" (click)="applyPreset(preset)">
+            {{ preset.name }}
+          </button>
+        }
+      </div>
+
+      <div class="fx-cs-code-card">
+        <div class="fx-cs-head">
+          <h3>CSS box-shadow</h3>
+          <button type="button" atrCopyButton [text]="cssRule()">Copiar CSS</button>
+        </div>
+        <pre class="fx-cs-code" data-testid="shadow-css"><code>{{ cssRule() }}</code></pre>
+      </div>
+    </div>
+
+    <aside class="fx-cs-controls">
+      <div class="fx-cs-head">
+        <h3>Capas ({{ layers().length }})</h3>
+        <button atrButton type="button" size="small" appearance="filled" [disabled]="layers().length >= 6" (click)="addLayer()">
+          + Capa
+        </button>
+      </div>
+
+      <div class="fx-cs-layer-tabs">
+        @for (layer of layers(); track layer.id; let idx = $index) {
+          <div class="fx-cs-layer-pill" [class.is-active]="activeLayer()?.id === layer.id">
+            <button type="button" class="fx-cs-layer-select" (click)="activeLayerId.set(layer.id)">
+              Capa {{ idx + 1 }} {{ layer.inset ? '(inset)' : '' }}
+            </button>
+            <button
+              type="button"
+              class="fx-cs-layer-del"
+              [disabled]="layers().length <= 1"
+              (click)="removeLayer(layer.id)"
+              aria-label="Eliminar capa"
+            >
+              ×
+            </button>
+          </div>
+        }
+      </div>
+
+      @if (activeLayer(); as layer) {
+        <div class="fx-cs-sliders">
+          <label>
+            <span>Desplazamiento X ({{ layer.x }}px)</span>
+            <input type="range" min="-60" max="60" [ngModel]="layer.x" (ngModelChange)="patchActive('x', +$event)" />
+          </label>
+          <label>
+            <span>Desplazamiento Y ({{ layer.y }}px)</span>
+            <input type="range" min="-60" max="60" [ngModel]="layer.y" (ngModelChange)="patchActive('y', +$event)" />
+          </label>
+          <label>
+            <span>Desenfoque / Blur ({{ layer.blur }}px)</span>
+            <input type="range" min="0" max="100" [ngModel]="layer.blur" (ngModelChange)="patchActive('blur', +$event)" />
+          </label>
+          <label>
+            <span>Expansión / Spread ({{ layer.spread }}px)</span>
+            <input type="range" min="-40" max="40" [ngModel]="layer.spread" (ngModelChange)="patchActive('spread', +$event)" />
+          </label>
+          <label>
+            <span>Opacidad ({{ layer.opacity }})</span>
+            <input type="range" min="0" max="1" step="0.02" [ngModel]="layer.opacity" (ngModelChange)="patchActive('opacity', +$event)" />
+          </label>
+          <div class="fx-cs-row">
+            <label class="fx-cs-color">
+              <span>Color sombra</span>
+              <input type="color" [ngModel]="layer.color" (ngModelChange)="patchActive('color', $event)" />
+            </label>
+            <label class="fx-cs-check">
+              <input type="checkbox" [ngModel]="layer.inset" (ngModelChange)="patchActive('inset', !!$event)" />
+              <span>Sombra interna (inset)</span>
+            </label>
+          </div>
+        </div>
+      }
+
+      <div class="fx-cs-surface-colors">
+        <label class="fx-cs-color">
+          <span>Fondo lienzo</span>
+          <input type="color" [ngModel]="canvasBg()" (ngModelChange)="canvasBg.set($event)" />
+        </label>
+        <label class="fx-cs-color">
+          <span>Fondo tarjeta</span>
+          <input type="color" [ngModel]="cardBg()" (ngModelChange)="cardBg.set($event)" />
+        </label>
+      </div>
+    </aside>
+  </section>
+</fx-feature-page-shell>

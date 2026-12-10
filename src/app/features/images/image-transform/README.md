@@ -1,26 +1,5 @@
-# Rotate, Flip & Crop (Batch) (`image-transform`)
+# `image-transform`
 
-## Propósito
-Image Rotate, Flip & Crop (Batch) Rotate, flip, crop to a ratio and frame, one image or hundreds
+> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
 
-## Ficha técnica
-- **ID:** `image-transform`
-- **Dominio:** `images`
-- **Ruta:** `/#/tool/image-transform`
-- **Arquetipo:** `file-workspace`
-- **Estado:** Disponible (100 % local)
-- **Fidelidad:** `lossy`
-- **Formatos de entrada:** `png`, `jpg`, `webp`
-- **Formatos de salida:** `png`
-- **Procesamiento offline:** Sí
-
-## Funcionamiento y parámetros
-- Sin parámetros obligatorios adicionales (opera directamente sobre la entrada proporcionada).
-
-## Estructura de la feature
-- `image-transform.definition.ts` — Metadatos, contrato `FeatureManifest` y carga diferida.
-- `image-transform.component.ts` — Interfaz standalone Angular con `@osmanjimenez/atralume`.
-- `README.md` — Documentación de la feature.
-
-## Privacidad y limitaciones
-- Procesamiento 100 % local en tu dispositivo.
+Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.

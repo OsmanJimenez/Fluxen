@@ -1,0 +1,77 @@
+<fx-feature-page-shell [definition]="definition">
+  <section class="fx-so-options">
+    <label class="fx-so-upload">
+      <input type="file" accept=".svg,image/svg+xml" (change)="onFileSelected($event)" />
+      <span>Cargar .svg</span>
+    </label>
+
+    <label class="fx-so-check"><input type="checkbox" [ngModel]="stripComments()" (ngModelChange)="stripComments.set(!!$event)" /><span>Comentarios</span></label>
+    <label class="fx-so-check"><input type="checkbox" [ngModel]="stripXmlProlog()" (ngModelChange)="stripXmlProlog.set(!!$event)" /><span>Prólogo XML</span></label>
+    <label class="fx-so-check"><input type="checkbox" [ngModel]="stripMetadata()" (ngModelChange)="stripMetadata.set(!!$event)" /><span>Metadata / Desc</span></label>
+    <label class="fx-so-check"><input type="checkbox" [ngModel]="stripEditorAttrs()" (ngModelChange)="stripEditorAttrs.set(!!$event)" /><span>Atributos de editor</span></label>
+    <label class="fx-so-check"><input type="checkbox" [ngModel]="roundDecimals()" (ngModelChange)="roundDecimals.set(!!$event)" /><span>Redondear decimales ({{ decimalPlaces() }})</span></label>
+    <label class="fx-so-check"><input type="checkbox" [ngModel]="collapseWhitespace()" (ngModelChange)="collapseWhitespace.set(!!$event)" /><span>Minificar espacios</span></label>
+  </section>
+
+  @if (errorMessage(); as err) {
+    <p class="fx-so-error" role="alert">{{ err }}</p>
+  } @else if (result(); as res) {
+    <section class="fx-so-metrics" data-testid="svg-optimizer-metrics">
+      <div class="fx-so-metric">
+        <span>Original</span>
+        <strong>{{ res.originalBytes }} B</strong>
+      </div>
+      <div class="fx-so-metric">
+        <span>Optimizado</span>
+        <strong>{{ res.optimizedBytes }} B</strong>
+      </div>
+      <div class="fx-so-metric fx-so-metric--accent">
+        <span>Ahorro</span>
+        <strong>{{ res.savedBytes }} B ({{ res.savedPercent }}%)</strong>
+      </div>
+      <div class="fx-so-preview-mini">
+        <img [src]="res.dataUrl" alt="Vista previa SVG optimizado" />
+      </div>
+    </section>
+  }
+
+  <section class="fx-so-grid">
+    <div class="fx-so-card">
+      <div class="fx-so-head">
+        <h3>SVG Original</h3>
+        <atr-badge tone="neutral" appearance="soft" size="small">Entrada</atr-badge>
+      </div>
+      <textarea
+        class="fx-so-code"
+        rows="13"
+        [ngModel]="sourceSvg()"
+        (ngModelChange)="sourceSvg.set($event)"
+        spellcheck="false"
+        aria-label="SVG original"
+      ></textarea>
+    </div>
+
+    <div class="fx-so-card">
+      <div class="fx-so-head">
+        <h3>SVG Optimizado</h3>
+        <div class="fx-so-actions">
+          @if (result(); as res) {
+            <button type="button" atrCopyButton [text]="res.optimized">Copiar</button>
+            <button atrButton type="button" size="small" appearance="filled" (click)="downloadOptimized()">
+              Descargar .svg
+            </button>
+          }
+        </div>
+      </div>
+      <textarea
+        class="fx-so-code"
+        rows="13"
+        [value]="result()?.optimized || ''"
+        readonly
+        spellcheck="false"
+        aria-label="SVG optimizado"
+        data-testid="svg-optimized-output"
+      ></textarea>
+    </div>
+  </section>
+</fx-feature-page-shell>

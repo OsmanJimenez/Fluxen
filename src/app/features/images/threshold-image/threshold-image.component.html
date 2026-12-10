@@ -1,0 +1,9 @@
+    <fx-feature-page-shell [definition]="definition">
+      <fx-image-filter-studio
+        emptyTitle="Selecciona una imagen para binarizar por umbral"
+        [transform]="transformFn"
+        [revision]="revision()"
+      >
+        <label class="fx-ctrl"><span>Umbral: <strong>{{ threshold() }}</strong></span><input type="range" min="0" max="255" [ngModel]="threshold()" (ngModelChange)="threshold.set(+$event); bump()" /></label>
+      </fx-image-filter-studio>
+    </fx-feature-page-shell>

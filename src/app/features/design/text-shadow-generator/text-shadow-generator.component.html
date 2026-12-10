@@ -1,0 +1,97 @@
+<fx-feature-page-shell [definition]="definition">
+  <section class="fx-tsg-layout">
+    <div class="fx-tsg-preview-col">
+      <div class="fx-tsg-stage" [style.background]="bgColor()">
+        <span
+          class="fx-tsg-headline"
+          [style.color]="textColor()"
+          [style.font-size.px]="fontSizePx()"
+          [style.text-shadow]="shadowValue()"
+          data-testid="text-shadow-preview"
+        >
+          {{ sampleText() || 'Texto' }}
+        </span>
+      </div>
+
+      <div class="fx-tsg-presets">
+        @for (preset of presets; track preset.name) {
+          <button type="button" class="fx-tsg-preset" (click)="applyPreset(preset)">
+            {{ preset.name }}
+          </button>
+        }
+      </div>
+
+      <div class="fx-tsg-code-card">
+        <div class="fx-tsg-head">
+          <h3>CSS text-shadow</h3>
+          <button type="button" atrCopyButton [text]="cssRule()">Copiar CSS</button>
+        </div>
+        <pre class="fx-tsg-code" data-testid="text-shadow-css"><code>{{ cssRule() }}</code></pre>
+      </div>
+    </div>
+
+    <aside class="fx-tsg-controls">
+      <div class="fx-tsg-text-cfg">
+        <label>
+          <span>Texto</span>
+          <input type="text" [ngModel]="sampleText()" (ngModelChange)="sampleText.set($event)" />
+        </label>
+        <label>
+          <span>Tamaño ({{ fontSizePx() }}px)</span>
+          <input type="range" min="24" max="120" [ngModel]="fontSizePx()" (ngModelChange)="fontSizePx.set(+$event)" />
+        </label>
+        <div class="fx-tsg-colors">
+          <label>
+            <span>Texto</span>
+            <input type="color" [ngModel]="textColor()" (ngModelChange)="textColor.set($event)" />
+          </label>
+          <label>
+            <span>Fondo</span>
+            <input type="color" [ngModel]="bgColor()" (ngModelChange)="bgColor.set($event)" />
+          </label>
+        </div>
+      </div>
+
+      <div class="fx-tsg-head">
+        <h3>Capas ({{ layers().length }})</h3>
+        <button atrButton type="button" size="small" appearance="filled" [disabled]="layers().length >= 8" (click)="addLayer()">
+          + Capa
+        </button>
+      </div>
+
+      <div class="fx-tsg-tabs">
+        @for (layer of layers(); track layer.id; let idx = $index) {
+          <div class="fx-tsg-pill" [class.is-active]="activeLayer()?.id === layer.id">
+            <button type="button" (click)="activeId.set(layer.id)">Capa {{ idx + 1 }}</button>
+            <button type="button" [disabled]="layers().length <= 1" (click)="removeLayer(layer.id)" aria-label="Eliminar capa">×</button>
+          </div>
+        }
+      </div>
+
+      @if (activeLayer(); as layer) {
+        <div class="fx-tsg-sliders">
+          <label>
+            <span>X ({{ layer.x }}px)</span>
+            <input type="range" min="-40" max="40" [ngModel]="layer.x" (ngModelChange)="patchActive('x', +$event)" />
+          </label>
+          <label>
+            <span>Y ({{ layer.y }}px)</span>
+            <input type="range" min="-40" max="40" [ngModel]="layer.y" (ngModelChange)="patchActive('y', +$event)" />
+          </label>
+          <label>
+            <span>Blur ({{ layer.blur }}px)</span>
+            <input type="range" min="0" max="60" [ngModel]="layer.blur" (ngModelChange)="patchActive('blur', +$event)" />
+          </label>
+          <label>
+            <span>Opacidad ({{ layer.opacity }})</span>
+            <input type="range" min="0" max="1" step="0.02" [ngModel]="layer.opacity" (ngModelChange)="patchActive('opacity', +$event)" />
+          </label>
+          <label class="fx-tsg-inline-color">
+            <span>Color sombra</span>
+            <input type="color" [ngModel]="layer.color" (ngModelChange)="patchActive('color', $event)" />
+          </label>
+        </div>
+      }
+    </aside>
+  </section>
+</fx-feature-page-shell>

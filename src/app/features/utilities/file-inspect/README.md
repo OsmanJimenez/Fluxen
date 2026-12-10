@@ -1,26 +1,5 @@
-# Inspección de archivos (`file-inspect`)
+# `file-inspect`
 
-## Propósito
-Analiza archivos localmente mediante magic bytes para detectar extensiones engañosas e inspeccionar metadatos.
+> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
 
-## Ficha técnica
-- **ID:** `file-inspect`
-- **Dominio:** `utilities`
-- **Ruta:** `/#/tool/file-inspect`
-- **Arquetipo:** `file-workspace`
-- **Estado:** Disponible (100 % local)
-- **Fidelidad:** `lossless`
-- **Formatos de entrada:** `*`
-- **Formatos de salida:** `json`
-- **Procesamiento offline:** Sí
-
-## Funcionamiento y parámetros
-- Sin parámetros obligatorios adicionales (opera directamente sobre la entrada proporcionada).
-
-## Estructura de la feature
-- `file-inspect.definition.ts` — Metadatos, contrato `FeatureManifest` y carga diferida.
-- `file-inspect.component.ts` — Interfaz standalone Angular con `@osmanjimenez/atralume`.
-- `README.md` — Documentación de la feature.
-
-## Privacidad y limitaciones
-- La detección profunda de códecs internos depende de los encabezados del contenedor.
+Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.

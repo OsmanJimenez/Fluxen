@@ -1,26 +1,5 @@
-# HTTP Client (`http-client`)
+# `http-client`
 
-## Propósito
-HTTP Client Send GET, POST, PUT, PATCH and DELETE requests from your browser
+> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
 
-## Ficha técnica
-- **ID:** `http-client`
-- **Dominio:** `developer`
-- **Ruta:** `/#/tool/http-client`
-- **Arquetipo:** `http-client`
-- **Estado:** Disponible (100 % local)
-- **Fidelidad:** `lossless`
-- **Formatos de entrada:** `text`
-- **Formatos de salida:** `text`
-- **Procesamiento offline:** No (requiere conexión externa iniciada por el usuario)
-
-## Funcionamiento y parámetros
-- Sin parámetros obligatorios adicionales (opera directamente sobre la entrada proporcionada).
-
-## Estructura de la feature
-- `http-client.definition.ts` — Metadatos, contrato `FeatureManifest` y carga diferida.
-- `http-client.component.ts` — Interfaz standalone Angular con `@osmanjimenez/atralume`.
-- `README.md` — Documentación de la feature.
-
-## Privacidad y limitaciones
-- Esta herramienta realiza solicitudes HTTP directas desde tu navegador respetando CORS.
+Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.

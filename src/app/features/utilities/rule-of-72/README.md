@@ -1,26 +1,5 @@
-# Rule of 72 (`rule-of-72`)
+# `rule-of-72`
 
-## Propósito
-Rule of 72 Years for an investment to double
+> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
 
-## Ficha técnica
-- **ID:** `rule-of-72`
-- **Dominio:** `utilities`
-- **Ruta:** `/#/tool/rule-of-72`
-- **Arquetipo:** `calculator`
-- **Estado:** Disponible (100 % local)
-- **Fidelidad:** `lossless`
-- **Formatos de entrada:** `text`
-- **Formatos de salida:** `text`
-- **Procesamiento offline:** Sí
-
-## Funcionamiento y parámetros
-- Sin parámetros obligatorios adicionales (opera directamente sobre la entrada proporcionada).
-
-## Estructura de la feature
-- `rule-of-72.definition.ts` — Metadatos, contrato `FeatureManifest` y carga diferida.
-- `rule-of-72.component.ts` — Interfaz standalone Angular con `@osmanjimenez/atralume`.
-- `README.md` — Documentación de la feature.
-
-## Privacidad y limitaciones
-- Procesamiento 100 % local en tu dispositivo.
+Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.

@@ -1,0 +1,69 @@
+<fx-feature-page-shell [definition]="definition">
+  <section class="fx-cn-layout">
+    <div class="fx-cn-preview-col">
+      <div
+        class="fx-cn-stage"
+        [style.background-color]="backgroundHex()"
+        [style.background-image]="backgroundImageCss()"
+        [style.background-size]="tileSizePx() + 'px ' + tileSizePx() + 'px'"
+        data-testid="noise-preview"
+      >
+        <div class="fx-cn-overlay-badge">
+          <span>Textura SVG inline · {{ output().svgMarkup.length }} bytes</span>
+        </div>
+      </div>
+
+      <div class="fx-cn-code-card">
+        <div class="fx-cn-head">
+          <h3>CSS con Data URL SVG</h3>
+          <button type="button" atrCopyButton [text]="output().cssCode">Copiar CSS</button>
+        </div>
+        <pre class="fx-cn-code" data-testid="noise-css"><code>{{ output().cssCode }}</code></pre>
+      </div>
+    </div>
+
+    <aside class="fx-cn-controls">
+      <div class="fx-cn-group">
+        <span class="fx-cn-label">Tipo de ruido SVG</span>
+        <div class="fx-cn-tabs">
+          <button atrButton type="button" size="small" [appearance]="type() === 'fractalNoise' ? 'filled' : 'outlined'" (click)="type.set('fractalNoise')">
+            Fractal
+          </button>
+          <button atrButton type="button" size="small" [appearance]="type() === 'turbulence' ? 'filled' : 'outlined'" (click)="type.set('turbulence')">
+            Turbulence
+          </button>
+        </div>
+      </div>
+
+      <label class="fx-cn-color">
+        <span>Color de superficie</span>
+        <input type="color" [ngModel]="backgroundHex()" (ngModelChange)="backgroundHex.set($event)" />
+      </label>
+
+      <label>
+        <span>Frecuencia de grano ({{ baseFrequency() }})</span>
+        <input type="range" min="0.1" max="2" step="0.05" [ngModel]="baseFrequency()" (ngModelChange)="baseFrequency.set(+$event)" />
+      </label>
+
+      <label>
+        <span>Octavas ({{ numOctaves() }})</span>
+        <input type="range" min="1" max="6" step="1" [ngModel]="numOctaves()" (ngModelChange)="numOctaves.set(+$event)" />
+      </label>
+
+      <label>
+        <span>Opacidad del grano ({{ opacity() }})</span>
+        <input type="range" min="0.04" max="0.85" step="0.02" [ngModel]="opacity()" (ngModelChange)="opacity.set(+$event)" />
+      </label>
+
+      <label>
+        <span>Tamaño de mosaico ({{ tileSizePx() }}px)</span>
+        <input type="range" min="100" max="400" step="20" [ngModel]="tileSizePx()" (ngModelChange)="tileSizePx.set(+$event)" />
+      </label>
+
+      <label class="fx-cn-check">
+        <input type="checkbox" [ngModel]="stitchTiles()" (ngModelChange)="stitchTiles.set(!!$event)" />
+        <span>Bordes continuos (stitchTiles)</span>
+      </label>
+    </aside>
+  </section>
+</fx-feature-page-shell>

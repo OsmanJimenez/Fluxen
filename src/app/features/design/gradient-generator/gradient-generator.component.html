@@ -1,0 +1,99 @@
+<fx-feature-page-shell [definition]="definition">
+  <section class="fx-gg-layout">
+    <div class="fx-gg-preview-col">
+      <div
+        class="fx-gg-canvas"
+        [style.background]="gradientValue()"
+        data-testid="gradient-preview"
+      ></div>
+
+      <div class="fx-gg-presets">
+        @for (preset of presets; track preset.name) {
+          <button type="button" class="fx-gg-preset" (click)="applyPreset(preset)">
+            {{ preset.name }}
+          </button>
+        }
+      </div>
+
+      <div class="fx-gg-code-card">
+        <div class="fx-gg-code-head">
+          <span>CSS generado</span>
+          <button type="button" atrCopyButton [text]="cssRule()">Copiar CSS</button>
+        </div>
+        <pre class="fx-gg-code" data-testid="gradient-css"><code>{{ cssRule() }}</code></pre>
+      </div>
+    </div>
+
+    <aside class="fx-gg-controls">
+      <div class="fx-gg-group">
+        <span class="fx-gg-label">Tipo de gradiente</span>
+        <div class="fx-gg-kinds">
+          <button atrButton type="button" size="small" [appearance]="kind() === 'linear' ? 'filled' : 'outlined'" (click)="kind.set('linear')">Linear</button>
+          <button atrButton type="button" size="small" [appearance]="kind() === 'radial' ? 'filled' : 'outlined'" (click)="kind.set('radial')">Radial</button>
+          <button atrButton type="button" size="small" [appearance]="kind() === 'conic' ? 'filled' : 'outlined'" (click)="kind.set('conic')">Cónico</button>
+        </div>
+      </div>
+
+      @if (kind() !== 'radial') {
+        <label class="fx-gg-group">
+          <span class="fx-gg-label">Ángulo ({{ angleDeg() }}°)</span>
+          <input
+            type="range"
+            min="0"
+            max="360"
+            step="1"
+            [ngModel]="angleDeg()"
+            (ngModelChange)="angleDeg.set(+$event)"
+          />
+        </label>
+      }
+
+      <div class="fx-gg-group">
+        <div class="fx-gg-stops-head">
+          <span class="fx-gg-label">Paradas de color ({{ stops().length }})</span>
+          <div class="fx-gg-stop-actions">
+            <button atrButton type="button" size="small" appearance="outlined" (click)="reverseStops()">Invertir</button>
+            <button atrButton type="button" size="small" appearance="filled" [disabled]="stops().length >= 8" (click)="addStop()">+ Parada</button>
+          </div>
+        </div>
+
+        <div class="fx-gg-stops">
+          @for (stop of stops(); track stop.id) {
+            <div class="fx-gg-stop-row">
+              <input
+                type="color"
+                [ngModel]="stop.color"
+                (ngModelChange)="updateStopColor(stop.id, $event)"
+                aria-label="Color de parada"
+              />
+              <input
+                class="fx-gg-hex"
+                type="text"
+                [ngModel]="stop.color"
+                (ngModelChange)="updateStopColor(stop.id, $event)"
+              />
+              <input
+                class="fx-gg-pos"
+                type="number"
+                min="0"
+                max="100"
+                [ngModel]="stop.position"
+                (ngModelChange)="updateStopPosition(stop.id, +$event)"
+              />
+              <span class="fx-gg-pct">%</span>
+              <button
+                type="button"
+                class="fx-gg-del"
+                [disabled]="stops().length <= 2"
+                (click)="removeStop(stop.id)"
+                aria-label="Eliminar parada"
+              >
+                ×
+              </button>
+            </div>
+          }
+        </div>
+      </div>
+    </aside>
+  </section>
+</fx-feature-page-shell>

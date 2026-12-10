@@ -1,26 +1,21 @@
 # Palette Generator (`palette-generator`)
 
-## Propósito
-Palette Generator Harmonies, shades, tints and full scales
+Generador de armonías cromáticas, escalas completas de tintes/sombras (50–950) y tokens CSS con cálculo real de contraste WCAG 2.1.
 
-## Ficha técnica
-- **ID:** `palette-generator`
-- **Dominio:** `design`
-- **Ruta:** `/#/tool/palette-generator`
-- **Arquetipo:** `generator`
-- **Estado:** Disponible (100 % local)
-- **Fidelidad:** `lossless`
-- **Formatos de entrada:** `text`
-- **Formatos de salida:** `text`
-- **Procesamiento offline:** Sí
+## Funcionalidad real
 
-## Funcionamiento y parámetros
-- Sin parámetros obligatorios adicionales (opera directamente sobre la entrada proporcionada).
+- **6 armonías matemáticas en espacio HSL:** Análoga, Complementaria, Triádica, Complementaria dividida, Tetrádica y Monocromática.
+- **Escala completa 50–950:** genera 11 pasos luminosos sobre el tono y saturación del color base.
+- **Contraste WCAG:** calcula la luminancia relativa y la relación de contraste (`1:1` a `21:1`) para seleccionar automáticamente texto claro u oscuro sobre cada muestra.
+- **Exportación CSS:** genera `:root { --color-<nombre>-50: #...; }` con copia directa.
 
-## Estructura de la feature
-- `palette-generator.definition.ts` — Metadatos, contrato `FeatureManifest` y carga diferida.
-- `palette-generator.component.ts` — Interfaz standalone Angular con `@osmanjimenez/atralume`.
-- `README.md` — Documentación de la feature.
+## Estructura del Vertical Slice
 
-## Privacidad y limitaciones
-- Procesamiento 100 % local en tu dispositivo.
+- `palette-generator.definition.ts` — Definición y carga diferida.
+- `palette-generator.logic.ts` — Conversores `hexToRgb`, `rgbToHsl`, `hslToRgb`, `contrastRatio`, `generateHarmony`, `generateTintShadeScale` y `formatPaletteCss`.
+- `palette-generator.component.ts` / `.html` / `.scss` — Interfaz interactiva de paletas.
+- `palette-generator.spec.ts` — Pruebas de conversión de color, WCAG 21:1 y armonías.
+
+## Limitaciones reales
+
+- Opera en espacio sRGB/HSL; no genera todavía tokens en espacio perceptualmente uniforme OKLCH.

@@ -1,0 +1,9 @@
+    <fx-feature-page-shell [definition]="definition">
+      <fx-image-filter-studio
+        emptyTitle="Selecciona una imagen para invertir sus colores"
+        [transform]="transformFn"
+        [revision]="revision()"
+      >
+        <label class="fx-ctrl"><span>Intensidad inversión: <strong>{{ intensity() }}%</strong></span><input type="range" min="0" max="100" [ngModel]="intensity()" (ngModelChange)="intensity.set(+$event); bump()" /></label>
+      </fx-image-filter-studio>
+    </fx-feature-page-shell>

@@ -1,14 +1,14 @@
 {
   "schemaVersion": "2.0.0",
-  "updatedAt": "2026-12-10T11:46:59.930Z",
+  "updatedAt": "2026-12-10T12:12:20.877Z",
   "methodology": "individual-tool-verification-12-step",
   "summary": {
     "totalTools": 546,
     "decoupledFeatureDirectories": 546,
     "autonomousVerticalSlicesWithOwnProcessor": 30,
-    "verified": 40,
+    "verified": 61,
     "blocked": 10,
-    "unreviewed": 496
+    "unreviewed": 475
   },
   "records": [
     {
@@ -6441,357 +6441,483 @@
       "route": "/tool/gradient-generator",
       "referenceUrl": "https://jellykit.site/tools/gradient-generator/",
       "expectedBehavior": "Gradient Generator: Gradient Generator 100% local en tu navegador sin subir datos a servidores.",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Linear, radial, and conic CSS gradient studio with up to 8 stops, angle slider, stop reversal, presets, and copyable CSS.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Autonomous vertical slice (.definition.ts, .logic.ts, .component.ts/.html/.scss, .spec.ts, aligned README.md) verified in Etapa 1."
+      ],
+      "testReferences": [
+        "src/app/features/design/gradient-generator/gradient-generator.spec.ts",
+        "src/app/core/architecture/architecture-boundaries.spec.ts"
+      ],
       "lastReviewedCommit": null,
-      "architectureStatus": "UNREVIEWED"
+      "architectureStatus": "UNREVIEWED",
+      "featurePath": "src/app/features/design/gradient-generator"
     },
     {
       "toolId": "svg-tools",
       "route": "/tool/svg-tools",
       "referenceUrl": "https://jellykit.site/tools/svg-tools/",
       "expectedBehavior": "SVG Viewer: SVG Viewer 100% local en tu navegador sin subir datos a servidores.",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Sandboxed SVG viewer (img data:image/svg+xml) with 25-300% zoom, checker/light/dark backdrops, viewBox metadata, and download.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Autonomous vertical slice (.definition.ts, .logic.ts, .component.ts/.html/.scss, .spec.ts, aligned README.md) verified in Etapa 1."
+      ],
+      "testReferences": [
+        "src/app/features/design/svg-tools/svg-tools.spec.ts",
+        "src/app/core/architecture/architecture-boundaries.spec.ts"
+      ],
       "lastReviewedCommit": null,
-      "architectureStatus": "UNREVIEWED"
+      "architectureStatus": "UNREVIEWED",
+      "featurePath": "src/app/features/design/svg-tools"
     },
     {
       "toolId": "palette-generator",
       "route": "/tool/palette-generator",
       "referenceUrl": "https://jellykit.site/tools/palette-generator/",
       "expectedBehavior": "Palette Generator: Palette Generator Harmonies, shades, tints and full scales",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "6 HSL color harmonies, 11-step 50-950 tint/shade scale, real WCAG 2.1 contrast ratios, and CSS custom properties export.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Autonomous vertical slice (.definition.ts, .logic.ts, .component.ts/.html/.scss, .spec.ts, aligned README.md) verified in Etapa 1."
+      ],
+      "testReferences": [
+        "src/app/features/design/palette-generator/palette-generator.spec.ts",
+        "src/app/core/architecture/architecture-boundaries.spec.ts"
+      ],
       "lastReviewedCommit": null,
-      "architectureStatus": "UNREVIEWED"
+      "architectureStatus": "UNREVIEWED",
+      "featurePath": "src/app/features/design/palette-generator"
     },
     {
       "toolId": "css-shadow",
       "route": "/tool/css-shadow",
       "referenceUrl": "https://jellykit.site/tools/css-shadow/",
       "expectedBehavior": "Shadow Generator: Shadow Generator Layered CSS box-shadows with live preview",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Up to 6 layered CSS box-shadow builder with inset toggle, RGBA opacity, presets, customizable stage/card colors, and CSS export.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Autonomous vertical slice (.definition.ts, .logic.ts, .component.ts/.html/.scss, .spec.ts, aligned README.md) verified in Etapa 1."
+      ],
+      "testReferences": [
+        "src/app/features/design/css-shadow/css-shadow.spec.ts",
+        "src/app/core/architecture/architecture-boundaries.spec.ts"
+      ],
       "lastReviewedCommit": null,
-      "architectureStatus": "UNREVIEWED"
+      "architectureStatus": "UNREVIEWED",
+      "featurePath": "src/app/features/design/css-shadow"
     },
     {
       "toolId": "border-radius",
       "route": "/tool/border-radius",
       "referenceUrl": "https://jellykit.site/tools/border-radius/",
       "expectedBehavior": "Border Radius: Border Radius Per-corner border-radius CSS",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "4-corner (px/%) and 8-value elliptical border-radius studio with corner linking, presets, live shape preview, and CSS export.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Autonomous vertical slice (.definition.ts, .logic.ts, .component.ts/.html/.scss, .spec.ts, aligned README.md) verified in Etapa 1."
+      ],
+      "testReferences": [
+        "src/app/features/design/border-radius/border-radius.spec.ts",
+        "src/app/core/architecture/architecture-boundaries.spec.ts"
+      ],
       "lastReviewedCommit": null,
-      "architectureStatus": "UNREVIEWED"
+      "architectureStatus": "UNREVIEWED",
+      "featurePath": "src/app/features/design/border-radius"
     },
     {
       "toolId": "type-scale",
       "route": "/tool/type-scale",
       "referenceUrl": "https://jellykit.site/tools/type-scale/",
       "expectedBehavior": "Type Scale: Type Scale Modular typographic scale as CSS",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "8 classic modular typographic ratios, geometric step calculation with auto line-height, live editable specimens, CSS custom properties export.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Autonomous vertical slice (.definition.ts, .logic.ts, .component.ts/.html/.scss, .spec.ts, aligned README.md) verified in Etapa 1."
+      ],
+      "testReferences": [
+        "src/app/features/design/type-scale/type-scale.spec.ts",
+        "src/app/core/architecture/architecture-boundaries.spec.ts"
+      ],
       "lastReviewedCommit": null,
-      "architectureStatus": "UNREVIEWED"
+      "architectureStatus": "UNREVIEWED",
+      "featurePath": "src/app/features/design/type-scale"
     },
     {
       "toolId": "font-pairing",
       "route": "/tool/font-pairing",
       "referenceUrl": "https://jellykit.site/tools/font-pairing/",
       "expectedBehavior": "Font Pairing: Font Pairing Try heading and body font combinations",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "5 curated offline heading+body presets, 8 system/modern font stacks, contenteditable live article preview, dark/light toggle, CSS export.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Autonomous vertical slice (.definition.ts, .logic.ts, .component.ts/.html/.scss, .spec.ts, aligned README.md) verified in Etapa 1."
+      ],
+      "testReferences": [
+        "src/app/features/design/font-pairing/font-pairing.spec.ts",
+        "src/app/core/architecture/architecture-boundaries.spec.ts"
+      ],
       "lastReviewedCommit": null,
-      "architectureStatus": "UNREVIEWED"
+      "architectureStatus": "UNREVIEWED",
+      "featurePath": "src/app/features/design/font-pairing"
     },
     {
       "toolId": "font-inspector",
       "route": "/tool/font-inspector",
       "referenceUrl": "https://jellykit.site/tools/font-inspector/",
       "expectedBehavior": "Font Preview: Font Font Preview Preview local font files and type specimens",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Binary SFNT/WOFF/WOFF2 header & TTF/OTF name-table parser, native FontFace local loader, editable specimen, waterfall, and glyph grid.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Autonomous vertical slice (.definition.ts, .logic.ts, .component.ts/.html/.scss, .spec.ts, aligned README.md) verified in Etapa 1."
+      ],
+      "testReferences": [
+        "src/app/features/design/font-inspector/font-inspector.spec.ts",
+        "src/app/core/architecture/architecture-boundaries.spec.ts"
+      ],
       "lastReviewedCommit": null,
-      "architectureStatus": "UNREVIEWED"
+      "architectureStatus": "UNREVIEWED",
+      "featurePath": "src/app/features/design/font-inspector"
     },
     {
       "toolId": "svg-optimizer",
       "route": "/tool/svg-optimizer",
       "referenceUrl": "https://jellykit.site/tools/svg-optimizer/",
       "expectedBehavior": "SVG Optimizer: SVG SVG Optimizer Minify SVG and strip editor metadata",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Configurable local SVG minifier (XML prolog, comments, metadata, editor attrs, decimal rounding, whitespace) with exact byte savings.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Autonomous vertical slice (.definition.ts, .logic.ts, .component.ts/.html/.scss, .spec.ts, aligned README.md) verified in Etapa 1."
+      ],
+      "testReferences": [
+        "src/app/features/design/svg-optimizer/svg-optimizer.spec.ts",
+        "src/app/core/architecture/architecture-boundaries.spec.ts"
+      ],
       "lastReviewedCommit": null,
-      "architectureStatus": "UNREVIEWED"
+      "architectureStatus": "UNREVIEWED",
+      "featurePath": "src/app/features/design/svg-optimizer"
     },
     {
       "toolId": "svg-inspector",
       "route": "/tool/svg-inspector",
       "referenceUrl": "https://jellykit.site/tools/svg-inspector/",
       "expectedBehavior": "SVG Inspector: SVG SVG Inspector viewBox, dimensions, elements and safety report",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Structural & XSS security analyzer for SVGs (viewBox, element counts, palette extraction, script/event/javascript:/external-href findings, JSON report).",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Autonomous vertical slice (.definition.ts, .logic.ts, .component.ts/.html/.scss, .spec.ts, aligned README.md) verified in Etapa 1."
+      ],
+      "testReferences": [
+        "src/app/features/design/svg-inspector/svg-inspector.spec.ts",
+        "src/app/core/architecture/architecture-boundaries.spec.ts"
+      ],
       "lastReviewedCommit": null,
-      "architectureStatus": "UNREVIEWED"
+      "architectureStatus": "UNREVIEWED",
+      "featurePath": "src/app/features/design/svg-inspector"
     },
     {
       "toolId": "spacing-calculator",
       "route": "/tool/spacing-calculator",
       "referenceUrl": "https://jellykit.site/tools/spacing-calculator/",
       "expectedBehavior": "Spacing Calculator: Spacing Calculator px ⇄ rem and spacing scales as CSS tokens",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Bidirectional px<->rem converter with custom root size, 4 spacing scale progressions (tailwind/linear/geometric/fibonacci), visual bars, CSS/JSON token export.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Autonomous vertical slice (.definition.ts, .logic.ts, .component.ts/.html/.scss, .spec.ts, aligned README.md) verified in Etapa 1."
+      ],
+      "testReferences": [
+        "src/app/features/design/spacing-calculator/spacing-calculator.spec.ts",
+        "src/app/core/architecture/architecture-boundaries.spec.ts"
+      ],
       "lastReviewedCommit": null,
-      "architectureStatus": "UNREVIEWED"
+      "architectureStatus": "UNREVIEWED",
+      "featurePath": "src/app/features/design/spacing-calculator"
     },
     {
       "toolId": "text-shadow-generator",
       "route": "/tool/text-shadow-generator",
       "referenceUrl": "https://jellykit.site/tools/text-shadow-generator/",
       "expectedBehavior": "Text Shadow Generator: Text Shadow Generator Layered, 3D and neo-brutal text shadows",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Multi-layer CSS text-shadow studio (soft, 3D extrusion, neo-brutal, neon glow) with live editable headline and CSS export.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Autonomous vertical slice (.definition.ts, .logic.ts, .component.ts/.html/.scss, .spec.ts, aligned README.md) verified in Etapa 1."
+      ],
+      "testReferences": [
+        "src/app/features/design/text-shadow-generator/text-shadow-generator.spec.ts",
+        "src/app/core/architecture/architecture-boundaries.spec.ts"
+      ],
       "lastReviewedCommit": null,
-      "architectureStatus": "UNREVIEWED"
+      "architectureStatus": "UNREVIEWED",
+      "featurePath": "src/app/features/design/text-shadow-generator"
     },
     {
       "toolId": "glassmorphism-generator",
       "route": "/tool/glassmorphism-generator",
       "referenceUrl": "https://jellykit.site/tools/glassmorphism-generator/",
       "expectedBehavior": "Glassmorphism Generator: Glassmorphism Generator Frosted-glass cards with backdrop blur",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Frosted-glass CSS generator with backdrop-filter blur/saturate, webkit prefix, tint/border opacity, and 3 rich backdrops.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Autonomous vertical slice (.definition.ts, .logic.ts, .component.ts/.html/.scss, .spec.ts, aligned README.md) verified in Etapa 1."
+      ],
+      "testReferences": [
+        "src/app/features/design/glassmorphism-generator/glassmorphism-generator.spec.ts",
+        "src/app/core/architecture/architecture-boundaries.spec.ts"
+      ],
       "lastReviewedCommit": null,
-      "architectureStatus": "UNREVIEWED"
+      "architectureStatus": "UNREVIEWED",
+      "featurePath": "src/app/features/design/glassmorphism-generator"
     },
     {
       "toolId": "neumorphism-generator",
       "route": "/tool/neumorphism-generator",
       "referenceUrl": "https://jellykit.site/tools/neumorphism-generator/",
       "expectedBehavior": "Neumorphism Generator: Neumorphism Generator Soft UI surfaces: flat, concave, convex, pressed",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Soft UI surface generator (flat/concave/convex/pressed), dynamic luminance dual-shadows, 4 light directions, and CSS export.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Autonomous vertical slice (.definition.ts, .logic.ts, .component.ts/.html/.scss, .spec.ts, aligned README.md) verified in Etapa 1."
+      ],
+      "testReferences": [
+        "src/app/features/design/neumorphism-generator/neumorphism-generator.spec.ts",
+        "src/app/core/architecture/architecture-boundaries.spec.ts"
+      ],
       "lastReviewedCommit": null,
-      "architectureStatus": "UNREVIEWED"
+      "architectureStatus": "UNREVIEWED",
+      "featurePath": "src/app/features/design/neumorphism-generator"
     },
     {
       "toolId": "neo-brutalism-generator",
       "route": "/tool/neo-brutalism-generator",
       "referenceUrl": "https://jellykit.site/tools/neo-brutalism-generator/",
       "expectedBehavior": "Neo-Brutalism Generator: Neo-Brutalism Generator Thick borders, hard shadows and tactile states",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Thick-border + 0-blur hard-shadow generator with presets and tactile :hover/:active press translation CSS.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Autonomous vertical slice (.definition.ts, .logic.ts, .component.ts/.html/.scss, .spec.ts, aligned README.md) verified in Etapa 1."
+      ],
+      "testReferences": [
+        "src/app/features/design/neo-brutalism-generator/neo-brutalism-generator.spec.ts",
+        "src/app/core/architecture/architecture-boundaries.spec.ts"
+      ],
       "lastReviewedCommit": null,
-      "architectureStatus": "UNREVIEWED"
+      "architectureStatus": "UNREVIEWED",
+      "featurePath": "src/app/features/design/neo-brutalism-generator"
     },
     {
       "toolId": "css-button-generator",
       "route": "/tool/css-button-generator",
       "referenceUrl": "https://jellykit.site/tools/css-button-generator/",
       "expectedBehavior": "CSS Button Generator: CSS Button Generator Solid, outline, soft and neo-brutal buttons with hover states",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Solid, outline, soft, and neo-brutal CSS button studio with padding/radius/font controls and lift/glow/press :hover effects.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Autonomous vertical slice (.definition.ts, .logic.ts, .component.ts/.html/.scss, .spec.ts, aligned README.md) verified in Etapa 1."
+      ],
+      "testReferences": [
+        "src/app/features/design/css-button-generator/css-button-generator.spec.ts",
+        "src/app/core/architecture/architecture-boundaries.spec.ts"
+      ],
       "lastReviewedCommit": null,
-      "architectureStatus": "UNREVIEWED"
+      "architectureStatus": "UNREVIEWED",
+      "featurePath": "src/app/features/design/css-button-generator"
     },
     {
       "toolId": "css-blob-generator",
       "route": "/tool/css-blob-generator",
       "referenceUrl": "https://jellykit.site/tools/css-blob-generator/",
       "expectedBehavior": "CSS Blob Generator: CSS Blob Generator Organic blob shapes with pure border-radius",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Deterministic seeded organic blob generator using complementary 8-value CSS border-radius with solid/gradient fill.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Autonomous vertical slice (.definition.ts, .logic.ts, .component.ts/.html/.scss, .spec.ts, aligned README.md) verified in Etapa 1."
+      ],
+      "testReferences": [
+        "src/app/features/design/css-blob-generator/css-blob-generator.spec.ts",
+        "src/app/core/architecture/architecture-boundaries.spec.ts"
+      ],
       "lastReviewedCommit": null,
-      "architectureStatus": "UNREVIEWED"
+      "architectureStatus": "UNREVIEWED",
+      "featurePath": "src/app/features/design/css-blob-generator"
     },
     {
       "toolId": "css-noise-generator",
       "route": "/tool/css-noise-generator",
       "referenceUrl": "https://jellykit.site/tools/css-noise-generator/",
       "expectedBehavior": "CSS Noise Generator: CSS Noise Generator Grain texture as a tiny inline SVG",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Inline SVG feTurbulence grain texture generator (fractalNoise/turbulence, frequency, octaves, stitchTiles) encoded as CSS data URL.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Autonomous vertical slice (.definition.ts, .logic.ts, .component.ts/.html/.scss, .spec.ts, aligned README.md) verified in Etapa 1."
+      ],
+      "testReferences": [
+        "src/app/features/design/css-noise-generator/css-noise-generator.spec.ts",
+        "src/app/core/architecture/architecture-boundaries.spec.ts"
+      ],
       "lastReviewedCommit": null,
-      "architectureStatus": "UNREVIEWED"
+      "architectureStatus": "UNREVIEWED",
+      "featurePath": "src/app/features/design/css-noise-generator"
     },
     {
       "toolId": "responsive-font-calculator",
       "route": "/tool/responsive-font-calculator",
       "referenceUrl": "https://jellykit.site/tools/responsive-font-calculator/",
       "expectedBehavior": "Responsive Font Calculator: Responsive Font Calculator Font size that scales with the viewport, as clamp()",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Exact CSS clamp() slope/intercept calculation, 6 viewport checkpoints, interactive viewport width simulator, live typography specimen.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Autonomous vertical slice (.definition.ts, .logic.ts, .component.ts/.html/.scss, .spec.ts, aligned README.md) verified in Etapa 1."
+      ],
+      "testReferences": [
+        "src/app/features/design/responsive-font-calculator/responsive-font-calculator.spec.ts",
+        "src/app/core/architecture/architecture-boundaries.spec.ts"
+      ],
       "lastReviewedCommit": null,
-      "architectureStatus": "UNREVIEWED"
+      "architectureStatus": "UNREVIEWED",
+      "featurePath": "src/app/features/design/responsive-font-calculator"
     },
     {
       "toolId": "aspect-ratio",
       "route": "/tool/aspect-ratio",
       "referenceUrl": "https://jellykit.site/tools/aspect-ratio/",
       "expectedBehavior": "Aspect Ratio Calculator: Aspect Ratio Calculator Calculate and scale dimensions by ratio",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "GCD ratio simplifier, 7 presets, locked width/height scaling, swap button, proportional live preview, CSS aspect-ratio copy.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Autonomous vertical slice (.definition.ts, .logic.ts, .component.ts/.html/.scss, .spec.ts, aligned README.md) verified in Etapa 1."
+      ],
+      "testReferences": [
+        "src/app/features/design/aspect-ratio/aspect-ratio.spec.ts",
+        "src/app/core/architecture/architecture-boundaries.spec.ts"
+      ],
       "lastReviewedCommit": null,
-      "architectureStatus": "UNREVIEWED"
+      "architectureStatus": "UNREVIEWED",
+      "featurePath": "src/app/features/design/aspect-ratio"
     },
     {
       "toolId": "dpi-calculator",
       "route": "/tool/dpi-calculator",
       "referenceUrl": "https://jellykit.site/tools/dpi-calculator/",
       "expectedBehavior": "DPI & Print Size: DPI & Print Size Pixels, inches and DPI for printing",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Exact PPI, dot pitch (mm), density class, device presets, and print dimensions at 300/150/72 DPI.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Autonomous vertical slice (.definition.ts, .logic.ts, .component.ts/.html/.scss, .spec.ts, aligned README.md) verified in Etapa 1."
+      ],
+      "testReferences": [
+        "src/app/features/design/dpi-calculator/dpi-calculator.spec.ts",
+        "src/app/core/architecture/architecture-boundaries.spec.ts"
+      ],
       "lastReviewedCommit": null,
-      "architectureStatus": "UNREVIEWED"
+      "architectureStatus": "UNREVIEWED",
+      "featurePath": "src/app/features/design/dpi-calculator"
     },
     {
       "toolId": "zip-tool",

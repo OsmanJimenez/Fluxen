@@ -1,0 +1,36 @@
+<fx-feature-page-shell [definition]="definition">
+  <div class="fx-dpi-grid">
+    <section class="fx-card fx-stack">
+      <h2>Pantalla o imagen</h2>
+      <div class="fx-row">
+        <button type="button" atrButton appearance="outlined" size="small" (click)="applyPreset(2560, 1440, 27)">Monitor 27" QHD</button>
+        <button type="button" atrButton appearance="outlined" size="small" (click)="applyPreset(3840, 2160, 27)">Monitor 27" 4K</button>
+        <button type="button" atrButton appearance="outlined" size="small" (click)="applyPreset(2532, 1170, 6.1)">Móvil 6.1"</button>
+        <button type="button" atrButton appearance="outlined" size="small" (click)="applyPreset(3024, 1964, 14.2)">Laptop 14.2"</button>
+      </div>
+      <label class="fx-field"><span>Ancho (px)</span><input type="number" min="1" class="fx-input" [ngModel]="width()" (ngModelChange)="width.set(+$event)" /></label>
+      <label class="fx-field"><span>Alto (px)</span><input type="number" min="1" class="fx-input" [ngModel]="height()" (ngModelChange)="height.set(+$event)" /></label>
+      <label class="fx-field"><span>Diagonal física (pulgadas)</span><input type="number" min="0.5" step="0.1" class="fx-input" [ngModel]="diagonal()" (ngModelChange)="diagonal.set(+$event)" /></label>
+    </section>
+
+    <section class="fx-card fx-stack">
+      @if (errorMessage()) {
+        <div class="fx-alert fx-alert--danger" role="alert">{{ errorMessage() }}</div>
+      } @else if (metrics(); as m) {
+        <div class="fx-dpi-hero">
+          <span class="fx-muted">Densidad de píxeles</span>
+          <div class="fx-dpi-num">{{ m.ppi }} PPI</div>
+          <atr-badge tone="info" appearance="soft" size="small">{{ m.densityClass }}</atr-badge>
+        </div>
+        <div class="fx-kv">
+          <div><span>Dot pitch</span><strong class="fx-mono">{{ m.dotPitchMm }} mm</strong></div>
+          <div><span>Megapíxeles</span><strong class="fx-mono">{{ m.megapixels }} MP</strong></div>
+          <div><span>Tamaño de impresión (300 DPI)</span><strong class="fx-mono">{{ m.printAt300Cm }}</strong></div>
+          <div><span>Tamaño de impresión (150 DPI)</span><strong class="fx-mono">{{ m.printAt150Cm }}</strong></div>
+          <div><span>Tamaño en pantalla (72 DPI)</span><strong class="fx-mono">{{ m.printAt72Cm }}</strong></div>
+        </div>
+        <button type="button" atrCopyButton [text]="m.ppi + ' PPI · Dot pitch ' + m.dotPitchMm + ' mm · 300 DPI: ' + m.printAt300Cm">Copiar resumen</button>
+      }
+    </section>
+  </div>
+</fx-feature-page-shell>

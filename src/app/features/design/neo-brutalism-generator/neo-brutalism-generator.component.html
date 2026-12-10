@@ -1,0 +1,80 @@
+<fx-feature-page-shell [definition]="definition">
+  <section class="fx-nb-layout">
+    <div class="fx-nb-preview-col">
+      <div class="fx-nb-stage">
+        <div
+          class="fx-nb-card"
+          [style.background]="styles().background"
+          [style.color]="styles().color"
+          [style.border]="styles().border"
+          [style.border-radius]="styles().borderRadius"
+          [style.box-shadow]="styles().boxShadow"
+          data-testid="neobrutal-preview"
+        >
+          <span class="fx-nb-tag">NEO-BRUTAL</span>
+          <h4>Tarjeta de alto contraste</h4>
+          <p>Borde sólido {{ borderPx() }}px + sombra dura {{ shadowX() }}×{{ shadowY() }}px.</p>
+          <button
+            type="button"
+            class="fx-nb-btn"
+            [style.background]="'#ffffff'"
+            [style.color]="styles().color"
+            [style.border]="styles().border"
+            [style.border-radius]="styles().borderRadius"
+            [style.box-shadow]="styles().boxShadow"
+          >
+            Acción táctil →
+          </button>
+        </div>
+      </div>
+
+      <div class="fx-nb-presets">
+        @for (preset of presets; track preset.name) {
+          <button type="button" class="fx-nb-preset" (click)="applyPreset(preset)">
+            {{ preset.name }}
+          </button>
+        }
+      </div>
+
+      <div class="fx-nb-code-card">
+        <div class="fx-nb-head">
+          <h3>CSS generado</h3>
+          <button type="button" atrCopyButton [text]="styles().cssCode">Copiar CSS</button>
+        </div>
+        <pre class="fx-nb-code" data-testid="neobrutal-css"><code>{{ styles().cssCode }}</code></pre>
+      </div>
+    </div>
+
+    <aside class="fx-nb-controls">
+      <h3>Propiedades Neo-Brutales</h3>
+      <label class="fx-nb-color">
+        <span>Color de relleno</span>
+        <input type="color" [ngModel]="surfaceHex()" (ngModelChange)="surfaceHex.set($event)" />
+      </label>
+      <label class="fx-nb-color">
+        <span>Color de borde / sombra</span>
+        <input type="color" [ngModel]="inkHex()" (ngModelChange)="inkHex.set($event)" />
+      </label>
+      <label>
+        <span>Grosor de borde ({{ borderPx() }}px)</span>
+        <input type="range" min="1" max="8" [ngModel]="borderPx()" (ngModelChange)="borderPx.set(+$event)" />
+      </label>
+      <label>
+        <span>Sombra dura X ({{ shadowX() }}px)</span>
+        <input type="range" min="-16" max="16" [ngModel]="shadowX()" (ngModelChange)="shadowX.set(+$event)" />
+      </label>
+      <label>
+        <span>Sombra dura Y ({{ shadowY() }}px)</span>
+        <input type="range" min="-16" max="16" [ngModel]="shadowY()" (ngModelChange)="shadowY.set(+$event)" />
+      </label>
+      <label>
+        <span>Radio de esquina ({{ radiusPx() }}px)</span>
+        <input type="range" min="0" max="24" [ngModel]="radiusPx()" (ngModelChange)="radiusPx.set(+$event)" />
+      </label>
+      <label class="fx-nb-check">
+        <input type="checkbox" [ngModel]="tactileHover()" (ngModelChange)="tactileHover.set(!!$event)" />
+        <span>Incluir estados táctiles :hover y :active</span>
+      </label>
+    </aside>
+  </section>
+</fx-feature-page-shell>

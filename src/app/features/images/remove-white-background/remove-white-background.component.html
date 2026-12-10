@@ -1,0 +1,9 @@
+    <fx-feature-page-shell [definition]="definition">
+      <fx-image-filter-studio
+        emptyTitle="Selecciona una imagen con fondo blanco para hacerla transparente"
+        [transform]="transformFn"
+        [revision]="revision()"
+      >
+        <label class="fx-ctrl"><span>Tolerancia al blanco: <strong>{{ tolerance() }}</strong></span><input type="range" min="5" max="160" step="5" [ngModel]="tolerance()" (ngModelChange)="tolerance.set(+$event); bump()" /></label>
+      </fx-image-filter-studio>
+    </fx-feature-page-shell>

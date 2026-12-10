@@ -1,26 +1,20 @@
 # Gradient Generator (`gradient-generator`)
 
-## Propósito
-Gradient Generator 100% local en tu navegador sin subir datos a servidores.
+Editor visual de gradientes CSS `linear-gradient`, `radial-gradient` y `conic-gradient` con soporte multiparada, inversión de stops y presets listos para copiar.
 
-## Ficha técnica
-- **ID:** `gradient-generator`
-- **Dominio:** `design`
-- **Ruta:** `/#/tool/gradient-generator`
-- **Arquetipo:** `generator`
-- **Estado:** Disponible (100 % local)
-- **Fidelidad:** `lossless`
-- **Formatos de entrada:** `text`
-- **Formatos de salida:** `text`
-- **Procesamiento offline:** Sí
+## Funcionalidad real
 
-## Funcionamiento y parámetros
-- Sin parámetros obligatorios adicionales (opera directamente sobre la entrada proporcionada).
+- **Tres modos CSS:** Linear, Radial y Cónico con control de ángulo (`0°–360°`).
+- **Gestión de paradas:** añade hasta 8 paradas de color, edita color HEX/picker y porcentaje (`0–100%`), ordena automáticamente al generar el CSS e invierte posiciones en un clic.
+- **Vista previa en vivo:** lienzo grande actualizado en tiempo real con regla `background: ...;` copiable.
 
-## Estructura de la feature
-- `gradient-generator.definition.ts` — Metadatos, contrato `FeatureManifest` y carga diferida.
-- `gradient-generator.component.ts` — Interfaz standalone Angular con `@osmanjimenez/atralume`.
-- `README.md` — Documentación de la feature.
+## Estructura del Vertical Slice
 
-## Privacidad y limitaciones
-- Procesamiento 100 % local en tu dispositivo.
+- `gradient-generator.definition.ts` — Registro y carga diferida.
+- `gradient-generator.logic.ts` — `GRADIENT_PRESETS`, `clampStopPosition`, `buildGradientValue` y `buildGradientCss`.
+- `gradient-generator.component.ts` / `.html` / `.scss` — Estudio visual multiparada.
+- `gradient-generator.spec.ts` — Pruebas de generación lineal, radial, cónica, ordenamiento de paradas y normalización de ángulos.
+
+## Limitaciones reales
+
+- Genera gradientes en espacio sRGB estándar (sin interpolación `in oklch` avanzada todavía).

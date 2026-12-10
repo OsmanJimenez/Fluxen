@@ -1,26 +1,21 @@
 # Responsive Font Calculator (`responsive-font-calculator`)
 
-## Propósito
-Responsive Font Calculator Font size that scales with the viewport, as clamp()
+Calculadora de tipografía fluida que genera expresiones CSS `clamp()` exactas a partir de tamaños mínimo y máximo de fuente y ancho de viewport.
 
-## Ficha técnica
-- **ID:** `responsive-font-calculator`
-- **Dominio:** `design`
-- **Ruta:** `/#/tool/responsive-font-calculator`
-- **Arquetipo:** `calculator`
-- **Estado:** Disponible (100 % local)
-- **Fidelidad:** `lossless`
-- **Formatos de entrada:** `text`
-- **Formatos de salida:** `text`
-- **Procesamiento offline:** Sí
+## Funcionalidad real
 
-## Funcionamiento y parámetros
-- Sin parámetros obligatorios adicionales (opera directamente sobre la entrada proporcionada).
+- **Cálculo lineal de pendiente e intercepto:** calcula `slope = (maxFont - minFont) / (maxVw - minVw)` en `vw` e `intercept` en `rem` respecto al tamaño raíz HTML configurable.
+- **Tabla de puntos de control:** muestra el tamaño efectivo calculado en `360px`, `480px`, `768px`, `1024px`, `1280px` y `1440px`.
+- **Simulador interactivo de viewport:** permite arrastrar un deslizador de `320px` a `1920px` y ver el texto de muestra escalando en vivo al tamaño exacto resultante.
+- **Copia directa de CSS:** entrega la regla `font-size: clamp(...);` lista para producción.
 
-## Estructura de la feature
-- `responsive-font-calculator.definition.ts` — Metadatos, contrato `FeatureManifest` y carga diferida.
-- `responsive-font-calculator.component.ts` — Interfaz standalone Angular con `@osmanjimenez/atralume`.
-- `README.md` — Documentación de la feature.
+## Estructura del Vertical Slice
 
-## Privacidad y limitaciones
-- Procesamiento 100 % local en tu dispositivo.
+- `responsive-font-calculator.definition.ts` — Definición y ruta lazy.
+- `responsive-font-calculator.logic.ts` — `calculateFluidClamp` y `evaluateFontSizeAtViewport`.
+- `responsive-font-calculator.component.ts` / `.html` / `.scss` — Interfaz interactiva con simulador de viewport.
+- `responsive-font-calculator.spec.ts` — Verificación matemática de pendiente, intercepto, clamping y errores de entrada.
+
+## Limitaciones reales
+
+- El cálculo utiliza interpolación lineal estándar de CSS `clamp()` en unidades `rem` y `vw`; no aplica curvas no lineales ni container queries (`cqi`).

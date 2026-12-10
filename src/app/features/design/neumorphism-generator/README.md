@@ -1,26 +1,21 @@
 # Neumorphism Generator (`neumorphism-generator`)
 
-## Propósito
-Neumorphism Generator Soft UI surfaces: flat, concave, convex, pressed
+Generador de superficies Soft UI (neumorfismo) con cálculo automático de sombras claras/oscuras y soporte para los cuatro perfiles clásicos: `flat`, `concave`, `convex` y `pressed`.
 
-## Ficha técnica
-- **ID:** `neumorphism-generator`
-- **Dominio:** `design`
-- **Ruta:** `/#/tool/neumorphism-generator`
-- **Arquetipo:** `generator`
-- **Estado:** Disponible (100 % local)
-- **Fidelidad:** `lossless`
-- **Formatos de entrada:** `text`
-- **Formatos de salida:** `text`
-- **Procesamiento offline:** Sí
+## Funcionalidad real
 
-## Funcionamiento y parámetros
-- Sin parámetros obligatorios adicionales (opera directamente sobre la entrada proporcionada).
+- **Cálculo dinámico de luz y sombra:** ajusta la luminancia del color base según la intensidad configurada para generar el par de sombras opuestas.
+- **4 modos de relieve:** Flat, Cóncava (gradiente entrante), Convexa (gradiente saliente) y Hundida (`inset`).
+- **4 direcciones de luz:** Superior izquierda, superior derecha, inferior izquierda e inferior derecha.
+- **Exportación CSS:** entrega `border-radius`, `background` y `box-shadow` listos para copiar.
 
-## Estructura de la feature
-- `neumorphism-generator.definition.ts` — Metadatos, contrato `FeatureManifest` y carga diferida.
-- `neumorphism-generator.component.ts` — Interfaz standalone Angular con `@osmanjimenez/atralume`.
-- `README.md` — Documentación de la feature.
+## Estructura del Vertical Slice
 
-## Privacidad y limitaciones
-- Procesamiento 100 % local en tu dispositivo.
+- `neumorphism-generator.definition.ts` — Registro y carga diferida.
+- `neumorphism-generator.logic.ts` — `adjustHexLuminance` y `buildNeumorphismStyles`.
+- `neumorphism-generator.component.ts` / `.html` / `.scss` — Estudio interactivo Soft UI.
+- `neumorphism-generator.spec.ts` — Pruebas de luminancia, `inset` y gradientes direccionales.
+
+## Limitaciones reales
+
+- El efecto neumórfico requiere superficies de luminancia media (colores `#000000` o `#ffffff` puros no pueden oscurecerse o aclararse más).

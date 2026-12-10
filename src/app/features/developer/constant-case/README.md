@@ -1,26 +1,5 @@
-# CONSTANT_CASE (`constant-case`)
+# `constant-case`
 
-## Propósito
-Text CONSTANT_CASE Convert text to CONSTANT_CASE
+> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
 
-## Ficha técnica
-- **ID:** `constant-case`
-- **Dominio:** `developer`
-- **Ruta:** `/#/tool/constant-case`
-- **Arquetipo:** `text-transform`
-- **Estado:** Disponible (100 % local)
-- **Fidelidad:** `lossless`
-- **Formatos de entrada:** `text`
-- **Formatos de salida:** `text`
-- **Procesamiento offline:** Sí
-
-## Funcionamiento y parámetros
-- Sin parámetros obligatorios adicionales (opera directamente sobre la entrada proporcionada).
-
-## Estructura de la feature
-- `constant-case.definition.ts` — Metadatos, contrato `FeatureManifest` y carga diferida.
-- `constant-case.component.ts` — Interfaz standalone Angular con `@osmanjimenez/atralume`.
-- `README.md` — Documentación de la feature.
-
-## Privacidad y limitaciones
-- Procesamiento 100 % local en tu dispositivo.
+Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.

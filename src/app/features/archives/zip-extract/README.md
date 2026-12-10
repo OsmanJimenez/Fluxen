@@ -1,27 +1,5 @@
-# Explorar y extraer ZIP (`zip-extract`)
+# `zip-extract`
 
-## Propósito
-Explora la estructura de un archivo ZIP sin descomprimir todo en memoria, protege contra Zip-Slip y extrae solo lo que necesites.
+> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
 
-## Ficha técnica
-- **ID:** `zip-extract`
-- **Dominio:** `archives`
-- **Ruta:** `/#/tool/zip-extract`
-- **Arquetipo:** `file-workspace`
-- **Estado:** Disponible (100 % local)
-- **Fidelidad:** `lossless`
-- **Formatos de entrada:** `zip`
-- **Formatos de salida:** `*`
-- **Procesamiento offline:** Sí
-
-## Funcionamiento y parámetros
-- Sin parámetros obligatorios adicionales (opera directamente sobre la entrada proporcionada).
-
-## Estructura de la feature
-- `zip-extract.definition.ts` — Metadatos, contrato `FeatureManifest` y carga diferida.
-- `zip-extract.component.ts` — Interfaz standalone Angular con `@osmanjimenez/atralume`.
-- `README.md` — Documentación de la feature.
-
-## Privacidad y limitaciones
-- Límite de seguridad anti bombas de descompresión: 500 archivos o 512 MB por operación.
-- Solo admite archivos ZIP estándar.
+Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.

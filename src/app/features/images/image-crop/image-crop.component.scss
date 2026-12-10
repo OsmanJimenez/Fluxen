@@ -1,0 +1,9 @@
+    .fx-back { display: inline-flex; align-items: center; gap: 0.4rem; color: var(--fx-text-muted); text-decoration: none; font-size: 0.85rem; font-weight: 600; width: fit-content; }
+    .fx-muted { color: var(--fx-text-muted); font-size: 0.84rem; margin: 0; }
+    .fx-toolbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem; }
+    .fx-select { padding: 0.4rem 0.65rem; border-radius: var(--fx-radius-sm); border: 1px solid var(--fx-border); background: var(--fx-bg-subtle); color: var(--fx-text); font-size: 0.85rem; }
+    .fx-crop-layout { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1rem; align-items: start; }
+    .fx-stage { display: grid; place-items: center; background: var(--fx-bg-subtle); padding: 1rem; border-radius: var(--fx-radius-md); overflow: auto; }
+    .fx-img-box { position: relative; display: inline-block; line-height: 0; cursor: crosshair; user-select: none; touch-action: none; }
+    .fx-img, .fx-result-img { display: block; max-width: 100%; max-height: 460px; object-fit: contain; }
+    .fx-marquee { position: absolute; border: 2px dashed #2563eb; background: rgba(37, 99, 235, 0.18); box-sizing: border-box; pointer-events: none; }

@@ -1,0 +1,86 @@
+<fx-feature-page-shell [definition]="definition">
+  <section class="fx-ts-controls">
+    <label class="fx-ts-field">
+      <span>Tamaño base (px)</span>
+      <input
+        type="number"
+        min="8"
+        max="48"
+        [ngModel]="basePx()"
+        (ngModelChange)="basePx.set($event)"
+        data-testid="base-px-input"
+      />
+    </label>
+    <label class="fx-ts-field">
+      <span>Escala modular</span>
+      <select [ngModel]="ratio()" (ngModelChange)="ratio.set(+$event)" data-testid="ratio-select">
+        @for (item of ratios; track item.label) {
+          <option [ngValue]="item.ratio">{{ item.label }}</option>
+        }
+      </select>
+    </label>
+    <label class="fx-ts-field">
+      <span>Raíz HTML (px)</span>
+      <input
+        type="number"
+        min="8"
+        max="32"
+        [ngModel]="rootPx()"
+        (ngModelChange)="rootPx.set($event)"
+      />
+    </label>
+    <label class="fx-ts-field">
+      <span>Niveles superiores ({{ stepsUp() }})</span>
+      <input
+        type="range"
+        min="2"
+        max="6"
+        step="1"
+        [ngModel]="stepsUp()"
+        (ngModelChange)="stepsUp.set(+$event)"
+      />
+    </label>
+    <label class="fx-ts-field fx-ts-field--wide">
+      <span>Texto de muestra</span>
+      <input
+        type="text"
+        [ngModel]="sampleText()"
+        (ngModelChange)="sampleText.set($event)"
+      />
+    </label>
+  </section>
+
+  @if (errorMessage(); as err) {
+    <p class="fx-ts-error" role="alert">{{ err }}</p>
+  } @else {
+    <section class="fx-ts-layout">
+      <div class="fx-ts-specimens">
+        @for (step of steps(); track step.name) {
+          <div class="fx-ts-row">
+            <div class="fx-ts-meta">
+              <atr-badge [tone]="step.exponent === 0 ? 'info' : 'neutral'" appearance="soft" size="small">
+                {{ step.name }}
+              </atr-badge>
+              <span class="fx-ts-dims">{{ step.px }}px · {{ step.rem }}rem</span>
+            </div>
+            <div
+              class="fx-ts-sample"
+              [style.font-size.px]="step.px"
+              [style.line-height]="step.lineHeight"
+            >
+              {{ sampleText() || 'Escala tipográfica' }}
+            </div>
+          </div>
+        }
+      </div>
+
+      <aside class="fx-ts-code-card">
+        <div class="fx-ts-code-head">
+          <h3>Variables CSS</h3>
+          <button type="button" atrCopyButton [text]="cssOutput()">Copiar CSS</button>
+        </div>
+        <pre class="fx-ts-code" data-testid="type-scale-css"><code>{{ cssOutput() }}</code></pre>
+      </aside>
+    </section>
+  }
+</fx-feature-page-shell>

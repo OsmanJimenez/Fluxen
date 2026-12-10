@@ -1,26 +1,20 @@
 # CSS Button Generator (`css-button-generator`)
 
-## Propósito
-CSS Button Generator Solid, outline, soft and neo-brutal buttons with hover states
+Generador visual de botones CSS con variantes Sólido, Contorno, Suave y Neo-brutal, control de dimensiones y estados `:hover`.
 
-## Ficha técnica
-- **ID:** `css-button-generator`
-- **Dominio:** `design`
-- **Ruta:** `/#/tool/css-button-generator`
-- **Arquetipo:** `generator`
-- **Estado:** Disponible (100 % local)
-- **Fidelidad:** `lossless`
-- **Formatos de entrada:** `text`
-- **Formatos de salida:** `text`
-- **Procesamiento offline:** Sí
+## Funcionalidad real
 
-## Funcionamiento y parámetros
-- Sin parámetros obligatorios adicionales (opera directamente sobre la entrada proporcionada).
+- **4 estilos distintos:** `solid`, `outline`, `soft` (fondo RGBA translúcido) y `neo-brutal` (borde 3px + sombra dura).
+- **Personalización completa:** etiqueta, color acento, color de texto, padding horizontal/vertical, radio de esquina, tamaño de fuente y efecto `:hover` (`lift`, `glow`, `press`).
+- **CSS listo para usar:** exporta `.btn-custom` y `.btn-custom:hover` con transiciones suaves.
 
-## Estructura de la feature
-- `css-button-generator.definition.ts` — Metadatos, contrato `FeatureManifest` y carga diferida.
-- `css-button-generator.component.ts` — Interfaz standalone Angular con `@osmanjimenez/atralume`.
-- `README.md` — Documentación de la feature.
+## Estructura del Vertical Slice
 
-## Privacidad y limitaciones
-- Procesamiento 100 % local en tu dispositivo.
+- `css-button-generator.definition.ts` — Registro y carga diferida.
+- `css-button-generator.logic.ts` — `buildCssButton`.
+- `css-button-generator.component.ts` / `.html` / `.scss` — Estudio interactivo de botones CSS.
+- `css-button-generator.spec.ts` — Pruebas de cada variante y estado `:hover`.
+
+## Limitaciones reales
+
+- Genera CSS puro sin estados `:focus-visible` personalizados avanzados ni variantes de iconos.

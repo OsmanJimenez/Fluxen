@@ -1,0 +1,73 @@
+<fx-feature-page-shell [definition]="definition">
+  <section class="fx-sv-toolbar">
+    <div class="fx-sv-group">
+      <label class="fx-sv-upload">
+        <input type="file" accept=".svg,image/svg+xml" (change)="onFileSelected($event)" />
+        <span>Cargar .svg</span>
+      </label>
+      <button atrButton type="button" size="small" appearance="outlined" [disabled]="!meta()" (click)="downloadSvg()">
+        Descargar SVG
+      </button>
+    </div>
+
+    <div class="fx-sv-group">
+      <button atrButton type="button" size="small" [appearance]="backdrop() === 'checker' ? 'filled' : 'outlined'" (click)="backdrop.set('checker')">
+        Transparencia
+      </button>
+      <button atrButton type="button" size="small" [appearance]="backdrop() === 'light' ? 'filled' : 'outlined'" (click)="backdrop.set('light')">
+        Claro
+      </button>
+      <button atrButton type="button" size="small" [appearance]="backdrop() === 'dark' ? 'filled' : 'outlined'" (click)="backdrop.set('dark')">
+        Oscuro
+      </button>
+    </div>
+
+    <label class="fx-sv-zoom">
+      <span>Zoom {{ zoomPct() }}%</span>
+      <input type="range" min="25" max="300" step="5" [ngModel]="zoomPct()" (ngModelChange)="zoomPct.set(+$event)" />
+    </label>
+  </section>
+
+  <section class="fx-sv-layout">
+    <div class="fx-sv-viewer-card">
+      @if (errorMessage(); as err) {
+        <p class="fx-sv-error" role="alert">{{ err }}</p>
+      } @else if (meta(); as info) {
+        <div class="fx-sv-stage" [class]="'fx-sv-stage fx-sv-stage--' + backdrop()">
+          <img
+            class="fx-sv-img"
+            [src]="info.dataUrl"
+            alt="Vista previa segura del SVG"
+            [style.transform]="'scale(' + zoomPct() / 100 + ')'"
+            data-testid="svg-viewer-img"
+          />
+        </div>
+        <div class="fx-sv-meta">
+          <atr-badge tone="neutral" appearance="soft" size="small">{{ info.byteSize }} bytes</atr-badge>
+          @if (info.viewBox) {
+            <atr-badge tone="info" appearance="soft" size="small">viewBox: {{ info.viewBox }}</atr-badge>
+          }
+          @if (info.width || info.height) {
+            <atr-badge tone="neutral" appearance="soft" size="small">{{ info.width || 'auto' }} × {{ info.height || 'auto' }}</atr-badge>
+          }
+          <button type="button" atrCopyButton [text]="info.dataUrl">Copiar Data URL</button>
+        </div>
+      }
+    </div>
+
+    <div class="fx-sv-editor-card">
+      <div class="fx-sv-head">
+        <h3>Código fuente SVG</h3>
+        <button type="button" atrCopyButton [text]="svgCode()">Copiar SVG</button>
+      </div>
+      <textarea
+        class="fx-sv-textarea"
+        rows="16"
+        [ngModel]="svgCode()"
+        (ngModelChange)="svgCode.set($event)"
+        spellcheck="false"
+        aria-label="Código SVG"
+      ></textarea>
+    </div>
+  </section>
+</fx-feature-page-shell>

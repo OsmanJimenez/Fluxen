@@ -1,0 +1,72 @@
+<fx-feature-page-shell [definition]="definition">
+  <section class="fx-pg-controls">
+    <label class="fx-pg-field">
+      <span>Color base</span>
+      <div class="fx-pg-color-pair">
+        <input type="color" [ngModel]="baseHex()" (ngModelChange)="baseHex.set($event)" aria-label="Selector de color base" />
+        <input type="text" [ngModel]="baseHex()" (ngModelChange)="baseHex.set($event)" data-testid="base-hex-input" />
+      </div>
+    </label>
+
+    <label class="fx-pg-field">
+      <span>Armonía cromática</span>
+      <select [ngModel]="harmonyMode()" (ngModelChange)="harmonyMode.set($event)" data-testid="harmony-select">
+        <option value="analogous">Análoga</option>
+        <option value="complementary">Complementaria</option>
+        <option value="triadic">Triádica</option>
+        <option value="split-complementary">Complementaria dividida</option>
+        <option value="tetradic">Tetrádica</option>
+        <option value="monochromatic">Monocromática</option>
+      </select>
+    </label>
+
+    <label class="fx-pg-field">
+      <span>Nombre del token CSS</span>
+      <input type="text" [ngModel]="tokenName()" (ngModelChange)="tokenName.set($event)" placeholder="brand" />
+    </label>
+  </section>
+
+  @if (errorMessage(); as err) {
+    <p class="fx-pg-error" role="alert">{{ err }}</p>
+  } @else {
+    <section class="fx-pg-section">
+      <h3>Armonía ({{ harmony().length }} colores)</h3>
+      <div class="fx-pg-harmony-grid">
+        @for (swatch of harmony(); track swatch.label) {
+          <div class="fx-pg-swatch" [style.background]="swatch.hex" [style.color]="swatch.textColor">
+            <span class="fx-pg-swatch-label">{{ swatch.label }}</span>
+            <strong class="fx-pg-swatch-hex">{{ swatch.hex }}</strong>
+            <span class="fx-pg-swatch-meta">{{ swatch.hsl }}</span>
+            <button type="button" atrCopyButton [text]="swatch.hex">HEX</button>
+          </div>
+        }
+      </div>
+    </section>
+
+    <section class="fx-pg-section">
+      <div class="fx-pg-section-head">
+        <h3>Escala completa 50–950 (con contraste WCAG)</h3>
+        <atr-badge tone="neutral" appearance="soft" size="small">11 tonos</atr-badge>
+      </div>
+      <div class="fx-pg-scale-strip">
+        @for (step of scale(); track step.label) {
+          <div class="fx-pg-scale-cell" [style.background]="step.hex" [style.color]="step.textColor">
+            <strong>{{ step.label }}</strong>
+            <code>{{ step.hex }}</code>
+            <span class="fx-pg-contrast">
+              {{ step.textColor === '#ffffff' ? step.contrastWhite : step.contrastDark }}:1
+            </span>
+          </div>
+        }
+      </div>
+    </section>
+
+    <section class="fx-pg-section">
+      <div class="fx-pg-section-head">
+        <h3>Tokens CSS generados</h3>
+        <button type="button" atrCopyButton [text]="cssOutput()">Copiar CSS</button>
+      </div>
+      <pre class="fx-pg-code" data-testid="palette-css"><code>{{ cssOutput() }}</code></pre>
+    </section>
+  }
+</fx-feature-page-shell>

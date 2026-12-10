@@ -1,26 +1,5 @@
-# Audio Fade In / Out (`audio-fade`)
+# `audio-fade`
 
-## Propósito
-Audio Audio Fade In / Out Add smooth fades to a clip
+> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
 
-## Ficha técnica
-- **ID:** `audio-fade`
-- **Dominio:** `audio`
-- **Ruta:** `/#/tool/audio-fade`
-- **Arquetipo:** `file-workspace`
-- **Estado:** Disponible (100 % local)
-- **Fidelidad:** `lossless`
-- **Formatos de entrada:** `*`
-- **Formatos de salida:** `bin`
-- **Procesamiento offline:** Sí
-
-## Funcionamiento y parámetros
-- **Duración de fade (s)** (`fadeSeconds`, tipo `range`, valor por defecto: `2`, unidad: s)
-
-## Estructura de la feature
-- `audio-fade.definition.ts` — Metadatos, contrato `FeatureManifest` y carga diferida.
-- `audio-fade.component.ts` — Interfaz standalone Angular con `@osmanjimenez/atralume`.
-- `README.md` — Documentación de la feature.
-
-## Privacidad y limitaciones
-- Procesamiento 100 % local en tu dispositivo.
+Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.

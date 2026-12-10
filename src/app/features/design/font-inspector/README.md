@@ -1,26 +1,20 @@
 # Font Preview (`font-inspector`)
 
-## Propósito
-Font Font Preview Preview local font files and type specimens
+Inspector y previsualizador local de archivos de fuentes tipográficas (`.ttf`, `.otf`, `.woff`, `.woff2`) con lectura de cabecera binaria SFNT y renderizado en vivo vía `FontFace`.
 
-## Ficha técnica
-- **ID:** `font-inspector`
-- **Dominio:** `design`
-- **Ruta:** `/#/tool/font-inspector`
-- **Arquetipo:** `generator`
-- **Estado:** Disponible (100 % local)
-- **Fidelidad:** `lossless`
-- **Formatos de entrada:** `text`
-- **Formatos de salida:** `text`
-- **Procesamiento offline:** Sí
+## Funcionalidad real
 
-## Funcionamiento y parámetros
-- Sin parámetros obligatorios adicionales (opera directamente sobre la entrada proporcionada).
+- **Inspección binaria real:** detecta el formato (`TrueType (TTF)`, `OpenType CFF (OTF)`, `WOFF`, `WOFF2`), cuenta las tablas SFNT y extrae metadatos de la tabla `name` (Familia, Subfamilia, Versión, PostScript Name) en archivos TTF/OTF sin comprimir.
+- **Carga local en memoria:** registra la fuente mediante la API nativa `FontFace` del navegador y la limpia automáticamente en `ngOnDestroy`.
+- **Tres vistas interactivas:** Espécimen editable (con controles de tamaño, tracking e interlineado), Cascada tipográfica (`12px` a `64px`) y Grilla de glifos básicos.
 
-## Estructura de la feature
-- `font-inspector.definition.ts` — Metadatos, contrato `FeatureManifest` y carga diferida.
-- `font-inspector.component.ts` — Interfaz standalone Angular con `@osmanjimenez/atralume`.
-- `README.md` — Documentación de la feature.
+## Estructura del Vertical Slice
 
-## Privacidad y limitaciones
-- Procesamiento 100 % local en tu dispositivo.
+- `font-inspector.definition.ts` — Registro y carga diferida.
+- `font-inspector.logic.ts` — `inspectFontBinary` (parser binario SFNT/WOFF/WOFF2), `WATERFALL_SIZES` y `GLYPH_GROUPS`.
+- `font-inspector.component.ts` / `.html` / `.scss` — Interfaz interactiva de carga e inspección.
+- `font-inspector.spec.ts` — Pruebas binarias con fixtures deterministas de WOFF2 y TTF con tabla `name`.
+
+## Limitaciones reales
+
+- En archivos `WOFF`/`WOFF2` comprimidos, la cabecera binaria reporta formato y número de tablas, pero no descomprime el payload Brotli/zlib para leer la tabla `name` (el navegador sigue renderizando la fuente normalmente vía `FontFace`).

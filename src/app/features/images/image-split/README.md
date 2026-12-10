@@ -1,27 +1,5 @@
-# Image Splitter (`image-split`)
+# `image-split`
 
-## Propósito
-Image Image Splitter Cut an image into a grid of tiles
+> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
 
-## Ficha técnica
-- **ID:** `image-split`
-- **Dominio:** `images`
-- **Ruta:** `/#/tool/image-split`
-- **Arquetipo:** `file-workspace`
-- **Estado:** Disponible (100 % local)
-- **Fidelidad:** `lossy`
-- **Formatos de entrada:** `png`, `jpg`, `webp`
-- **Formatos de salida:** `png`
-- **Procesamiento offline:** Sí
-
-## Funcionamiento y parámetros
-- **Filas** (`rows`, tipo `number`, valor por defecto: `2`)
-- **Columnas** (`columns`, tipo `number`, valor por defecto: `2`)
-
-## Estructura de la feature
-- `image-split.definition.ts` — Metadatos, contrato `FeatureManifest` y carga diferida.
-- `image-split.component.ts` — Interfaz standalone Angular con `@osmanjimenez/atralume`.
-- `README.md` — Documentación de la feature.
-
-## Privacidad y limitaciones
-- Procesamiento 100 % local en tu dispositivo.
+Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.

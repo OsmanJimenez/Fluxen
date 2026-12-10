@@ -1,26 +1,5 @@
-# Sprite Sheet Generator (`sprite-sheet-generator`)
+# `sprite-sheet-generator`
 
-## Propósito
-Image Sprite Sheet Generator Pack icons or frames into one PNG with CSS and JSON
+> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
 
-## Ficha técnica
-- **ID:** `sprite-sheet-generator`
-- **Dominio:** `images`
-- **Ruta:** `/#/tool/sprite-sheet-generator`
-- **Arquetipo:** `file-workspace`
-- **Estado:** Disponible (100 % local)
-- **Fidelidad:** `lossy`
-- **Formatos de entrada:** `png`, `jpg`, `webp`
-- **Formatos de salida:** `png`
-- **Procesamiento offline:** Sí
-
-## Funcionamiento y parámetros
-- Sin parámetros obligatorios adicionales (opera directamente sobre la entrada proporcionada).
-
-## Estructura de la feature
-- `sprite-sheet-generator.definition.ts` — Metadatos, contrato `FeatureManifest` y carga diferida.
-- `sprite-sheet-generator.component.ts` — Interfaz standalone Angular con `@osmanjimenez/atralume`.
-- `README.md` — Documentación de la feature.
-
-## Privacidad y limitaciones
-- Procesamiento 100 % local en tu dispositivo.
+Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.

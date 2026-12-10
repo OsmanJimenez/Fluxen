@@ -1,26 +1,5 @@
-# Unir y organizar PDF (`pdf-merge`)
+# `pdf-merge`
 
-## Propósito
-Organiza visualmente varios PDF por documentos o por páginas individuales sin rasterizar el contenido original.
+> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
 
-## Ficha técnica
-- **ID:** `pdf-merge`
-- **Dominio:** `pdf`
-- **Ruta:** `/#/tool/pdf-merge`
-- **Arquetipo:** `file-workspace`
-- **Estado:** Disponible (100 % local)
-- **Fidelidad:** `lossless`
-- **Formatos de entrada:** `pdf`
-- **Formatos de salida:** `pdf`
-- **Procesamiento offline:** Sí
-
-## Funcionamiento y parámetros
-- **Nombre del PDF resultante** (`outputName`, tipo `text`, valor por defecto: `documento-unido.pdf`)
-
-## Estructura de la feature
-- `pdf-merge.definition.ts` — Metadatos, contrato `FeatureManifest` y carga diferida.
-- `pdf-merge.component.ts` — Interfaz standalone Angular con `@osmanjimenez/atralume`.
-- `README.md` — Documentación de la feature.
-
-## Privacidad y limitaciones
-- Los PDF protegidos con contraseña deben desbloquearse antes de procesarlos.
+Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.

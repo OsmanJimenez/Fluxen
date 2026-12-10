@@ -1,26 +1,5 @@
-# Extract Odd or Even Pages (`pdf-extract-odd-even`)
+# `pdf-extract-odd-even`
 
-## Propósito
-PDF Extract Odd or Even Pages Split out odd or even pages (e.g. for duplex scans)
+> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
 
-## Ficha técnica
-- **ID:** `pdf-extract-odd-even`
-- **Dominio:** `pdf`
-- **Ruta:** `/#/tool/pdf-extract-odd-even`
-- **Arquetipo:** `file-workspace`
-- **Estado:** Disponible (100 % local)
-- **Fidelidad:** `lossless`
-- **Formatos de entrada:** `pdf`
-- **Formatos de salida:** `pdf`
-- **Procesamiento offline:** Sí
-
-## Funcionamiento y parámetros
-- **Páginas a conservar** (`parity`, tipo `select`, valor por defecto: `odd`)
-
-## Estructura de la feature
-- `pdf-extract-odd-even.definition.ts` — Metadatos, contrato `FeatureManifest` y carga diferida.
-- `pdf-extract-odd-even.component.ts` — Interfaz standalone Angular con `@osmanjimenez/atralume`.
-- `README.md` — Documentación de la feature.
-
-## Privacidad y limitaciones
-- Procesamiento 100 % local en tu dispositivo.
+Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.

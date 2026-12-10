@@ -1,0 +1,143 @@
+.fx-rfc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 1rem;
+}
+
+.fx-rfc-card,
+.fx-rfc-preview-card {
+  background: var(--fx-surface-card, #fff);
+  border: 1px solid var(--fx-border, rgba(15, 23, 42, 0.1));
+  border-radius: 14px;
+  padding: 1rem 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+
+  h3 {
+    margin: 0;
+    font-size: 0.95rem;
+    font-weight: 700;
+  }
+}
+
+.fx-rfc-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.fx-rfc-inputs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 0.75rem;
+}
+
+.fx-rfc-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--fx-text-secondary, #475569);
+
+  input {
+    padding: 0.5rem 0.65rem;
+    border-radius: 8px;
+    border: 1px solid var(--fx-border, rgba(15, 23, 42, 0.16));
+    background: var(--fx-surface-subtle, #f8fafc);
+    color: var(--fx-text, #0f172a);
+    font-size: 0.9rem;
+  }
+}
+
+.fx-rfc-code {
+  margin: 0;
+  padding: 0.85rem 1rem;
+  border-radius: 10px;
+  background: #0f172a;
+  color: #38bdf8;
+  font-size: 0.85rem;
+  overflow-x: auto;
+}
+
+.fx-rfc-metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.fx-rfc-checkpoints {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(84px, 1fr));
+  gap: 0.5rem;
+}
+
+.fx-rfc-cp {
+  padding: 0.45rem 0.6rem;
+  border-radius: 8px;
+  background: var(--fx-surface-subtle, #f8fafc);
+  border: 1px solid var(--fx-border, rgba(15, 23, 42, 0.08));
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  font-size: 0.75rem;
+  color: var(--fx-text-secondary, #64748b);
+
+  strong {
+    font-size: 0.88rem;
+    color: var(--fx-text, #0f172a);
+  }
+}
+
+.fx-rfc-preview-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+}
+
+.fx-rfc-slider {
+  flex: 1 1 280px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-size: 0.84rem;
+}
+
+.fx-rfc-sample-input {
+  flex: 0 1 280px;
+  padding: 0.5rem 0.7rem;
+  border-radius: 8px;
+  border: 1px solid var(--fx-border, rgba(15, 23, 42, 0.16));
+  background: var(--fx-surface-subtle, #f8fafc);
+  color: var(--fx-text, #0f172a);
+}
+
+.fx-rfc-stage {
+  min-height: 110px;
+  padding: 1.25rem;
+  border-radius: 12px;
+  border: 1px dashed var(--fx-border, rgba(15, 23, 42, 0.18));
+  display: flex;
+  align-items: center;
+  overflow-x: auto;
+}
+
+.fx-rfc-specimen {
+  margin: 0;
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--fx-text, #0f172a);
+}
+
+.fx-rfc-error {
+  margin: 0;
+  padding: 0.75rem 1rem;
+  border-radius: 10px;
+  background: rgba(220, 38, 38, 0.08);
+  color: #b91c1c;
+  font-size: 0.88rem;
+}

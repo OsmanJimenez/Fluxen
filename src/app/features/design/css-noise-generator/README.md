@@ -1,26 +1,20 @@
 # CSS Noise Generator (`css-noise-generator`)
 
-## Propósito
-CSS Noise Generator Grain texture as a tiny inline SVG
+Generador de texturas de grano y ruido sutil en CSS mediante un SVG inline mínimo con filtro `<feTurbulence>` codificado como Data URL.
 
-## Ficha técnica
-- **ID:** `css-noise-generator`
-- **Dominio:** `design`
-- **Ruta:** `/#/tool/css-noise-generator`
-- **Arquetipo:** `generator`
-- **Estado:** Disponible (100 % local)
-- **Fidelidad:** `lossless`
-- **Formatos de entrada:** `text`
-- **Formatos de salida:** `text`
-- **Procesamiento offline:** Sí
+## Funcionalidad real
 
-## Funcionamiento y parámetros
-- Sin parámetros obligatorios adicionales (opera directamente sobre la entrada proporcionada).
+- **Dos generadores SVG:** `fractalNoise` (grano orgánico fino) y `turbulence` (textura más marcada).
+- **Controles en vivo:** frecuencia base (`0.1–2.0`), octavas (`1–6`), opacidad, tamaño de mosaico (`100–400px`), color de superficie y `stitchTiles` para repetición continua sin costuras.
+- **CSS autocontenido:** exporta `.noise-surface` con `background-image: url("data:image/svg+xml,...")` sin archivos externos.
 
-## Estructura de la feature
-- `css-noise-generator.definition.ts` — Metadatos, contrato `FeatureManifest` y carga diferida.
-- `css-noise-generator.component.ts` — Interfaz standalone Angular con `@osmanjimenez/atralume`.
-- `README.md` — Documentación de la feature.
+## Estructura del Vertical Slice
 
-## Privacidad y limitaciones
-- Procesamiento 100 % local en tu dispositivo.
+- `css-noise-generator.definition.ts` — Registro y carga diferida.
+- `css-noise-generator.logic.ts` — `buildNoiseSvg`, `encodeSvgDataUrl` y `buildNoiseOutput`.
+- `css-noise-generator.component.ts` / `.html` / `.scss` — Estudio visual de ruido CSS.
+- `css-noise-generator.spec.ts` — Pruebas de generación `<feTurbulence>` y codificación Data URL.
+
+## Limitaciones reales
+
+- Los filtros SVG `feTurbulence` pueden renderizarse con ligeras diferencias de suavizado entre motores Chromium, Gecko y WebKit.

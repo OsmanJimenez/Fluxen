@@ -1,0 +1,96 @@
+<fx-feature-page-shell [definition]="definition">
+  <section class="fx-fp-presets">
+    @for (preset of presets; track preset.id) {
+      <button
+        type="button"
+        class="fx-fp-preset-btn"
+        [class.is-active]="headingId() === preset.headingId && bodyId() === preset.bodyId"
+        (click)="applyPreset(preset)"
+      >
+        <strong>{{ preset.label }}</strong>
+        <span>{{ preset.mood }}</span>
+      </button>
+    }
+  </section>
+
+  <section class="fx-fp-controls">
+    <label class="fx-fp-field">
+      <span>Fuente de títulos</span>
+      <select [ngModel]="headingId()" (ngModelChange)="headingId.set($event)" data-testid="heading-select">
+        @for (font of stacks; track font.id) {
+          <option [value]="font.id">{{ font.name }} ({{ font.category }})</option>
+        }
+      </select>
+    </label>
+
+    <label class="fx-fp-field">
+      <span>Fuente de cuerpo</span>
+      <select [ngModel]="bodyId()" (ngModelChange)="bodyId.set($event)" data-testid="body-select">
+        @for (font of stacks; track font.id) {
+          <option [value]="font.id">{{ font.name }} ({{ font.category }})</option>
+        }
+      </select>
+    </label>
+
+    <label class="fx-fp-field">
+      <span>Tamaño título ({{ headingSizePx() }}px)</span>
+      <input type="range" min="24" max="64" [ngModel]="headingSizePx()" (ngModelChange)="headingSizePx.set(+$event)" />
+    </label>
+
+    <label class="fx-fp-field">
+      <span>Tamaño cuerpo ({{ bodySizePx() }}px)</span>
+      <input type="range" min="13" max="22" [ngModel]="bodySizePx()" (ngModelChange)="bodySizePx.set(+$event)" />
+    </label>
+
+    <label class="fx-fp-field">
+      <span>Interlineado ({{ lineHeight() }})</span>
+      <input type="range" min="1.2" max="2" step="0.05" [ngModel]="lineHeight()" (ngModelChange)="lineHeight.set(+$event)" />
+    </label>
+
+    <div class="fx-fp-actions">
+      <button atrButton type="button" size="small" appearance="outlined" (click)="swapFonts()">
+        Intercambiar
+      </button>
+      <button
+        atrButton
+        type="button"
+        size="small"
+        appearance="outlined"
+        (click)="darkPreview.set(!darkPreview())"
+      >
+        {{ darkPreview() ? 'Fondo claro' : 'Fondo oscuro' }}
+      </button>
+    </div>
+  </section>
+
+  <section class="fx-fp-stage" [class.is-dark]="darkPreview()">
+    <span class="fx-fp-eyebrow">{{ headingStack().name }} + {{ bodyStack().name }}</span>
+    <h2
+      class="fx-fp-heading"
+      contenteditable="true"
+      [style.font-family]="headingStack().stack"
+      [style.font-weight]="headingWeight()"
+      [style.font-size.px]="headingSizePx()"
+      [style.letter-spacing.em]="headingTrackingEm()"
+    >
+      {{ sampleHeading() }}
+    </h2>
+    <p
+      class="fx-fp-body"
+      contenteditable="true"
+      [style.font-family]="bodyStack().stack"
+      [style.font-size.px]="bodySizePx()"
+      [style.line-height]="lineHeight()"
+    >
+      {{ sampleBody() }}
+    </p>
+  </section>
+
+  <section class="fx-fp-export">
+    <div class="fx-fp-export-head">
+      <h3>CSS de la combinación</h3>
+      <button type="button" atrCopyButton [text]="cssOutput()">Copiar CSS</button>
+    </div>
+    <pre class="fx-fp-code" data-testid="pairing-css"><code>{{ cssOutput() }}</code></pre>
+  </section>
+</fx-feature-page-shell>

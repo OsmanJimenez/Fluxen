@@ -1,0 +1,70 @@
+<fx-feature-page-shell [definition]="definition">
+  <section class="fx-gm-layout">
+    <div class="fx-gm-preview-col">
+      <div class="fx-gm-stage" [style.background]="activeBackdrop().cssBackground">
+        <div
+          class="fx-gm-card"
+          [style.background]="styles().background"
+          [style.backdrop-filter]="styles().backdropFilter"
+          [style.border]="styles().border"
+          [style.border-radius]="styles().borderRadius"
+          [style.box-shadow]="styles().boxShadow"
+          data-testid="glass-preview"
+        >
+          <span class="fx-gm-chip">Glassmorphism UI</span>
+          <h4>Superficie translúcida</h4>
+          <p>Desenfoque de fondo {{ blurPx() }}px · Saturación {{ saturatePct() }}%</p>
+        </div>
+      </div>
+
+      <div class="fx-gm-backdrops">
+        @for (bg of backdrops; track bg.id) {
+          <button
+            type="button"
+            class="fx-gm-bg-btn"
+            [class.is-active]="backdropId() === bg.id"
+            (click)="backdropId.set(bg.id)"
+          >
+            {{ bg.name }}
+          </button>
+        }
+      </div>
+
+      <div class="fx-gm-code-card">
+        <div class="fx-gm-head">
+          <h3>CSS generado</h3>
+          <button type="button" atrCopyButton [text]="styles().cssCode">Copiar CSS</button>
+        </div>
+        <pre class="fx-gm-code" data-testid="glass-css"><code>{{ styles().cssCode }}</code></pre>
+      </div>
+    </div>
+
+    <aside class="fx-gm-controls">
+      <h3>Parámetros del cristal</h3>
+      <label class="fx-gm-color">
+        <span>Tinte del cristal</span>
+        <input type="color" [ngModel]="tintHex()" (ngModelChange)="tintHex.set($event)" />
+      </label>
+      <label>
+        <span>Transparencia / Opacidad ({{ opacity() }})</span>
+        <input type="range" min="0.02" max="0.85" step="0.02" [ngModel]="opacity()" (ngModelChange)="opacity.set(+$event)" />
+      </label>
+      <label>
+        <span>Desenfoque / Blur ({{ blurPx() }}px)</span>
+        <input type="range" min="0" max="40" step="1" [ngModel]="blurPx()" (ngModelChange)="blurPx.set(+$event)" />
+      </label>
+      <label>
+        <span>Saturación ({{ saturatePct() }}%)</span>
+        <input type="range" min="100" max="240" step="5" [ngModel]="saturatePct()" (ngModelChange)="saturatePct.set(+$event)" />
+      </label>
+      <label>
+        <span>Opacidad del borde ({{ borderOpacity() }})</span>
+        <input type="range" min="0" max="1" step="0.02" [ngModel]="borderOpacity()" (ngModelChange)="borderOpacity.set(+$event)" />
+      </label>
+      <label>
+        <span>Radio de esquina ({{ radiusPx() }}px)</span>
+        <input type="range" min="0" max="48" step="1" [ngModel]="radiusPx()" (ngModelChange)="radiusPx.set(+$event)" />
+      </label>
+    </aside>
+  </section>
+</fx-feature-page-shell>

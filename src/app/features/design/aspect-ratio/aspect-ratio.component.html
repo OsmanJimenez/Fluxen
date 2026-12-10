@@ -1,0 +1,89 @@
+<fx-feature-page-shell [definition]="definition">
+  <div class="fx-ar-layout">
+    <section class="fx-card fx-stack">
+      <h2>Dimensiones base y presets</h2>
+
+      <div class="fx-presets">
+        @for (preset of presets; track preset.label) {
+          <button
+            type="button"
+            atrButton
+            appearance="outlined"
+            size="small"
+            (click)="applyPreset(preset.width, preset.height)"
+          >
+            {{ preset.label }}
+          </button>
+        }
+      </div>
+
+      <div class="fx-inputs">
+        <label class="fx-field">
+          <span>Ancho (px)</span>
+          <input
+            type="number"
+            min="1"
+            max="50000"
+            class="fx-input"
+            [ngModel]="width()"
+            (ngModelChange)="onWidthChange(+$event)"
+          />
+        </label>
+
+        <label class="fx-field">
+          <span>Alto (px)</span>
+          <input
+            type="number"
+            min="1"
+            max="50000"
+            class="fx-input"
+            [ngModel]="height()"
+            (ngModelChange)="onHeightChange(+$event)"
+          />
+        </label>
+      </div>
+
+      <label class="fx-lock">
+        <input type="checkbox" [ngModel]="lockRatio()" (ngModelChange)="lockRatio.set($event)" />
+        <span>Bloquear proporción actual al escalar ancho o alto</span>
+      </label>
+
+      <div class="fx-row">
+        <button type="button" atrButton appearance="outlined" size="small" (click)="swapDimensions()">
+          ⇄ Intercambiar ancho y alto
+        </button>
+      </div>
+    </section>
+
+    <section class="fx-card fx-stack">
+      @if (errorMessage()) {
+        <div class="fx-alert fx-alert--danger" role="alert">{{ errorMessage() }}</div>
+      } @else if (analysis(); as res) {
+        <div class="fx-hero-stat">
+          <span class="fx-muted">Relación de aspecto simplificada</span>
+          <div class="fx-ratio-value">{{ res.ratioLabel }}</div>
+          <div class="fx-row">
+            <atr-badge tone="info" appearance="soft" size="small">{{ res.orientation }}</atr-badge>
+            <atr-badge tone="neutral" appearance="outlined" size="small">Decimal: {{ res.decimalRatio }}</atr-badge>
+            <atr-badge tone="neutral" appearance="outlined" size="small">{{ res.megapixels }} MP</atr-badge>
+          </div>
+        </div>
+
+        <div class="fx-preview-stage">
+          <div
+            class="fx-preview-box"
+            [style.aspect-ratio]="res.ratioW + ' / ' + res.ratioH"
+          >
+            <strong>{{ res.ratioLabel }}</strong>
+            <span class="fx-mono">{{ res.width }} × {{ res.height }}</span>
+          </div>
+        </div>
+
+        <div class="fx-css-row">
+          <code class="fx-mono">{{ res.cssAspectRatio }}</code>
+          <button type="button" atrCopyButton [text]="res.cssAspectRatio">Copiar CSS</button>
+        </div>
+      }
+    </section>
+  </div>
+</fx-feature-page-shell>

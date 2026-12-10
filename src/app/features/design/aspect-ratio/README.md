@@ -1,26 +1,21 @@
-# Aspect Ratio Calculator (`aspect-ratio`)
+# Calculadora de Relación de Aspecto (`aspect-ratio`)
 
 ## Propósito
-Aspect Ratio Calculator Calculate and scale dimensions by ratio
+Calcula la proporción simplificada (`W:H` mediante máximo común divisor), escala dimensiones manteniendo el bloqueo de relación de aspecto, muestra una vista previa geométrica proporcional en vivo y genera la propiedad CSS `aspect-ratio` lista para copiar.
 
-## Ficha técnica
-- **ID:** `aspect-ratio`
-- **Dominio:** `design`
-- **Ruta:** `/#/tool/aspect-ratio`
-- **Arquetipo:** `calculator`
-- **Estado:** Disponible (100 % local)
-- **Fidelidad:** `lossless`
-- **Formatos de entrada:** `text`
-- **Formatos de salida:** `text`
-- **Procesamiento offline:** Sí
+## Controles e interfaz implementados
+- **Presets rápidos:** `16:9 Full HD`, `16:9 4K UHD`, `9:16 Vertical / Story`, `1:1 Cuadrado`, `4:3 Clásico`, `21:9 Ultrawide` y `4:5 Instagram`.
+- **Ancho y Alto (`px`):** Campos numéricos reactivos. Con la casilla **Bloquear proporción** activa, modificar el ancho recalcula automáticamente el alto exacto (y viceversa).
+- **Intercambiar dimensiones (`⇄`):** Invierte ancho y alto manteniendo la proporción invertida.
+- **Vista previa proporcional en vivo:** Caja geométrica con `aspect-ratio` dinámico mostrando el rectángulo real y su resolución.
+- **Salida CSS:** Fragmento `aspect-ratio: W / H;` con botón de copia directa (`atrCopyButton`).
 
-## Funcionamiento y parámetros
-- Sin parámetros obligatorios adicionales (opera directamente sobre la entrada proporcionada).
+## Archivos de la feature
+- `aspect-ratio.definition.ts` — Metadatos y `FeatureManifest` con carga diferida.
+- `aspect-ratio.logic.ts` — Funciones puras `computeGcd`, `analyzeAspectRatio`, `scaleHeightForWidth` y `scaleWidthForHeight`.
+- `aspect-ratio.component.ts` / `aspect-ratio.component.html` / `aspect-ratio.component.scss` — Componente standalone con plantilla y estilos separados.
+- `aspect-ratio.spec.ts` — Pruebas semánticas sobre simplificación de proporciones, escalado bloqueado y rechazo de valores no positivos.
+- `README.md` — Esta documentación.
 
-## Estructura de la feature
-- `aspect-ratio.definition.ts` — Metadatos, contrato `FeatureManifest` y carga diferida.
-- `aspect-ratio.component.ts` — Interfaz standalone Angular con `@osmanjimenez/atralume`.
-- `README.md` — Documentación de la feature.
-
-## Privacidad y limitaciones
-- Procesamiento 100 % local en tu dispositivo.
+## Limitaciones
+- Las dimensiones escaladas se redondean al píxel entero más cercano (`Math.round`).

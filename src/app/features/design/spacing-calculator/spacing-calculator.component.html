@@ -1,0 +1,142 @@
+<fx-feature-page-shell [definition]="definition">
+  <section class="fx-sc-converter">
+    <div class="fx-sc-card">
+      <div class="fx-sc-card-head">
+        <h3>Conversor px ⇄ rem</h3>
+        <atr-badge tone="neutral" appearance="soft" size="small">1 rem = {{ rootFontSizePx() }}px</atr-badge>
+      </div>
+      <div class="fx-sc-grid">
+        <label class="fx-sc-field">
+          <span>Raíz HTML (px)</span>
+          <input
+            type="number"
+            min="1"
+            max="64"
+            step="1"
+            [ngModel]="rootFontSizePx()"
+            (ngModelChange)="onRootChange($event)"
+            data-testid="root-input"
+          />
+        </label>
+        <label class="fx-sc-field">
+          <span>Píxeles (px)</span>
+          <input
+            type="number"
+            step="1"
+            [ngModel]="pxInput()"
+            (ngModelChange)="onPxChange($event)"
+            data-testid="px-input"
+          />
+        </label>
+        <label class="fx-sc-field">
+          <span>REM (rem)</span>
+          <input
+            type="number"
+            step="0.125"
+            [ngModel]="remInput()"
+            (ngModelChange)="onRemChange($event)"
+            data-testid="rem-input"
+          />
+        </label>
+      </div>
+    </div>
+
+    <div class="fx-sc-card">
+      <div class="fx-sc-card-head">
+        <h3>Configuración de escala</h3>
+      </div>
+      <div class="fx-sc-grid fx-sc-grid--4">
+        <label class="fx-sc-field">
+          <span>Unidad base (px)</span>
+          <input
+            type="number"
+            min="1"
+            max="32"
+            step="1"
+            [ngModel]="baseUnitPx()"
+            (ngModelChange)="baseUnitPx.set($event)"
+            data-testid="base-unit-input"
+          />
+        </label>
+        <label class="fx-sc-field">
+          <span>Progresión</span>
+          <select [ngModel]="mode()" (ngModelChange)="mode.set($event)" data-testid="mode-select">
+            <option value="tailwind">Tailwind (4px grid)</option>
+            <option value="linear">Lineal (1x, 2x, 3x…)</option>
+            <option value="geometric">Geométrica (×1.5)</option>
+            <option value="fibonacci">Fibonacci</option>
+          </select>
+        </label>
+        <label class="fx-sc-field">
+          <span>Pasos ({{ steps() }})</span>
+          <input
+            type="range"
+            min="4"
+            max="20"
+            step="1"
+            [ngModel]="steps()"
+            (ngModelChange)="steps.set(+$event)"
+          />
+        </label>
+        <label class="fx-sc-field">
+          <span>Prefijo CSS</span>
+          <input
+            type="text"
+            [ngModel]="prefix()"
+            (ngModelChange)="prefix.set($event)"
+            placeholder="--space"
+          />
+        </label>
+      </div>
+    </div>
+  </section>
+
+  @if (errorMessage(); as err) {
+    <p class="fx-sc-error" role="alert">{{ err }}</p>
+  } @else {
+    <section class="fx-sc-results">
+      <div class="fx-sc-table-card">
+        <h3>Vista previa visual de tokens</h3>
+        <div class="fx-sc-list">
+          @for (step of scale(); track step.cssVar) {
+            <div class="fx-sc-row">
+              <code class="fx-sc-var">{{ step.cssVar }}</code>
+              <span class="fx-sc-val">{{ step.px }}px</span>
+              <span class="fx-sc-val fx-sc-val--muted">{{ step.rem }}rem</span>
+              <div class="fx-sc-bar-track">
+                <div class="fx-sc-bar" [style.width.%]="barWidthPercent(step.px)"></div>
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+
+      <div class="fx-sc-export-card">
+        <div class="fx-sc-export-head">
+          <div class="fx-sc-tabs">
+            <button
+              atrButton
+              type="button"
+              size="small"
+              [appearance]="exportFormat() === 'css' ? 'filled' : 'outlined'"
+              (click)="exportFormat.set('css')"
+            >
+              CSS Custom Properties
+            </button>
+            <button
+              atrButton
+              type="button"
+              size="small"
+              [appearance]="exportFormat() === 'json' ? 'filled' : 'outlined'"
+              (click)="exportFormat.set('json')"
+            >
+              JSON Tokens
+            </button>
+          </div>
+          <button type="button" atrCopyButton [text]="exportedCode()">Copiar</button>
+        </div>
+        <pre class="fx-sc-code" data-testid="exported-code"><code>{{ exportedCode() }}</code></pre>
+      </div>
+    </section>
+  }
+</fx-feature-page-shell>
