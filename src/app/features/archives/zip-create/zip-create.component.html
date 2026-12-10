@@ -1,0 +1,47 @@
+<fx-feature-page-shell [definition]="definition">
+  <section class="fx-zc-bar">
+    <label><span>Nombre del archivo ZIP</span><input type="text" [ngModel]="archiveName()" (ngModelChange)="archiveName.set($event)" placeholder="paquete.zip" /></label>
+    <label><span>Carpeta interna opcional</span><input type="text" [ngModel]="folderPrefix()" (ngModelChange)="folderPrefix.set($event)" placeholder="ej. entregables" /></label>
+  </section>
+
+  <label class="fx-zc-dropzone">
+    <input type="file" multiple (change)="onFilesSelected($event)" />
+    <strong>Añade archivos para comprimir en un único .zip</strong>
+    <span>Comprime cualquier tipo de archivo 100 % localmente en tu dispositivo</span>
+  </label>
+
+  @if (files().length > 0) {
+    <section class="fx-zc-queue">
+      <div class="fx-zc-head">
+        <div class="fx-zc-badges">
+          <atr-badge tone="info" appearance="soft" size="small">{{ files().length }} archivo(s) · {{ formatKb(totalInputBytes()) }}</atr-badge>
+          @if (lastStats(); as st) {
+            <atr-badge tone="success" appearance="soft" size="small">ZIP generado: {{ formatKb(st.zipBytes) }}</atr-badge>
+          }
+        </div>
+        <div class="fx-zc-actions">
+          <button atrButton type="button" size="small" appearance="filled" [disabled]="busy()" (click)="buildAndDownload()">
+            {{ busy() ? 'Comprimiendo…' : 'Crear y descargar .zip' }}
+          </button>
+          <button atrButton type="button" size="small" appearance="outlined" (click)="clear()">Limpiar</button>
+        </div>
+      </div>
+
+      <div class="fx-zc-list">
+        @for (f of files(); track f.name + $index; let idx = $index) {
+          <div class="fx-zc-row">
+            <span>{{ f.name }}</span>
+            <div class="fx-zc-row-end">
+              <small>{{ formatKb(f.size) }}</small>
+              <button type="button" (click)="removeFile(idx)" aria-label="Quitar">×</button>
+            </div>
+          </div>
+        }
+      </div>
+    </section>
+  }
+
+  @if (errorMessage(); as err) {
+    <p class="fx-zc-error" role="alert">{{ err }}</p>
+  }
+</fx-feature-page-shell>

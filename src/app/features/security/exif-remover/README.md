@@ -1,5 +1,17 @@
-# `exif-remover`
+# EXIF Remover (`exif-remover`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Eliminador de metadatos EXIF, ubicación GPS y datos de cámara para una o varias imágenes en lote, 100 % local.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Qué hace esta feature
+- Re-renderiza cada imagen en un `HTMLCanvasElement` limpio para descartar segmentos `APP1/EXIF`, `GPS`, `XMP` y chunks `tEXt` de PNG.
+- Conserva el formato original (`jpg`, `webp`, `png`) y permite ajustar la calidad de re-codificación para formatos con pérdida (60 %–100 %).
+- Permite descargar cada imagen limpia (`*-no-exif.<ext>`) o todas juntas en un `.zip`.
+
+## Archivos de la slice
+- `exif-remover.definition.ts`: definición y manifiesto lazy.
+- `exif-remover.logic.ts`: resolución de formato, nombrado y sanitización mediante `transformImageCanvas`.
+- `exif-remover.component.{ts,html,scss}`: control de calidad y procesamiento por lotes con `fx-image-batch-runner`.
+- `exif-remover.spec.ts`: pruebas de inferencia de formato y nombrado determinista.
+
+## Limitaciones reales
+- La re-codificación en Canvas en JPEG/WebP implica una nueva compresión con pérdida según la calidad elegida; para evitar pérdidas en PNG se mantiene salida lossless.

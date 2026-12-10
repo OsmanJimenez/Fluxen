@@ -1,0 +1,53 @@
+<fx-feature-page-shell [definition]="definition">
+  <section class="pin-gen">
+    <div class="pin-gen__controls">
+      <label class="pin-gen__slider">
+        <span>Dígitos: <strong>{{ digits() }}</strong></span>
+        <input type="range" min="4" max="16" [value]="digits()" (input)="onDigitsInput($event)" />
+      </label>
+
+      <label class="pin-gen__slider">
+        <span>Cantidad: <strong>{{ count() }}</strong></span>
+        <input type="range" min="1" max="25" [value]="count()" (input)="onCountInput($event)" />
+      </label>
+    </div>
+
+    <div class="pin-gen__toggles">
+      <label>
+        <input
+          type="checkbox"
+          [checked]="avoidConsecutiveRepeats()"
+          (change)="avoidConsecutiveRepeats.set(!avoidConsecutiveRepeats())"
+        />
+        Evitar dígitos repetidos consecutivos (ej. 11, 88)
+      </label>
+      <label>
+        <input
+          type="checkbox"
+          [checked]="avoidSequentialRuns()"
+          (change)="avoidSequentialRuns.set(!avoidSequentialRuns())"
+        />
+        Evitar secuencias triviales (ej. 123, 987)
+      </label>
+    </div>
+
+    <div class="pin-gen__toolbar">
+      <button type="button" atrButton appearance="filled" size="small" (click)="regenerate()">
+        Regenerar PINs
+      </button>
+      <atr-badge tone="info" appearance="soft" size="small">
+        ~{{ batch().entropyBits }} bits teóricos
+      </atr-badge>
+      <button type="button" atrCopyButton [text]="allJoined()">Copiar todos</button>
+    </div>
+
+    <ul class="pin-gen__grid">
+      @for (pin of batch().pins; track $index) {
+        <li class="pin-gen__card">
+          <code class="pin-gen__value">{{ pin }}</code>
+          <button type="button" atrCopyButton [text]="pin">Copiar</button>
+        </li>
+      }
+    </ul>
+  </section>
+</fx-feature-page-shell>

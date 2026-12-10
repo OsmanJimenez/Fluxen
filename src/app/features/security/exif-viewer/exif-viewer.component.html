@@ -1,0 +1,65 @@
+<fx-feature-page-shell [definition]="definition">
+  <section class="exif-viewer">
+    <div class="exif-viewer__toolbar">
+      <label class="exif-viewer__picker">
+        <input type="file" accept="image/*" (change)="onFileSelected($event)" />
+        <span>{{ result() ? 'Inspeccionar otra imagen' : 'Seleccionar imagen' }}</span>
+      </label>
+
+      @if (result(); as res) {
+        <atr-badge [tone]="res.privacyTone" appearance="soft" size="small">
+          {{ res.privacyLevel }}
+        </atr-badge>
+        <atr-badge tone="neutral" appearance="soft" size="small">
+          {{ res.report.detectedFormat }} · {{ res.report.entries.length }} campos
+        </atr-badge>
+        <button type="button" atrCopyButton [text]="res.jsonExport">Copiar JSON</button>
+        <button type="button" atrButton appearance="outlined" size="small" (click)="downloadJson()">
+          Descargar JSON
+        </button>
+        <button type="button" atrButton appearance="text" size="small" (click)="clear()">
+          Limpiar
+        </button>
+      }
+    </div>
+
+    @if (errorMessage(); as error) {
+      <p class="exif-viewer__error" role="alert">{{ error }}</p>
+    }
+
+    @if (result(); as res) {
+      <table class="exif-viewer__table">
+        <thead>
+          <tr>
+            <th>Grupo</th>
+            <th>Etiqueta</th>
+            <th>Valor</th>
+            <th>Privacidad</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (entry of res.report.entries; track entry.group + entry.key + entry.value) {
+            <tr>
+              <td>{{ entry.group }}</td>
+              <td><code>{{ entry.key }}</code></td>
+              <td>{{ entry.value }}</td>
+              <td>
+                <atr-badge
+                  [tone]="entry.sensitive ? 'warning' : 'neutral'"
+                  appearance="soft"
+                  size="small"
+                >
+                  {{ entry.sensitive ? 'Sensible' : 'General' }}
+                </atr-badge>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    } @else {
+      <div class="exif-viewer__empty">
+        <p>Carga una foto JPEG o PNG para inspeccionar encabezados EXIF, cámara, software y bloques GPS sin subirla a ningún servidor.</p>
+      </div>
+    }
+  </section>
+</fx-feature-page-shell>

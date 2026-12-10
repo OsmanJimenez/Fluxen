@@ -1,5 +1,19 @@
-# `zip-extract`
+# Explorar y extraer ZIP (`zip-extract`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Extractor selectivo de archivos `.zip` que lista cada archivo contenido y permite descomprimir y descargar individualmente solo los elementos necesarios.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Funcionalidad real
+
+- **Descompresión selectiva real:** usa `ZipReader` (`@zip.js/zip.js`) para extraer el flujo binario exacto del archivo elegido.
+- **Privacidad total:** la lectura y descompresión ocurren exclusivamente en la memoria del navegador.
+
+## Estructura del Vertical Slice
+
+- `zip-extract.definition.ts` — Registro y carga diferida.
+- `zip-extract.logic.ts` — `extractBaseName`, `inspectZipForExtraction` y `extractSingleFileFromZip`.
+- `zip-extract.component.ts` / `.html` / `.scss` — Listado extraíble por archivo.
+- `zip-extract.spec.ts` — Pruebas de extracción de nombre base en rutas anidadas.
+
+## Limitaciones reales
+
+- Soporta archivos `.zip` estándar no protegidos con contraseña.

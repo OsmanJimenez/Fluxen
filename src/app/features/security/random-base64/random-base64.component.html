@@ -1,0 +1,60 @@
+<fx-feature-page-shell [definition]="definition">
+  <section class="rand-b64">
+    <div class="rand-b64__presets">
+      @for (bytes of presets; track bytes) {
+        <button
+          type="button"
+          atrButton
+          [appearance]="byteLength() === bytes ? 'filled' : 'outlined'"
+          size="small"
+          (click)="setPreset(bytes)"
+        >
+          {{ bytes * 8 }} bits ({{ bytes }} B)
+        </button>
+      }
+    </div>
+
+    <div class="rand-b64__controls">
+      <label class="rand-b64__field">
+        <span>Bytes aleatorios: <strong>{{ byteLength() }} B ({{ byteLength() * 8 }} bits)</strong></span>
+        <input type="range" min="8" max="128" [value]="byteLength()" (input)="onBytesInput($event)" />
+      </label>
+
+      <label class="rand-b64__field">
+        <span>Cantidad de claves: <strong>{{ count() }}</strong></span>
+        <input type="range" min="1" max="10" [value]="count()" (input)="onCountInput($event)" />
+      </label>
+    </div>
+
+    <div class="rand-b64__toolbar">
+      <button type="button" atrButton appearance="filled" size="small" (click)="regenerate()">
+        Generar nuevas claves
+      </button>
+      <atr-badge tone="success" appearance="soft" size="small">
+        CSPRNG · {{ byteLength() * 8 }} bits de entropía
+      </atr-badge>
+    </div>
+
+    <div class="rand-b64__list">
+      @for (item of keys(); track $index) {
+        <article class="rand-b64__card">
+          <div class="rand-b64__row">
+            <span class="rand-b64__label">Base64</span>
+            <code>{{ item.base64 }}</code>
+            <button type="button" atrCopyButton [text]="item.base64">Copiar</button>
+          </div>
+          <div class="rand-b64__row">
+            <span class="rand-b64__label">Base64URL</span>
+            <code>{{ item.base64Url }}</code>
+            <button type="button" atrCopyButton [text]="item.base64Url">Copiar</button>
+          </div>
+          <div class="rand-b64__row">
+            <span class="rand-b64__label">Hex</span>
+            <code>{{ item.hex }}</code>
+            <button type="button" atrCopyButton [text]="item.hex">Copiar</button>
+          </div>
+        </article>
+      }
+    </div>
+  </section>
+</fx-feature-page-shell>

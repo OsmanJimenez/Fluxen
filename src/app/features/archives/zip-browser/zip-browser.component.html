@@ -1,0 +1,42 @@
+<fx-feature-page-shell [definition]="definition">
+  @if (!sourceFile()) {
+    <label class="fx-zb-dropzone">
+      <input type="file" accept=".zip,application/zip" (change)="onFileSelected($event)" />
+      <strong>Explora el interior de un archivo .zip sin descomprimirlo</strong>
+      <span>Inspecciona carpetas, nombres de archivo, tamaños y ratio de compresión localmente</span>
+    </label>
+  } @else {
+    <section class="fx-zb-card">
+      <div class="fx-zb-head">
+        <div class="fx-zb-badges">
+          <strong>{{ sourceFile()?.name }}</strong>
+          <atr-badge tone="info" appearance="soft" size="small">{{ summary().fileCount }} archivos · {{ summary().folderCount }} carpetas</atr-badge>
+          <atr-badge tone="success" appearance="soft" size="small">Compresión: {{ summary().compressionRatioPct }}%</atr-badge>
+        </div>
+        <button atrButton type="button" size="small" appearance="outlined" (click)="clear()">Otro ZIP</button>
+      </div>
+
+      <input
+        class="fx-zb-search"
+        type="search"
+        [ngModel]="query()"
+        (ngModelChange)="query.set($event)"
+        placeholder="Filtrar rutas o nombres de archivo…"
+        aria-label="Filtrar archivos en el ZIP"
+      />
+
+      <div class="fx-zb-list">
+        @for (entry of filteredEntries(); track entry.filename) {
+          <div class="fx-zb-row">
+            <span class="fx-zb-name">{{ entry.directory ? '📁' : '📄' }} {{ entry.filename }}</span>
+            <span class="fx-zb-size">{{ entry.directory ? 'Carpeta' : formatBytes(entry.uncompressedSize) }}</span>
+          </div>
+        }
+      </div>
+    </section>
+  }
+
+  @if (errorMessage(); as err) {
+    <p class="fx-zb-error" role="alert">{{ err }}</p>
+  }
+</fx-feature-page-shell>

@@ -1,5 +1,17 @@
-# `passphrase-generator`
+# Passphrase Generator (`passphrase-generator`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Generador local de frases de contraseña memorables estilo Diceware con selección uniforme mediante `crypto.getRandomValues`.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Qué hace esta feature
+- Utiliza un diccionario curado de 256 palabras únicas y fáciles de escribir (`8.0 bits` de entropía exactos por palabra).
+- Permite elegir entre 3 y 12 palabras, separador (`-`, `_`, `.`, espacio o vacío), capitalización automática y sufijo numérico opcional de 3 dígitos (`+9.8 bits`).
+- Calcula la entropía total en bits y genera hasta 15 candidatos por lote con copia individual o masiva.
+
+## Archivos de la slice
+- `passphrase-generator.definition.ts`: definición y manifiesto lazy.
+- `passphrase-generator.logic.ts`: diccionario de 256 palabras, generación CSPRNG y cálculo de entropía.
+- `passphrase-generator.component.{ts,html,scss}`: controles de configuración y lista de frases con `atrCopyButton`.
+- `passphrase-generator.spec.ts`: verifica unicidad del diccionario, estructura de segmentos, capitalización, sufijo numérico y entropía.
+
+## Limitaciones reales
+- Usa un diccionario compacto de 256 palabras en inglés para mantener el bundle liviano; para máxima seguridad se recomiendan al menos 6–8 palabras.

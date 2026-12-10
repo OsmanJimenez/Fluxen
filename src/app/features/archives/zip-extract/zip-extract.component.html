@@ -1,0 +1,44 @@
+<fx-feature-page-shell [definition]="definition">
+  @if (!sourceFile()) {
+    <label class="fx-ze-dropzone">
+      <input type="file" accept=".zip,application/zip" (change)="onFileSelected($event)" />
+      <strong>Selecciona un archivo .zip para explorar y extraer archivos</strong>
+      <span>Extrae únicamente los archivos que necesitas sin descomprimir el paquete completo</span>
+    </label>
+  } @else {
+    <section class="fx-ze-card">
+      <div class="fx-ze-head">
+        <div class="fx-ze-meta">
+          <strong>{{ sourceFile()?.name }}</strong>
+          <atr-badge tone="info" appearance="soft" size="small">{{ entries().length }} archivo(s) extraíbles</atr-badge>
+        </div>
+        <button atrButton type="button" size="small" appearance="outlined" (click)="clear()">Otro ZIP</button>
+      </div>
+
+      <div class="fx-ze-list">
+        @for (entry of entries(); track entry.filename) {
+          <div class="fx-ze-row">
+            <div class="fx-ze-info">
+              <code>{{ entry.filename }}</code>
+              <span>{{ formatKb(entry.uncompressedSize) }}</span>
+            </div>
+            <button
+              atrButton
+              type="button"
+              size="small"
+              appearance="filled"
+              [disabled]="busyPath() === entry.filename"
+              (click)="extractOne(entry)"
+            >
+              {{ busyPath() === entry.filename ? 'Extrayendo…' : 'Extraer' }}
+            </button>
+          </div>
+        }
+      </div>
+    </section>
+  }
+
+  @if (errorMessage(); as err) {
+    <p class="fx-ze-error" role="alert">{{ err }}</p>
+  }
+</fx-feature-page-shell>

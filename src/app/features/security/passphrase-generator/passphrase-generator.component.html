@@ -1,0 +1,53 @@
+<fx-feature-page-shell [definition]="definition">
+  <section class="phrase-gen">
+    <div class="phrase-gen__controls">
+      <label class="phrase-gen__field">
+        <span>Palabras: <strong>{{ wordCount() }}</strong></span>
+        <input type="range" min="3" max="12" [value]="wordCount()" (input)="onWordCountInput($event)" />
+      </label>
+
+      <label class="phrase-gen__field">
+        <span>Cantidad: <strong>{{ count() }}</strong></span>
+        <input type="range" min="1" max="15" [value]="count()" (input)="onCountInput($event)" />
+      </label>
+
+      <label class="phrase-gen__field">
+        <span>Separador</span>
+        <select [value]="separator()" (change)="onSeparatorChange($event)">
+          <option value="-">Guion (-)</option>
+          <option value="_">Guion bajo (_)</option>
+          <option value=".">Punto (.)</option>
+          <option value=" ">Espacio ( )</option>
+          <option value="">Sin separador</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="phrase-gen__toggles">
+      <label><input type="checkbox" [checked]="capitalize()" (change)="capitalize.set(!capitalize())" /> Capitalizar cada palabra</label>
+      <label><input type="checkbox" [checked]="includeNumber()" (change)="includeNumber.set(!includeNumber())" /> Añadir número de 3 dígitos</label>
+    </div>
+
+    <div class="phrase-gen__toolbar">
+      <button type="button" atrButton appearance="filled" size="small" (click)="regenerate()">
+        Regenerar
+      </button>
+      <atr-badge [tone]="batch().strengthTone" appearance="soft" size="small">
+        {{ batch().strengthLabel }} · {{ batch().entropyBits }} bits
+      </atr-badge>
+      <atr-badge tone="neutral" appearance="soft" size="small">
+        Diccionario: {{ batch().wordlistSize }} palabras
+      </atr-badge>
+      <button type="button" atrCopyButton [text]="allJoined()">Copiar todas</button>
+    </div>
+
+    <ul class="phrase-gen__list">
+      @for (phrase of batch().passphrases; track $index) {
+        <li class="phrase-gen__row">
+          <code class="phrase-gen__value">{{ phrase }}</code>
+          <button type="button" atrCopyButton [text]="phrase">Copiar</button>
+        </li>
+      }
+    </ul>
+  </section>
+</fx-feature-page-shell>

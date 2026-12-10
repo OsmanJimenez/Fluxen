@@ -1,0 +1,26 @@
+<fx-feature-page-shell [definition]="definition">
+  <section class="exif-remover">
+    <div class="exif-remover__banner">
+      <p>
+        Al re-codificar los píxeles en un lienzo limpio, se eliminan automáticamente los segmentos
+        EXIF, GPS, datos de cámara y chunks de texto antes de compartir tus fotos.
+      </p>
+      <label class="exif-remover__control">
+        <span>Calidad de salida (JPEG / WebP): <strong>{{ quality() }}%</strong></span>
+        <input
+          type="range"
+          min="60"
+          max="100"
+          [value]="quality()"
+          (input)="onQualityChange($event)"
+        />
+      </label>
+    </div>
+
+    <fx-image-batch-runner
+      actionLabel="Eliminar metadatos EXIF"
+      zipFileName="imagenes-sin-exif.zip"
+      [processor]="processor"
+    />
+  </section>
+</fx-feature-page-shell>

@@ -1,0 +1,50 @@
+<fx-feature-page-shell [definition]="definition">
+  <section class="rand-hex">
+    <div class="rand-hex__controls">
+      <label class="rand-hex__field">
+        <span>Bytes: <strong>{{ byteLength() }} B ({{ batch().hexCharCount }} dígitos hex)</strong></span>
+        <input type="range" min="4" max="128" [value]="byteLength()" (input)="onBytesInput($event)" />
+      </label>
+
+      <label class="rand-hex__field">
+        <span>Cantidad: <strong>{{ count() }}</strong></span>
+        <input type="range" min="1" max="20" [value]="count()" (input)="onCountInput($event)" />
+      </label>
+
+      <label class="rand-hex__field">
+        <span>Formato</span>
+        <select [value]="style()" (change)="onStyleChange($event)">
+          <option value="plain">Continuo (a1b2c3...)</option>
+          <option value="prefixed">Prefijo 0x (0xa1b2...)</option>
+          <option value="colon">Separado por : (a1:b2:c3...)</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="rand-hex__toggles">
+      <label>
+        <input type="checkbox" [checked]="uppercase()" (change)="uppercase.set(!uppercase())" />
+        Mayúsculas (A–F)
+      </label>
+    </div>
+
+    <div class="rand-hex__toolbar">
+      <button type="button" atrButton appearance="filled" size="small" (click)="regenerate()">
+        Regenerar Hex
+      </button>
+      <atr-badge tone="success" appearance="soft" size="small">
+        {{ batch().bitLength }} bits
+      </atr-badge>
+      <button type="button" atrCopyButton [text]="allJoined()">Copiar todas</button>
+    </div>
+
+    <ul class="rand-hex__list">
+      @for (hex of batch().values; track $index) {
+        <li class="rand-hex__row">
+          <code class="rand-hex__value">{{ hex }}</code>
+          <button type="button" atrCopyButton [text]="hex">Copiar</button>
+        </li>
+      }
+    </ul>
+  </section>
+</fx-feature-page-shell>

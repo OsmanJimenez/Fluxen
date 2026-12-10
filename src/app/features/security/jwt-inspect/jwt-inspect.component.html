@@ -1,0 +1,85 @@
+<fx-feature-page-shell [definition]="definition">
+  <section class="jwt-inspect">
+    <div class="jwt-inspect__input-wrap">
+      <div class="jwt-inspect__header">
+        <label for="jwt-token-input">Token JWT (acepta prefijo <code>Bearer</code>)</label>
+        <div class="jwt-inspect__actions">
+          <button type="button" atrButton appearance="text" size="small" (click)="loadSample()">
+            Cargar ejemplo
+          </button>
+          <button type="button" atrButton appearance="outlined" size="small" (click)="clear()">
+            Limpiar
+          </button>
+        </div>
+      </div>
+
+      <textarea
+        id="jwt-token-input"
+        class="jwt-inspect__textarea"
+        rows="4"
+        spellcheck="false"
+        placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
+        [value]="tokenInput()"
+        (input)="onInput($event)"
+      ></textarea>
+    </div>
+
+    <p class="jwt-inspect__notice">
+      <strong>Nota de seguridad:</strong> Esta herramienta decodifica localmente el encabezado y los
+      claims Base64URL para inspección; <em>no</em> valida la firma criptográfica porque no conoce
+      la clave secreta ni pública del emisor.
+    </p>
+
+    @if (inspection().error; as err) {
+      <p class="jwt-inspect__error" role="alert">{{ err }}</p>
+    }
+
+    @if (inspection().result; as res) {
+      <div class="jwt-inspect__badges">
+        <atr-badge [tone]="res.timeStatusTone" appearance="soft" size="small">
+          {{ res.timeStatusLabel }}
+        </atr-badge>
+        <atr-badge tone="info" appearance="soft" size="small">alg: {{ res.algorithm }}</atr-badge>
+        <atr-badge tone="neutral" appearance="soft" size="small">typ: {{ res.tokenType }}</atr-badge>
+      </div>
+
+      @if (res.dates.length > 0) {
+        <div class="jwt-inspect__dates">
+          @for (d of res.dates; track d.claim) {
+            <div class="jwt-inspect__date-card">
+              <span class="jwt-inspect__date-label">{{ d.label }}</span>
+              <code class="jwt-inspect__date-iso">{{ d.isoString }}</code>
+              <span class="jwt-inspect__date-epoch">epoch: {{ d.epochSeconds }}</span>
+            </div>
+          }
+        </div>
+      }
+
+      <div class="jwt-inspect__grid">
+        <article class="jwt-inspect__panel">
+          <div class="jwt-inspect__panel-head">
+            <h3>Header</h3>
+            <button type="button" atrCopyButton [text]="res.headerJson">Copiar</button>
+          </div>
+          <pre><code>{{ res.headerJson }}</code></pre>
+        </article>
+
+        <article class="jwt-inspect__panel">
+          <div class="jwt-inspect__panel-head">
+            <h3>Payload (Claims)</h3>
+            <button type="button" atrCopyButton [text]="res.payloadJson">Copiar</button>
+          </div>
+          <pre><code>{{ res.payloadJson }}</code></pre>
+        </article>
+      </div>
+
+      <article class="jwt-inspect__panel">
+        <div class="jwt-inspect__panel-head">
+          <h3>Firma (Base64URL sin verificar)</h3>
+          <button type="button" atrCopyButton [text]="res.signatureSegment">Copiar</button>
+        </div>
+        <code class="jwt-inspect__sig">{{ res.signatureSegment || '(vacía)' }}</code>
+      </article>
+    }
+  </section>
+</fx-feature-page-shell>

@@ -1,0 +1,112 @@
+.zip-tool {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+
+  &__toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  &__picker {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    padding: 0.55rem 1rem;
+    border-radius: 0.5rem;
+    background: var(--fx-accent, #2563eb);
+    color: #fff;
+    font-weight: 600;
+    cursor: pointer;
+
+    input {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      cursor: pointer;
+    }
+  }
+
+  &__controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  &__search {
+    flex: 1 1 14rem;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid var(--fx-border, rgba(148, 163, 184, 0.35));
+    border-radius: 0.5rem;
+    background: var(--fx-surface, transparent);
+    color: inherit;
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  &__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  &__row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.65rem 0.85rem;
+    border: 1px solid var(--fx-border, rgba(148, 163, 184, 0.25));
+    border-radius: 0.5rem;
+  }
+
+  &__check {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-width: 0;
+    cursor: pointer;
+  }
+
+  &__name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.875rem;
+  }
+
+  &__size {
+    font-size: 0.8125rem;
+    opacity: 0.75;
+    white-space: nowrap;
+  }
+
+  &__error {
+    margin: 0;
+    padding: 0.75rem 1rem;
+    border-radius: 0.5rem;
+    background: rgba(239, 68, 68, 0.12);
+    color: #ef4444;
+  }
+
+  &__empty {
+    padding: 2rem;
+    text-align: center;
+    border: 1px dashed var(--fx-border, rgba(148, 163, 184, 0.35));
+    border-radius: 0.75rem;
+    opacity: 0.85;
+  }
+}

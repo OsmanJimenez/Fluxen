@@ -175,8 +175,21 @@ describe('Architectural Boundaries & 546 Decoupled Features Integrity', () => {
       'features/images/image-transform',
       'features/images/webcam-photo',
       'features/images/pdf-images',
+      // Etapa 3 — Archives (4/4) & Security (8/8) complete
+      'features/archives/zip-browser',
+      'features/archives/zip-create',
+      'features/archives/zip-extract',
+      'features/archives/zip-tool',
+      'features/security/exif-remover',
+      'features/security/exif-viewer',
+      'features/security/jwt-inspect',
+      'features/security/passphrase-generator',
+      'features/security/password-generator',
+      'features/security/pin-generator',
+      'features/security/random-base64',
+      'features/security/random-hex',
     ];
-    expect(bespokeDirs.length).toBe(114);
+    expect(bespokeDirs.length).toBe(126);
 
     for (const rel of bespokeDirs) {
       const dirPath = path.join(APP_ROOT, rel);
