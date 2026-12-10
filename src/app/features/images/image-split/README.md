@@ -1,5 +1,20 @@
-# `image-split`
+# Image Splitter (`image-split`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Corta cualquier imagen en una cuadrícula configurable de `filas × columnas` (`1×1` hasta `8×8`) con guías visuales en vivo y descarga de todas las piezas en un archivo `.zip`.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Funcionalidad real
+
+- **Guías de corte en vivo:** dibuja líneas divisorias sobre la imagen antes de exportar.
+- **Corte exacto sin pérdida de píxeles:** la última fila y columna absorben los píxeles remanentes para cubrir el 100 % del ancho y alto originales.
+- **Exportación ZIP:** nombra cada pieza `tile-r<fila>-c<col>.<ext>` dentro de un `.zip` local.
+
+## Estructura del Vertical Slice
+
+- `image-split.definition.ts` — Registro y carga diferida.
+- `image-split.logic.ts` — `computeSplitGrid` y `splitImageToZip`.
+- `image-split.component.ts` / `.html` / `.scss` — Vista previa con grilla de corte.
+- `image-split.spec.ts` — Pruebas de partición exacta con anchos no divisibles.
+
+## Limitaciones reales
+
+- Divide en celdas uniformes de igual proporción; para recortes asimétricos utiliza `image-crop`.

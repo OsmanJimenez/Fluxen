@@ -1,0 +1,60 @@
+<fx-feature-page-shell [definition]="definition">
+  <section class="fx-icmp-uploads">
+    <label class="fx-icmp-slot">
+      <input type="file" accept="image/*" (change)="onFileSelected('a', $event)" />
+      <strong>Imagen A (Antes)</strong>
+      <span>{{ fileA()?.name || 'Seleccionar primera imagen…' }}</span>
+    </label>
+    <label class="fx-icmp-slot">
+      <input type="file" accept="image/*" (change)="onFileSelected('b', $event)" />
+      <strong>Imagen B (Después)</strong>
+      <span>{{ fileB()?.name || 'Seleccionar segunda imagen…' }}</span>
+    </label>
+  </section>
+
+  @if (urlA() && urlB()) {
+    <section class="fx-icmp-workspace">
+      <div class="fx-icmp-bar">
+        <div class="fx-icmp-tabs">
+          <button atrButton type="button" size="small" [appearance]="mode() === 'slider' ? 'filled' : 'outlined'" (click)="mode.set('slider')">Deslizador</button>
+          <button atrButton type="button" size="small" [appearance]="mode() === 'side' ? 'filled' : 'outlined'" (click)="mode.set('side')">Lado a lado</button>
+          <button atrButton type="button" size="small" [appearance]="mode() === 'diff' ? 'filled' : 'outlined'" (click)="mode.set('diff')">Mapa de diferencias</button>
+        </div>
+
+        @if (diffPercent() !== null) {
+          <atr-badge [tone]="diffPercent() === 0 ? 'success' : 'warning'" appearance="soft" size="small">
+            Diferencia de píxeles: {{ diffPercent() }}%
+          </atr-badge>
+        }
+      </div>
+
+      @if (mode() === 'slider') {
+        <div class="fx-icmp-slider-stage">
+          <img class="fx-icmp-base" [src]="urlB()!" alt="Imagen B" />
+          <div class="fx-icmp-overlay" [style.clip-path]="'inset(0 ' + (100 - splitPct()) + '% 0 0)'">
+            <img [src]="urlA()!" alt="Imagen A" />
+          </div>
+          <div class="fx-icmp-divider" [style.left.%]="splitPct()"></div>
+        </div>
+        <label class="fx-icmp-range">
+          <span>Posición comparativa ({{ splitPct() }}%)</span>
+          <input type="range" min="0" max="100" [ngModel]="splitPct()" (ngModelChange)="splitPct.set(+$event)" />
+        </label>
+      } @else if (mode() === 'side') {
+        <div class="fx-icmp-side">
+          <figure><figcaption>A: {{ fileA()?.name }}</figcaption><img [src]="urlA()!" alt="Imagen A" /></figure>
+          <figure><figcaption>B: {{ fileB()?.name }}</figcaption><img [src]="urlB()!" alt="Imagen B" /></figure>
+        </div>
+      } @else if (diffUrl(); as dUrl) {
+        <div class="fx-icmp-diff-stage">
+          <img [src]="dUrl" alt="Mapa de diferencias píxel a píxel" />
+          <span class="fx-icmp-legend">Los píxeles en magenta indican cambios respecto a la imagen A.</span>
+        </div>
+      }
+    </section>
+  }
+
+  @if (errorMessage(); as err) {
+    <p class="fx-icmp-error" role="alert">{{ err }}</p>
+  }
+</fx-feature-page-shell>

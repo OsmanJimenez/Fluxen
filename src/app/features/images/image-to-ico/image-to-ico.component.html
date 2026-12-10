@@ -1,0 +1,47 @@
+<fx-feature-page-shell [definition]="definition">
+  @if (!sourceFile()) {
+    <label class="fx-ico-dropzone">
+      <input type="file" accept="image/*,.svg" (change)="onFileSelected($event)" />
+      <strong>Selecciona PNG, JPG o SVG para generar un archivo .ico multitamaño</strong>
+      <span>Empaqueta resoluciones reales (16px hasta 256px) en formato binario Windows ICO</span>
+    </label>
+  } @else {
+    <section class="fx-ico-card">
+      <div class="fx-ico-head">
+        <div class="fx-ico-meta">
+          @if (previewUrl(); as url) {
+            <img [src]="url" alt="Vista previa del icono" />
+          }
+          <div>
+            <strong>{{ sourceFile()?.name }}</strong>
+            <atr-badge tone="info" appearance="soft" size="small">{{ selectedSizes().length }} resoluciones seleccionadas</atr-badge>
+          </div>
+        </div>
+        <div class="fx-ico-actions">
+          <button atrButton type="button" size="small" appearance="filled" [disabled]="busy()" (click)="generateIco()">
+            {{ busy() ? 'Generando…' : 'Descargar .ico' }}
+          </button>
+          <button atrButton type="button" size="small" appearance="outlined" (click)="clear()">Cambiar</button>
+        </div>
+      </div>
+
+      <div class="fx-ico-sizes">
+        @for (sz of allSizes; track sz) {
+          <button
+            atrButton
+            type="button"
+            size="small"
+            [appearance]="selectedSizes().includes(sz) ? 'filled' : 'outlined'"
+            (click)="toggleSize(sz)"
+          >
+            {{ sz }}×{{ sz }}
+          </button>
+        }
+      </div>
+    </section>
+  }
+
+  @if (errorMessage(); as err) {
+    <p class="fx-ico-error" role="alert">{{ err }}</p>
+  }
+</fx-feature-page-shell>

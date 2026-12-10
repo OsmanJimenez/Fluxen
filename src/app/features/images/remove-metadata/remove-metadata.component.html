@@ -1,0 +1,15 @@
+<fx-feature-page-shell [definition]="definition">
+  <fx-image-batch-runner
+    accept="image/*"
+    dropTitle="Selecciona una o varias fotos para eliminar EXIF, GPS y metadatos"
+    dropHint="Reconstruye únicamente los píxeles limpios en Canvas (sin EXIF, GPS, XMP ni comentarios)"
+    actionLabel="Limpiar metadatos"
+    zipFileName="fluxen-clean-images.zip"
+    [processor]="processor"
+  >
+    <div class="fx-rm-banner">
+      <atr-badge tone="success" appearance="soft" size="small">Privacidad garantizada</atr-badge>
+      <span>Elimina ubicación GPS, modelo de cámara, software, fecha y chunks textuales manteniendo el formato original.</span>
+    </div>
+  </fx-image-batch-runner>
+</fx-feature-page-shell>

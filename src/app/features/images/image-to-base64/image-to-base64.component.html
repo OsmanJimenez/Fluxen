@@ -1,0 +1,37 @@
+<fx-feature-page-shell [definition]="definition">
+  @if (!output()) {
+    <label class="fx-b64-dropzone">
+      <input type="file" accept="image/*" (change)="onFileSelected($event)" />
+      <strong>Selecciona una imagen para convertir a Base64 / Data URI</strong>
+      <span>Genera Data URI, Base64 puro, etiqueta HTML &lt;img&gt; y regla CSS listos para copiar</span>
+    </label>
+  } @else if (output(); as out) {
+    <section class="fx-b64-layout">
+      <div class="fx-b64-preview">
+        <img [src]="out.dataUri" [alt]="out.fileName" />
+        <div class="fx-b64-badges">
+          <atr-badge tone="neutral" appearance="soft" size="small">{{ out.originalBytes }} B originales</atr-badge>
+          <atr-badge tone="info" appearance="soft" size="small">{{ out.base64Length }} caracteres Base64</atr-badge>
+        </div>
+        <button atrButton type="button" size="small" appearance="outlined" (click)="clear()">Cambiar imagen</button>
+      </div>
+
+      <div class="fx-b64-output">
+        <div class="fx-b64-head">
+          <div class="fx-b64-tabs">
+            <button atrButton type="button" size="small" [appearance]="activeFormat() === 'dataUri' ? 'filled' : 'outlined'" (click)="activeFormat.set('dataUri')">Data URI</button>
+            <button atrButton type="button" size="small" [appearance]="activeFormat() === 'raw' ? 'filled' : 'outlined'" (click)="activeFormat.set('raw')">Base64 puro</button>
+            <button atrButton type="button" size="small" [appearance]="activeFormat() === 'html' ? 'filled' : 'outlined'" (click)="activeFormat.set('html')">HTML &lt;img&gt;</button>
+            <button atrButton type="button" size="small" [appearance]="activeFormat() === 'css' ? 'filled' : 'outlined'" (click)="activeFormat.set('css')">CSS url()</button>
+          </div>
+          <button type="button" atrCopyButton [text]="displayedCode()">Copiar</button>
+        </div>
+        <textarea class="fx-b64-code" rows="12" [value]="displayedCode()" readonly aria-label="Resultado Base64"></textarea>
+      </div>
+    </section>
+  }
+
+  @if (errorMessage(); as err) {
+    <p class="fx-b64-error" role="alert">{{ err }}</p>
+  }
+</fx-feature-page-shell>

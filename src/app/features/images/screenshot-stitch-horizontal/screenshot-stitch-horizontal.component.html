@@ -1,0 +1,66 @@
+<fx-feature-page-shell [definition]="definition">
+  <section class="fx-ssh-bar">
+    <label><span>Separación ({{ gapPx() }}px)</span><input type="range" min="0" max="60" step="2" [ngModel]="gapPx()" (ngModelChange)="gapPx.set(+$event)" /></label>
+    <label>
+      <span>Alineación vertical</span>
+      <select [ngModel]="align()" (ngModelChange)="align.set($event)">
+        <option value="center">Centro</option>
+        <option value="start">Superior</option>
+        <option value="end">Inferior</option>
+      </select>
+    </label>
+    <label class="fx-ssh-color"><span>Fondo</span><input type="color" [ngModel]="bgColor()" (ngModelChange)="bgColor.set($event)" /></label>
+    <label>
+      <span>Formato</span>
+      <select [ngModel]="format()" (ngModelChange)="format.set($event)">
+        <option value="png">PNG</option>
+        <option value="webp">WebP</option>
+        <option value="jpg">JPG</option>
+      </select>
+    </label>
+  </section>
+
+  <label class="fx-ssh-dropzone">
+    <input type="file" accept="image/*" multiple (change)="onFilesSelected($event)" />
+    <strong>Añade 2 o más capturas para unirlas de izquierda a derecha</strong>
+    <span>Reordena fácilmente el orden horizontal antes de exportar</span>
+  </label>
+
+  @if (files().length > 0) {
+    <section class="fx-ssh-queue">
+      <div class="fx-ssh-head">
+        <atr-badge tone="info" appearance="soft" size="small">{{ files().length }} capturas</atr-badge>
+        <div class="fx-ssh-actions">
+          <button atrButton type="button" size="small" appearance="filled" [disabled]="files().length < 2" (click)="run()">Unir lado a lado</button>
+          @if (outputBlob()) {
+            <button atrButton type="button" size="small" appearance="filled" (click)="download()">Descargar</button>
+          }
+          <button atrButton type="button" size="small" appearance="outlined" (click)="clear()">Limpiar</button>
+        </div>
+      </div>
+      <div class="fx-ssh-list">
+        @for (f of files(); track f.name + $index; let i = $index) {
+          <span class="fx-ssh-chip">
+            <button type="button" [disabled]="i === 0" (click)="move(i, -1)">←</button>
+            <span>{{ i + 1 }}. {{ f.name }}</span>
+            <button type="button" [disabled]="i === files().length - 1" (click)="move(i, 1)">→</button>
+            <button type="button" (click)="remove(i)">×</button>
+          </span>
+        }
+      </div>
+    </section>
+  }
+
+  @if (previewUrl(); as url) {
+    <section class="fx-ssh-preview">
+      @if (outDims(); as d) {
+        <atr-badge tone="success" appearance="soft" size="small">{{ d.width }} × {{ d.height }} px</atr-badge>
+      }
+      <img [src]="url" alt="Capturas unidas horizontalmente" />
+    </section>
+  }
+
+  @if (errorMessage(); as err) {
+    <p class="fx-ssh-error" role="alert">{{ err }}</p>
+  }
+</fx-feature-page-shell>

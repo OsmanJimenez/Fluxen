@@ -1,0 +1,42 @@
+<fx-feature-page-shell [definition]="definition">
+  <section class="fx-csh-bar">
+    <label><span>Columnas ({{ columns() }})</span><input type="range" min="2" max="6" [ngModel]="columns()" (ngModelChange)="columns.set(+$event)" /></label>
+    <label><span>Celda ({{ cellSizePx() }}px)</span><input type="range" min="120" max="420" step="20" [ngModel]="cellSizePx()" (ngModelChange)="cellSizePx.set(+$event)" /></label>
+    <label><span>Espaciado ({{ gapPx() }}px)</span><input type="range" min="8" max="40" step="4" [ngModel]="gapPx()" (ngModelChange)="gapPx.set(+$event)" /></label>
+    <label class="fx-csh-check"><input type="checkbox" [ngModel]="showFilenames()" (ngModelChange)="showFilenames.set(!!$event)" /><span>Mostrar nombres</span></label>
+    <label class="fx-csh-color"><span>Fondo</span><input type="color" [ngModel]="bgColor()" (ngModelChange)="bgColor.set($event)" /></label>
+    <label class="fx-csh-color"><span>Texto</span><input type="color" [ngModel]="textColor()" (ngModelChange)="textColor.set($event)" /></label>
+  </section>
+
+  <label class="fx-csh-dropzone">
+    <input type="file" accept="image/*" multiple (change)="onFilesSelected($event)" />
+    <strong>Selecciona múltiples fotos para generar una hoja de contactos</strong>
+    <span>Organiza tus imágenes en una cuadrícula con etiquetas de archivo</span>
+  </label>
+
+  @if (files().length > 0) {
+    <section class="fx-csh-actions-bar">
+      <atr-badge tone="info" appearance="soft" size="small">{{ files().length }} foto(s) cargadas</atr-badge>
+      <div class="fx-csh-btns">
+        <button atrButton type="button" size="small" appearance="filled" (click)="generate()">Generar hoja de contactos</button>
+        @if (outputBlob()) {
+          <button atrButton type="button" size="small" appearance="filled" (click)="download()">Descargar {{ format().toUpperCase() }}</button>
+        }
+        <button atrButton type="button" size="small" appearance="outlined" (click)="clear()">Limpiar</button>
+      </div>
+    </section>
+  }
+
+  @if (previewUrl(); as url) {
+    <section class="fx-csh-preview">
+      @if (outDims(); as d) {
+        <atr-badge tone="success" appearance="soft" size="small">{{ d.width }} × {{ d.height }} px</atr-badge>
+      }
+      <img [src]="url" alt="Hoja de contactos generada" />
+    </section>
+  }
+
+  @if (errorMessage(); as err) {
+    <p class="fx-csh-error" role="alert">{{ err }}</p>
+  }
+</fx-feature-page-shell>

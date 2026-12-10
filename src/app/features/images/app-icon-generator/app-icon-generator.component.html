@@ -1,0 +1,54 @@
+<fx-feature-page-shell [definition]="definition">
+  @if (!sourceFile()) {
+    <label class="fx-aig-dropzone">
+      <input type="file" accept="image/*,.svg" (change)="onFileSelected($event)" />
+      <strong>Sube tu icono base (ideal 1024×1024 o SVG)</strong>
+      <span>Genera todos los tamaños de lanzamiento para iOS (App Store/iPhone/iPad) y Android (mipmap + Play Store)</span>
+    </label>
+  } @else {
+    <section class="fx-aig-layout">
+      <div class="fx-aig-card">
+        <div class="fx-aig-head">
+          <h3>Vista previa de icono</h3>
+          <atr-badge tone="info" appearance="soft" size="small">{{ activeSpecs().length }} archivos en ZIP</atr-badge>
+        </div>
+
+        <div class="fx-aig-mockups">
+          @if (previewUrl(); as url) {
+            <div class="fx-aig-icon fx-aig-icon--ios" [style.background]="bgColor()" [style.padding.%]="paddingPct()">
+              <img [src]="url" alt="Vista previa iOS" />
+            </div>
+            <div class="fx-aig-icon fx-aig-icon--android" [style.background]="fillBg() ? bgColor() : 'transparent'" [style.padding.%]="paddingPct()">
+              <img [src]="url" alt="Vista previa Android" />
+            </div>
+          }
+        </div>
+
+        <div class="fx-aig-sizes-list">
+          @for (spec of activeSpecs(); track spec.path) {
+            <atr-badge tone="neutral" appearance="soft" size="small">{{ spec.platform }} {{ spec.size }}px</atr-badge>
+          }
+        </div>
+      </div>
+
+      <aside class="fx-aig-card">
+        <h3>Configuración del paquete</h3>
+        <label class="fx-aig-check"><input type="checkbox" [ngModel]="includeIos()" (ngModelChange)="includeIos.set(!!$event)" /><span>Incluir iOS (1024, 180, 167, 152, 120)</span></label>
+        <label class="fx-aig-check"><input type="checkbox" [ngModel]="includeAndroid()" (ngModelChange)="includeAndroid.set(!!$event)" /><span>Incluir Android (512, xxxhdpi..mdpi)</span></label>
+        <label class="fx-aig-check"><input type="checkbox" [ngModel]="fillBg()" (ngModelChange)="fillBg.set(!!$event)" /><span>Rellenar fondo en Android (iOS siempre es opaco)</span></label>
+        <label class="fx-aig-color"><span>Color de fondo</span><input type="color" [ngModel]="bgColor()" (ngModelChange)="bgColor.set($event)" /></label>
+        <label class="fx-aig-range"><span>Margen seguro ({{ paddingPct() }}%)</span><input type="range" min="0" max="24" [ngModel]="paddingPct()" (ngModelChange)="paddingPct.set(+$event)" /></label>
+        <div class="fx-aig-actions">
+          <button atrButton type="button" size="small" appearance="filled" [disabled]="busy() || activeSpecs().length === 0" (click)="downloadPack()">
+            {{ busy() ? 'Generando ZIP…' : 'Descargar paquete (.zip)' }}
+          </button>
+          <button atrButton type="button" size="small" appearance="outlined" (click)="clear()">Cambiar</button>
+        </div>
+      </aside>
+    </section>
+  }
+
+  @if (errorMessage(); as err) {
+    <p class="fx-aig-error" role="alert">{{ err }}</p>
+  }
+</fx-feature-page-shell>

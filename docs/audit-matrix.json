@@ -1,14 +1,14 @@
 {
   "schemaVersion": "2.0.0",
-  "updatedAt": "2026-12-10T12:29:16.823Z",
+  "updatedAt": "2026-12-10T12:43:13.058Z",
   "methodology": "individual-tool-verification-12-step",
   "summary": {
     "totalTools": 546,
     "decoupledFeatureDirectories": 546,
     "autonomousVerticalSlicesWithOwnProcessor": 30,
-    "verified": 81,
+    "verified": 102,
     "blocked": 10,
-    "unreviewed": 455
+    "unreviewed": 434
   },
   "records": [
     {
@@ -446,17 +446,23 @@
       "route": "/tool/remove-metadata",
       "referenceUrl": "https://jellykit.site/tools/remove-metadata/",
       "expectedBehavior": "Remove Metadata: Remove Metadata 100% local en tu navegador sin subir datos a servidores.",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Strips EXIF, GPS, XMP, and PNG textual chunks by re-encoding clean decoded pixels in single or ZIP batch.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Autonomous vertical slice (.definition.ts, .logic.ts, .component.ts/.html/.scss, .spec.ts, aligned README.md) verified in Etapa 2B."
+      ],
+      "testReferences": [
+        "src/app/features/images/remove-metadata/remove-metadata.spec.ts",
+        "src/app/core/architecture/architecture-boundaries.spec.ts"
+      ],
       "lastReviewedCommit": null,
-      "architectureStatus": "UNREVIEWED"
+      "architectureStatus": "UNREVIEWED",
+      "featurePath": "src/app/features/images/remove-metadata"
     },
     {
       "toolId": "image-crop",
@@ -515,17 +521,23 @@
       "route": "/tool/image-metadata",
       "referenceUrl": "https://jellykit.site/tools/image-metadata/",
       "expectedBehavior": "Image Metadata: Image Image Metadata Inspect EXIF, camera, GPS and dimensions",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Real binary JPEG EXIF APP1 IFD0 + GPS tag + PNG tEXt chunk inspector with JSON export.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Autonomous vertical slice (.definition.ts, .logic.ts, .component.ts/.html/.scss, .spec.ts, aligned README.md) verified in Etapa 2B."
+      ],
+      "testReferences": [
+        "src/app/features/images/image-metadata/image-metadata.spec.ts",
+        "src/app/core/architecture/architecture-boundaries.spec.ts"
+      ],
       "lastReviewedCommit": null,
-      "architectureStatus": "UNREVIEWED"
+      "architectureStatus": "UNREVIEWED",
+      "featurePath": "src/app/features/images/image-metadata"
     },
     {
       "toolId": "image-optimizer",
@@ -676,136 +688,184 @@
       "route": "/tool/image-split",
       "referenceUrl": "https://jellykit.site/tools/image-split/",
       "expectedBehavior": "Image Splitter: Image Image Splitter Cut an image into a grid of tiles",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Cuts an image into an R x C grid of tiles with live guide lines overlay and ZIP download.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Autonomous vertical slice (.definition.ts, .logic.ts, .component.ts/.html/.scss, .spec.ts, aligned README.md) verified in Etapa 2B."
+      ],
+      "testReferences": [
+        "src/app/features/images/image-split/image-split.spec.ts",
+        "src/app/core/architecture/architecture-boundaries.spec.ts"
+      ],
       "lastReviewedCommit": null,
-      "architectureStatus": "UNREVIEWED"
+      "architectureStatus": "UNREVIEWED",
+      "featurePath": "src/app/features/images/image-split"
     },
     {
       "toolId": "image-combine",
       "route": "/tool/image-combine",
       "referenceUrl": "https://jellykit.site/tools/image-combine/",
       "expectedBehavior": "Image Combiner: Image Image Combiner Join images side by side or stacked",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Joins 2+ images horizontally or vertically with gap, alignment, and background controls.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Autonomous vertical slice (.definition.ts, .logic.ts, .component.ts/.html/.scss, .spec.ts, aligned README.md) verified in Etapa 2B."
+      ],
+      "testReferences": [
+        "src/app/features/images/image-combine/image-combine.spec.ts",
+        "src/app/core/architecture/architecture-boundaries.spec.ts"
+      ],
       "lastReviewedCommit": null,
-      "architectureStatus": "UNREVIEWED"
+      "architectureStatus": "UNREVIEWED",
+      "featurePath": "src/app/features/images/image-combine"
     },
     {
       "toolId": "contact-sheet",
       "route": "/tool/contact-sheet",
       "referenceUrl": "https://jellykit.site/tools/contact-sheet/",
       "expectedBehavior": "Contact Sheet: Lay out many images in a captioned grid",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Lays out multiple images into a captioned grid sheet with configurable columns, cell size, and colors.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Autonomous vertical slice (.definition.ts, .logic.ts, .component.ts/.html/.scss, .spec.ts, aligned README.md) verified in Etapa 2B."
+      ],
+      "testReferences": [
+        "src/app/features/images/contact-sheet/contact-sheet.spec.ts",
+        "src/app/core/architecture/architecture-boundaries.spec.ts"
+      ],
       "lastReviewedCommit": null,
-      "architectureStatus": "UNREVIEWED"
+      "architectureStatus": "UNREVIEWED",
+      "featurePath": "src/app/features/images/contact-sheet"
     },
     {
       "toolId": "color-extractor",
       "route": "/tool/color-extractor",
       "referenceUrl": "https://jellykit.site/tools/color-extractor/",
       "expectedBehavior": "Color Extractor: Image Color Extractor Pull the dominant colors out of an image",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Real pixel-level 4-bit spatial quantization extracting top N dominant HEX/RGB colors and percentage coverage.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Autonomous vertical slice (.definition.ts, .logic.ts, .component.ts/.html/.scss, .spec.ts, aligned README.md) verified in Etapa 2B."
+      ],
+      "testReferences": [
+        "src/app/features/images/color-extractor/color-extractor.spec.ts",
+        "src/app/core/architecture/architecture-boundaries.spec.ts"
+      ],
       "lastReviewedCommit": null,
-      "architectureStatus": "UNREVIEWED"
+      "architectureStatus": "UNREVIEWED",
+      "featurePath": "src/app/features/images/color-extractor"
     },
     {
       "toolId": "image-palette",
       "route": "/tool/image-palette",
       "referenceUrl": "https://jellykit.site/tools/image-palette/",
       "expectedBehavior": "Palette from Image: Image Palette from Image Turn a photo into a CSS-ready palette",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Extracts semantic color palette roles from photos and exports CSS custom properties, Tailwind config, and JSON.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Autonomous vertical slice (.definition.ts, .logic.ts, .component.ts/.html/.scss, .spec.ts, aligned README.md) verified in Etapa 2B."
+      ],
+      "testReferences": [
+        "src/app/features/images/image-palette/image-palette.spec.ts",
+        "src/app/core/architecture/architecture-boundaries.spec.ts"
+      ],
       "lastReviewedCommit": null,
-      "architectureStatus": "UNREVIEWED"
+      "architectureStatus": "UNREVIEWED",
+      "featurePath": "src/app/features/images/image-palette"
     },
     {
       "toolId": "image-dimensions",
       "route": "/tool/image-dimensions",
       "referenceUrl": "https://jellykit.site/tools/image-dimensions/",
       "expectedBehavior": "Image Dimensions: Image Image Dimensions Width, height, aspect ratio and megapixels",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Inspects exact width, height, GCD aspect ratio, megapixels, orientation, and 300/150/72 DPI print sizes with JSON export.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Autonomous vertical slice (.definition.ts, .logic.ts, .component.ts/.html/.scss, .spec.ts, aligned README.md) verified in Etapa 2B."
+      ],
+      "testReferences": [
+        "src/app/features/images/image-dimensions/image-dimensions.spec.ts",
+        "src/app/core/architecture/architecture-boundaries.spec.ts"
+      ],
       "lastReviewedCommit": null,
-      "architectureStatus": "UNREVIEWED"
+      "architectureStatus": "UNREVIEWED",
+      "featurePath": "src/app/features/images/image-dimensions"
     },
     {
       "toolId": "image-compare",
       "route": "/tool/image-compare",
       "referenceUrl": "https://jellykit.site/tools/image-compare/",
       "expectedBehavior": "Image Compare: Image Image Compare Compare two images with a slider or difference view",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Two-image comparator with interactive split curtain slider, side-by-side mode, and pixel-by-pixel magenta diff map with % score.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Autonomous vertical slice (.definition.ts, .logic.ts, .component.ts/.html/.scss, .spec.ts, aligned README.md) verified in Etapa 2B."
+      ],
+      "testReferences": [
+        "src/app/features/images/image-compare/image-compare.spec.ts",
+        "src/app/core/architecture/architecture-boundaries.spec.ts"
+      ],
       "lastReviewedCommit": null,
-      "architectureStatus": "UNREVIEWED"
+      "architectureStatus": "UNREVIEWED",
+      "featurePath": "src/app/features/images/image-compare"
     },
     {
       "toolId": "image-watermark",
       "route": "/tool/image-watermark",
       "referenceUrl": "https://jellykit.site/tools/image-watermark/",
       "expectedBehavior": "Image Watermark: Image Image Watermark Stamp text across one or many images",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Tiled diagonal or corner-anchored text watermarker supporting single or ZIP batch processing.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Autonomous vertical slice (.definition.ts, .logic.ts, .component.ts/.html/.scss, .spec.ts, aligned README.md) verified in Etapa 2B."
+      ],
+      "testReferences": [
+        "src/app/features/images/image-watermark/image-watermark.spec.ts",
+        "src/app/core/architecture/architecture-boundaries.spec.ts"
+      ],
       "lastReviewedCommit": null,
-      "architectureStatus": "UNREVIEWED"
+      "architectureStatus": "UNREVIEWED",
+      "featurePath": "src/app/features/images/image-watermark"
     },
     {
       "toolId": "image-filters",
@@ -1366,17 +1426,23 @@
       "route": "/tool/image-viewer",
       "referenceUrl": "https://jellykit.site/tools/image-viewer/",
       "expectedBehavior": "Image Viewer: Image Image Viewer Zoom, pan and flip through images with the keyboard",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Multi-image gallery viewer with 25-400% zoom, keyboard shortcuts, 90-deg preview rotation, backdrop toggles, and filmstrip.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Autonomous vertical slice (.definition.ts, .logic.ts, .component.ts/.html/.scss, .spec.ts, aligned README.md) verified in Etapa 2B."
+      ],
+      "testReferences": [
+        "src/app/features/images/image-viewer/image-viewer.spec.ts",
+        "src/app/core/architecture/architecture-boundaries.spec.ts"
+      ],
       "lastReviewedCommit": null,
-      "architectureStatus": "UNREVIEWED"
+      "architectureStatus": "UNREVIEWED",
+      "featurePath": "src/app/features/images/image-viewer"
     },
     {
       "toolId": "image-transform",
@@ -1469,17 +1535,23 @@
       "route": "/tool/image-border",
       "referenceUrl": "https://jellykit.site/tools/image-border/",
       "expectedBehavior": "Add Border & Frame: Borders, padding, shadows and a background around photos",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Adds configurable padding, border stroke, rounded corners, drop shadow, and background frame around photos.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Autonomous vertical slice (.definition.ts, .logic.ts, .component.ts/.html/.scss, .spec.ts, aligned README.md) verified in Etapa 2B."
+      ],
+      "testReferences": [
+        "src/app/features/images/image-border/image-border.spec.ts",
+        "src/app/core/architecture/architecture-boundaries.spec.ts"
+      ],
       "lastReviewedCommit": null,
-      "architectureStatus": "UNREVIEWED"
+      "architectureStatus": "UNREVIEWED",
+      "featurePath": "src/app/features/images/image-border"
     },
     {
       "toolId": "rounded-corners",
@@ -1532,34 +1604,46 @@
       "route": "/tool/screenshot-stitch-vertical",
       "referenceUrl": "https://jellykit.site/tools/screenshot-stitch-vertical/",
       "expectedBehavior": "Stitch Screenshots (Vertical): Image Stitch Screenshots (Vertical) Combine screenshots into one long image",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Dedicated top-to-bottom vertical long-screenshot stitcher with up/down reordering and gap controls.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Autonomous vertical slice (.definition.ts, .logic.ts, .component.ts/.html/.scss, .spec.ts, aligned README.md) verified in Etapa 2B."
+      ],
+      "testReferences": [
+        "src/app/features/images/screenshot-stitch-vertical/screenshot-stitch-vertical.spec.ts",
+        "src/app/core/architecture/architecture-boundaries.spec.ts"
+      ],
       "lastReviewedCommit": null,
-      "architectureStatus": "UNREVIEWED"
+      "architectureStatus": "UNREVIEWED",
+      "featurePath": "src/app/features/images/screenshot-stitch-vertical"
     },
     {
       "toolId": "screenshot-stitch-horizontal",
       "route": "/tool/screenshot-stitch-horizontal",
       "referenceUrl": "https://jellykit.site/tools/screenshot-stitch-horizontal/",
       "expectedBehavior": "Stitch Images (Side by Side): Image Stitch Images (Side by Side) Join images left to right",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Dedicated left-to-right horizontal stitcher with item reordering, gap, and vertical alignment.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Autonomous vertical slice (.definition.ts, .logic.ts, .component.ts/.html/.scss, .spec.ts, aligned README.md) verified in Etapa 2B."
+      ],
+      "testReferences": [
+        "src/app/features/images/screenshot-stitch-horizontal/screenshot-stitch-horizontal.spec.ts",
+        "src/app/core/architecture/architecture-boundaries.spec.ts"
+      ],
       "lastReviewedCommit": null,
-      "architectureStatus": "UNREVIEWED"
+      "architectureStatus": "UNREVIEWED",
+      "featurePath": "src/app/features/images/screenshot-stitch-horizontal"
     },
     {
       "toolId": "browser-mockup",
@@ -1806,17 +1890,23 @@
       "route": "/tool/favicon-generator",
       "referenceUrl": "https://jellykit.site/tools/favicon-generator/",
       "expectedBehavior": "Favicon Generator: Image · SVG Favicon Generator favicon.ico, PNG favicons, Apple touch and PWA icons from a logo or letter",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Full web favicon ZIP kit (multi-size favicon.ico, 16/32/48/180/192/512 PNGs, site.webmanifest, and HTML tags).",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Autonomous vertical slice (.definition.ts, .logic.ts, .component.ts/.html/.scss, .spec.ts, aligned README.md) verified in Etapa 2B."
+      ],
+      "testReferences": [
+        "src/app/features/images/favicon-generator/favicon-generator.spec.ts",
+        "src/app/core/architecture/architecture-boundaries.spec.ts"
+      ],
       "lastReviewedCommit": null,
-      "architectureStatus": "UNREVIEWED"
+      "architectureStatus": "UNREVIEWED",
+      "featurePath": "src/app/features/images/favicon-generator"
     },
     {
       "toolId": "text-favicon",
@@ -1840,34 +1930,46 @@
       "route": "/tool/image-to-ico",
       "referenceUrl": "https://jellykit.site/tools/image-to-ico/",
       "expectedBehavior": "Image to ICO: Image · SVG Image to ICO Convert PNG, JPG or SVG to a multi-size .ico file",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Real binary multi-size Windows .ico encoder (16..256px ICONDIR + ICONDIRENTRY + embedded PNG frames).",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Autonomous vertical slice (.definition.ts, .logic.ts, .component.ts/.html/.scss, .spec.ts, aligned README.md) verified in Etapa 2B."
+      ],
+      "testReferences": [
+        "src/app/features/images/image-to-ico/image-to-ico.spec.ts",
+        "src/app/core/architecture/architecture-boundaries.spec.ts"
+      ],
       "lastReviewedCommit": null,
-      "architectureStatus": "UNREVIEWED"
+      "architectureStatus": "UNREVIEWED",
+      "featurePath": "src/app/features/images/image-to-ico"
     },
     {
       "toolId": "app-icon-generator",
       "route": "/tool/app-icon-generator",
       "referenceUrl": "https://jellykit.site/tools/app-icon-generator/",
       "expectedBehavior": "App Icon Generator: Image · SVG App Icon Generator Every iOS and Android launcher icon size from one image",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "iOS & Android launcher icon pack ZIP (11 standard sizes, safe padding, opaque iOS background, dual preview).",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Autonomous vertical slice (.definition.ts, .logic.ts, .component.ts/.html/.scss, .spec.ts, aligned README.md) verified in Etapa 2B."
+      ],
+      "testReferences": [
+        "src/app/features/images/app-icon-generator/app-icon-generator.spec.ts",
+        "src/app/core/architecture/architecture-boundaries.spec.ts"
+      ],
       "lastReviewedCommit": null,
-      "architectureStatus": "UNREVIEWED"
+      "architectureStatus": "UNREVIEWED",
+      "featurePath": "src/app/features/images/app-icon-generator"
     },
     {
       "toolId": "remove-background",
@@ -1978,51 +2080,69 @@
       "route": "/tool/meme-generator",
       "referenceUrl": "https://jellykit.site/tools/meme-generator/",
       "expectedBehavior": "Meme Generator: Image Meme Generator Classic top and bottom text on any image",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Classic Impact-style uppercase white-with-black-stroke top/bottom meme maker with automatic word wrapping.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Autonomous vertical slice (.definition.ts, .logic.ts, .component.ts/.html/.scss, .spec.ts, aligned README.md) verified in Etapa 2B."
+      ],
+      "testReferences": [
+        "src/app/features/images/meme-generator/meme-generator.spec.ts",
+        "src/app/core/architecture/architecture-boundaries.spec.ts"
+      ],
       "lastReviewedCommit": null,
-      "architectureStatus": "UNREVIEWED"
+      "architectureStatus": "UNREVIEWED",
+      "featurePath": "src/app/features/images/meme-generator"
     },
     {
       "toolId": "add-caption",
       "route": "/tool/add-caption",
       "referenceUrl": "https://jellykit.site/tools/add-caption/",
       "expectedBehavior": "Add Caption to Image: Image Add Caption to Image A clean caption bar above or below an image",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Adds configurable top/bottom caption bar outside image bounds without covering pixels.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Autonomous vertical slice (.definition.ts, .logic.ts, .component.ts/.html/.scss, .spec.ts, aligned README.md) verified in Etapa 2B."
+      ],
+      "testReferences": [
+        "src/app/features/images/add-caption/add-caption.spec.ts",
+        "src/app/core/architecture/architecture-boundaries.spec.ts"
+      ],
       "lastReviewedCommit": null,
-      "architectureStatus": "UNREVIEWED"
+      "architectureStatus": "UNREVIEWED",
+      "featurePath": "src/app/features/images/add-caption"
     },
     {
       "toolId": "add-text-to-image",
       "route": "/tool/add-text-to-image",
       "referenceUrl": "https://jellykit.site/tools/add-text-to-image/",
       "expectedBehavior": "Add Text to Image: Image Add Text to Image Place text with outline, font and position on a photo",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Multi-line text overlay studio with X/Y coordinates, font families, fill, stroke outline, and opacity.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Autonomous vertical slice (.definition.ts, .logic.ts, .component.ts/.html/.scss, .spec.ts, aligned README.md) verified in Etapa 2B."
+      ],
+      "testReferences": [
+        "src/app/features/images/add-text-to-image/add-text-to-image.spec.ts",
+        "src/app/core/architecture/architecture-boundaries.spec.ts"
+      ],
       "lastReviewedCommit": null,
-      "architectureStatus": "UNREVIEWED"
+      "architectureStatus": "UNREVIEWED",
+      "featurePath": "src/app/features/images/add-text-to-image"
     },
     {
       "toolId": "image-to-ascii",
@@ -2080,17 +2200,23 @@
       "route": "/tool/image-to-base64",
       "referenceUrl": "https://jellykit.site/tools/image-to-base64/",
       "expectedBehavior": "Image to Base64: Image Image to Base64 Encode an image as a Base64 data URI for HTML or CSS",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Encodes images into Data URI, raw Base64, HTML img tag, and CSS background-image url() with byte stats.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Autonomous vertical slice (.definition.ts, .logic.ts, .component.ts/.html/.scss, .spec.ts, aligned README.md) verified in Etapa 2B."
+      ],
+      "testReferences": [
+        "src/app/features/images/image-to-base64/image-to-base64.spec.ts",
+        "src/app/core/architecture/architecture-boundaries.spec.ts"
+      ],
       "lastReviewedCommit": null,
-      "architectureStatus": "UNREVIEWED"
+      "architectureStatus": "UNREVIEWED",
+      "featurePath": "src/app/features/images/image-to-base64"
     },
     {
       "toolId": "batch-images",

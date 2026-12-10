@@ -1,0 +1,57 @@
+<fx-feature-page-shell [definition]="definition">
+  @if (!sourceFile()) {
+    <label class="fx-ac-dropzone">
+      <input type="file" accept="image/*" (change)="onFileSelected($event)" />
+      <strong>Selecciona una imagen para añadir una barra de pie de foto</strong>
+      <span>Agrega una banda limpia arriba o abajo sin tapar los píxeles de tu foto</span>
+    </label>
+  } @else {
+    <section class="fx-ac-layout">
+      <div class="fx-ac-stage">
+        @if (previewUrl(); as url) {
+          <img [src]="url" alt="Vista previa con pie de foto" />
+        }
+      </div>
+
+      <aside class="fx-ac-controls">
+        <label>
+          <span>Texto del pie de foto</span>
+          <input type="text" [ngModel]="text()" (ngModelChange)="text.set($event)" (change)="render()" />
+        </label>
+        <div class="fx-ac-row">
+          <button atrButton type="button" size="small" [appearance]="position() === 'top' ? 'filled' : 'outlined'" (click)="position.set('top'); render()">Arriba</button>
+          <button atrButton type="button" size="small" [appearance]="position() === 'bottom' ? 'filled' : 'outlined'" (click)="position.set('bottom'); render()">Abajo</button>
+        </div>
+        <label>
+          <span>Alineación</span>
+          <select [ngModel]="align()" (ngModelChange)="align.set($event); render()">
+            <option value="left">Izquierda</option>
+            <option value="center">Centro</option>
+            <option value="right">Derecha</option>
+          </select>
+        </label>
+        <label>
+          <span>Alto de barra ({{ barHeightPx() }}px)</span>
+          <input type="range" min="36" max="200" [ngModel]="barHeightPx()" (ngModelChange)="barHeightPx.set(+$event)" (change)="render()" />
+        </label>
+        <label>
+          <span>Tamaño de texto ({{ fontSizePx() }}px)</span>
+          <input type="range" min="14" max="72" [ngModel]="fontSizePx()" (ngModelChange)="fontSizePx.set(+$event)" (change)="render()" />
+        </label>
+        <div class="fx-ac-colors">
+          <label><span>Fondo</span><input type="color" [ngModel]="bgColor()" (ngModelChange)="bgColor.set($event); render()" /></label>
+          <label><span>Texto</span><input type="color" [ngModel]="textColor()" (ngModelChange)="textColor.set($event); render()" /></label>
+        </div>
+        <div class="fx-ac-row">
+          <button atrButton type="button" size="small" appearance="filled" (click)="render()">Actualizar</button>
+          <button atrButton type="button" size="small" appearance="filled" [disabled]="!outputBlob()" (click)="download()">Descargar</button>
+          <button atrButton type="button" size="small" appearance="outlined" (click)="clear()">Cambiar</button>
+        </div>
+      </aside>
+    </section>
+  }
+
+  @if (errorMessage(); as err) {
+    <p class="fx-ac-error" role="alert">{{ err }}</p>
+  }
+</fx-feature-page-shell>

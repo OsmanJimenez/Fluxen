@@ -1,0 +1,41 @@
+<fx-feature-page-shell [definition]="definition">
+  @if (!report()) {
+    <label class="fx-im-dropzone">
+      <input type="file" accept="image/*" (change)="onFileSelected($event)" />
+      <strong>Selecciona una imagen para inspeccionar EXIF y metadatos</strong>
+      <span>Lee cabeceras binarias JPEG EXIF (IFD0, cámara, software, GPS) y chunks tEXt de PNG</span>
+    </label>
+  } @else if (report(); as rep) {
+    <section class="fx-im-card">
+      <div class="fx-im-head">
+        <div class="fx-im-badges">
+          <atr-badge tone="info" appearance="soft" size="small">{{ rep.detectedFormat }}</atr-badge>
+          <atr-badge [tone]="rep.hasExif ? 'warning' : 'success'" appearance="soft" size="small">
+            {{ rep.hasExif ? 'EXIF detectado' : 'Sin bloque EXIF APP1' }}
+          </atr-badge>
+          @if (rep.hasGpsTag) {
+            <atr-badge tone="error" appearance="soft" size="small">Contiene GPS</atr-badge>
+          }
+        </div>
+        <div class="fx-im-actions">
+          <button type="button" atrCopyButton [text]="jsonReport()">Copiar JSON</button>
+          <button atrButton type="button" size="small" appearance="outlined" (click)="clear()">Otra imagen</button>
+        </div>
+      </div>
+
+      <div class="fx-im-table">
+        @for (entry of rep.entries; track entry.group + entry.key + $index) {
+          <div class="fx-im-row">
+            <span class="fx-im-group">{{ entry.group }}</span>
+            <strong class="fx-im-key">{{ entry.key }}</strong>
+            <span class="fx-im-val">{{ entry.value }}</span>
+          </div>
+        }
+      </div>
+    </section>
+  }
+
+  @if (errorMessage(); as err) {
+    <p class="fx-im-error" role="alert">{{ err }}</p>
+  }
+</fx-feature-page-shell>

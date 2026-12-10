@@ -55,7 +55,7 @@ describe('Architectural Boundaries & 546 Decoupled Features Integrity', () => {
     }
   });
 
-  it('enforces all 71 autonomous vertical slices have full DoD anatomy and zero monolithic imports', () => {
+  it('enforces all 92 autonomous vertical slices have full DoD anatomy and zero monolithic imports', () => {
     const bespokeDirs = [
       'features/images/image-crop',
       'features/images/image-rotate',
@@ -130,8 +130,30 @@ describe('Architectural Boundaries & 546 Decoupled Features Integrity', () => {
       'features/images/batch-rotate',
       'features/images/batch-crop',
       'features/images/batch-images',
+      // Etapa 2B — Images Inspection, Overlays, Stitching & Icons (21/21 complete)
+      'features/images/image-dimensions',
+      'features/images/image-metadata',
+      'features/images/remove-metadata',
+      'features/images/image-to-base64',
+      'features/images/color-extractor',
+      'features/images/image-palette',
+      'features/images/image-compare',
+      'features/images/image-viewer',
+      'features/images/add-caption',
+      'features/images/add-text-to-image',
+      'features/images/meme-generator',
+      'features/images/image-watermark',
+      'features/images/image-border',
+      'features/images/image-combine',
+      'features/images/screenshot-stitch-horizontal',
+      'features/images/screenshot-stitch-vertical',
+      'features/images/image-split',
+      'features/images/contact-sheet',
+      'features/images/image-to-ico',
+      'features/images/favicon-generator',
+      'features/images/app-icon-generator',
     ];
-    expect(bespokeDirs.length).toBe(71);
+    expect(bespokeDirs.length).toBe(92);
 
     for (const rel of bespokeDirs) {
       const dirPath = path.join(APP_ROOT, rel);

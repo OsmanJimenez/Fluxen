@@ -1,0 +1,48 @@
+<fx-feature-page-shell [definition]="definition">
+  @if (!sourceFile()) {
+    <label class="fx-fg-dropzone">
+      <input type="file" accept="image/*,.svg" (change)="onFileSelected($event)" />
+      <strong>Sube tu logotipo (PNG, JPG o SVG) para generar el paquete completo de favicons</strong>
+      <span>Incluye favicon.ico multitamaño, PNG 16/32/48, Apple Touch 180, PWA 192/512 y site.webmanifest</span>
+    </label>
+  } @else {
+    <section class="fx-fg-layout">
+      <div class="fx-fg-card">
+        <div class="fx-fg-head">
+          <h3>Vista previa en pestaña y tamaños</h3>
+          <div class="fx-fg-actions">
+            <button atrButton type="button" size="small" appearance="filled" [disabled]="busy()" (click)="downloadZip()">
+              {{ busy() ? 'Empaquetando…' : 'Descargar paquete (.zip)' }}
+            </button>
+            <button atrButton type="button" size="small" appearance="outlined" (click)="clear()">Cambiar</button>
+          </div>
+        </div>
+
+        <div class="fx-fg-tab-mock">
+          @if (previewUrl(); as url) {
+            <img [src]="url" alt="Favicon en pestaña" />
+          }
+          <span>{{ appName() || 'Mi Sitio Web' }}</span>
+        </div>
+
+        <div class="fx-fg-inputs">
+          <label><span>Nombre de la app</span><input type="text" [ngModel]="appName()" (ngModelChange)="appName.set($event)" /></label>
+          <label class="fx-fg-color"><span>Theme color</span><input type="color" [ngModel]="themeColor()" (ngModelChange)="themeColor.set($event)" /></label>
+          <label class="fx-fg-color"><span>Background</span><input type="color" [ngModel]="bgColor()" (ngModelChange)="bgColor.set($event)" /></label>
+        </div>
+      </div>
+
+      <div class="fx-fg-card">
+        <div class="fx-fg-head">
+          <h3>Etiquetas HTML para &lt;head&gt;</h3>
+          <button type="button" atrCopyButton [text]="htmlSnippet()">Copiar HTML</button>
+        </div>
+        <pre class="fx-fg-code"><code>{{ htmlSnippet() }}</code></pre>
+      </div>
+    </section>
+  }
+
+  @if (errorMessage(); as err) {
+    <p class="fx-fg-error" role="alert">{{ err }}</p>
+  }
+</fx-feature-page-shell>

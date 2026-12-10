@@ -1,0 +1,66 @@
+<fx-feature-page-shell [definition]="definition">
+  <section class="fx-ssv-bar">
+    <label><span>Separación ({{ gapPx() }}px)</span><input type="range" min="0" max="60" step="2" [ngModel]="gapPx()" (ngModelChange)="gapPx.set(+$event)" /></label>
+    <label>
+      <span>Alineación horizontal</span>
+      <select [ngModel]="align()" (ngModelChange)="align.set($event)">
+        <option value="center">Centro</option>
+        <option value="start">Izquierda</option>
+        <option value="end">Derecha</option>
+      </select>
+    </label>
+    <label class="fx-ssv-color"><span>Fondo</span><input type="color" [ngModel]="bgColor()" (ngModelChange)="bgColor.set($event)" /></label>
+    <label>
+      <span>Formato</span>
+      <select [ngModel]="format()" (ngModelChange)="format.set($event)">
+        <option value="png">PNG</option>
+        <option value="webp">WebP</option>
+        <option value="jpg">JPG</option>
+      </select>
+    </label>
+  </section>
+
+  <label class="fx-ssv-dropzone">
+    <input type="file" accept="image/*" multiple (change)="onFilesSelected($event)" />
+    <strong>Añade 2 o más capturas para crear una captura larga vertical</strong>
+    <span>Ideal para hilos de chat, páginas completas y flujos móviles</span>
+  </label>
+
+  @if (files().length > 0) {
+    <section class="fx-ssv-queue">
+      <div class="fx-ssv-head">
+        <atr-badge tone="info" appearance="soft" size="small">{{ files().length }} capturas</atr-badge>
+        <div class="fx-ssv-actions">
+          <button atrButton type="button" size="small" appearance="filled" [disabled]="files().length < 2" (click)="run()">Unir verticalmente</button>
+          @if (outputBlob()) {
+            <button atrButton type="button" size="small" appearance="filled" (click)="download()">Descargar</button>
+          }
+          <button atrButton type="button" size="small" appearance="outlined" (click)="clear()">Limpiar</button>
+        </div>
+      </div>
+      <div class="fx-ssv-list">
+        @for (f of files(); track f.name + $index; let i = $index) {
+          <span class="fx-ssv-chip">
+            <button type="button" [disabled]="i === 0" (click)="move(i, -1)">↑</button>
+            <span>{{ i + 1 }}. {{ f.name }}</span>
+            <button type="button" [disabled]="i === files().length - 1" (click)="move(i, 1)">↓</button>
+            <button type="button" (click)="remove(i)">×</button>
+          </span>
+        }
+      </div>
+    </section>
+  }
+
+  @if (previewUrl(); as url) {
+    <section class="fx-ssv-preview">
+      @if (outDims(); as d) {
+        <atr-badge tone="success" appearance="soft" size="small">{{ d.width }} × {{ d.height }} px</atr-badge>
+      }
+      <img [src]="url" alt="Captura larga vertical" />
+    </section>
+  }
+
+  @if (errorMessage(); as err) {
+    <p class="fx-ssv-error" role="alert">{{ err }}</p>
+  }
+</fx-feature-page-shell>

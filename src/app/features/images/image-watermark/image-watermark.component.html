@@ -1,0 +1,45 @@
+<fx-feature-page-shell [definition]="definition">
+  <fx-image-batch-runner
+    accept="image/*"
+    dropTitle="Selecciona una o varias imágenes para estampar marca de agua"
+    dropHint="Estampa texto diagonal en mosaico o en esquina sobre todo el lote (ZIP)"
+    actionLabel="Aplicar marca de agua"
+    zipFileName="fluxen-watermarked.zip"
+    [processor]="processor"
+  >
+    <div class="fx-iwm-bar">
+      <label>
+        <span>Texto de marca de agua</span>
+        <input type="text" [ngModel]="text()" (ngModelChange)="text.set($event)" />
+      </label>
+      <label>
+        <span>Distribución</span>
+        <select [ngModel]="placement()" (ngModelChange)="placement.set($event)">
+          <option value="tiled">Mosaico diagonal repetido</option>
+          <option value="bottom-right">Esquina inferior derecha</option>
+          <option value="bottom-left">Esquina inferior izquierda</option>
+          <option value="top-right">Esquina superior derecha</option>
+          <option value="center">Centro único</option>
+        </select>
+      </label>
+      <label>
+        <span>Tamaño ({{ fontSizePx() }}px)</span>
+        <input type="range" min="14" max="96" [ngModel]="fontSizePx()" (ngModelChange)="fontSizePx.set(+$event)" />
+      </label>
+      <label>
+        <span>Opacidad ({{ opacity() }})</span>
+        <input type="range" min="0.08" max="0.95" step="0.02" [ngModel]="opacity()" (ngModelChange)="opacity.set(+$event)" />
+      </label>
+      @if (placement() === 'tiled') {
+        <label>
+          <span>Ángulo ({{ angleDeg() }}°)</span>
+          <input type="range" min="-60" max="60" [ngModel]="angleDeg()" (ngModelChange)="angleDeg.set(+$event)" />
+        </label>
+      }
+      <label class="fx-iwm-color">
+        <span>Color</span>
+        <input type="color" [ngModel]="color()" (ngModelChange)="color.set($event)" />
+      </label>
+    </div>
+  </fx-image-batch-runner>
+</fx-feature-page-shell>

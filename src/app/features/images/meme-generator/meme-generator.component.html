@@ -1,0 +1,49 @@
+<fx-feature-page-shell [definition]="definition">
+  @if (!sourceFile()) {
+    <label class="fx-mg-dropzone">
+      <input type="file" accept="image/*" (change)="onFileSelected($event)" />
+      <strong>Sube cualquier imagen para crear un meme clásico</strong>
+      <span>Tipografía Impact blanca con contorno negro, texto superior e inferior y ajuste de líneas</span>
+    </label>
+  } @else {
+    <section class="fx-mg-layout">
+      <div class="fx-mg-stage">
+        @if (previewUrl(); as url) {
+          <img [src]="url" alt="Vista previa de meme" />
+        }
+      </div>
+
+      <aside class="fx-mg-controls">
+        <label>
+          <span>Texto superior</span>
+          <input type="text" [ngModel]="topText()" (ngModelChange)="topText.set($event)" (change)="render()" />
+        </label>
+        <label>
+          <span>Texto inferior</span>
+          <input type="text" [ngModel]="bottomText()" (ngModelChange)="bottomText.set($event)" (change)="render()" />
+        </label>
+        <label>
+          <span>Escala de fuente ({{ fontSizeScale() }}×)</span>
+          <input type="range" min="0.6" max="1.8" step="0.1" [ngModel]="fontSizeScale()" (ngModelChange)="fontSizeScale.set(+$event)" (change)="render()" />
+        </label>
+        <label>
+          <span>Grosor de contorno ({{ strokeWidthPx() }}px)</span>
+          <input type="range" min="2" max="14" step="1" [ngModel]="strokeWidthPx()" (ngModelChange)="strokeWidthPx.set(+$event)" (change)="render()" />
+        </label>
+        <label class="fx-mg-check">
+          <input type="checkbox" [ngModel]="uppercase()" (ngModelChange)="uppercase.set(!!$event); render()" />
+          <span>Forzar MAYÚSCULAS</span>
+        </label>
+        <div class="fx-mg-actions">
+          <button atrButton type="button" size="small" appearance="filled" (click)="render()">Actualizar</button>
+          <button atrButton type="button" size="small" appearance="filled" [disabled]="!outputBlob()" (click)="download()">Descargar meme</button>
+          <button atrButton type="button" size="small" appearance="outlined" (click)="clear()">Cambiar</button>
+        </div>
+      </aside>
+    </section>
+  }
+
+  @if (errorMessage(); as err) {
+    <p class="fx-mg-error" role="alert">{{ err }}</p>
+  }
+</fx-feature-page-shell>

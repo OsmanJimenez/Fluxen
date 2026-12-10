@@ -1,0 +1,44 @@
+<fx-feature-page-shell [definition]="definition">
+  @if (!report()) {
+    <label class="fx-idim-dropzone">
+      <input type="file" accept="image/*" (change)="onFileSelected($event)" />
+      <strong>Selecciona una imagen para inspeccionar sus dimensiones</strong>
+      <span>Calcula ancho, alto, relación de aspecto, megapíxeles y tamaños de impresión</span>
+    </label>
+  } @else if (report(); as rep) {
+    <section class="fx-idim-layout">
+      <div class="fx-idim-preview">
+        @if (previewUrl(); as url) {
+          <img [src]="url" [alt]="rep.fileName" />
+        }
+        <div class="fx-idim-file-bar">
+          <strong>{{ rep.fileName }}</strong>
+          <atr-badge tone="info" appearance="soft" size="small">{{ rep.orientation }}</atr-badge>
+        </div>
+      </div>
+
+      <div class="fx-idim-details">
+        <div class="fx-idim-head">
+          <h3>Especificaciones técnicas</h3>
+          <div class="fx-idim-actions">
+            <button type="button" atrCopyButton [text]="jsonSummary()">Copiar JSON</button>
+            <button atrButton type="button" size="small" appearance="outlined" (click)="clear()">Otra imagen</button>
+          </div>
+        </div>
+
+        <div class="fx-idim-grid">
+          <div class="fx-idim-stat"><span>Resolución</span><strong>{{ rep.width }} × {{ rep.height }} px</strong></div>
+          <div class="fx-idim-stat"><span>Relación de aspecto</span><strong>{{ rep.ratioLabel }} ({{ rep.decimalRatio }})</strong></div>
+          <div class="fx-idim-stat"><span>Megapíxeles</span><strong>{{ rep.megapixels }} MP</strong></div>
+          <div class="fx-idim-stat"><span>Peso / MIME</span><strong>{{ formatKb(rep.byteSize) }} · {{ rep.mimeType }}</strong></div>
+          <div class="fx-idim-stat"><span>Impresión 300 DPI</span><strong>{{ rep.print300DpiCm }}</strong></div>
+          <div class="fx-idim-stat"><span>Impresión 150 DPI</span><strong>{{ rep.print150DpiCm }}</strong></div>
+        </div>
+      </div>
+    </section>
+  }
+
+  @if (errorMessage(); as err) {
+    <p class="fx-idim-error" role="alert">{{ err }}</p>
+  }
+</fx-feature-page-shell>

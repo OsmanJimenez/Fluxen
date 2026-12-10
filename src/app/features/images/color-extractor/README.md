@@ -1,5 +1,20 @@
-# `color-extractor`
+# Color Extractor (`color-extractor`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Extractor real de colores dominantes de cualquier imagen mediante cuantización de píxeles en Canvas, con copia directa de valores HEX, RGB y porcentaje de cobertura.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Funcionalidad real
+
+- **Análisis real de píxeles:** muestrea la imagen en Canvas, agrupa píxeles opacos en cubetas RGB de 4 bits por canal, calcula centroides y deduplica tonos perceptualmente cercanos.
+- **Muestras accesibles:** calcula automáticamente contraste de texto claro u oscuro sobre cada tarjeta de color.
+- **Cantidad ajustable (`3–10`):** actualiza los colores extraídos en vivo.
+
+## Estructura del Vertical Slice
+
+- `color-extractor.definition.ts` — Registro y carga diferida.
+- `color-extractor.logic.ts` — `extractDominantColorsFromRgba` y `extractColorsFromImageFile`.
+- `color-extractor.component.ts` / `.html` / `.scss` — Vista previa + grilla de muestras copiables.
+- `color-extractor.spec.ts` — Pruebas de frecuencia dominante e ignorado de píxeles transparentes.
+
+## Limitaciones reales
+
+- Para optimizar velocidad, muestrea la imagen reescalada a un máximo de `120px` por lado antes de cuantizar.

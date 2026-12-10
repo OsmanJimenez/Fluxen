@@ -1,0 +1,36 @@
+<fx-feature-page-shell [definition]="definition">
+  @if (!sourceFile()) {
+    <label class="fx-ib-dropzone">
+      <input type="file" accept="image/*" (change)="onFileSelected($event)" />
+      <strong>Selecciona una foto para añadir marco, borde, sombra y fondo</strong>
+      <span>Ideal para presentaciones, portafolios y capturas con margen profesional</span>
+    </label>
+  } @else {
+    <section class="fx-ib-layout">
+      <div class="fx-ib-stage">
+        @if (previewUrl(); as url) {
+          <img [src]="url" alt="Vista previa enmarcada" />
+        }
+      </div>
+
+      <aside class="fx-ib-controls">
+        <label><span>Margen / Padding ({{ paddingPx() }}px)</span><input type="range" min="0" max="160" step="4" [ngModel]="paddingPx()" (ngModelChange)="paddingPx.set(+$event)" (change)="render()" /></label>
+        <label><span>Grosor de borde ({{ borderWidthPx() }}px)</span><input type="range" min="0" max="32" step="1" [ngModel]="borderWidthPx()" (ngModelChange)="borderWidthPx.set(+$event)" (change)="render()" /></label>
+        <label><span>Radio de esquina ({{ radiusPx() }}px)</span><input type="range" min="0" max="64" step="2" [ngModel]="radiusPx()" (ngModelChange)="radiusPx.set(+$event)" (change)="render()" /></label>
+        <label><span>Sombra ({{ shadowBlurPx() }}px)</span><input type="range" min="0" max="64" step="2" [ngModel]="shadowBlurPx()" (ngModelChange)="shadowBlurPx.set(+$event)" (change)="render()" /></label>
+        <div class="fx-ib-colors">
+          <label><span>Fondo</span><input type="color" [ngModel]="bgColor()" (ngModelChange)="bgColor.set($event); render()" /></label>
+          <label><span>Borde</span><input type="color" [ngModel]="borderColor()" (ngModelChange)="borderColor.set($event); render()" /></label>
+        </div>
+        <div class="fx-ib-actions">
+          <button atrButton type="button" size="small" appearance="filled" [disabled]="!outputBlob()" (click)="download()">Descargar PNG</button>
+          <button atrButton type="button" size="small" appearance="outlined" (click)="clear()">Cambiar</button>
+        </div>
+      </aside>
+    </section>
+  }
+
+  @if (errorMessage(); as err) {
+    <p class="fx-ib-error" role="alert">{{ err }}</p>
+  }
+</fx-feature-page-shell>

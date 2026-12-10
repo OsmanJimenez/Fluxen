@@ -1,0 +1,51 @@
+<fx-feature-page-shell [definition]="definition">
+  @if (!sourceFile()) {
+    <label class="fx-at-dropzone">
+      <input type="file" accept="image/*" (change)="onFileSelected($event)" />
+      <strong>Selecciona una imagen para escribir texto encima</strong>
+      <span>Personaliza fuente, tamaño, contorno, opacidad y coordenadas X/Y</span>
+    </label>
+  } @else {
+    <section class="fx-at-layout">
+      <div class="fx-at-stage">
+        @if (previewUrl(); as url) {
+          <img [src]="url" alt="Imagen con texto superpuesto" />
+        }
+      </div>
+
+      <aside class="fx-at-controls">
+        <label>
+          <span>Texto (admite saltos de línea)</span>
+          <textarea rows="2" [ngModel]="text()" (ngModelChange)="text.set($event)" (change)="render()"></textarea>
+        </label>
+        <label>
+          <span>Familia tipográfica</span>
+          <select [ngModel]="fontFamily()" (ngModelChange)="fontFamily.set($event); render()">
+            <option value="system-ui, -apple-system, sans-serif">Sans-serif moderna</option>
+            <option value="Georgia, serif">Editorial Serif</option>
+            <option value="Impact, Haettenschweiler, sans-serif">Impact / Display</option>
+            <option value="ui-monospace, Menlo, monospace">Monospace</option>
+          </select>
+        </label>
+        <label><span>Posición X ({{ xPercent() }}%)</span><input type="range" min="5" max="95" [ngModel]="xPercent()" (ngModelChange)="xPercent.set(+$event)" (change)="render()" /></label>
+        <label><span>Posición Y ({{ yPercent() }}%)</span><input type="range" min="5" max="95" [ngModel]="yPercent()" (ngModelChange)="yPercent.set(+$event)" (change)="render()" /></label>
+        <label><span>Tamaño ({{ fontSizePx() }}px)</span><input type="range" min="16" max="160" [ngModel]="fontSizePx()" (ngModelChange)="fontSizePx.set(+$event)" (change)="render()" /></label>
+        <label><span>Contorno ({{ strokeWidthPx() }}px)</span><input type="range" min="0" max="18" [ngModel]="strokeWidthPx()" (ngModelChange)="strokeWidthPx.set(+$event)" (change)="render()" /></label>
+        <label><span>Opacidad ({{ opacity() }})</span><input type="range" min="0.1" max="1" step="0.05" [ngModel]="opacity()" (ngModelChange)="opacity.set(+$event)" (change)="render()" /></label>
+        <div class="fx-at-colors">
+          <label><span>Relleno</span><input type="color" [ngModel]="fillColor()" (ngModelChange)="fillColor.set($event); render()" /></label>
+          <label><span>Contorno</span><input type="color" [ngModel]="strokeColor()" (ngModelChange)="strokeColor.set($event); render()" /></label>
+        </div>
+        <div class="fx-at-actions">
+          <button atrButton type="button" size="small" appearance="filled" (click)="render()">Aplicar</button>
+          <button atrButton type="button" size="small" appearance="filled" [disabled]="!outputBlob()" (click)="download()">Descargar</button>
+          <button atrButton type="button" size="small" appearance="outlined" (click)="clear()">Cambiar</button>
+        </div>
+      </aside>
+    </section>
+  }
+
+  @if (errorMessage(); as err) {
+    <p class="fx-at-error" role="alert">{{ err }}</p>
+  }
+</fx-feature-page-shell>

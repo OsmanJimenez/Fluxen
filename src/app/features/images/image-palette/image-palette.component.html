@@ -1,0 +1,48 @@
+<fx-feature-page-shell [definition]="definition">
+  @if (!sourceFile()) {
+    <label class="fx-ip-dropzone">
+      <input type="file" accept="image/*" (change)="onFileSelected($event)" />
+      <strong>Convierte cualquier foto en una paleta lista para CSS / Tailwind</strong>
+      <span>Extrae tokens semánticos (--img-primary, --img-accent...) directamente desde los píxeles</span>
+    </label>
+  } @else {
+    <section class="fx-ip-layout">
+      <div class="fx-ip-card">
+        @if (previewUrl(); as url) {
+          <img class="fx-ip-img" [src]="url" alt="Foto fuente de paleta" />
+        }
+        <div class="fx-ip-controls">
+          <label>
+            <span>Tonos ({{ count() }})</span>
+            <input type="range" min="3" max="8" [ngModel]="count()" (ngModelChange)="count.set(+$event); generate()" />
+          </label>
+          <button atrButton type="button" size="small" appearance="outlined" (click)="clear()">Cambiar foto</button>
+        </div>
+        <div class="fx-ip-strip">
+          @for (t of tokens(); track t.role) {
+            <div class="fx-ip-chip" [style.background]="t.hex" [style.color]="t.textColor">
+              <span>{{ t.role }}</span>
+              <strong>{{ t.hex }}</strong>
+            </div>
+          }
+        </div>
+      </div>
+
+      <div class="fx-ip-card">
+        <div class="fx-ip-head">
+          <div class="fx-ip-tabs">
+            <button atrButton type="button" size="small" [appearance]="exportFormat() === 'css' ? 'filled' : 'outlined'" (click)="exportFormat.set('css')">CSS</button>
+            <button atrButton type="button" size="small" [appearance]="exportFormat() === 'tailwind' ? 'filled' : 'outlined'" (click)="exportFormat.set('tailwind')">Tailwind</button>
+            <button atrButton type="button" size="small" [appearance]="exportFormat() === 'json' ? 'filled' : 'outlined'" (click)="exportFormat.set('json')">JSON</button>
+          </div>
+          <button type="button" atrCopyButton [text]="exportedCode()">Copiar</button>
+        </div>
+        <pre class="fx-ip-code"><code>{{ exportedCode() }}</code></pre>
+      </div>
+    </section>
+  }
+
+  @if (errorMessage(); as err) {
+    <p class="fx-ip-error" role="alert">{{ err }}</p>
+  }
+</fx-feature-page-shell>

@@ -1,0 +1,52 @@
+<fx-feature-page-shell [definition]="definition">
+  @if (!sourceFile()) {
+    <label class="fx-isp-dropzone">
+      <input type="file" accept="image/*" (change)="onFileSelected($event)" />
+      <strong>Selecciona una imagen para cortarla en cuadrícula</strong>
+      <span>Ideal para mosaicos de Instagram (3×3), carruseles y sprites en ZIP</span>
+    </label>
+  } @else {
+    <section class="fx-isp-layout">
+      <div class="fx-isp-stage">
+        @if (previewUrl(); as url) {
+          <div class="fx-isp-frame">
+            <img [src]="url" alt="Vista previa de cuadrícula de corte" />
+            @for (y of rowLines(); track y) {
+              <div class="fx-isp-hline" [style.top.%]="y"></div>
+            }
+            @for (x of colLines(); track x) {
+              <div class="fx-isp-vline" [style.left.%]="x"></div>
+            }
+          </div>
+        }
+      </div>
+
+      <aside class="fx-isp-controls">
+        <div class="fx-isp-head">
+          <h3>Cuadrícula de corte</h3>
+          <atr-badge tone="info" appearance="soft" size="small">{{ totalTiles() }} piezas</atr-badge>
+        </div>
+        <label><span>Filas ({{ rows() }})</span><input type="range" min="1" max="8" [ngModel]="rows()" (ngModelChange)="rows.set(+$event)" /></label>
+        <label><span>Columnas ({{ cols() }})</span><input type="range" min="1" max="8" [ngModel]="cols()" (ngModelChange)="cols.set(+$event)" /></label>
+        <label>
+          <span>Formato de piezas</span>
+          <select [ngModel]="format()" (ngModelChange)="format.set($event)">
+            <option value="png">PNG</option>
+            <option value="webp">WebP</option>
+            <option value="jpg">JPG</option>
+          </select>
+        </label>
+        <div class="fx-isp-actions">
+          <button atrButton type="button" size="small" appearance="filled" [disabled]="busy()" (click)="exportZip()">
+            {{ busy() ? 'Cortando…' : 'Descargar ' + totalTiles() + ' piezas (.zip)' }}
+          </button>
+          <button atrButton type="button" size="small" appearance="outlined" (click)="clear()">Cambiar</button>
+        </div>
+      </aside>
+    </section>
+  }
+
+  @if (errorMessage(); as err) {
+    <p class="fx-isp-error" role="alert">{{ err }}</p>
+  }
+</fx-feature-page-shell>

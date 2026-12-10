@@ -1,0 +1,126 @@
+.fx-isp-dropzone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: 220px;
+  padding: 2rem;
+  border-radius: 16px;
+  border: 2px dashed var(--fx-border, rgba(15, 23, 42, 0.2));
+  background: var(--fx-surface-card, #fff);
+  cursor: pointer;
+  text-align: center;
+
+  input {
+    display: none;
+  }
+
+  span {
+    font-size: 0.84rem;
+    color: var(--fx-text-secondary, #64748b);
+  }
+}
+
+.fx-isp-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(260px, 0.9fr);
+  gap: 1rem;
+  align-items: start;
+}
+
+.fx-isp-stage,
+.fx-isp-controls {
+  background: var(--fx-surface-card, #fff);
+  border: 1px solid var(--fx-border, rgba(15, 23, 42, 0.1));
+  border-radius: 14px;
+  padding: 1rem;
+}
+
+.fx-isp-stage {
+  display: grid;
+  place-items: center;
+  background: var(--fx-surface-subtle, #f1f5f9);
+}
+
+.fx-isp-frame {
+  position: relative;
+  display: inline-block;
+  line-height: 0;
+
+  img {
+    max-width: 100%;
+    max-height: 420px;
+    display: block;
+  }
+}
+
+.fx-isp-hline,
+.fx-isp-vline {
+  position: absolute;
+  background: rgba(56, 189, 248, 0.92);
+  box-shadow: 0 0 0 1px rgba(15, 23, 42, 0.45);
+  pointer-events: none;
+}
+
+.fx-isp-hline {
+  left: 0;
+  right: 0;
+  height: 2px;
+}
+
+.fx-isp-vline {
+  top: 0;
+  bottom: 0;
+  width: 2px;
+}
+
+.fx-isp-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+
+  > label {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--fx-text-secondary, #475569);
+  }
+
+  select {
+    padding: 0.45rem 0.6rem;
+    border-radius: 8px;
+    border: 1px solid var(--fx-border, rgba(15, 23, 42, 0.16));
+    background: var(--fx-surface-subtle, #f8fafc);
+  }
+}
+
+.fx-isp-head,
+.fx-isp-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+
+  h3 {
+    margin: 0;
+    font-size: 0.92rem;
+  }
+}
+
+.fx-isp-error {
+  margin: 0;
+  padding: 0.75rem 1rem;
+  border-radius: 10px;
+  background: rgba(220, 38, 38, 0.08);
+  color: #b91c1c;
+}
+
+@media (max-width: 820px) {
+  .fx-isp-layout {
+    grid-template-columns: 1fr;
+  }
+}

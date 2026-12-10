@@ -1,0 +1,74 @@
+<fx-feature-page-shell [definition]="definition">
+  <section class="fx-cmb-controls">
+    <div class="fx-cmb-group">
+      <span>Dirección</span>
+      <div class="fx-cmb-row">
+        <button atrButton type="button" size="small" [appearance]="direction() === 'horizontal' ? 'filled' : 'outlined'" (click)="direction.set('horizontal')">Lado a lado (H)</button>
+        <button atrButton type="button" size="small" [appearance]="direction() === 'vertical' ? 'filled' : 'outlined'" (click)="direction.set('vertical')">Apiladas (V)</button>
+      </div>
+    </div>
+    <label class="fx-cmb-group">
+      <span>Separación ({{ gapPx() }}px)</span>
+      <input type="range" min="0" max="80" step="2" [ngModel]="gapPx()" (ngModelChange)="gapPx.set(+$event)" />
+    </label>
+    <label class="fx-cmb-group">
+      <span>Alineación</span>
+      <select [ngModel]="align()" (ngModelChange)="align.set($event)">
+        <option value="center">Centrada</option>
+        <option value="start">Inicio</option>
+        <option value="end">Final</option>
+      </select>
+    </label>
+    <label class="fx-cmb-color">
+      <span>Fondo</span>
+      <input type="color" [ngModel]="bgColor()" (ngModelChange)="bgColor.set($event)" />
+    </label>
+    <label class="fx-cmb-group">
+      <span>Formato</span>
+      <select [ngModel]="format()" (ngModelChange)="format.set($event)">
+        <option value="png">PNG</option>
+        <option value="webp">WebP</option>
+        <option value="jpg">JPG</option>
+      </select>
+    </label>
+  </section>
+
+  <label class="fx-cmb-dropzone">
+    <input type="file" accept="image/*" multiple (change)="onFilesSelected($event)" />
+    <strong>Añade 2 o más imágenes para unirlas</strong>
+    <span>Se combinan en el orden seleccionado dentro de un único lienzo</span>
+  </label>
+
+  @if (files().length > 0) {
+    <section class="fx-cmb-queue">
+      <div class="fx-cmb-head">
+        <atr-badge tone="info" appearance="soft" size="small">{{ files().length }} imagen(es)</atr-badge>
+        <div class="fx-cmb-row">
+          <button atrButton type="button" size="small" appearance="filled" [disabled]="files().length < 2" (click)="runCombine()">Combinar</button>
+          @if (outputBlob()) {
+            <button atrButton type="button" size="small" appearance="filled" (click)="download()">Descargar {{ format().toUpperCase() }}</button>
+          }
+          <button atrButton type="button" size="small" appearance="outlined" (click)="clear()">Limpiar</button>
+        </div>
+      </div>
+      <div class="fx-cmb-pills">
+        @for (f of files(); track f.name + $index; let idx = $index) {
+          <span class="fx-cmb-pill">{{ idx + 1 }}. {{ f.name }} <button type="button" (click)="removeFile(idx)">×</button></span>
+        }
+      </div>
+    </section>
+  }
+
+  @if (previewUrl(); as url) {
+    <section class="fx-cmb-preview">
+      @if (outDims(); as d) {
+        <atr-badge tone="success" appearance="soft" size="small">Resultado: {{ d.width }} × {{ d.height }} px</atr-badge>
+      }
+      <img [src]="url" alt="Imágenes combinadas" />
+    </section>
+  }
+
+  @if (errorMessage(); as err) {
+    <p class="fx-cmb-error" role="alert">{{ err }}</p>
+  }
+</fx-feature-page-shell>

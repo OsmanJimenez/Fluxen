@@ -1,0 +1,40 @@
+<fx-feature-page-shell [definition]="definition">
+  @if (!sourceFile()) {
+    <label class="fx-ce-dropzone">
+      <input type="file" accept="image/*" (change)="onFileSelected($event)" />
+      <strong>Selecciona una imagen para extraer sus colores dominantes</strong>
+      <span>Cuantización real de píxeles en Canvas con HEX, RGB y porcentaje de presencia</span>
+    </label>
+  } @else {
+    <section class="fx-ce-layout">
+      <div class="fx-ce-preview">
+        @if (previewUrl(); as url) {
+          <img [src]="url" alt="Imagen analizada" />
+        }
+        <div class="fx-ce-bar">
+          <label>
+            <span>Colores ({{ colorCount() }})</span>
+            <input type="range" min="3" max="10" step="1" [ngModel]="colorCount()" (ngModelChange)="colorCount.set(+$event); extract()" />
+          </label>
+          <button atrButton type="button" size="small" appearance="outlined" (click)="clear()">Cambiar</button>
+        </div>
+      </div>
+
+      <div class="fx-ce-swatches">
+        @for (c of colors(); track c.hex) {
+          <div class="fx-ce-swatch" [style.background]="c.hex" [style.color]="c.textColor">
+            <div>
+              <strong>{{ c.hex }}</strong>
+              <span>{{ c.rgb }} · {{ c.percentage }}%</span>
+            </div>
+            <button type="button" atrCopyButton [text]="c.hex">Copiar</button>
+          </div>
+        }
+      </div>
+    </section>
+  }
+
+  @if (errorMessage(); as err) {
+    <p class="fx-ce-error" role="alert">{{ err }}</p>
+  }
+</fx-feature-page-shell>

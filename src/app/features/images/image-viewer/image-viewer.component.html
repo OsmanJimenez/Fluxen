@@ -1,0 +1,54 @@
+<fx-feature-page-shell [definition]="definition">
+  @if (slides().length === 0) {
+    <label class="fx-iv-dropzone">
+      <input type="file" accept="image/*" multiple (change)="onFilesSelected($event)" />
+      <strong>Abre una o varias imágenes en el visor interactivo</strong>
+      <span>Navega con ← / →, haz zoom con + / - y restablece con 0</span>
+    </label>
+  } @else {
+    <section class="fx-iv-toolbar">
+      <div class="fx-iv-group">
+        <button atrButton type="button" size="small" appearance="outlined" [disabled]="slides().length <= 1" (click)="stepSlide(-1)">← Anterior</button>
+        <atr-badge tone="info" appearance="soft" size="small">{{ activeIndex() + 1 }} / {{ slides().length }}</atr-badge>
+        <button atrButton type="button" size="small" appearance="outlined" [disabled]="slides().length <= 1" (click)="stepSlide(1)">Siguiente →</button>
+      </div>
+
+      <div class="fx-iv-group">
+        <button atrButton type="button" size="small" appearance="outlined" (click)="adjustZoom(-25)">-</button>
+        <span class="fx-iv-zoom-val">{{ zoomPct() }}%</span>
+        <button atrButton type="button" size="small" appearance="outlined" (click)="adjustZoom(25)">+</button>
+        <button atrButton type="button" size="small" appearance="outlined" (click)="rotateRight()">Rotar 90°</button>
+        <button atrButton type="button" size="small" appearance="outlined" (click)="resetView()">100%</button>
+      </div>
+
+      <div class="fx-iv-group">
+        <button atrButton type="button" size="small" [appearance]="backdrop() === 'dark' ? 'filled' : 'outlined'" (click)="backdrop.set('dark')">Oscuro</button>
+        <button atrButton type="button" size="small" [appearance]="backdrop() === 'light' ? 'filled' : 'outlined'" (click)="backdrop.set('light')">Claro</button>
+        <button atrButton type="button" size="small" [appearance]="backdrop() === 'checker' ? 'filled' : 'outlined'" (click)="backdrop.set('checker')">Alfa</button>
+        <button atrButton type="button" size="small" appearance="outlined" (click)="clearAll()">Cerrar</button>
+      </div>
+    </section>
+
+    @if (activeSlide(); as slide) {
+      <section class="fx-iv-stage" [class]="'fx-iv-stage fx-iv-stage--' + backdrop()">
+        <img [src]="slide.url" [alt]="slide.name" [style.transform]="transformCss()" />
+      </section>
+      <p class="fx-iv-caption">{{ slide.name }}</p>
+    }
+
+    @if (slides().length > 1) {
+      <section class="fx-iv-strip">
+        @for (s of slides(); track s.id; let i = $index) {
+          <button
+            type="button"
+            class="fx-iv-thumb"
+            [class.is-active]="i === activeIndex()"
+            (click)="activeIndex.set(i); rotationDeg.set(0)"
+          >
+            <img [src]="s.url" [alt]="s.name" />
+          </button>
+        }
+      </section>
+    }
+  }
+</fx-feature-page-shell>

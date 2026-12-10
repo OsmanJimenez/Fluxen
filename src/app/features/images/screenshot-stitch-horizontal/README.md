@@ -1,5 +1,19 @@
-# `screenshot-stitch-horizontal`
+# Stitch Images (Side by Side) (`screenshot-stitch-horizontal`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Une dos o más capturas o imágenes de izquierda a derecha en una sola composición horizontal, con controles para reordenar antes de exportar.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Funcionalidad real
+
+- **Reordenamiento horizontal:** botones `←` y `→` por imagen para ajustar la secuencia antes de generar el lienzo final.
+- **Composición Canvas:** soporta separación entre capturas (`0–60px`), alineación vertical (`start`/`center`/`end`), color de fondo y exportación PNG/WebP/JPG.
+
+## Estructura del Vertical Slice
+
+- `screenshot-stitch-horizontal.definition.ts` — Registro y carga diferida.
+- `screenshot-stitch-horizontal.logic.ts` — `computeHorizontalStitchSize` y `stitchHorizontal`.
+- `screenshot-stitch-horizontal.component.ts` / `.html` / `.scss` — Cola reordenable + vista previa.
+- `screenshot-stitch-horizontal.spec.ts` — Pruebas de cálculo de ancho total y alto máximo.
+
+## Limitaciones reales
+
+- No realiza alineación automática por detección de solapamiento de píxeles; une las imágenes secuencialmente con la separación configurada.

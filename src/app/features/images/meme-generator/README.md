@@ -1,5 +1,19 @@
-# `meme-generator`
+# Meme Generator (`meme-generator`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Creador clásico de memes con texto superior e inferior estilo Impact blanco con contorno negro, ajuste automático de líneas y exportación local.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Funcionalidad real
+
+- **Composición en Canvas:** dibuja texto superior e inferior con contorno negro grueso, ajuste automático por palabras (`wrapMemeLines`) y opción de mayúsculas forzadas.
+- **Escala proporcional:** el tamaño de fuente se adapta automáticamente al ancho real de la imagen multiplicado por el factor elegido (`0.6×–1.8×`).
+
+## Estructura del Vertical Slice
+
+- `meme-generator.definition.ts` — Registro y carga diferida.
+- `meme-generator.logic.ts` — `wrapMemeLines` y `renderMemeImage`.
+- `meme-generator.component.ts` / `.html` / `.scss` — Estudio visual de memes.
+- `meme-generator.spec.ts` — Pruebas de salto de línea por palabras.
+
+## Limitaciones reales
+
+- Usa la fuente `Impact` / `Arial Black` instalada en el sistema operativo (100 % offline sin fuentes externas).
