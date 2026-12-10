@@ -1,0 +1,40 @@
+<fx-feature-page-shell [definition]="definition">
+  <section class="pdf-tool">
+    <div class="pdf-tool__toolbar">
+      <label class="pdf-tool__picker">
+        <input type="file" accept=".pdf,application/pdf" (change)="onLeft($event)" />
+        <span>PDF A</span>
+      </label>
+      @if (leftFile(); as a) { <atr-badge tone="info" appearance="soft" size="small">A: {{ a.name }}</atr-badge> }
+      <label class="pdf-tool__picker">
+        <input type="file" accept=".pdf,application/pdf" (change)="onRight($event)" />
+        <span>PDF B</span>
+      </label>
+      @if (rightFile(); as b) { <atr-badge tone="info" appearance="soft" size="small">B: {{ b.name }}</atr-badge> }
+      <button type="button" atrButton appearance="filled" size="small" [disabled]="!leftFile() || !rightFile() || busy()" (click)="run()">
+        {{ busy() ? 'Comparando...' : 'Comparar PDFs' }}
+      </button>
+    </div>
+    @if (errorMessage(); as err) { <p class="pdf-tool__error" role="alert">{{ err }}</p> }
+    @if (report(); as rep) {
+      <div class="pdf-tool__toolbar">
+        <atr-badge [tone]="rep.identicalStructure ? 'success' : 'warning'" appearance="soft" size="small">
+          {{ rep.identicalStructure ? 'Estructura de páginas idéntica' : 'Diferencias detectadas' }} (A: {{ rep.leftPages }} pág. · B: {{ rep.rightPages }} pág.)
+        </atr-badge>
+      </div>
+      <table class="pdf-tool__table">
+        <thead><tr><th>Página</th><th>PDF A</th><th>PDF B</th><th>Estado</th></tr></thead>
+        <tbody>
+          @for (row of rep.rows; track row.pageNumber) {
+            <tr>
+              <td>#{{ row.pageNumber }}</td>
+              <td>{{ row.leftSize }} @if (row.leftRotation !== null) { ({{ row.leftRotation }}°) }</td>
+              <td>{{ row.rightSize }} @if (row.rightRotation !== null) { ({{ row.rightRotation }}°) }</td>
+              <td><atr-badge [tone]="row.status === 'Igual' ? 'success' : 'warning'" appearance="soft" size="small">{{ row.status }}</atr-badge></td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    }
+  </section>
+</fx-feature-page-shell>

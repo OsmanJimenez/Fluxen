@@ -1,5 +1,12 @@
-# `pdf-size-analyzer`
+# PDF Size Analyzer (`pdf-size-analyzer`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Analiza qué objetos internos consumen espacio dentro de un PDF (imágenes XObject, fuentes embebidas, flujos de contenido de página y sobrecarga estructural).
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Qué hace esta feature
+- Enumera todos los objetos indirectos `PDFRawStream` mediante `@cantoo/pdf-lib` y calcula la proporción exacta de bytes.
+
+## Archivos de la slice
+- `pdf-size-analyzer.definition.ts`, `pdf-size-analyzer.logic.ts`, `pdf-size-analyzer.component.{ts,html,scss}`, `pdf-size-analyzer.spec.ts`.
+
+## Limitaciones reales
+- Mide los flujos comprimidos tal como están almacenados en el archivo PDF.

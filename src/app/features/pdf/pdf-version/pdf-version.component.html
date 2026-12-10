@@ -1,0 +1,18 @@
+<fx-feature-page-shell [definition]="definition">
+  <section class="pdf-tool">
+    <div class="pdf-tool__toolbar">
+      <label class="pdf-tool__picker">
+        <input type="file" accept=".pdf,application/pdf" (change)="onFile($event)" />
+        <span>Seleccionar PDF</span>
+      </label>
+      @if (report(); as r) {
+        <atr-badge tone="info" appearance="soft" size="small">PDF {{ r.version }}</atr-badge>
+        <atr-badge [tone]="r.isEncrypted ? 'warning' : 'success'" appearance="soft" size="small">{{ r.isEncrypted ? 'Cifrado' : 'Sin cifrado' }}</atr-badge>
+        <atr-badge [tone]="r.isLinearized ? 'success' : 'neutral'" appearance="soft" size="small">{{ r.isLinearized ? 'Fast Web View' : 'No linealizado' }}</atr-badge>
+        <atr-badge [tone]="r.isTagged ? 'success' : 'neutral'" appearance="soft" size="small">{{ r.isTagged ? 'Etiquetado (Accesible)' : 'Sin etiquetas' }}</atr-badge>
+        <atr-badge [tone]="r.hasAcroForm ? 'info' : 'neutral'" appearance="soft" size="small">{{ r.hasAcroForm ? 'Contiene AcroForm' : 'Sin formulario' }}</atr-badge>
+      }
+    </div>
+    @if (errorMessage(); as err) { <p class="pdf-tool__error" role="alert">{{ err }}</p> }
+  </section>
+</fx-feature-page-shell>

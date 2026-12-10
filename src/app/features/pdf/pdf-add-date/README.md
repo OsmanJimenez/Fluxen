@@ -1,5 +1,12 @@
-# `pdf-add-date`
+# Add Date to PDF (`pdf-add-date`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Estampa la fecha actual o cualquier texto de fecha personalizado en la esquina elegida de todas las páginas de un PDF.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Qué hace esta feature
+- Dibuja texto vectorial nítido con `@cantoo/pdf-lib` en la esquina seleccionada (`top-left`, `top-right`, `bottom-left`, `bottom-right`).
+
+## Archivos de la slice
+- `pdf-add-date.definition.ts`, `pdf-add-date.logic.ts`, `pdf-add-date.component.{ts,html,scss}`, `pdf-add-date.spec.ts`.
+
+## Limitaciones reales
+- Usa fuente estándar Helvetica (WinAnsi).

@@ -1,0 +1,30 @@
+<fx-feature-page-shell [definition]="definition">
+  <section class="pdf-tool">
+    <div class="pdf-tool__toolbar">
+      <label class="pdf-tool__picker">
+        <input type="file" accept=".pdf,application/pdf" (change)="onFile($event)" />
+        <span>Seleccionar PDF</span>
+      </label>
+      @if (inspected()) {
+        <atr-badge tone="info" appearance="soft" size="small">{{ attachments().length }} adjuntos encontrados</atr-badge>
+      }
+    </div>
+    @if (errorMessage(); as err) { <p class="pdf-tool__error" role="alert">{{ err }}</p> }
+    @if (attachments().length > 0) {
+      <table class="pdf-tool__table">
+        <thead><tr><th>Archivo adjunto</th><th>Tamaño</th><th>Acción</th></tr></thead>
+        <tbody>
+          @for (att of attachments(); track att.name + $index) {
+            <tr>
+              <td><code>{{ att.name }}</code></td>
+              <td>{{ att.byteSize }} bytes</td>
+              <td><button type="button" atrButton appearance="outlined" size="small" (click)="download(att)">Descargar</button></td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    } @else if (inspected()) {
+      <p class="pdf-tool__intro">Este PDF no contiene archivos embebidos en <code>/Names /EmbeddedFiles</code>.</p>
+    }
+  </section>
+</fx-feature-page-shell>

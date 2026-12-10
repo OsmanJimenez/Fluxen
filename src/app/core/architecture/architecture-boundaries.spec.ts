@@ -250,8 +250,32 @@ describe('Architectural Boundaries & 546 Decoupled Features Integrity', () => {
       'features/pdf/pdf-n-up',
       'features/pdf/pdf-booklet',
       'features/pdf/pdf-flatten',
+      // Etapa 6B — PDF Stamping, Editing, Inspectors & honest BLOCKED latex-editor (23/23)
+      'features/pdf/pdf-add-date',
+      'features/pdf/pdf-bates',
+      'features/pdf/pdf-page-numbers',
+      'features/pdf/pdf-header-footer',
+      'features/pdf/pdf-watermark',
+      'features/pdf/pdf-sign',
+      'features/pdf/pdf-annotate',
+      'features/pdf/pdf-editor',
+      'features/pdf/pdf-organizer',
+      'features/pdf/pdf-studio',
+      'features/pdf/pdf-compress',
+      'features/pdf/pdf-remove-metadata',
+      'features/pdf/pdf-compare',
+      'features/pdf/pdf-inspector',
+      'features/pdf/pdf-page-counter',
+      'features/pdf/pdf-page-dimensions',
+      'features/pdf/pdf-version',
+      'features/pdf/pdf-fonts',
+      'features/pdf/pdf-color-space',
+      'features/pdf/pdf-attachments',
+      'features/pdf/pdf-size-analyzer',
+      'features/pdf/pdf-structure',
+      'features/pdf/latex-editor',
     ];
-    expect(bespokeDirs.length).toBe(185);
+    expect(bespokeDirs.length).toBe(208);
 
     for (const rel of bespokeDirs) {
       const dirPath = path.join(APP_ROOT, rel);

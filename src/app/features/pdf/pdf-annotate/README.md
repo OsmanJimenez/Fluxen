@@ -1,5 +1,12 @@
-# `pdf-annotate`
+# PDF Annotator (`pdf-annotate`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Agrega notas de comentario con recuadro y resaltados translúcidos sobre cualquier página de un PDF mediante `@cantoo/pdf-lib`.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Qué hace esta feature
+- Permite gestionar una lista de notas y resaltados por página y coordenadas `(x, y)` y estamparlos en el PDF resultante.
+
+## Archivos de la slice
+- `pdf-annotate.definition.ts`, `pdf-annotate.logic.ts`, `pdf-annotate.component.{ts,html,scss}`, `pdf-annotate.spec.ts`.
+
+## Limitaciones reales
+- Las anotaciones se dibujan directamente sobre el flujo de contenido de la página para garantizar visibilidad universal en todos los visores PDF.

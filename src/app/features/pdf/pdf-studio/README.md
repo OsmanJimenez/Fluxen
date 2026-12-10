@@ -1,5 +1,12 @@
-# `pdf-studio`
+# PDF Studio (`pdf-studio`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Espacio unificado para encadenar múltiples operaciones PDF (rotación, marca de agua, numeración y limpieza de metadatos) en un único paso.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Qué hace esta feature
+- Ejecuta las transformaciones activas sobre el documento cargado con `@cantoo/pdf-lib` y reporta los pasos aplicados.
+
+## Archivos de la slice
+- `pdf-studio.definition.ts`, `pdf-studio.logic.ts`, `pdf-studio.component.{ts,html,scss}`, `pdf-studio.spec.ts`.
+
+## Limitaciones reales
+- Para edición de páginas individuales o imposición avanzada, utiliza las herramientas dedicadas (`pdf-organizer`, `pdf-n-up`, `pdf-booklet`).

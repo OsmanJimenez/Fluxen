@@ -1,0 +1,29 @@
+<fx-feature-page-shell [definition]="definition">
+  <section class="pdf-tool">
+    <div class="pdf-tool__toolbar">
+      <label class="pdf-tool__picker">
+        <input type="file" accept=".pdf,application/pdf" (change)="onFile($event)" />
+        <span>{{ sourceFile() ? 'Cambiar PDF' : 'Seleccionar PDF' }}</span>
+      </label>
+      @if (sourceFile(); as f) { <atr-badge tone="info" appearance="soft" size="small">{{ f.name }}</atr-badge> }
+      <button type="button" atrButton appearance="outlined" size="small" (click)="addItem('comment')">+ Nota</button>
+      <button type="button" atrButton appearance="outlined" size="small" (click)="addItem('highlight')">+ Resaltado</button>
+      <button type="button" atrButton appearance="filled" size="small" [disabled]="!sourceFile() || items().length === 0 || busy()" (click)="run()">
+        {{ busy() ? 'Aplicando...' : 'Guardar PDF anotado' }}
+      </button>
+    </div>
+    @if (errorMessage(); as err) { <p class="pdf-tool__error" role="alert">{{ err }}</p> }
+    <ul class="pdf-tool__list">
+      @for (it of items(); track $index) {
+        <li class="pdf-tool__row">
+          <atr-badge [tone]="it.kind === 'highlight' ? 'warning' : 'info'" appearance="soft" size="small">{{ it.kind === 'highlight' ? 'Resaltado' : 'Nota' }}</atr-badge>
+          <input type="number" min="1" [value]="it.pageNumber" (input)="updateNum($index, 'pageNumber', $event)" aria-label="Página" style="width:4.5rem" />
+          @if (it.kind === 'comment') { <input type="text" [value]="it.text" (input)="updateText($index, $event)" placeholder="Texto de nota" /> }
+          <input type="number" [value]="it.x" (input)="updateNum($index, 'x', $event)" aria-label="X" style="width:4.5rem" />
+          <input type="number" [value]="it.y" (input)="updateNum($index, 'y', $event)" aria-label="Y" style="width:4.5rem" />
+          <button type="button" atrButton appearance="text" size="small" (click)="removeItem($index)">Quitar</button>
+        </li>
+      }
+    </ul>
+  </section>
+</fx-feature-page-shell>

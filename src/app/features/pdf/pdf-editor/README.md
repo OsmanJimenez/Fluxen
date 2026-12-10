@@ -1,5 +1,12 @@
-# `pdf-editor`
+# PDF Editor (`pdf-editor`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Editor local de propiedades documentales e inserción de texto superpuesto sobre cualquier página de un PDF.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Qué hace esta feature
+- Carga título y autor existentes, permite actualizarlos e insertar bloques de texto en la página y coordenadas indicadas con `@cantoo/pdf-lib`.
+
+## Archivos de la slice
+- `pdf-editor.definition.ts`, `pdf-editor.logic.ts`, `pdf-editor.component.{ts,html,scss}`, `pdf-editor.spec.ts`.
+
+## Limitaciones reales
+- Inserta nuevo contenido textual encima del PDF existente; no re-maqueta párrafos ya rasterizados o compuestos dentro del flujo original del PDF.

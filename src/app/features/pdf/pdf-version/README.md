@@ -1,5 +1,12 @@
-# `pdf-version`
+# PDF Version Checker (`pdf-version`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Analiza el encabezado binario `%PDF-x.y` y detecta cifrado (`/Encrypt`), linealización Fast Web View (`/Linearized`), accesibilidad (`/StructTreeRoot`) y formularios (`/AcroForm`).
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Qué hace esta feature
+- Inspecciona directamente los bytes del PDF sin necesidad de descifrar ni renderizar el archivo.
+
+## Archivos de la slice
+- `pdf-version.definition.ts`, `pdf-version.logic.ts`, `pdf-version.component.{ts,html,scss}`, `pdf-version.spec.ts`.
+
+## Limitaciones reales
+- La detección de etiquetas `/StructTreeRoot` verifica la presencia del árbol de estructura, no una auditoría completa PDF/UA.

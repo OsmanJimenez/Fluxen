@@ -1,0 +1,25 @@
+<fx-feature-page-shell [definition]="definition">
+  <section class="pdf-tool">
+    <p class="pdf-tool__intro">Reescribe el PDF con flujos de objetos comprimidos (<code>useObjectStreams</code>) y elimina metadatos XMP opcionales. Informa honestamente el ahorro real en bytes (sin recomprimir imágenes rasterizadas internamente).</p>
+    <div class="pdf-tool__toolbar">
+      <label class="pdf-tool__picker">
+        <input type="file" accept=".pdf,application/pdf" (change)="onFile($event)" />
+        <span>{{ sourceFile() ? 'Cambiar PDF' : 'Seleccionar PDF' }}</span>
+      </label>
+      @if (sourceFile(); as f) { <atr-badge tone="info" appearance="soft" size="small">{{ f.name }} ({{ fmtKb(f.size) }})</atr-badge> }
+      <label class="pdf-tool__check"><input type="checkbox" [checked]="stripMetadata()" (change)="stripMetadata.set(!stripMetadata())" /> Eliminar metadatos y XMP</label>
+      <button type="button" atrButton appearance="filled" size="small" [disabled]="!sourceFile() || busy()" (click)="run()">
+        {{ busy() ? 'Optimizando...' : 'Optimizar PDF' }}
+      </button>
+    </div>
+    @if (errorMessage(); as err) { <p class="pdf-tool__error" role="alert">{{ err }}</p> }
+    @if (result(); as res) {
+      <div class="pdf-tool__toolbar">
+        <atr-badge [tone]="res.savedBytes > 0 ? 'success' : 'warning'" appearance="soft" size="small">
+          {{ fmtKb(res.originalBytes) }} → {{ fmtKb(res.outputBytes) }} ({{ res.savedBytes > 0 ? '-' + res.savedPercent + '%' : 'ya optimizado' }})
+        </atr-badge>
+        <button type="button" atrButton appearance="filled" size="small" (click)="download()">Descargar PDF</button>
+      </div>
+    }
+  </section>
+</fx-feature-page-shell>

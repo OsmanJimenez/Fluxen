@@ -1,5 +1,12 @@
-# `pdf-attachments`
+# PDF Attachment Extractor (`pdf-attachments`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Inspecciona el árbol `/Names /EmbeddedFiles` de un PDF y permite descargar los archivos embebidos localmente.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Qué hace esta feature
+- Extrae flujos de archivos adjuntos incrustados mediante `@cantoo/pdf-lib`.
+
+## Archivos de la slice
+- `pdf-attachments.definition.ts`, `pdf-attachments.logic.ts`, `pdf-attachments.component.{ts,html,scss}`, `pdf-attachments.spec.ts`.
+
+## Limitaciones reales
+- Extrae adjuntos directos en `/EmbeddedFiles /Names`; adjuntos comprimidos con filtros personalizados se entregan en su flujo binario almacenado.

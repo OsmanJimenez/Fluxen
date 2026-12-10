@@ -1,0 +1,24 @@
+<fx-feature-page-shell [definition]="definition">
+  <section class="pdf-tool">
+    <div class="pdf-tool__toolbar">
+      <label class="pdf-tool__picker">
+        <input type="file" accept=".pdf,application/pdf" (change)="onFile($event)" />
+        <span>Seleccionar PDF</span>
+      </label>
+      @if (report(); as r) {
+        <atr-badge tone="info" appearance="soft" size="small">{{ fmtKb(r.totalBytes) }} · {{ r.pageCount }} pág.</atr-badge>
+      }
+    </div>
+    @if (errorMessage(); as err) { <p class="pdf-tool__error" role="alert">{{ err }}</p> }
+    @if (report(); as r) {
+      <table class="pdf-tool__table">
+        <thead><tr><th>Categoría de objeto PDF</th><th>Tamaño</th><th>Proporción</th></tr></thead>
+        <tbody>
+          @for (c of r.categories; track c.label) {
+            <tr><td>{{ c.label }}</td><td>{{ fmtKb(c.bytes) }}</td><td>{{ c.percent }}%</td></tr>
+          }
+        </tbody>
+      </table>
+    }
+  </section>
+</fx-feature-page-shell>

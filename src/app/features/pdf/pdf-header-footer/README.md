@@ -1,5 +1,12 @@
-# `pdf-header-footer`
+# PDF Header & Footer (`pdf-header-footer`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Agrega encabezados y pies de página dinámicos a todas las páginas de un PDF usando variables `{page}`, `{pages}`, `{date}` y `{filename}`.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Qué hace esta feature
+- Resuelve las variables por página y dibuja el encabezado y pie centrados en los márgenes superior e inferior mediante `@cantoo/pdf-lib`.
+
+## Archivos de la slice
+- `pdf-header-footer.definition.ts`, `pdf-header-footer.logic.ts`, `pdf-header-footer.component.{ts,html,scss}`, `pdf-header-footer.spec.ts`.
+
+## Limitaciones reales
+- Usa fuente estándar Helvetica.

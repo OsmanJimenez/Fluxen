@@ -1,0 +1,26 @@
+<fx-feature-page-shell [definition]="definition">
+  <section class="pdf-tool">
+    <div class="pdf-tool__toolbar">
+      <label class="pdf-tool__picker">
+        <input type="file" accept=".pdf,application/pdf" (change)="onFile($event)" />
+        <span>Seleccionar PDF</span>
+      </label>
+      @if (report(); as r) {
+        <atr-badge tone="info" appearance="soft" size="small">{{ r.totalPages }} páginas totales</atr-badge>
+        <atr-badge tone="neutral" appearance="soft" size="small">Vertical: {{ r.portraitCount }}</atr-badge>
+        <atr-badge tone="neutral" appearance="soft" size="small">Horizontal: {{ r.landscapeCount }}</atr-badge>
+      }
+    </div>
+    @if (errorMessage(); as err) { <p class="pdf-tool__error" role="alert">{{ err }}</p> }
+    @if (report(); as r) {
+      <table class="pdf-tool__table">
+        <thead><tr><th>Formato de papel</th><th>Páginas</th></tr></thead>
+        <tbody>
+          @for (row of r.sizeDistribution; track row.label) {
+            <tr><td>{{ row.label }}</td><td>{{ row.count }}</td></tr>
+          }
+        </tbody>
+      </table>
+    }
+  </section>
+</fx-feature-page-shell>

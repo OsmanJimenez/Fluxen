@@ -1,15 +1,18 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { AtralumeBadge } from '@osmanjimenez/atralume/badge';
 import { FeaturePageShellComponent } from '../../../shared/shells/feature-page-shell.component';
-import { TextTransformWorkspaceComponent } from '../../../workspace/archetypes/text-transform-workspace.component';
 import { LATEX_EDITOR_DEFINITION } from './latex-editor.definition';
+import { LATEX_BLOCKED_REASON } from './latex-editor.logic';
 
 @Component({
   selector: 'fx-feat-latex-editor',
   standalone: true,
-  imports: [FeaturePageShellComponent, TextTransformWorkspaceComponent],
+  imports: [AtralumeBadge, FeaturePageShellComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<fx-feature-page-shell [definition]="definition"><fx-text-transform-workspace [tool]="definition" /></fx-feature-page-shell>`,
+  templateUrl: './latex-editor.component.html',
+  styleUrl: './latex-editor.component.scss',
 })
 export class LatexEditorComponent {
   readonly definition = LATEX_EDITOR_DEFINITION;
+  readonly reason = LATEX_BLOCKED_REASON;
 }

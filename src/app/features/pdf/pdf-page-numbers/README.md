@@ -1,5 +1,12 @@
-# `pdf-page-numbers`
+# Add Page Numbers (`pdf-page-numbers`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Añade numeración de páginas configurable (`1`, `1 / N`, `Página 1 de N`) en la parte inferior central, inferior derecha o superior derecha.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Qué hace esta feature
+- Estampa números vectoriales en cada página usando `@cantoo/pdf-lib` con número inicial configurable.
+
+## Archivos de la slice
+- `pdf-page-numbers.definition.ts`, `pdf-page-numbers.logic.ts`, `pdf-page-numbers.component.{ts,html,scss}`, `pdf-page-numbers.spec.ts`.
+
+## Limitaciones reales
+- Usa fuente estándar Helvetica.

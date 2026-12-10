@@ -1,5 +1,12 @@
-# `pdf-remove-metadata`
+# Remove PDF Metadata (`pdf-remove-metadata`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Elimina metadatos de privacidad del diccionario `Info` (título, autor, asunto, palabras clave, creador, productor) y borra el flujo `/Metadata` XMP del catálogo PDF.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Qué hace esta feature
+- Sanitiza los campos de autoría localmente con `@cantoo/pdf-lib` antes de compartir el documento.
+
+## Archivos de la slice
+- `pdf-remove-metadata.definition.ts`, `pdf-remove-metadata.logic.ts`, `pdf-remove-metadata.component.{ts,html,scss}`, `pdf-remove-metadata.spec.ts`.
+
+## Limitaciones reales
+- No elimina metadatos EXIF que pudieran existir dentro de imágenes JPEG incrustadas en el PDF.

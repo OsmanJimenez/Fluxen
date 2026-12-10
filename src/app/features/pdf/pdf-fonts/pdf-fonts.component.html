@@ -1,0 +1,26 @@
+<fx-feature-page-shell [definition]="definition">
+  <section class="pdf-tool">
+    <div class="pdf-tool__toolbar">
+      <label class="pdf-tool__picker">
+        <input type="file" accept=".pdf,application/pdf" (change)="onFile($event)" />
+        <span>Seleccionar PDF</span>
+      </label>
+      @if (inspected()) { <atr-badge tone="info" appearance="soft" size="small">{{ fonts().length }} fuentes detectadas</atr-badge> }
+    </div>
+    @if (errorMessage(); as err) { <p class="pdf-tool__error" role="alert">{{ err }}</p> }
+    @if (fonts().length > 0) {
+      <table class="pdf-tool__table">
+        <thead><tr><th>Nombre</th><th>BaseFont PDF</th><th>Subconjunto embebido</th></tr></thead>
+        <tbody>
+          @for (f of fonts(); track f.baseFont) {
+            <tr>
+              <td>{{ f.cleanName }}</td>
+              <td><code>{{ f.baseFont }}</code></td>
+              <td><atr-badge [tone]="f.isSubset ? 'success' : 'neutral'" appearance="soft" size="small">{{ f.isSubset ? 'Sí (Subset)' : 'Estándar / Completa' }}</atr-badge></td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    }
+  </section>
+</fx-feature-page-shell>

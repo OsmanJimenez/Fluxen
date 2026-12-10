@@ -1,5 +1,12 @@
-# `pdf-inspector`
+# PDF Metadata (`pdf-inspector`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Inspector y editor local de metadatos del diccionario `Info` de un PDF (título, autor, asunto, palabras clave, creador y productor).
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Qué hace esta feature
+- Lee los campos existentes con `@cantoo/pdf-lib`, permite editarlos y guarda un nuevo PDF actualizado.
+
+## Archivos de la slice
+- `pdf-inspector.definition.ts`, `pdf-inspector.logic.ts`, `pdf-inspector.component.{ts,html,scss}`, `pdf-inspector.spec.ts`.
+
+## Limitaciones reales
+- Edita el diccionario estándar PDF `Info`; no edita flujos XML XMP personalizados.

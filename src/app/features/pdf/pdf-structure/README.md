@@ -1,5 +1,12 @@
-# `pdf-structure`
+# PDF Structure Inspector (`pdf-structure`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Consolida la estructura completa de un PDF (versión, páginas, campos de formulario, metadatos, fuentes y espacios de color) en un reporte JSON copiable.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Qué hace esta feature
+- Combina inspección binaria con análisis de catálogo `@cantoo/pdf-lib`.
+
+## Archivos de la slice
+- `pdf-structure.definition.ts`, `pdf-structure.logic.ts`, `pdf-structure.component.{ts,html,scss}`, `pdf-structure.spec.ts`.
+
+## Limitaciones reales
+- Los PDFs cifrados con contraseña de apertura no pueden abrirse sin clave.

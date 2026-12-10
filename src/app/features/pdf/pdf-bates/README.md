@@ -1,5 +1,12 @@
-# `pdf-bates`
+# Bates Numbering (`pdf-bates`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Estampa numeración legal secuencial Bates (ej. `ACME-000001`) con fuente monoespaciada `CourierBold` en cada página de un PDF.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Qué hace esta feature
+- Configura prefijo, sufijo, número de inicio, relleno con ceros (1–12 dígitos) y posición de estampado con vista previa instantánea.
+
+## Archivos de la slice
+- `pdf-bates.definition.ts`, `pdf-bates.logic.ts`, `pdf-bates.component.{ts,html,scss}`, `pdf-bates.spec.ts`.
+
+## Limitaciones reales
+- Opera sobre un PDF a la vez; para continuar secuencias en varios archivos, ajusta el campo "Número inicial".

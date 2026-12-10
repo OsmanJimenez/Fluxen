@@ -1,0 +1,25 @@
+<fx-feature-page-shell [definition]="definition">
+  <section class="pdf-tool">
+    <div class="pdf-tool__toolbar">
+      <label class="pdf-tool__picker">
+        <input type="file" accept=".pdf,application/pdf" (change)="onFile($event)" />
+        <span>Seleccionar PDF</span>
+      </label>
+      @if (report(); as r) {
+        <atr-badge [tone]="r.hasCmyk ? 'success' : 'neutral'" appearance="soft" size="small">CMYK: {{ r.hasCmyk ? 'Sí' : 'No' }}</atr-badge>
+        <atr-badge [tone]="r.hasRgb ? 'info' : 'neutral'" appearance="soft" size="small">RGB: {{ r.hasRgb ? 'Sí' : 'No' }}</atr-badge>
+        <atr-badge tone="neutral" appearance="soft" size="small">{{ r.annotationCount }} anotaciones</atr-badge>
+      }
+    </div>
+    @if (errorMessage(); as err) { <p class="pdf-tool__error" role="alert">{{ err }}</p> }
+    @if (report(); as r) {
+      <div class="pdf-tool__toolbar">
+        @for (cs of r.colorSpaces; track cs) {
+          <atr-badge tone="info" appearance="soft" size="small">{{ cs }}</atr-badge>
+        } @empty {
+          <span>No se detectaron operadores explícitos de espacio de color en diccionarios sin comprimir.</span>
+        }
+      </div>
+    }
+  </section>
+</fx-feature-page-shell>

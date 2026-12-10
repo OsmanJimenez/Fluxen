@@ -1,5 +1,12 @@
-# `pdf-watermark`
+# Add Watermark (`pdf-watermark`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Estampa marcas de agua textuales en diagonal con tamaño, ángulo y opacidad configurables en todas las páginas de un PDF.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Qué hace esta feature
+- Dibuja texto vectorial translúcido rotado mediante `@cantoo/pdf-lib`.
+
+## Archivos de la slice
+- `pdf-watermark.definition.ts`, `pdf-watermark.logic.ts`, `pdf-watermark.component.{ts,html,scss}`, `pdf-watermark.spec.ts`.
+
+## Limitaciones reales
+- Aplica la misma marca de agua sobre todas las páginas del documento.

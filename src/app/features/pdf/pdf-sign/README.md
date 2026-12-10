@@ -1,5 +1,12 @@
-# `pdf-sign`
+# Sign PDF (`pdf-sign`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Permite dibujar una firma manuscrita en un lienzo táctil/ratón (PNG transparente) o escribir una firma tipográfica y estamparla en la página y coordenadas indicadas de un PDF.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Qué hace esta feature
+- Captura trazos con `PointerEvent` y embebe la imagen PNG o texto cursivo mediante `@cantoo/pdf-lib`.
+
+## Archivos de la slice
+- `pdf-sign.definition.ts`, `pdf-sign.logic.ts`, `pdf-sign.component.{ts,html,scss}`, `pdf-sign.spec.ts`.
+
+## Limitaciones reales
+- Realiza firma visual incrustada en el contenido del PDF; no emite firmas criptográficas X.509/PAdES con certificado digital.

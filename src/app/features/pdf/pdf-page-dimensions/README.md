@@ -1,5 +1,12 @@
-# `pdf-page-dimensions`
+# PDF Page Size & Orientation (`pdf-page-dimensions`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Inspecciona página por página las dimensiones exactas en puntos y milímetros, el nombre estándar del papel, la orientación y el ángulo de rotación.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Qué hace esta feature
+- Convierte puntos PDF (`72 pt = 25.4 mm`) tomando en cuenta la rotación de cada página.
+
+## Archivos de la slice
+- `pdf-page-dimensions.definition.ts`, `pdf-page-dimensions.logic.ts`, `pdf-page-dimensions.component.{ts,html,scss}`, `pdf-page-dimensions.spec.ts`.
+
+## Limitaciones reales
+- Muestra medidas efectivas de la caja de página (`MediaBox`/`CropBox`).

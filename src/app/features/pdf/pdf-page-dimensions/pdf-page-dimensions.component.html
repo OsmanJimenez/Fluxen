@@ -1,0 +1,29 @@
+<fx-feature-page-shell [definition]="definition">
+  <section class="pdf-tool">
+    <div class="pdf-tool__toolbar">
+      <label class="pdf-tool__picker">
+        <input type="file" accept=".pdf,application/pdf" (change)="onFile($event)" />
+        <span>Seleccionar PDF</span>
+      </label>
+      @if (rows().length > 0) { <atr-badge tone="info" appearance="soft" size="small">{{ rows().length }} páginas analizadas</atr-badge> }
+    </div>
+    @if (errorMessage(); as err) { <p class="pdf-tool__error" role="alert">{{ err }}</p> }
+    @if (rows().length > 0) {
+      <table class="pdf-tool__table">
+        <thead><tr><th>Pág.</th><th>Formato</th><th>Puntos (pt)</th><th>Milímetros (mm)</th><th>Orientación</th><th>Rotación</th></tr></thead>
+        <tbody>
+          @for (r of rows(); track r.page) {
+            <tr>
+              <td>#{{ r.page }}</td>
+              <td>{{ r.paperName }}</td>
+              <td>{{ r.widthPt }} × {{ r.heightPt }}</td>
+              <td>{{ r.widthMm }} × {{ r.heightMm }}</td>
+              <td>{{ r.orientation }}</td>
+              <td>{{ r.rotation }}°</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    }
+  </section>
+</fx-feature-page-shell>

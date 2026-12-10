@@ -1,0 +1,12 @@
+<fx-feature-page-shell [definition]="definition">
+  <section class="pdf-tool">
+    <div class="pdf-tool__toolbar">
+      <atr-badge tone="warning" appearance="soft" size="small">Estado: BLOCKED (Sin motor TeX Live WASM)</atr-badge>
+    </div>
+    <div class="pdf-tool__notice" role="status">
+      <strong>Compilación TeX Live no disponible en este despliegue estático.</strong>
+      <p>{{ reason }}</p>
+      <p>Fluxen no simula compilaciones falsas ni envía tu código fuente a servidores remotos. Para generar PDFs técnicos desde texto estructurado localmente, utiliza <strong>Markdown to PDF</strong> o <strong>HTML to PDF</strong>.</p>
+    </div>
+  </section>
+</fx-feature-page-shell>

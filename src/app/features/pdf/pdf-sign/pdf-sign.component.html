@@ -1,0 +1,38 @@
+<fx-feature-page-shell [definition]="definition">
+  <section class="pdf-tool">
+    <p class="pdf-tool__intro">Estampa una firma visual manuscrita (trazo PNG transparente) o tipográfica en cualquier página del PDF. (Firma visual; no es certificado digital PKI/X.509).</p>
+    <div class="pdf-tool__toolbar">
+      <label class="pdf-tool__picker">
+        <input type="file" accept=".pdf,application/pdf" (change)="onFile($event)" />
+        <span>{{ sourceFile() ? 'Cambiar PDF' : 'Seleccionar PDF' }}</span>
+      </label>
+      @if (sourceFile(); as f) { <atr-badge tone="info" appearance="soft" size="small">{{ f.name }}</atr-badge> }
+      <button type="button" atrButton appearance="text" size="small" (click)="clearCanvas()">Limpiar firma</button>
+    </div>
+
+    <canvas
+      #sigCanvas
+      class="pdf-tool__sig-canvas"
+      width="480"
+      height="150"
+      (pointerdown)="startDraw($event)"
+      (pointermove)="moveDraw($event)"
+      (pointerup)="endDraw()"
+      (pointerleave)="endDraw()"
+    ></canvas>
+
+    <div class="pdf-tool__controls">
+      <label class="pdf-tool__field"><span>O firma tipográfica</span><input type="text" placeholder="Ej. Osman Jiménez" [value]="typedSignature()" (input)="onStr(typedSignature, $event)" /></label>
+      <label class="pdf-tool__field"><span>Página</span><input type="number" min="1" [value]="pageNumber()" (input)="onNum(pageNumber, $event)" /></label>
+      <label class="pdf-tool__field"><span>Posición X (pt)</span><input type="number" min="0" [value]="posX()" (input)="onNum(posX, $event)" /></label>
+      <label class="pdf-tool__field"><span>Posición Y (pt)</span><input type="number" min="0" [value]="posY()" (input)="onNum(posY, $event)" /></label>
+    </div>
+
+    <div class="pdf-tool__toolbar">
+      <button type="button" atrButton appearance="filled" size="small" [disabled]="!sourceFile() || busy()" (click)="run()">
+        {{ busy() ? 'Firmando...' : 'Estampar firma y descargar PDF' }}
+      </button>
+    </div>
+    @if (errorMessage(); as err) { <p class="pdf-tool__error" role="alert">{{ err }}</p> }
+  </section>
+</fx-feature-page-shell>
