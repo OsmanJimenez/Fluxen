@@ -1,0 +1,22 @@
+<fx-feature-page-shell [definition]="definition">
+  <section class="pdf-tool">
+    <div class="pdf-tool__toolbar">
+      <label class="pdf-tool__picker">
+        <input type="file" accept=".pdf,application/pdf" (change)="onFile($event)" />
+        <span>{{ sourceFile() ? 'Cambiar PDF' : 'Seleccionar PDF' }}</span>
+      </label>
+      @if (sourceFile(); as f) { <atr-badge tone="info" appearance="soft" size="small">{{ f.name }}</atr-badge> }
+      @if (lastParts(); as n) { <atr-badge tone="success" appearance="soft" size="small">{{ n }} archivos en ZIP</atr-badge> }
+    </div>
+    <label class="pdf-tool__field">
+      <span>Páginas por bloque (1 = una página por PDF)</span>
+      <input type="number" min="1" max="500" [value]="pagesPerChunk()" (input)="onChunk($event)" />
+    </label>
+    <div class="pdf-tool__toolbar">
+      <button type="button" atrButton appearance="filled" size="small" [disabled]="!sourceFile() || busy()" (click)="split()">
+        {{ busy() ? 'Dividiendo...' : 'Dividir y descargar ZIP' }}
+      </button>
+    </div>
+    @if (errorMessage(); as err) { <p class="pdf-tool__error" role="alert">{{ err }}</p> }
+  </section>
+</fx-feature-page-shell>

@@ -1,0 +1,27 @@
+<fx-feature-page-shell [definition]="definition">
+  <section class="pdf-tool">
+    <p class="pdf-tool__intro">Intercala dos PDFs (caras impares y reversos pares) en un solo documento: F1, R1, F2, R2...</p>
+    <div class="pdf-tool__toolbar">
+      <label class="pdf-tool__picker">
+        <input type="file" accept=".pdf,application/pdf" (change)="onFront($event)" />
+        <span>1. PDF Anversos (impares)</span>
+      </label>
+      @if (frontFile(); as f) { <atr-badge tone="info" appearance="soft" size="small">{{ f.name }}</atr-badge> }
+      <label class="pdf-tool__picker">
+        <input type="file" accept=".pdf,application/pdf" (change)="onBack($event)" />
+        <span>2. PDF Reversos (pares)</span>
+      </label>
+      @if (backFile(); as b) { <atr-badge tone="info" appearance="soft" size="small">{{ b.name }}</atr-badge> }
+    </div>
+    <label class="pdf-tool__check">
+      <input type="checkbox" [checked]="reverseBack()" (change)="reverseBack.set(!reverseBack())" />
+      Invertir orden del PDF de reversos (típico en escáneres ADF de una cara)
+    </label>
+    <div class="pdf-tool__toolbar">
+      <button type="button" atrButton appearance="filled" size="small" [disabled]="!frontFile() || !backFile() || busy()" (click)="run()">
+        {{ busy() ? 'Intercalando...' : 'Intercalar y descargar PDF' }}
+      </button>
+    </div>
+    @if (errorMessage(); as err) { <p class="pdf-tool__error" role="alert">{{ err }}</p> }
+  </section>
+</fx-feature-page-shell>

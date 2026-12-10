@@ -1,5 +1,12 @@
-# `pdf-interleave`
+# Merge Front & Back Scans (`pdf-interleave`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Intercala un PDF de anversos (páginas impares) con un PDF de reversos (páginas pares) para reconstruir documentos escaneados a doble cara.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Qué hace esta feature
+- Soporta invertir automáticamente el archivo de reversos (escáneres de bandeja simple) para producir la secuencia exacta `1, 2, 3, 4...`.
+
+## Archivos de la slice
+- `pdf-interleave.definition.ts`, `pdf-interleave.logic.ts`, `pdf-interleave.component.{ts,html,scss}`, `pdf-interleave.spec.ts`.
+
+## Limitaciones reales
+- Si ambos archivos tienen distinto número de páginas, las páginas sobrantes se añaden al final del documento.

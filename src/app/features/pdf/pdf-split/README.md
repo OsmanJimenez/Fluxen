@@ -1,5 +1,13 @@
-# `pdf-split`
+# Dividir PDF (`pdf-split`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Divide un PDF en bloques fijos de N páginas y empaqueta los PDFs resultantes en un archivo `.zip` local.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Qué hace esta feature
+- Permite configurar cuántas páginas incluye cada fragmento (desde 1 página por archivo hasta bloques de N páginas).
+- Genera cada parte mediante `@cantoo/pdf-lib` y las empaqueta con `@zip.js/zip.js`.
+
+## Archivos de la slice
+- `pdf-split.definition.ts`, `pdf-split.logic.ts`, `pdf-split.component.{ts,html,scss}`, `pdf-split.spec.ts`.
+
+## Limitaciones reales
+- No procesa PDFs cifrados con contraseña de apertura.

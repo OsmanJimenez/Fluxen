@@ -1,14 +1,39 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { ToolWorkspaceComponent } from '../../../workspace/tool-workspace.component';
+import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { AtralumeBadge } from '@osmanjimenez/atralume/badge';
+import { AtralumeButton } from '@osmanjimenez/atralume/button';
+import { triggerBlobDownload } from '../../../infrastructure/files/file-download';
+import { FeaturePageShellComponent } from '../../../shared/shells/feature-page-shell.component';
 import { PDF_REVERSE_DEFINITION } from './pdf-reverse.definition';
+import { reversePdfPages } from './pdf-reverse.logic';
 
 @Component({
   selector: 'fx-feat-pdf-reverse',
   standalone: true,
-  imports: [ToolWorkspaceComponent],
+  imports: [AtralumeBadge, AtralumeButton, FeaturePageShellComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<fx-tool-workspace [toolIdOverride]="definition.id" />`,
+  templateUrl: './pdf-reverse.component.html',
+  styleUrl: './pdf-reverse.component.scss',
 })
 export class PdfReverseComponent {
   readonly definition = PDF_REVERSE_DEFINITION;
+  readonly sourceFile = signal<File | null>(null);
+  readonly busy = signal(false);
+  readonly errorMessage = signal<string | null>(null);
+
+  onFile(e: Event): void { const i = e.target as HTMLInputElement; if (i.files?.[0]) { this.sourceFile.set(i.files[0]); this.errorMessage.set(null); } i.value = ''; }
+
+  async run(): Promise<void> {
+    const f = this.sourceFile();
+    if (!f) return;
+    this.busy.set(true);
+    this.errorMessage.set(null);
+    try {
+      const { blob } = await reversePdfPages(f);
+      triggerBlobDownload(blob, `${f.name.replace(/\.pdf$/i, '')}-reversed.pdf`);
+    } catch (err) {
+      this.errorMessage.set(err instanceof Error ? err.message : 'Error al invertir el orden.');
+    } finally {
+      this.busy.set(false);
+    }
+  }
 }

@@ -1,5 +1,12 @@
-# `pdf-rotate`
+# Rotar páginas PDF (`pdf-rotate`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Rota páginas individuales o todo un documento PDF en incrementos de 90°, 180° o 270° acumulando sobre la rotación previa.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Qué hace esta feature
+- Modifica el diccionario `/Rotate` de cada página seleccionada sin recompresión de imágenes ni pérdida de calidad.
+
+## Archivos de la slice
+- `pdf-rotate.definition.ts`, `pdf-rotate.logic.ts`, `pdf-rotate.component.{ts,html,scss}`, `pdf-rotate.spec.ts`.
+
+## Limitaciones reales
+- Solo soporta múltiplos de 90° conforme a la especificación PDF.

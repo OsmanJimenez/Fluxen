@@ -1,5 +1,12 @@
-# `pdf-booklet`
+# PDF Booklet Maker (`pdf-booklet`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Impone automáticamente un PDF en pliegos de cuadernillo grapado al centro (`saddle-stitch`) sobre hojas A4 apaisadas.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Qué hace esta feature
+- Completa automáticamente con páginas en blanco hasta el siguiente múltiplo de 4 y empareja las caras (`[N, 1]`, `[2, N-1]`, ...).
+
+## Archivos de la slice
+- `pdf-booklet.definition.ts`, `pdf-booklet.logic.ts`, `pdf-booklet.component.{ts,html,scss}`, `pdf-booklet.spec.ts`.
+
+## Limitaciones reales
+- Para imprimir correctamente, configura la impresora en modo doble cara con giro por el borde corto.

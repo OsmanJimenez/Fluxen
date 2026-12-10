@@ -1,0 +1,28 @@
+<fx-feature-page-shell [definition]="definition">
+  <section class="pdf-tool">
+    <div class="pdf-tool__toolbar">
+      <label class="pdf-tool__picker">
+        <input type="file" accept=".pdf,application/pdf" multiple (change)="onFilesSelected($event)" />
+        <span>Añadir archivos PDF</span>
+      </label>
+      <atr-badge tone="info" appearance="soft" size="small">{{ files().length }} PDFs</atr-badge>
+      @if (mergedPages(); as total) { <atr-badge tone="success" appearance="soft" size="small">Unido: {{ total }} pág.</atr-badge> }
+      <button type="button" atrButton appearance="filled" size="small" [disabled]="files().length < 2 || busy()" (click)="merge()">
+        {{ busy() ? 'Uniendo...' : 'Unir PDFs' }}
+      </button>
+    </div>
+    @if (errorMessage(); as err) { <p class="pdf-tool__error" role="alert">{{ err }}</p> }
+    <ul class="pdf-tool__list">
+      @for (f of files(); track f.name + $index) {
+        <li class="pdf-tool__row">
+          <span>{{ $index + 1 }}. {{ f.name }}</span>
+          <div class="pdf-tool__toolbar">
+            <button type="button" atrButton appearance="text" size="small" [disabled]="$index === 0" (click)="move($index, -1)">Subir</button>
+            <button type="button" atrButton appearance="text" size="small" [disabled]="$index === files().length - 1" (click)="move($index, 1)">Bajar</button>
+            <button type="button" atrButton appearance="text" size="small" (click)="remove($index)">Quitar</button>
+          </div>
+        </li>
+      }
+    </ul>
+  </section>
+</fx-feature-page-shell>

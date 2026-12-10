@@ -1,5 +1,12 @@
-# `pdf-flatten`
+# Flatten PDF Form (`pdf-flatten`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Aplana campos de formulario AcroForm en contenido estático no editable usando `@cantoo/pdf-lib`.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Qué hace esta feature
+- Detecta todos los campos AcroForm del documento, ejecuta `form.flatten()` y reporta la cantidad real de campos aplanados.
+
+## Archivos de la slice
+- `pdf-flatten.definition.ts`, `pdf-flatten.logic.ts`, `pdf-flatten.component.{ts,html,scss}`, `pdf-flatten.spec.ts`.
+
+## Limitaciones reales
+- Formularios propietarios XFA dinámicos (LiveCycle) no son soportados por `pdf-lib`.

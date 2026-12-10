@@ -1,5 +1,12 @@
-# `pdf-extract`
+# Extract Pages (`pdf-extract`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Extrae páginas o rangos específicos (`1, 3-5, 8`) de un PDF en un nuevo documento local.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Qué hace esta feature
+- Valida los rangos respecto al total real de páginas y copia únicamente las páginas seleccionadas con `@cantoo/pdf-lib`.
+
+## Archivos de la slice
+- `pdf-extract.definition.ts`, `pdf-extract.logic.ts`, `pdf-extract.component.{ts,html,scss}`, `pdf-extract.spec.ts`.
+
+## Limitaciones reales
+- Rechaza rangos fuera de límites o PDFs cifrados con contraseña.

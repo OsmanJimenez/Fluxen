@@ -1,0 +1,15 @@
+<fx-feature-page-shell [definition]="definition">
+  <section class="pdf-tool">
+    <div class="pdf-tool__toolbar">
+      <button type="button" atrButton appearance="filled" size="small" [disabled]="busy()" (click)="exportPdf()">
+        {{ busy() ? 'Generando...' : 'Exportar PDF' }}
+      </button>
+      @if (pageCount(); as p) { <atr-badge tone="success" appearance="soft" size="small">{{ p }} pág.</atr-badge> }
+    </div>
+    @if (errorMessage(); as err) { <p class="pdf-tool__error" role="alert">{{ err }}</p> }
+    <div class="pdf-tool__controls">
+      <textarea class="pdf-tool__textarea" rows="12" [value]="markdown()" (input)="onInput($event)"></textarea>
+      <div class="pdf-tool__preview" [innerHTML]="previewHtml()"></div>
+    </div>
+  </section>
+</fx-feature-page-shell>

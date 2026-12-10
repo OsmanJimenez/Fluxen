@@ -1,5 +1,12 @@
-# `pdf-resize`
+# Resize PDF Pages (`pdf-resize`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Escala proporcionalmente y centra todas las páginas de un PDF sobre un formato de papel estándar (`A4`, `Letter`, `A3`, `A5`, `Legal`).
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Qué hace esta feature
+- Embebe cada página original mediante `doc.embedPage` dentro del nuevo lienzo preservando la relación de aspecto y contenido vectorial.
+
+## Archivos de la slice
+- `pdf-resize.definition.ts`, `pdf-resize.logic.ts`, `pdf-resize.component.{ts,html,scss}`, `pdf-resize.spec.ts`.
+
+## Limitaciones reales
+- Al embeber páginas en un nuevo documento, las anotaciones interactivas o formularios AcroForm no se transfieren como campos editables.

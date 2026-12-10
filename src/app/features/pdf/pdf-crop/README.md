@@ -1,5 +1,12 @@
-# `pdf-crop`
+# Crop PDF (`pdf-crop`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Recorta los márgenes superior, derecho, inferior e izquierdo (en puntos PDF, `72 pt = 1 in`) actualizando `CropBox` y `MediaBox` en todas las páginas.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Qué hace esta feature
+- Ajusta la caja visible real de cada página con `@cantoo/pdf-lib` validando que la página resultante mantenga un tamaño mínimo útil.
+
+## Archivos de la slice
+- `pdf-crop.definition.ts`, `pdf-crop.logic.ts`, `pdf-crop.component.{ts,html,scss}`, `pdf-crop.spec.ts`.
+
+## Limitaciones reales
+- El recorte oculta la región exterior vía `CropBox`/`MediaBox` sin borrar flujos vectoriales fuera de la caja (no sustituye una censura irreversible).

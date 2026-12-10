@@ -1,5 +1,13 @@
-# `html-to-pdf`
+# HTML to PDF (`html-to-pdf`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Sanitiza fragmentos HTML y genera un documento listo para guardar como PDF mediante el motor de impresión del navegador.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Qué hace esta feature
+- Elimina etiquetas `<script>`, `<iframe>`, protocolos `javascript:` y atributos `on*` antes de previsualizar o imprimir.
+- Ofrece vista previa en vivo, impresión directa a PDF (`window.print`) y descarga del HTML limpio.
+
+## Archivos de la slice
+- `html-to-pdf.definition.ts`, `html-to-pdf.logic.ts`, `html-to-pdf.component.{ts,html,scss}`, `html-to-pdf.spec.ts`.
+
+## Limitaciones reales
+- La generación del archivo PDF final se apoya en el diálogo "Guardar como PDF" del navegador para preservar CSS moderno sin backend.

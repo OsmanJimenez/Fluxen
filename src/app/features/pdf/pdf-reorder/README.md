@@ -1,5 +1,12 @@
-# `pdf-reorder`
+# Reorder Pages (`pdf-reorder`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Reorganiza las páginas de un PDF siguiendo cualquier secuencia personalizada (`3, 1, 2`, rangos ascendentes o descendentes).
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Qué hace esta feature
+- Detecta automáticamente el total de páginas al abrir el PDF y reconstruye el documento en el orden exacto indicado con `@cantoo/pdf-lib`.
+
+## Archivos de la slice
+- `pdf-reorder.definition.ts`, `pdf-reorder.logic.ts`, `pdf-reorder.component.{ts,html,scss}`, `pdf-reorder.spec.ts`.
+
+## Limitaciones reales
+- Rechaza índices fuera del rango real de páginas del documento.

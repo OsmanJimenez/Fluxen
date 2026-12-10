@@ -1,0 +1,41 @@
+.pdf-tool {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+
+  &__intro { margin: 0; font-size: 0.88rem; opacity: 0.85; }
+  &__toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; }
+  &__picker {
+    position: relative; display: inline-flex; padding: 0.5rem 0.95rem;
+    border-radius: 0.5rem; background: var(--fx-accent, #2563eb); color: #fff;
+    font-weight: 600; font-size: 0.875rem; cursor: pointer;
+    input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+  }
+  &__controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: 0.85rem; }
+  &__field {
+    display: flex; flex-direction: column; gap: 0.3rem; font-size: 0.84rem;
+    input, select, textarea {
+      padding: 0.45rem 0.65rem; border-radius: 0.45rem;
+      border: 1px solid var(--fx-border, rgba(148, 163, 184, 0.35));
+      background: var(--fx-surface, transparent); color: inherit; font-family: inherit;
+    }
+  }
+  &__textarea {
+    width: 100%; padding: 0.75rem; border-radius: 0.5rem;
+    border: 1px solid var(--fx-border, rgba(148, 163, 184, 0.35));
+    background: var(--fx-surface, transparent); color: inherit;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.85rem;
+  }
+  &__list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.45rem; }
+  &__row {
+    display: flex; align-items: center; justify-content: space-between; gap: 0.65rem;
+    padding: 0.55rem 0.8rem; border-radius: 0.5rem;
+    border: 1px solid var(--fx-border, rgba(148, 163, 184, 0.25));
+  }
+  &__preview {
+    padding: 1rem; border-radius: 0.6rem;
+    border: 1px solid var(--fx-border, rgba(148, 163, 184, 0.25));
+    background: #fff; color: #0f172a; max-height: 22rem; overflow-y: auto;
+  }
+  &__error { margin: 0; padding: 0.75rem 1rem; border-radius: 0.5rem; background: rgba(239, 68, 68, 0.12); color: #ef4444; }
+}

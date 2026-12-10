@@ -1,5 +1,12 @@
-# `pdf-delete-pages`
+# Delete Pages (`pdf-delete-pages`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Elimina páginas o rangos concretos de un PDF conservando intacto el resto del documento.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Qué hace esta feature
+- Interpreta rangos (`1, 4-5`), valida que quede al menos una página restante y exporta el nuevo PDF con `@cantoo/pdf-lib`.
+
+## Archivos de la slice
+- `pdf-delete-pages.definition.ts`, `pdf-delete-pages.logic.ts`, `pdf-delete-pages.component.{ts,html,scss}`, `pdf-delete-pages.spec.ts`.
+
+## Limitaciones reales
+- Impide generar un PDF vacío de 0 páginas.

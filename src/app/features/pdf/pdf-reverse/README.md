@@ -1,5 +1,12 @@
-# `pdf-reverse`
+# Reverse Pages (`pdf-reverse`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Invierte el orden completo de las páginas de un PDF (`N, N-1, ..., 1`) localmente mediante `@cantoo/pdf-lib`.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Qué hace esta feature
+- Copia todas las páginas en orden inverso preservando tamaño, contenido y rotación original.
+
+## Archivos de la slice
+- `pdf-reverse.definition.ts`, `pdf-reverse.logic.ts`, `pdf-reverse.component.{ts,html,scss}`, `pdf-reverse.spec.ts`.
+
+## Limitaciones reales
+- No modifica PDFs protegidos con contraseña de apertura.

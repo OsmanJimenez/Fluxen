@@ -1,0 +1,49 @@
+<fx-feature-page-shell [definition]="definition">
+  <section class="office-conv">
+    <p class="office-conv__notice">
+      <strong>Conversión tabular estructural:</strong> lee <code>xl/sharedStrings.xml</code> y <code>xl/worksheets/sheet*.xml</code> y exporta hasta 8 columnas por hoja en PDF A4 apaisado. Gráficos, colores condicionales y fórmulas dinámicas no evaluadas no se renderizan.
+    </p>
+
+    <div class="office-conv__toolbar">
+      <label class="office-conv__picker">
+        <input type="file" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" (change)="onFileSelected($event)" />
+        <span>{{ busy() ? 'Convirtiendo...' : 'Seleccionar archivo XLSX' }}</span>
+      </label>
+
+      @if (result(); as res) {
+        <atr-badge tone="success" appearance="soft" size="small">
+          {{ res.sheets.length }} hojas · {{ res.pageCount }} pág. PDF
+        </atr-badge>
+        <button type="button" atrButton appearance="filled" size="small" (click)="download()">
+          Descargar PDF
+        </button>
+        <button type="button" atrButton appearance="text" size="small" (click)="clear()">
+          Limpiar
+        </button>
+      }
+    </div>
+
+    @if (errorMessage(); as err) {
+      <p class="office-conv__error" role="alert">{{ err }}</p>
+    }
+
+    @if (result(); as res) {
+      @for (sheet of res.sheets; track sheet.name) {
+        <div class="office-conv__preview">
+          <h4>{{ sheet.name }} ({{ sheet.rows.length }} filas)</h4>
+          <table>
+            <tbody>
+              @for (row of sheet.rows.slice(0, 12); track $index) {
+                <tr>
+                  @for (cell of row.slice(0, 8); track $index) {
+                    <td>{{ cell }}</td>
+                  }
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      }
+    }
+  </section>
+</fx-feature-page-shell>

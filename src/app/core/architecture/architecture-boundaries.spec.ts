@@ -226,8 +226,32 @@ describe('Architectural Boundaries & 546 Decoupled Features Integrity', () => {
       'features/business/receipt-generator',
       'features/business/revenue-calculator',
       'features/business/roas-calculator',
+      // Etapa 6A — Office (3/3) & PDF Core Page/Layout Ops (20/20)
+      'features/office/word-to-pdf',
+      'features/office/excel-to-pdf',
+      'features/office/pptx-to-pdf',
+      'features/pdf/text-to-pdf',
+      'features/pdf/markdown-to-pdf',
+      'features/pdf/html-to-pdf',
+      'features/pdf/images-to-pdf',
+      'features/pdf/pdf-merge',
+      'features/pdf/pdf-split',
+      'features/pdf/pdf-extract',
+      'features/pdf/pdf-extract-odd-even',
+      'features/pdf/pdf-delete-pages',
+      'features/pdf/pdf-duplicate',
+      'features/pdf/pdf-reverse',
+      'features/pdf/pdf-reorder',
+      'features/pdf/pdf-rotate',
+      'features/pdf/pdf-interleave',
+      'features/pdf/pdf-resize',
+      'features/pdf/pdf-crop',
+      'features/pdf/pdf-margins',
+      'features/pdf/pdf-n-up',
+      'features/pdf/pdf-booklet',
+      'features/pdf/pdf-flatten',
     ];
-    expect(bespokeDirs.length).toBe(162);
+    expect(bespokeDirs.length).toBe(185);
 
     for (const rel of bespokeDirs) {
       const dirPath = path.join(APP_ROOT, rel);

@@ -1,5 +1,12 @@
-# `pdf-margins`
+# Add Margins to PDF (`pdf-margins`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Añade espacio en blanco alrededor de cada página (ideal para encuadernación o anotaciones manuales) sin escalar ni deformar el contenido original.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Qué hace esta feature
+- Expande las dimensiones de cada página sumando los puntos configurados en los cuatro bordes y dibuja la página original desplazada en `(left, bottom)`.
+
+## Archivos de la slice
+- `pdf-margins.definition.ts`, `pdf-margins.logic.ts`, `pdf-margins.component.{ts,html,scss}`, `pdf-margins.spec.ts`.
+
+## Limitaciones reales
+- 72 puntos equivalen a 1 pulgada (25.4 mm).

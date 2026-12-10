@@ -1,0 +1,39 @@
+<fx-feature-page-shell [definition]="definition">
+  <section class="office-conv">
+    <p class="office-conv__notice">
+      <strong>Conversión estructural local:</strong> extrae párrafos reales desde <code>word/document.xml</code> y genera un PDF paginado A4 con <code>pdf-lib</code>. Estilos complejos, imágenes flotantes y tablas anidadas no se renderizan con fidelidad visual de Word.
+    </p>
+
+    <div class="office-conv__toolbar">
+      <label class="office-conv__picker">
+        <input type="file" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document" (change)="onFileSelected($event)" />
+        <span>{{ busy() ? 'Convirtiendo...' : 'Seleccionar archivo DOCX' }}</span>
+      </label>
+
+      @if (result(); as res) {
+        <atr-badge tone="success" appearance="soft" size="small">
+          {{ res.pageCount }} pág. · {{ res.paragraphs.length }} párrafos
+        </atr-badge>
+        <button type="button" atrButton appearance="filled" size="small" (click)="download()">
+          Descargar PDF
+        </button>
+        <button type="button" atrButton appearance="text" size="small" (click)="clear()">
+          Limpiar
+        </button>
+      }
+    </div>
+
+    @if (errorMessage(); as err) {
+      <p class="office-conv__error" role="alert">{{ err }}</p>
+    }
+
+    @if (result(); as res) {
+      <div class="office-conv__preview">
+        <h4>Vista previa de párrafos extraídos</h4>
+        @for (p of res.paragraphs.slice(0, 20); track $index) {
+          <p>{{ p }}</p>
+        }
+      </div>
+    }
+  </section>
+</fx-feature-page-shell>

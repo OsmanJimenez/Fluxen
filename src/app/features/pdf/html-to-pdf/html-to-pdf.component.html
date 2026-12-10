@@ -1,0 +1,13 @@
+<fx-feature-page-shell [definition]="definition">
+  <section class="pdf-tool">
+    <p class="pdf-tool__intro">Sanitiza HTML (elimina <code>&lt;script&gt;</code>, <code>&lt;iframe&gt;</code> y manejadores <code>on*</code>) y utiliza el motor de impresión nativo del navegador para guardar un PDF con fidelidad CSS.</p>
+    <div class="pdf-tool__toolbar">
+      <button type="button" atrButton appearance="filled" size="small" (click)="printPdf()">Imprimir / Guardar PDF</button>
+      <button type="button" atrButton appearance="outlined" size="small" (click)="downloadHtml()">Descargar HTML limpio</button>
+    </div>
+    <div class="pdf-tool__controls">
+      <textarea class="pdf-tool__textarea" rows="12" [value]="htmlSource()" (input)="onInput($event)"></textarea>
+      <div class="pdf-tool__preview" [innerHTML]="safePreview()"></div>
+    </div>
+  </section>
+</fx-feature-page-shell>

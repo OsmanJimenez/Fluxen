@@ -1,0 +1,46 @@
+<fx-feature-page-shell [definition]="definition">
+  <section class="office-conv">
+    <p class="office-conv__notice">
+      <strong>Reconstrucción estructural de diapositivas:</strong> lee <code>ppt/slides/slide*.xml</code> en orden y genera páginas PDF panorámicas 16:9 (960×540 pt) con títulos y viñetas. Animaciones, temas gráficos e imágenes incrustadas no se replican visualmente.
+    </p>
+
+    <div class="office-conv__toolbar">
+      <label class="office-conv__picker">
+        <input type="file" accept=".pptx,application/vnd.openxmlformats-officedocument.presentationml.presentation" (change)="onFileSelected($event)" />
+        <span>{{ busy() ? 'Convirtiendo...' : 'Seleccionar archivo PPTX' }}</span>
+      </label>
+
+      @if (result(); as res) {
+        <atr-badge tone="success" appearance="soft" size="small">
+          {{ res.slides.length }} diapositivas → {{ res.pageCount }} pág. PDF 16:9
+        </atr-badge>
+        <button type="button" atrButton appearance="filled" size="small" (click)="download()">
+          Descargar PDF
+        </button>
+        <button type="button" atrButton appearance="text" size="small" (click)="clear()">
+          Limpiar
+        </button>
+      }
+    </div>
+
+    @if (errorMessage(); as err) {
+      <p class="office-conv__error" role="alert">{{ err }}</p>
+    }
+
+    @if (result(); as res) {
+      <div class="office-conv__slides">
+        @for (slide of res.slides; track slide.index) {
+          <article class="office-conv__slide-card">
+            <span class="office-conv__slide-num">Diapositiva {{ slide.index }}</span>
+            <h4>{{ slide.title }}</h4>
+            <ul>
+              @for (b of slide.bullets; track $index) {
+                <li>{{ b }}</li>
+              }
+            </ul>
+          </article>
+        }
+      </div>
+    }
+  </section>
+</fx-feature-page-shell>

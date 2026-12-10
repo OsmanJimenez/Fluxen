@@ -1,5 +1,12 @@
-# `pdf-duplicate`
+# Duplicate Pages (`pdf-duplicate`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Duplica páginas seleccionadas dentro de un PDF insertando entre 1 y 20 copias adicionales inmediatamente después de cada página elegida.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Qué hace esta feature
+- Copia los objetos de página reales mediante `@cantoo/pdf-lib` preservando el orden y contenido del documento.
+
+## Archivos de la slice
+- `pdf-duplicate.definition.ts`, `pdf-duplicate.logic.ts`, `pdf-duplicate.component.{ts,html,scss}`, `pdf-duplicate.spec.ts`.
+
+## Limitaciones reales
+- Límite de 20 copias adicionales por operación para prevenir uso excesivo de memoria en el navegador.
