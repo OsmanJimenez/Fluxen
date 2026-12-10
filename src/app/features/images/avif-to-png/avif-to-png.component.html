@@ -1,0 +1,15 @@
+<fx-feature-page-shell [definition]="definition">
+  <fx-image-batch-runner
+    accept="image/avif,.avif"
+    dropTitle="Selecciona uno o varios archivos .avif"
+    dropHint="Conversión directa a PNG sin pérdida conservando el canal alfa"
+    actionLabel="Convertir AVIF a PNG"
+    zipFileName="avif-to-png.zip"
+    [processor]="processor"
+  >
+    <div class="fx-a2p-banner">
+      <atr-badge tone="info" appearance="soft" size="small">PNG sin pérdida</atr-badge>
+      <span>Conserva transparencia alfa y resolución original sin compresión destructiva.</span>
+    </div>
+  </fx-image-batch-runner>
+</fx-feature-page-shell>

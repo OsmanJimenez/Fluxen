@@ -1,0 +1,55 @@
+<fx-feature-page-shell [definition]="definition">
+  <fx-image-batch-runner
+    accept="image/*"
+    dropTitle="Selecciona múltiples imágenes para procesar en una sola pasada"
+    dropHint="Redimensiona, rota, convierte y comprime todo el lote a un archivo ZIP"
+    actionLabel="Ejecutar lote completo"
+    zipFileName="fluxen-batch-images.zip"
+    [processor]="processor"
+  >
+    <div class="fx-bi-bar">
+      <label>
+        <span>Formato</span>
+        <select [ngModel]="format()" (ngModelChange)="format.set($event)">
+          <option value="webp">WebP</option>
+          <option value="jpg">JPG</option>
+          <option value="png">PNG</option>
+        </select>
+      </label>
+
+      @if (format() !== 'png') {
+        <label>
+          <span>Calidad ({{ qualityPct() }}%)</span>
+          <input type="range" min="20" max="100" step="2" [ngModel]="qualityPct()" (ngModelChange)="qualityPct.set(+$event)" />
+        </label>
+      }
+
+      <label>
+        <span>Ancho máximo (px)</span>
+        <input
+          type="number"
+          min="64"
+          max="8000"
+          placeholder="Sin límite"
+          [ngModel]="maxWidth()"
+          (ngModelChange)="maxWidth.set($event ? +$event : null)"
+        />
+      </label>
+
+      <label>
+        <span>Rotación</span>
+        <select [ngModel]="rotateDeg()" (ngModelChange)="rotateDeg.set($any(+$event))">
+          <option [ngValue]="0">0° (original)</option>
+          <option [ngValue]="90">90°</option>
+          <option [ngValue]="180">180°</option>
+          <option [ngValue]="270">270°</option>
+        </select>
+      </label>
+
+      <label>
+        <span>Prefijo de salida</span>
+        <input type="text" [ngModel]="prefix()" (ngModelChange)="prefix.set($event)" placeholder="ej. web-" />
+      </label>
+    </div>
+  </fx-image-batch-runner>
+</fx-feature-page-shell>

@@ -1,0 +1,15 @@
+<fx-feature-page-shell [definition]="definition">
+  <fx-image-batch-runner
+    accept="image/gif,.gif"
+    dropTitle="Selecciona uno o varios archivos .gif"
+    dropHint="Convierte GIF estáticos (o el primer fotograma de un GIF animado) a PNG con transparencia"
+    actionLabel="Convertir GIF a PNG"
+    zipFileName="gif-to-png.zip"
+    [processor]="processor"
+  >
+    <div class="fx-g2p-banner">
+      <atr-badge tone="info" appearance="soft" size="small">Primer fotograma → PNG</atr-badge>
+      <span>Preserva transparencia del GIF y genera archivos PNG estándar listos para edición o web.</span>
+    </div>
+  </fx-image-batch-runner>
+</fx-feature-page-shell>

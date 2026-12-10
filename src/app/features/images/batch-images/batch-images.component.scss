@@ -1,0 +1,28 @@
+.fx-bi-bar {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 0.75rem;
+  align-items: end;
+  background: var(--fx-surface-card, #fff);
+  border: 1px solid var(--fx-border, rgba(15, 23, 42, 0.1));
+  border-radius: 14px;
+  padding: 0.9rem 1rem;
+
+  label {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--fx-text-secondary, #475569);
+  }
+
+  select,
+  input[type='number'],
+  input[type='text'] {
+    padding: 0.45rem 0.6rem;
+    border-radius: 8px;
+    border: 1px solid var(--fx-border, rgba(15, 23, 42, 0.16));
+    background: var(--fx-surface-subtle, #f8fafc);
+  }
+}

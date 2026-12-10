@@ -1,14 +1,14 @@
 {
   "schemaVersion": "2.0.0",
-  "updatedAt": "2026-12-10T12:12:20.877Z",
+  "updatedAt": "2026-12-10T12:29:16.823Z",
   "methodology": "individual-tool-verification-12-step",
   "summary": {
     "totalTools": 546,
     "decoupledFeatureDirectories": 546,
     "autonomousVerticalSlicesWithOwnProcessor": 30,
-    "verified": 61,
+    "verified": 81,
     "blocked": 10,
-    "unreviewed": 475
+    "unreviewed": 455
   },
   "records": [
     {
@@ -16,51 +16,69 @@
       "route": "/tool/image-convert",
       "referenceUrl": "https://jellykit.site/tools/image-convert/",
       "expectedBehavior": "",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Universal PNG/JPG/WebP single & batch converter with quality, JPG matte color, optional maxWidth, and ZIP export.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Autonomous vertical slice (.definition.ts, .logic.ts, .component.ts/.html/.scss, .spec.ts, aligned README.md) verified in Etapa 2A."
+      ],
+      "testReferences": [
+        "src/app/features/images/image-convert/image-convert.spec.ts",
+        "src/app/core/architecture/architecture-boundaries.spec.ts"
+      ],
       "lastReviewedCommit": null,
-      "architectureStatus": "UNREVIEWED"
+      "architectureStatus": "UNREVIEWED",
+      "featurePath": "src/app/features/images/image-convert"
     },
     {
       "toolId": "image-compress",
       "route": "/tool/image-compress",
       "referenceUrl": "https://jellykit.site/tools/image-compress/",
       "expectedBehavior": "",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Local Canvas compressor (WebP/JPG/PNG) with quality slider, JPG matte fill, optional maxWidth, honest byte savings, and side-by-side preview.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Autonomous vertical slice (.definition.ts, .logic.ts, .component.ts/.html/.scss, .spec.ts, aligned README.md) verified in Etapa 2A."
+      ],
+      "testReferences": [
+        "src/app/features/images/image-compress/image-compress.spec.ts",
+        "src/app/core/architecture/architecture-boundaries.spec.ts"
+      ],
       "lastReviewedCommit": null,
-      "architectureStatus": "UNREVIEWED"
+      "architectureStatus": "UNREVIEWED",
+      "featurePath": "src/app/features/images/image-compress"
     },
     {
       "toolId": "image-resize",
       "route": "/tool/image-resize",
       "referenceUrl": "https://jellykit.site/tools/image-resize/",
       "expectedBehavior": "",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Pixel and percentage image resizer with aspect-ratio lock, 5 presets, and high-quality Canvas smoothing.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Autonomous vertical slice (.definition.ts, .logic.ts, .component.ts/.html/.scss, .spec.ts, aligned README.md) verified in Etapa 2A."
+      ],
+      "testReferences": [
+        "src/app/features/images/image-resize/image-resize.spec.ts",
+        "src/app/core/architecture/architecture-boundaries.spec.ts"
+      ],
       "lastReviewedCommit": null,
-      "architectureStatus": "UNREVIEWED"
+      "architectureStatus": "UNREVIEWED",
+      "featurePath": "src/app/features/images/image-resize"
     },
     {
       "toolId": "pdf-merge",
@@ -514,68 +532,92 @@
       "route": "/tool/image-optimizer",
       "referenceUrl": "https://jellykit.site/tools/image-optimizer/",
       "expectedBehavior": "Image Optimizer: Image Image Optimizer One-click WebP optimization for the web",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "One-click WebP web optimizer with 4 resolution/quality profiles and exact byte reduction reporting.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Autonomous vertical slice (.definition.ts, .logic.ts, .component.ts/.html/.scss, .spec.ts, aligned README.md) verified in Etapa 2A."
+      ],
+      "testReferences": [
+        "src/app/features/images/image-optimizer/image-optimizer.spec.ts",
+        "src/app/core/architecture/architecture-boundaries.spec.ts"
+      ],
       "lastReviewedCommit": null,
-      "architectureStatus": "UNREVIEWED"
+      "architectureStatus": "UNREVIEWED",
+      "featurePath": "src/app/features/images/image-optimizer"
     },
     {
       "toolId": "batch-resize",
       "route": "/tool/batch-resize",
       "referenceUrl": "https://jellykit.site/tools/batch-resize/",
       "expectedBehavior": "Batch Resize: Image Batch Resize Resize dozens of images at once",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Multi-file resizer supporting fit-width, fit-height, percentage, and exact dimensions with ZIP export.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Autonomous vertical slice (.definition.ts, .logic.ts, .component.ts/.html/.scss, .spec.ts, aligned README.md) verified in Etapa 2A."
+      ],
+      "testReferences": [
+        "src/app/features/images/batch-resize/batch-resize.spec.ts",
+        "src/app/core/architecture/architecture-boundaries.spec.ts"
+      ],
       "lastReviewedCommit": null,
-      "architectureStatus": "UNREVIEWED"
+      "architectureStatus": "UNREVIEWED",
+      "featurePath": "src/app/features/images/batch-resize"
     },
     {
       "toolId": "batch-convert",
       "route": "/tool/batch-convert",
       "referenceUrl": "https://jellykit.site/tools/batch-convert/",
       "expectedBehavior": "Batch Converter: Image Batch Converter Convert many images to one format",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Multi-file format unifier (PNG/WebP/JPG) with contextual quality/matte controls and ZIP export.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Autonomous vertical slice (.definition.ts, .logic.ts, .component.ts/.html/.scss, .spec.ts, aligned README.md) verified in Etapa 2A."
+      ],
+      "testReferences": [
+        "src/app/features/images/batch-convert/batch-convert.spec.ts",
+        "src/app/core/architecture/architecture-boundaries.spec.ts"
+      ],
       "lastReviewedCommit": null,
-      "architectureStatus": "UNREVIEWED"
+      "architectureStatus": "UNREVIEWED",
+      "featurePath": "src/app/features/images/batch-convert"
     },
     {
       "toolId": "batch-compress",
       "route": "/tool/batch-compress",
       "referenceUrl": "https://jellykit.site/tools/batch-compress/",
       "expectedBehavior": "Batch Compressor: Image Batch Compressor Compress a whole folder of images",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Multi-file WebP/JPG compressor with quality + optional maxWidth and ZIP download.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Autonomous vertical slice (.definition.ts, .logic.ts, .component.ts/.html/.scss, .spec.ts, aligned README.md) verified in Etapa 2A."
+      ],
+      "testReferences": [
+        "src/app/features/images/batch-compress/batch-compress.spec.ts",
+        "src/app/core/architecture/architecture-boundaries.spec.ts"
+      ],
       "lastReviewedCommit": null,
-      "architectureStatus": "UNREVIEWED"
+      "architectureStatus": "UNREVIEWED",
+      "featurePath": "src/app/features/images/batch-compress"
     },
     {
       "toolId": "image-redact",
@@ -1358,51 +1400,69 @@
       "route": "/tool/image-flip",
       "referenceUrl": "https://jellykit.site/tools/image-flip/",
       "expectedBehavior": "Image Flipper: Image Image Flipper Mirror an image horizontally or vertically",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Direct horizontal/vertical/combined pixel flipper with instant preview and PNG/WebP/JPG export.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Autonomous vertical slice (.definition.ts, .logic.ts, .component.ts/.html/.scss, .spec.ts, aligned README.md) verified in Etapa 2A."
+      ],
+      "testReferences": [
+        "src/app/features/images/image-flip/image-flip.spec.ts",
+        "src/app/core/architecture/architecture-boundaries.spec.ts"
+      ],
       "lastReviewedCommit": null,
-      "architectureStatus": "UNREVIEWED"
+      "architectureStatus": "UNREVIEWED",
+      "featurePath": "src/app/features/images/image-flip"
     },
     {
       "toolId": "batch-rotate",
       "route": "/tool/batch-rotate",
       "referenceUrl": "https://jellykit.site/tools/batch-rotate/",
       "expectedBehavior": "Batch Rotate: Image Batch Rotate Rotate or flip many images at once",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Multi-file orthogonal rotator (0/90/180/270) + H/V flip with automatic dimension swap and ZIP export.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Autonomous vertical slice (.definition.ts, .logic.ts, .component.ts/.html/.scss, .spec.ts, aligned README.md) verified in Etapa 2A."
+      ],
+      "testReferences": [
+        "src/app/features/images/batch-rotate/batch-rotate.spec.ts",
+        "src/app/core/architecture/architecture-boundaries.spec.ts"
+      ],
       "lastReviewedCommit": null,
-      "architectureStatus": "UNREVIEWED"
+      "architectureStatus": "UNREVIEWED",
+      "featurePath": "src/app/features/images/batch-rotate"
     },
     {
       "toolId": "batch-crop",
       "route": "/tool/batch-crop",
       "referenceUrl": "https://jellykit.site/tools/batch-crop/",
       "expectedBehavior": "Batch Crop to Ratio: Image Batch Crop to Ratio Crop many images to 1:1, 4:5, 16:9 and more",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Multi-file centered aspect-ratio cropper (1:1, 4:5, 16:9, 9:16, 4:3, 3:2) with ZIP export.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Autonomous vertical slice (.definition.ts, .logic.ts, .component.ts/.html/.scss, .spec.ts, aligned README.md) verified in Etapa 2A."
+      ],
+      "testReferences": [
+        "src/app/features/images/batch-crop/batch-crop.spec.ts",
+        "src/app/core/architecture/architecture-boundaries.spec.ts"
+      ],
       "lastReviewedCommit": null,
-      "architectureStatus": "UNREVIEWED"
+      "architectureStatus": "UNREVIEWED",
+      "featurePath": "src/app/features/images/batch-crop"
     },
     {
       "toolId": "image-border",
@@ -1426,34 +1486,46 @@
       "route": "/tool/rounded-corners",
       "referenceUrl": "https://jellykit.site/tools/rounded-corners/",
       "expectedBehavior": "Rounded Corners: Image Rounded Corners Round the corners of any image (transparent PNG)",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Alpha-preserving rounded rectangle clip with 0-50% radius, optional border stroke, and checkerboard PNG preview.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Autonomous vertical slice (.definition.ts, .logic.ts, .component.ts/.html/.scss, .spec.ts, aligned README.md) verified in Etapa 2A."
+      ],
+      "testReferences": [
+        "src/app/features/images/rounded-corners/rounded-corners.spec.ts",
+        "src/app/core/architecture/architecture-boundaries.spec.ts"
+      ],
       "lastReviewedCommit": null,
-      "architectureStatus": "UNREVIEWED"
+      "architectureStatus": "UNREVIEWED",
+      "featurePath": "src/app/features/images/rounded-corners"
     },
     {
       "toolId": "circle-crop",
       "route": "/tool/circle-crop",
       "referenceUrl": "https://jellykit.site/tools/circle-crop/",
       "expectedBehavior": "Circle Crop: Crop to a circle, for avatars and profile photos",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Circular avatar cropper with cover zoom, X/Y pan, optional ring border, and transparent PNG output.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Autonomous vertical slice (.definition.ts, .logic.ts, .component.ts/.html/.scss, .spec.ts, aligned README.md) verified in Etapa 2A."
+      ],
+      "testReferences": [
+        "src/app/features/images/circle-crop/circle-crop.spec.ts",
+        "src/app/core/architecture/architecture-boundaries.spec.ts"
+      ],
       "lastReviewedCommit": null,
-      "architectureStatus": "UNREVIEWED"
+      "architectureStatus": "UNREVIEWED",
+      "featurePath": "src/app/features/images/circle-crop"
     },
     {
       "toolId": "screenshot-stitch-vertical",
@@ -1579,102 +1651,138 @@
       "route": "/tool/jpg-to-webp",
       "referenceUrl": "https://jellykit.site/tools/jpg-to-webp/",
       "expectedBehavior": "JPG to WebP: Image JPG to WebP Convert JPG images to WebP, one or many",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Dedicated JPG -> WebP single & batch converter with quality slider and ZIP download.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Autonomous vertical slice (.definition.ts, .logic.ts, .component.ts/.html/.scss, .spec.ts, aligned README.md) verified in Etapa 2A."
+      ],
+      "testReferences": [
+        "src/app/features/images/jpg-to-webp/jpg-to-webp.spec.ts",
+        "src/app/core/architecture/architecture-boundaries.spec.ts"
+      ],
       "lastReviewedCommit": null,
-      "architectureStatus": "UNREVIEWED"
+      "architectureStatus": "UNREVIEWED",
+      "featurePath": "src/app/features/images/jpg-to-webp"
     },
     {
       "toolId": "png-to-webp",
       "route": "/tool/png-to-webp",
       "referenceUrl": "https://jellykit.site/tools/png-to-webp/",
       "expectedBehavior": "PNG to WebP: Image PNG to WebP Convert PNG images to WebP, one or many",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Dedicated PNG -> WebP single & batch converter preserving alpha transparency with quality control.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Autonomous vertical slice (.definition.ts, .logic.ts, .component.ts/.html/.scss, .spec.ts, aligned README.md) verified in Etapa 2A."
+      ],
+      "testReferences": [
+        "src/app/features/images/png-to-webp/png-to-webp.spec.ts",
+        "src/app/core/architecture/architecture-boundaries.spec.ts"
+      ],
       "lastReviewedCommit": null,
-      "architectureStatus": "UNREVIEWED"
+      "architectureStatus": "UNREVIEWED",
+      "featurePath": "src/app/features/images/png-to-webp"
     },
     {
       "toolId": "avif-to-jpg",
       "route": "/tool/avif-to-jpg",
       "referenceUrl": "https://jellykit.site/tools/avif-to-jpg/",
       "expectedBehavior": "AVIF to JPG: Image AVIF to JPG Convert AVIF images to JPG, one or many",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Dedicated AVIF -> JPG single & batch converter with quality slider and alpha matte background.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Autonomous vertical slice (.definition.ts, .logic.ts, .component.ts/.html/.scss, .spec.ts, aligned README.md) verified in Etapa 2A."
+      ],
+      "testReferences": [
+        "src/app/features/images/avif-to-jpg/avif-to-jpg.spec.ts",
+        "src/app/core/architecture/architecture-boundaries.spec.ts"
+      ],
       "lastReviewedCommit": null,
-      "architectureStatus": "UNREVIEWED"
+      "architectureStatus": "UNREVIEWED",
+      "featurePath": "src/app/features/images/avif-to-jpg"
     },
     {
       "toolId": "avif-to-png",
       "route": "/tool/avif-to-png",
       "referenceUrl": "https://jellykit.site/tools/avif-to-png/",
       "expectedBehavior": "AVIF to PNG: Image AVIF to PNG Convert AVIF images to PNG, one or many",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Dedicated lossless AVIF -> PNG single & batch converter preserving alpha transparency (no lossy slider).",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Autonomous vertical slice (.definition.ts, .logic.ts, .component.ts/.html/.scss, .spec.ts, aligned README.md) verified in Etapa 2A."
+      ],
+      "testReferences": [
+        "src/app/features/images/avif-to-png/avif-to-png.spec.ts",
+        "src/app/core/architecture/architecture-boundaries.spec.ts"
+      ],
       "lastReviewedCommit": null,
-      "architectureStatus": "UNREVIEWED"
+      "architectureStatus": "UNREVIEWED",
+      "featurePath": "src/app/features/images/avif-to-png"
     },
     {
       "toolId": "bmp-to-png",
       "route": "/tool/bmp-to-png",
       "referenceUrl": "https://jellykit.site/tools/bmp-to-png/",
       "expectedBehavior": "BMP to PNG: Image BMP to PNG Convert BMP images to PNG, one or many",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Dedicated lossless BMP -> PNG single & batch converter compressing uncompressed bitmaps.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Autonomous vertical slice (.definition.ts, .logic.ts, .component.ts/.html/.scss, .spec.ts, aligned README.md) verified in Etapa 2A."
+      ],
+      "testReferences": [
+        "src/app/features/images/bmp-to-png/bmp-to-png.spec.ts",
+        "src/app/core/architecture/architecture-boundaries.spec.ts"
+      ],
       "lastReviewedCommit": null,
-      "architectureStatus": "UNREVIEWED"
+      "architectureStatus": "UNREVIEWED",
+      "featurePath": "src/app/features/images/bmp-to-png"
     },
     {
       "toolId": "gif-to-png",
       "route": "/tool/gif-to-png",
       "referenceUrl": "https://jellykit.site/tools/gif-to-png/",
       "expectedBehavior": "GIF to PNG: Image GIF to PNG Convert GIF images to PNG, one or many",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Dedicated GIF -> PNG converter exporting static/first frame with transparency in single or ZIP batch.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Autonomous vertical slice (.definition.ts, .logic.ts, .component.ts/.html/.scss, .spec.ts, aligned README.md) verified in Etapa 2A."
+      ],
+      "testReferences": [
+        "src/app/features/images/gif-to-png/gif-to-png.spec.ts",
+        "src/app/core/architecture/architecture-boundaries.spec.ts"
+      ],
       "lastReviewedCommit": null,
-      "architectureStatus": "UNREVIEWED"
+      "architectureStatus": "UNREVIEWED",
+      "featurePath": "src/app/features/images/gif-to-png"
     },
     {
       "toolId": "gif-maker",
@@ -1989,17 +2097,23 @@
       "route": "/tool/batch-images",
       "referenceUrl": "https://jellykit.site/tools/batch-images/",
       "expectedBehavior": "Batch Image Processor: Image Batch Image Processor Resize, convert and compress many images to a ZIP",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Combined batch pipeline (format + quality + maxWidth + rotation + sanitized prefix) exporting a single ZIP.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Autonomous vertical slice (.definition.ts, .logic.ts, .component.ts/.html/.scss, .spec.ts, aligned README.md) verified in Etapa 2A."
+      ],
+      "testReferences": [
+        "src/app/features/images/batch-images/batch-images.spec.ts",
+        "src/app/core/architecture/architecture-boundaries.spec.ts"
+      ],
       "lastReviewedCommit": null,
-      "architectureStatus": "UNREVIEWED"
+      "architectureStatus": "UNREVIEWED",
+      "featurePath": "src/app/features/images/batch-images"
     },
     {
       "toolId": "pdf-images",
@@ -2023,17 +2137,23 @@
       "route": "/tool/svg-to-png",
       "referenceUrl": "https://jellykit.site/tools/svg-to-png/",
       "expectedBehavior": "SVG to PNG: SVG SVG to PNG Rasterize SVG at any size",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "SVG rasterizer with viewBox/width/height detection, 1x-4x scaling, transparent or solid fill, and PNG export.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Autonomous vertical slice (.definition.ts, .logic.ts, .component.ts/.html/.scss, .spec.ts, aligned README.md) verified in Etapa 2A."
+      ],
+      "testReferences": [
+        "src/app/features/images/svg-to-png/svg-to-png.spec.ts",
+        "src/app/core/architecture/architecture-boundaries.spec.ts"
+      ],
       "lastReviewedCommit": null,
-      "architectureStatus": "UNREVIEWED"
+      "architectureStatus": "UNREVIEWED",
+      "featurePath": "src/app/features/images/svg-to-png"
     },
     {
       "toolId": "color-blindness-simulator",

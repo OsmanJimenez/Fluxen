@@ -1,0 +1,18 @@
+<fx-feature-page-shell [definition]="definition">
+  <fx-image-batch-runner
+    accept="image/png,.png"
+    dropTitle="Selecciona uno o varios archivos .png"
+    dropHint="Convierte PNG a WebP preservando la transparencia alfa y reduciendo peso"
+    actionLabel="Convertir PNG a WebP"
+    zipFileName="png-to-webp.zip"
+    [processor]="processor"
+  >
+    <div class="fx-p2w-bar">
+      <label>
+        <span>Calidad WebP ({{ qualityPct() }}%)</span>
+        <input type="range" min="20" max="100" step="2" [ngModel]="qualityPct()" (ngModelChange)="qualityPct.set(+$event)" />
+      </label>
+      <atr-badge tone="success" appearance="soft" size="small">Conserva transparencia alfa</atr-badge>
+    </div>
+  </fx-image-batch-runner>
+</fx-feature-page-shell>

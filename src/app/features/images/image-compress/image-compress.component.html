@@ -1,0 +1,98 @@
+<fx-feature-page-shell [definition]="definition">
+  @if (!sourceFile()) {
+    <label class="fx-ic-dropzone">
+      <input type="file" accept="image/*" (change)="onFileSelected($event)" data-testid="compress-file-input" />
+      <strong>Selecciona una imagen para comprimir</strong>
+      <span>PNG, JPG, WebP, AVIF o BMP · Procesamiento 100 % local en Canvas</span>
+    </label>
+  } @else {
+    <section class="fx-ic-layout">
+      <div class="fx-ic-preview-col">
+        @if (result(); as res) {
+          <div class="fx-ic-metrics">
+            <div class="fx-ic-metric">
+              <span>Original</span>
+              <strong>{{ formattedOriginal() }}</strong>
+            </div>
+            <div class="fx-ic-metric">
+              <span>Comprimida ({{ res.format.toUpperCase() }})</span>
+              <strong>{{ formattedOutput() }}</strong>
+            </div>
+            <div class="fx-ic-metric">
+              <span>Diferencia</span>
+              <atr-badge [tone]="res.savings.reduced ? 'success' : 'warning'" appearance="soft" size="small">
+                {{ res.savings.reduced ? '-' : '+' }}{{ res.savings.savedPercent >= 0 ? res.savings.savedPercent : -res.savings.savedPercent }}%
+              </atr-badge>
+            </div>
+          </div>
+        }
+
+        <div class="fx-ic-compare">
+          <figure class="fx-ic-frame">
+            <figcaption>Original</figcaption>
+            @if (originalUrl(); as url) {
+              <img [src]="url" alt="Imagen original" />
+            }
+          </figure>
+          <figure class="fx-ic-frame">
+            <figcaption>Resultado {{ result()?.width }}×{{ result()?.height }}</figcaption>
+            @if (outputUrl(); as url) {
+              <img [src]="url" alt="Imagen comprimida" />
+            }
+          </figure>
+        </div>
+      </div>
+
+      <aside class="fx-ic-controls">
+        <h3>Ajustes de compresión</h3>
+        <label>
+          <span>Formato de salida</span>
+          <select [ngModel]="format()" (ngModelChange)="format.set($event); runCompress()">
+            <option value="webp">WebP (mejor compresión)</option>
+            <option value="jpg">JPEG (universal)</option>
+            <option value="png">PNG (sin pérdida)</option>
+          </select>
+        </label>
+
+        @if (format() !== 'png') {
+          <label>
+            <span>Calidad ({{ qualityPct() }}%)</span>
+            <input type="range" min="10" max="100" step="2" [ngModel]="qualityPct()" (ngModelChange)="qualityPct.set(+$event)" (change)="runCompress()" />
+          </label>
+        }
+
+        @if (format() === 'jpg') {
+          <label class="fx-ic-inline">
+            <span>Fondo para transparencias</span>
+            <input type="color" [ngModel]="jpgBackground()" (ngModelChange)="jpgBackground.set($event); runCompress()" />
+          </label>
+        }
+
+        <label class="fx-ic-check">
+          <input type="checkbox" [ngModel]="limitWidth()" (ngModelChange)="limitWidth.set(!!$event); runCompress()" />
+          <span>Limitar ancho máximo</span>
+        </label>
+
+        @if (limitWidth()) {
+          <label>
+            <span>Ancho máximo (px)</span>
+            <input type="number" min="64" max="8000" [ngModel]="maxWidth()" (ngModelChange)="maxWidth.set(+$event)" (change)="runCompress()" />
+          </label>
+        }
+
+        <div class="fx-ic-actions">
+          <button atrButton type="button" size="small" appearance="filled" [disabled]="busy() || !result()" (click)="downloadResult()">
+            Descargar {{ format().toUpperCase() }}
+          </button>
+          <button atrButton type="button" size="small" appearance="outlined" (click)="clear()">
+            Cambiar imagen
+          </button>
+        </div>
+      </aside>
+    </section>
+  }
+
+  @if (errorMessage(); as err) {
+    <p class="fx-ic-error" role="alert">{{ err }}</p>
+  }
+</fx-feature-page-shell>

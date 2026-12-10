@@ -1,0 +1,15 @@
+<fx-feature-page-shell [definition]="definition">
+  <fx-image-batch-runner
+    accept="image/bmp,.bmp"
+    dropTitle="Selecciona uno o varios mapas de bits .bmp"
+    dropHint="Comprime BMP sin pérdida al formato PNG manteniendo cada píxel exacto"
+    actionLabel="Convertir BMP a PNG"
+    zipFileName="bmp-to-png.zip"
+    [processor]="processor"
+  >
+    <div class="fx-b2p-banner">
+      <atr-badge tone="success" appearance="soft" size="small">Compresión PNG sin pérdida</atr-badge>
+      <span>Reduce drásticamente el peso de archivos BMP sin comprimir manteniendo fidelidad exacta.</span>
+    </div>
+  </fx-image-batch-runner>
+</fx-feature-page-shell>

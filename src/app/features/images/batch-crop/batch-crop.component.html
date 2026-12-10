@@ -1,0 +1,35 @@
+<fx-feature-page-shell [definition]="definition">
+  <fx-image-batch-runner
+    accept="image/*"
+    dropTitle="Selecciona múltiples imágenes para recortar a una proporción común"
+    dropHint="Recorte centrado exacto (1:1, 4:5, 16:9, 9:16, 4:3, 3:2) sin deformar"
+    actionLabel="Recortar lote"
+    zipFileName="fluxen-batch-cropped.zip"
+    [processor]="processor"
+  >
+    <div class="fx-bcr-bar">
+      <div class="fx-bcr-ratios">
+        @for (preset of ratios; track preset.id) {
+          <button
+            atrButton
+            type="button"
+            size="small"
+            [appearance]="selectedRatio().id === preset.id ? 'filled' : 'outlined'"
+            (click)="selectedRatio.set(preset)"
+          >
+            {{ preset.label }}
+          </button>
+        }
+      </div>
+
+      <label class="fx-bcr-fmt">
+        <span>Formato</span>
+        <select [ngModel]="format()" (ngModelChange)="format.set($event)">
+          <option value="webp">WebP</option>
+          <option value="png">PNG</option>
+          <option value="jpg">JPG</option>
+        </select>
+      </label>
+    </div>
+  </fx-image-batch-runner>
+</fx-feature-page-shell>

@@ -1,0 +1,25 @@
+.fx-a2j-bar {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.85rem;
+  align-items: center;
+  background: var(--fx-surface-card, #fff);
+  border: 1px solid var(--fx-border, rgba(15, 23, 42, 0.1));
+  border-radius: 14px;
+  padding: 0.9rem 1rem;
+
+  label {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--fx-text-secondary, #475569);
+  }
+}
+
+.fx-a2j-color {
+  flex-direction: row !important;
+  align-items: center;
+  justify-content: space-between;
+}

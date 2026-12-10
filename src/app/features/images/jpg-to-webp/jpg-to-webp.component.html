@@ -1,0 +1,17 @@
+<fx-feature-page-shell [definition]="definition">
+  <fx-image-batch-runner
+    accept="image/jpeg,.jpg,.jpeg"
+    dropTitle="Selecciona una o varias fotos .jpg / .jpeg"
+    dropHint="Convierte fotografías JPEG a WebP moderno reduciendo peso para web"
+    actionLabel="Convertir JPG a WebP"
+    zipFileName="jpg-to-webp.zip"
+    [processor]="processor"
+  >
+    <div class="fx-j2w-bar">
+      <label>
+        <span>Calidad WebP ({{ qualityPct() }}%)</span>
+        <input type="range" min="20" max="100" step="2" [ngModel]="qualityPct()" (ngModelChange)="qualityPct.set(+$event)" />
+      </label>
+    </div>
+  </fx-image-batch-runner>
+</fx-feature-page-shell>

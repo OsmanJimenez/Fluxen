@@ -1,0 +1,33 @@
+.fx-brot-bar {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+  background: var(--fx-surface-card, #fff);
+  border: 1px solid var(--fx-border, rgba(15, 23, 42, 0.1));
+  border-radius: 14px;
+  padding: 0.9rem 1rem;
+}
+
+.fx-brot-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--fx-text-secondary, #475569);
+
+  select {
+    padding: 0.45rem 0.6rem;
+    border-radius: 8px;
+    border: 1px solid var(--fx-border, rgba(15, 23, 42, 0.16));
+    background: var(--fx-surface-subtle, #f8fafc);
+  }
+}
+
+.fx-brot-btns {
+  display: flex;
+  gap: 0.35rem;
+  flex-wrap: wrap;
+}

@@ -1,0 +1,55 @@
+<fx-feature-page-shell [definition]="definition">
+  <section class="fx-io-presets">
+    @for (preset of presets; track preset.id) {
+      <button
+        atrButton
+        type="button"
+        size="small"
+        [appearance]="selectedPreset().id === preset.id ? 'filled' : 'outlined'"
+        (click)="selectPreset(preset)"
+      >
+        {{ preset.label }}
+      </button>
+    }
+  </section>
+
+  @if (!sourceFile()) {
+    <label class="fx-io-dropzone">
+      <input type="file" accept="image/*" (change)="onFileSelected($event)" />
+      <strong>Sube una imagen para optimizarla a WebP en un clic</strong>
+      <span>Conversión automática a WebP con límite inteligente de resolución</span>
+    </label>
+  } @else {
+    <section class="fx-io-result">
+      @if (result(); as res) {
+        <div class="fx-io-bar">
+          <div class="fx-io-stats">
+            <atr-badge tone="neutral" appearance="soft" size="small">Original: {{ formatKb(res.originalBytes) }}</atr-badge>
+            <atr-badge tone="info" appearance="soft" size="small">WebP: {{ formatKb(res.outputBytes) }} ({{ res.width }}×{{ res.height }})</atr-badge>
+            <atr-badge [tone]="res.savedPercent > 0 ? 'success' : 'warning'" appearance="soft" size="small">
+              {{ res.savedPercent > 0 ? '-' : '+' }}{{ res.savedPercent >= 0 ? res.savedPercent : -res.savedPercent }}%
+            </atr-badge>
+          </div>
+          <div class="fx-io-actions">
+            <button atrButton type="button" size="small" appearance="filled" [disabled]="busy()" (click)="downloadWebp()">
+              Descargar .webp
+            </button>
+            <button atrButton type="button" size="small" appearance="outlined" (click)="clear()">
+              Otra imagen
+            </button>
+          </div>
+        </div>
+      }
+
+      @if (previewUrl(); as url) {
+        <div class="fx-io-stage">
+          <img [src]="url" alt="Vista previa optimizada WebP" />
+        </div>
+      }
+    </section>
+  }
+
+  @if (errorMessage(); as err) {
+    <p class="fx-io-error" role="alert">{{ err }}</p>
+  }
+</fx-feature-page-shell>

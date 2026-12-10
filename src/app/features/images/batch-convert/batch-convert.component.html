@@ -1,0 +1,35 @@
+<fx-feature-page-shell [definition]="definition">
+  <fx-image-batch-runner
+    accept="image/*"
+    dropTitle="Selecciona múltiples imágenes para unificar a un solo formato"
+    dropHint="Convierte el lote entero a PNG, WebP o JPG y descárgalo en ZIP"
+    actionLabel="Convertir todo el lote"
+    zipFileName="fluxen-batch-convert.zip"
+    [processor]="processor"
+  >
+    <div class="fx-bcv-bar">
+      <label>
+        <span>Formato único de salida</span>
+        <select [ngModel]="targetFormat()" (ngModelChange)="targetFormat.set($event)">
+          <option value="png">PNG (sin pérdida)</option>
+          <option value="webp">WebP</option>
+          <option value="jpg">JPG</option>
+        </select>
+      </label>
+
+      @if (targetFormat() !== 'png') {
+        <label>
+          <span>Calidad ({{ qualityPct() }}%)</span>
+          <input type="range" min="20" max="100" step="2" [ngModel]="qualityPct()" (ngModelChange)="qualityPct.set(+$event)" />
+        </label>
+      }
+
+      @if (targetFormat() === 'jpg') {
+        <label class="fx-bcv-color">
+          <span>Fondo para JPG</span>
+          <input type="color" [ngModel]="jpgBackground()" (ngModelChange)="jpgBackground.set($event)" />
+        </label>
+      }
+    </div>
+  </fx-image-batch-runner>
+</fx-feature-page-shell>

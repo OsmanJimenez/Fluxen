@@ -1,0 +1,52 @@
+<fx-feature-page-shell [definition]="definition">
+  <fx-image-batch-runner
+    accept="image/*"
+    dropTitle="Selecciona múltiples imágenes para redimensionar en lote"
+    dropHint="Ajusta decenas de fotos por ancho, alto, porcentaje o dimensiones exactas"
+    actionLabel="Redimensionar lote"
+    zipFileName="fluxen-batch-resized.zip"
+    [processor]="processor"
+  >
+    <div class="fx-brz-bar">
+      <label>
+        <span>Modo de ajuste</span>
+        <select [ngModel]="mode()" (ngModelChange)="mode.set($event)">
+          <option value="fit-width">Por ancho (proporcional)</option>
+          <option value="fit-height">Por alto (proporcional)</option>
+          <option value="percent">Por porcentaje</option>
+          <option value="exact">Dimensiones exactas</option>
+        </select>
+      </label>
+
+      @if (mode() === 'fit-width' || mode() === 'exact') {
+        <label>
+          <span>Ancho (px)</span>
+          <input type="number" min="16" max="8000" [ngModel]="width()" (ngModelChange)="width.set(+$event)" />
+        </label>
+      }
+
+      @if (mode() === 'fit-height' || mode() === 'exact') {
+        <label>
+          <span>Alto (px)</span>
+          <input type="number" min="16" max="8000" [ngModel]="height()" (ngModelChange)="height.set(+$event)" />
+        </label>
+      }
+
+      @if (mode() === 'percent') {
+        <label>
+          <span>Escala ({{ percent() }}%)</span>
+          <input type="range" min="10" max="200" step="5" [ngModel]="percent()" (ngModelChange)="percent.set(+$event)" />
+        </label>
+      }
+
+      <label>
+        <span>Formato</span>
+        <select [ngModel]="format()" (ngModelChange)="format.set($event)">
+          <option value="webp">WebP</option>
+          <option value="png">PNG</option>
+          <option value="jpg">JPG</option>
+        </select>
+      </label>
+    </div>
+  </fx-image-batch-runner>
+</fx-feature-page-shell>

@@ -1,0 +1,67 @@
+<fx-feature-page-shell [definition]="definition">
+  <section class="fx-s2p-toolbar">
+    <label class="fx-s2p-upload">
+      <input type="file" accept=".svg,image/svg+xml" (change)="onFileSelected($event)" />
+      <span>Cargar .svg</span>
+    </label>
+
+    <div class="fx-s2p-scales">
+      @for (s of [1, 2, 3, 4]; track s) {
+        <button atrButton type="button" size="small" [appearance]="scale() === s ? 'filled' : 'outlined'" (click)="scale.set(s)">
+          {{ s }}×
+        </button>
+      }
+    </div>
+
+    <label class="fx-s2p-check">
+      <input type="checkbox" [ngModel]="transparentBg()" (ngModelChange)="transparentBg.set(!!$event)" />
+      <span>Fondo transparente</span>
+    </label>
+
+    @if (!transparentBg()) {
+      <input type="color" [ngModel]="bgColor()" (ngModelChange)="bgColor.set($event)" aria-label="Color de fondo" />
+    }
+
+    <atr-badge tone="info" appearance="soft" size="small">
+      Salida: {{ outputWidth() }} × {{ outputHeight() }} px
+    </atr-badge>
+
+    <button atrButton type="button" size="small" appearance="filled" [disabled]="busy() || !!intrinsicState().error" (click)="convert()">
+      Rasterizar PNG
+    </button>
+    @if (pngBlob()) {
+      <button atrButton type="button" size="small" appearance="filled" (click)="downloadPng()">
+        Descargar PNG
+      </button>
+    }
+  </section>
+
+  @if (errorMessage() || intrinsicState().error; as err) {
+    <p class="fx-s2p-error" role="alert">{{ err }}</p>
+  }
+
+  <section class="fx-s2p-grid">
+    <div class="fx-s2p-card">
+      <h3>Código SVG</h3>
+      <textarea
+        class="fx-s2p-code"
+        rows="13"
+        [ngModel]="svgCode()"
+        (ngModelChange)="svgCode.set($event)"
+        spellcheck="false"
+        aria-label="Código SVG de entrada"
+      ></textarea>
+    </div>
+
+    <div class="fx-s2p-card">
+      <h3>PNG rasterizado</h3>
+      <div class="fx-s2p-stage">
+        @if (pngUrl(); as url) {
+          <img [src]="url" alt="PNG rasterizado desde SVG" />
+        } @else {
+          <span class="fx-s2p-hint">Pulsa «Rasterizar PNG» para generar la imagen a {{ outputWidth() }}×{{ outputHeight() }} px.</span>
+        }
+      </div>
+    </div>
+  </section>
+</fx-feature-page-shell>

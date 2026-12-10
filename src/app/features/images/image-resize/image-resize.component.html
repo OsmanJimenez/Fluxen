@@ -1,0 +1,82 @@
+<fx-feature-page-shell [definition]="definition">
+  @if (!sourceFile()) {
+    <label class="fx-ir-dropzone">
+      <input type="file" accept="image/*" (change)="onFileSelected($event)" />
+      <strong>Selecciona una imagen para redimensionar</strong>
+      <span>Escala por píxeles exactos o porcentaje conservando la relación de aspecto</span>
+    </label>
+  } @else {
+    <section class="fx-ir-layout">
+      <div class="fx-ir-preview">
+        <div class="fx-ir-badges">
+          <atr-badge tone="neutral" appearance="soft" size="small">Original: {{ origWidth() }} × {{ origHeight() }} px</atr-badge>
+          <atr-badge tone="info" appearance="soft" size="small">Destino: {{ targetWidth() }} × {{ targetHeight() }} px</atr-badge>
+        </div>
+        @if (previewUrl(); as url) {
+          <div class="fx-ir-stage">
+            <img [src]="url" alt="Vista previa redimensionada" />
+          </div>
+        }
+        <div class="fx-ir-presets">
+          @for (p of presets; track p.label) {
+            <button type="button" (click)="applyPreset(p.width, p.height)">{{ p.label }}</button>
+          }
+        </div>
+      </div>
+
+      <aside class="fx-ir-controls">
+        <div class="fx-ir-tabs">
+          <button atrButton type="button" size="small" [appearance]="mode() === 'pixels' ? 'filled' : 'outlined'" (click)="mode.set('pixels')">Píxeles</button>
+          <button atrButton type="button" size="small" [appearance]="mode() === 'percent' ? 'filled' : 'outlined'" (click)="mode.set('percent')">Porcentaje</button>
+        </div>
+
+        @if (mode() === 'pixels') {
+          <label>
+            <span>Ancho (px)</span>
+            <input type="number" min="1" max="16384" [ngModel]="targetWidth()" (ngModelChange)="onWidthInput(+$event)" />
+          </label>
+          <label>
+            <span>Alto (px)</span>
+            <input type="number" min="1" max="16384" [ngModel]="targetHeight()" (ngModelChange)="onHeightInput(+$event)" />
+          </label>
+          <label class="fx-ir-check">
+            <input type="checkbox" [ngModel]="lockAspect()" (ngModelChange)="lockAspect.set(!!$event)" />
+            <span>Mantener relación de aspecto</span>
+          </label>
+        } @else {
+          <label>
+            <span>Escala ({{ scalePct() }}%)</span>
+            <input type="range" min="10" max="300" step="5" [ngModel]="scalePct()" (ngModelChange)="onPercentInput(+$event)" />
+          </label>
+        }
+
+        <label>
+          <span>Formato de salida</span>
+          <select [ngModel]="format()" (ngModelChange)="format.set($event)">
+            <option value="png">PNG</option>
+            <option value="webp">WebP</option>
+            <option value="jpg">JPG</option>
+          </select>
+        </label>
+
+        <div class="fx-ir-actions">
+          <button atrButton type="button" size="small" appearance="filled" [disabled]="busy()" (click)="applyResize()">
+            Aplicar redimensionado
+          </button>
+          @if (outputBlob()) {
+            <button atrButton type="button" size="small" appearance="filled" (click)="downloadResult()">
+              Descargar {{ format().toUpperCase() }}
+            </button>
+          }
+          <button atrButton type="button" size="small" appearance="outlined" (click)="clear()">
+            Cambiar imagen
+          </button>
+        </div>
+      </aside>
+    </section>
+  }
+
+  @if (errorMessage(); as err) {
+    <p class="fx-ir-error" role="alert">{{ err }}</p>
+  }
+</fx-feature-page-shell>

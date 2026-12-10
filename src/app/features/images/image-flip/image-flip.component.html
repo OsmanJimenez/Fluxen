@@ -1,0 +1,52 @@
+<fx-feature-page-shell [definition]="definition">
+  @if (!sourceFile()) {
+    <label class="fx-if-dropzone">
+      <input type="file" accept="image/*" (change)="onFileSelected($event)" />
+      <strong>Selecciona una imagen para voltear / espejar</strong>
+      <span>Volteo horizontal, vertical o ambos con vista previa instantánea</span>
+    </label>
+  } @else {
+    <section class="fx-if-bar">
+      <div class="fx-if-actions">
+        <button atrButton type="button" size="small" [appearance]="flipH() ? 'filled' : 'outlined'" (click)="flipH.set(!flipH())">
+          Espejo horizontal ↔
+        </button>
+        <button atrButton type="button" size="small" [appearance]="flipV() ? 'filled' : 'outlined'" (click)="flipV.set(!flipV())">
+          Espejo vertical ↕
+        </button>
+        <button atrButton type="button" size="small" appearance="outlined" (click)="flipH.set(false); flipV.set(false)">
+          Original
+        </button>
+      </div>
+
+      <div class="fx-if-actions">
+        <select class="fx-if-select" [ngModel]="format()" (ngModelChange)="format.set($event)" aria-label="Formato">
+          <option value="png">PNG</option>
+          <option value="webp">WebP</option>
+          <option value="jpg">JPG</option>
+        </select>
+        <button atrButton type="button" size="small" appearance="filled" [disabled]="busy()" (click)="exportFlipped()">
+          Descargar {{ format().toUpperCase() }}
+        </button>
+        <button atrButton type="button" size="small" appearance="outlined" (click)="clear()">
+          Cambiar
+        </button>
+      </div>
+    </section>
+
+    <section class="fx-if-stage">
+      <div class="fx-if-status">
+        <atr-badge tone="info" appearance="soft" size="small">
+          {{ flipH() && flipV() ? 'Horizontal + Vertical' : flipH() ? 'Volteo horizontal' : flipV() ? 'Volteo vertical' : 'Sin volteo' }}
+        </atr-badge>
+      </div>
+      @if (previewUrl(); as url) {
+        <img [src]="url" [style.transform]="cssTransform()" alt="Vista previa volteada" />
+      }
+    </section>
+  }
+
+  @if (errorMessage(); as err) {
+    <p class="fx-if-error" role="alert">{{ err }}</p>
+  }
+</fx-feature-page-shell>

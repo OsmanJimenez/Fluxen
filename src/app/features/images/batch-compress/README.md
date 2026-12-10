@@ -1,5 +1,20 @@
-# `batch-compress`
+# Batch Compressor (`batch-compress`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Compresor masivo local para reducir el peso de múltiples imágenes simultáneamente a WebP o JPEG y empaquetarlas en un archivo ZIP.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Funcionalidad real
+
+- **Compresión por lotes en Canvas:** aplica calidad uniforme y tope opcional de ancho a todas las imágenes en cola.
+- **Reporte por archivo:** muestra dimensiones y ahorro de peso (`original → comprimido`) para cada imagen.
+- **Exportación ZIP:** descarga el lote completo en `fluxen-compressed-batch.zip` o archivo por archivo.
+
+## Estructura del Vertical Slice
+
+- `batch-compress.definition.ts` — Registro y carga diferida.
+- `batch-compress.logic.ts` — `normalizeBatchQuality` y `compressBatchItem`.
+- `batch-compress.component.ts` / `.html` / `.scss` — Controles de compresión masiva + `ImageBatchRunnerComponent`.
+- `batch-compress.spec.ts` — Pruebas de normalización de calidad de lote.
+
+## Limitaciones reales
+
+- El procesamiento es secuencial en memoria del navegador para evitar picos excesivos de RAM con carpetas muy grandes.

@@ -55,7 +55,7 @@ describe('Architectural Boundaries & 546 Decoupled Features Integrity', () => {
     }
   });
 
-  it('enforces all 51 autonomous vertical slices have full DoD anatomy and zero monolithic imports', () => {
+  it('enforces all 71 autonomous vertical slices have full DoD anatomy and zero monolithic imports', () => {
     const bespokeDirs = [
       'features/images/image-crop',
       'features/images/image-rotate',
@@ -109,8 +109,29 @@ describe('Architectural Boundaries & 546 Decoupled Features Integrity', () => {
       'features/design/svg-tools',
       'features/design/svg-optimizer',
       'features/design/svg-inspector',
+      // Etapa 2A — Images Transforms, Codecs & Batch (20/20 complete)
+      'features/images/image-compress',
+      'features/images/image-optimizer',
+      'features/images/image-resize',
+      'features/images/image-flip',
+      'features/images/rounded-corners',
+      'features/images/circle-crop',
+      'features/images/svg-to-png',
+      'features/images/image-convert',
+      'features/images/avif-to-jpg',
+      'features/images/avif-to-png',
+      'features/images/bmp-to-png',
+      'features/images/gif-to-png',
+      'features/images/jpg-to-webp',
+      'features/images/png-to-webp',
+      'features/images/batch-compress',
+      'features/images/batch-convert',
+      'features/images/batch-resize',
+      'features/images/batch-rotate',
+      'features/images/batch-crop',
+      'features/images/batch-images',
     ];
-    expect(bespokeDirs.length).toBe(51);
+    expect(bespokeDirs.length).toBe(71);
 
     for (const rel of bespokeDirs) {
       const dirPath = path.join(APP_ROOT, rel);

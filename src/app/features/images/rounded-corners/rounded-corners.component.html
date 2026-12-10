@@ -1,0 +1,64 @@
+<fx-feature-page-shell [definition]="definition">
+  @if (!sourceFile()) {
+    <label class="fx-rc-dropzone">
+      <input type="file" accept="image/*" (change)="onFileSelected($event)" />
+      <strong>Selecciona una imagen para redondear esquinas</strong>
+      <span>Exporta PNG con transparencia real en las esquinas recortadas</span>
+    </label>
+  } @else {
+    <section class="fx-rc-layout">
+      <div class="fx-rc-stage">
+        @if (previewUrl(); as url) {
+          <img [src]="url" alt="Vista previa con esquinas redondeadas" />
+        }
+      </div>
+
+      <aside class="fx-rc-controls">
+        <h3>Ajustes de esquina</h3>
+        <label>
+          <span>Radio de esquina ({{ radiusPercent() }}%)</span>
+          <input
+            type="range"
+            min="0"
+            max="50"
+            step="1"
+            [ngModel]="radiusPercent()"
+            (ngModelChange)="radiusPercent.set(+$event)"
+            (change)="render()"
+          />
+        </label>
+        <label>
+          <span>Borde opcional ({{ borderWidthPx() }}px)</span>
+          <input
+            type="range"
+            min="0"
+            max="24"
+            step="1"
+            [ngModel]="borderWidthPx()"
+            (ngModelChange)="borderWidthPx.set(+$event)"
+            (change)="render()"
+          />
+        </label>
+        @if (borderWidthPx() > 0) {
+          <label class="fx-rc-color">
+            <span>Color de borde</span>
+            <input type="color" [ngModel]="borderColor()" (ngModelChange)="borderColor.set($event); render()" />
+          </label>
+        }
+
+        <div class="fx-rc-actions">
+          <button atrButton type="button" size="small" appearance="filled" [disabled]="busy() || !outputBlob()" (click)="downloadPng()">
+            Descargar PNG
+          </button>
+          <button atrButton type="button" size="small" appearance="outlined" (click)="clear()">
+            Cambiar imagen
+          </button>
+        </div>
+      </aside>
+    </section>
+  }
+
+  @if (errorMessage(); as err) {
+    <p class="fx-rc-error" role="alert">{{ err }}</p>
+  }
+</fx-feature-page-shell>

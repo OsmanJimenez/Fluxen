@@ -1,0 +1,21 @@
+<fx-feature-page-shell [definition]="definition">
+  <fx-image-batch-runner
+    accept="image/avif,.avif"
+    dropTitle="Selecciona uno o varios archivos .avif"
+    dropHint="Decodificación nativa AVIF del navegador y exportación a JPEG compatible"
+    actionLabel="Convertir AVIF a JPG"
+    zipFileName="avif-to-jpg.zip"
+    [processor]="processor"
+  >
+    <div class="fx-a2j-bar">
+      <label>
+        <span>Calidad JPEG ({{ qualityPct() }}%)</span>
+        <input type="range" min="20" max="100" step="2" [ngModel]="qualityPct()" (ngModelChange)="qualityPct.set(+$event)" />
+      </label>
+      <label class="fx-a2j-color">
+        <span>Color de fondo (si AVIF tiene transparencia)</span>
+        <input type="color" [ngModel]="background()" (ngModelChange)="background.set($event)" />
+      </label>
+    </div>
+  </fx-image-batch-runner>
+</fx-feature-page-shell>

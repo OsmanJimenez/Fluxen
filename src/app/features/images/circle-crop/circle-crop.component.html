@@ -1,0 +1,64 @@
+<fx-feature-page-shell [definition]="definition">
+  @if (!sourceFile()) {
+    <label class="fx-cc-dropzone">
+      <input type="file" accept="image/*" (change)="onFileSelected($event)" />
+      <strong>Selecciona una foto para recorte circular (avatar)</strong>
+      <span>Genera un PNG circular transparente con zoom, encuadre y aro opcional</span>
+    </label>
+  } @else {
+    <section class="fx-cc-layout">
+      <div class="fx-cc-stage">
+        @if (previewUrl(); as url) {
+          <img [src]="url" alt="Vista previa de avatar circular" />
+        }
+      </div>
+
+      <aside class="fx-cc-controls">
+        <h3>Encuadre circular</h3>
+        <label>
+          <span>Tamaño de salida</span>
+          <select [ngModel]="outputSize()" (ngModelChange)="outputSize.set(+$event); render()">
+            <option [ngValue]="256">256 × 256 px</option>
+            <option [ngValue]="512">512 × 512 px</option>
+            <option [ngValue]="1024">1024 × 1024 px</option>
+          </select>
+        </label>
+        <label>
+          <span>Zoom ({{ zoom() }}×)</span>
+          <input type="range" min="1" max="3" step="0.05" [ngModel]="zoom()" (ngModelChange)="zoom.set(+$event)" (change)="render()" />
+        </label>
+        <label>
+          <span>Desplazamiento X ({{ offsetX() }}%)</span>
+          <input type="range" min="-100" max="100" step="5" [ngModel]="offsetX()" (ngModelChange)="offsetX.set(+$event)" (change)="render()" />
+        </label>
+        <label>
+          <span>Desplazamiento Y ({{ offsetY() }}%)</span>
+          <input type="range" min="-100" max="100" step="5" [ngModel]="offsetY()" (ngModelChange)="offsetY.set(+$event)" (change)="render()" />
+        </label>
+        <label>
+          <span>Aro perimetral ({{ ringWidthPx() }}px)</span>
+          <input type="range" min="0" max="32" step="2" [ngModel]="ringWidthPx()" (ngModelChange)="ringWidthPx.set(+$event)" (change)="render()" />
+        </label>
+        @if (ringWidthPx() > 0) {
+          <label class="fx-cc-color">
+            <span>Color del aro</span>
+            <input type="color" [ngModel]="ringColor()" (ngModelChange)="ringColor.set($event); render()" />
+          </label>
+        }
+
+        <div class="fx-cc-actions">
+          <button atrButton type="button" size="small" appearance="filled" [disabled]="busy() || !outputBlob()" (click)="downloadAvatar()">
+            Descargar PNG
+          </button>
+          <button atrButton type="button" size="small" appearance="outlined" (click)="clear()">
+            Cambiar foto
+          </button>
+        </div>
+      </aside>
+    </section>
+  }
+
+  @if (errorMessage(); as err) {
+    <p class="fx-cc-error" role="alert">{{ err }}</p>
+  }
+</fx-feature-page-shell>

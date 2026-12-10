@@ -1,0 +1,81 @@
+.fx-if-dropzone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: 220px;
+  padding: 2rem;
+  border-radius: 16px;
+  border: 2px dashed var(--fx-border, rgba(15, 23, 42, 0.2));
+  background: var(--fx-surface-card, #fff);
+  cursor: pointer;
+  text-align: center;
+
+  input {
+    display: none;
+  }
+
+  span {
+    font-size: 0.84rem;
+    color: var(--fx-text-secondary, #64748b);
+  }
+}
+
+.fx-if-bar,
+.fx-if-stage {
+  background: var(--fx-surface-card, #fff);
+  border: 1px solid var(--fx-border, rgba(15, 23, 42, 0.1));
+  border-radius: 14px;
+  padding: 0.9rem 1rem;
+}
+
+.fx-if-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.fx-if-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+
+.fx-if-select {
+  padding: 0.42rem 0.6rem;
+  border-radius: 8px;
+  border: 1px solid var(--fx-border, rgba(15, 23, 42, 0.16));
+  background: var(--fx-surface-subtle, #f8fafc);
+}
+
+.fx-if-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 1.25rem;
+
+  img {
+    max-width: 100%;
+    max-height: 400px;
+    object-fit: contain;
+    border-radius: 10px;
+    transition: transform 0.18s ease;
+  }
+}
+
+.fx-if-status {
+  align-self: flex-start;
+}
+
+.fx-if-error {
+  margin: 0;
+  padding: 0.75rem 1rem;
+  border-radius: 10px;
+  background: rgba(220, 38, 38, 0.08);
+  color: #b91c1c;
+}

@@ -1,0 +1,50 @@
+<fx-feature-page-shell [definition]="definition">
+  <fx-image-batch-runner
+    accept="image/*"
+    dropTitle="Selecciona múltiples imágenes para rotar o voltear"
+    dropHint="Aplica rotación exacta (90°/180°/270°) y espejo horizontal/vertical a todo el lote"
+    actionLabel="Rotar y voltear lote"
+    zipFileName="fluxen-batch-rotated.zip"
+    [processor]="processor"
+  >
+    <div class="fx-brot-bar">
+      <div class="fx-brot-group">
+        <span>Ángulo de rotación</span>
+        <div class="fx-brot-btns">
+          @for (deg of [0, 90, 180, 270]; track deg) {
+            <button
+              atrButton
+              type="button"
+              size="small"
+              [appearance]="angle() === deg ? 'filled' : 'outlined'"
+              (click)="angle.set($any(deg))"
+            >
+              {{ deg }}°
+            </button>
+          }
+        </div>
+      </div>
+
+      <div class="fx-brot-group">
+        <span>Volteo opcional</span>
+        <div class="fx-brot-btns">
+          <button atrButton type="button" size="small" [appearance]="flipH() ? 'filled' : 'outlined'" (click)="flipH.set(!flipH())">
+            Espejo H
+          </button>
+          <button atrButton type="button" size="small" [appearance]="flipV() ? 'filled' : 'outlined'" (click)="flipV.set(!flipV())">
+            Espejo V
+          </button>
+        </div>
+      </div>
+
+      <label class="fx-brot-group">
+        <span>Formato</span>
+        <select [ngModel]="format()" (ngModelChange)="format.set($event)">
+          <option value="png">PNG</option>
+          <option value="webp">WebP</option>
+          <option value="jpg">JPG</option>
+        </select>
+      </label>
+    </div>
+  </fx-image-batch-runner>
+</fx-feature-page-shell>

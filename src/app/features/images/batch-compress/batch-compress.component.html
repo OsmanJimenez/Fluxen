@@ -1,0 +1,35 @@
+<fx-feature-page-shell [definition]="definition">
+  <fx-image-batch-runner
+    accept="image/*"
+    dropTitle="Selecciona decenas de imágenes para comprimir en lote"
+    dropHint="Comprime todo el lote localmente y descarga un único archivo ZIP"
+    actionLabel="Comprimir lote"
+    zipFileName="fluxen-compressed-batch.zip"
+    [processor]="processor"
+  >
+    <div class="fx-bc-bar">
+      <label>
+        <span>Formato comprimido</span>
+        <select [ngModel]="format()" (ngModelChange)="format.set($event)">
+          <option value="webp">WebP (recomendado)</option>
+          <option value="jpg">JPEG</option>
+        </select>
+      </label>
+      <label>
+        <span>Calidad ({{ qualityPct() }}%)</span>
+        <input type="range" min="20" max="98" step="2" [ngModel]="qualityPct()" (ngModelChange)="qualityPct.set(+$event)" />
+      </label>
+      <label>
+        <span>Tope de ancho (px, opcional)</span>
+        <input
+          type="number"
+          min="120"
+          max="8000"
+          placeholder="Original"
+          [ngModel]="maxWidth()"
+          (ngModelChange)="maxWidth.set($event ? +$event : null)"
+        />
+      </label>
+    </div>
+  </fx-image-batch-runner>
+</fx-feature-page-shell>

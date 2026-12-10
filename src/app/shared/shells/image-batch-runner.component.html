@@ -1,0 +1,68 @@
+<section class="fx-ibr-root">
+  <div class="fx-ibr-controls-slot">
+    <ng-content></ng-content>
+  </div>
+
+  <label class="fx-ibr-dropzone">
+    <input type="file" [accept]="accept()" multiple (change)="onFilesSelected($event)" />
+    <strong>{{ dropTitle() }}</strong>
+    <span>{{ dropHint() }}</span>
+  </label>
+
+  @if (queuedFiles().length > 0) {
+    <div class="fx-ibr-queue">
+      <div class="fx-ibr-queue-head">
+        <atr-badge tone="info" appearance="soft" size="small">
+          {{ queuedFiles().length }} archivo(s) en cola
+        </atr-badge>
+        <div class="fx-ibr-actions">
+          <button atrButton type="button" size="small" appearance="filled" [disabled]="busy()" (click)="runBatch()">
+            {{ busy() ? progressText() || 'Procesando…' : actionLabel() }}
+          </button>
+          <button atrButton type="button" size="small" appearance="outlined" [disabled]="busy()" (click)="clearAll()">
+            Limpiar
+          </button>
+        </div>
+      </div>
+
+      <div class="fx-ibr-file-pills">
+        @for (f of queuedFiles(); track f.name + $index; let idx = $index) {
+          <span class="fx-ibr-pill">
+            <span>{{ f.name }} ({{ formatKb(f.size) }})</span>
+            <button type="button" (click)="removeQueued(idx)" aria-label="Quitar archivo">×</button>
+          </span>
+        }
+      </div>
+    </div>
+  }
+
+  @if (errorMessage(); as err) {
+    <p class="fx-ibr-error" role="alert">{{ err }}</p>
+  }
+
+  @if (results().length > 0) {
+    <div class="fx-ibr-results">
+      <div class="fx-ibr-queue-head">
+        <h3>Resultados ({{ results().length }})</h3>
+        <button atrButton type="button" size="small" appearance="filled" (click)="downloadAllZip()">
+          {{ results().length > 1 ? 'Descargar todo (.zip)' : 'Descargar archivo' }}
+        </button>
+      </div>
+
+      <div class="fx-ibr-grid">
+        @for (item of results(); track item.id) {
+          <article class="fx-ibr-card">
+            <img [src]="item.previewUrl" [alt]="item.outputName" />
+            <div class="fx-ibr-meta">
+              <strong [title]="item.outputName">{{ item.outputName }}</strong>
+              <span>{{ item.width }}×{{ item.height }} · {{ formatKb(item.originalBytes) }} → {{ formatKb(item.outputBytes) }}</span>
+            </div>
+            <button atrButton type="button" size="small" appearance="outlined" (click)="downloadSingle(item)">
+              Descargar
+            </button>
+          </article>
+        }
+      </div>
+    </div>
+  }
+</section>

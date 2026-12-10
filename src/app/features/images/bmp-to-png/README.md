@@ -1,5 +1,19 @@
-# `bmp-to-png`
+# BMP to PNG (`bmp-to-png`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Conversor dedicado de mapas de bits `.bmp` sin comprimir a `.png` sin pérdida, individual o por lotes en ZIP.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Funcionalidad real
+
+- **Conversión exacta a PNG:** decodifica archivos `.bmp` nativamente y los recodifica con compresión PNG sin pérdida.
+- **Soporte individual y masivo:** procesa uno o múltiples `.bmp` y permite descarga individual o empaquetado `.zip`.
+
+## Estructura del Vertical Slice
+
+- `bmp-to-png.definition.ts` — Registro y carga diferida.
+- `bmp-to-png.logic.ts` — `buildBmpPngName` y `convertBmpToPng`.
+- `bmp-to-png.component.ts` / `.html` / `.scss` — Interfaz dedicada con `ImageBatchRunnerComponent`.
+- `bmp-to-png.spec.ts` — Pruebas de extensión y contrato PNG.
+
+## Limitaciones reales
+
+- Soporta variantes BMP estándar reconocidas por el navegador (RGB 24-bit, RGBA 32-bit, paletas indexadas).

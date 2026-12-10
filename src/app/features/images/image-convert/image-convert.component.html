@@ -1,0 +1,47 @@
+<fx-feature-page-shell [definition]="definition">
+  <fx-image-batch-runner
+    accept="image/*"
+    dropTitle="Selecciona una o varias imágenes para convertir"
+    dropHint="Convierte entre PNG, JPG y WebP con calidad, fondo y ancho máximo opcional"
+    actionLabel="Convertir imágenes"
+    zipFileName="fluxen-converted.zip"
+    [processor]="processor"
+  >
+    <div class="fx-conv-bar">
+      <label>
+        <span>Formato destino</span>
+        <select [ngModel]="format()" (ngModelChange)="format.set($event)">
+          <option value="webp">WebP</option>
+          <option value="png">PNG (sin pérdida)</option>
+          <option value="jpg">JPG</option>
+        </select>
+      </label>
+
+      @if (format() !== 'png') {
+        <label>
+          <span>Calidad ({{ qualityPct() }}%)</span>
+          <input type="range" min="20" max="100" step="2" [ngModel]="qualityPct()" (ngModelChange)="qualityPct.set(+$event)" />
+        </label>
+      }
+
+      @if (format() === 'jpg') {
+        <label class="fx-conv-color">
+          <span>Fondo transparente →</span>
+          <input type="color" [ngModel]="background()" (ngModelChange)="background.set($event)" />
+        </label>
+      }
+
+      <label>
+        <span>Ancho máximo (px, opcional)</span>
+        <input
+          type="number"
+          min="64"
+          max="8000"
+          placeholder="Sin límite"
+          [ngModel]="maxWidth()"
+          (ngModelChange)="maxWidth.set($event ? +$event : null)"
+        />
+      </label>
+    </div>
+  </fx-image-batch-runner>
+</fx-feature-page-shell>
