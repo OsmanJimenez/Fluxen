@@ -1,0 +1,14 @@
+# Invertir colores (Negativo) (`invert-image`)
+
+## Propósito
+Inversión cromática por canal RGB (255 − valor) preservando el canal alfa.
+
+## Arquitectura desacoplada
+- `invert-image.definition.ts` — Metadatos, contrato `FeatureManifest` y carga diferida.
+- `invert-image.processor.ts` — Algoritmo puro e independiente (`applyInvert`), sin dependencia de `CanvasImageEngine`.
+- `invert-image.component.ts` — Interfaz standalone con vista previa comparativa en vivo (`ImageFilterStudioComponent`).
+- `invert-image.spec.ts` — Pruebas semánticas sobre píxeles RGBA deterministas.
+- `README.md` — Documentación de la feature.
+
+## Privacidad
+Procesamiento 100 % local en tu navegador; ninguna imagen sale del dispositivo.

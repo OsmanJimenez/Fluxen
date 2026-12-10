@@ -51,13 +51,40 @@ describe('Architectural Boundaries & 546 Decoupled Features Integrity', () => {
       const featureDir = path.join(APP_ROOT, 'features', m.category, m.id);
       expect(fs.existsSync(path.join(featureDir, `${m.id}.definition.ts`))).toBe(true);
       expect(fs.existsSync(path.join(featureDir, `${m.id}.component.ts`))).toBe(true);
+      expect(fs.existsSync(path.join(featureDir, 'README.md'))).toBe(true);
     }
   });
 
-  it('enforces bespoke vertical slices never import monolithic engines or ToolWorkspaceComponent', () => {
+  it('enforces all 30 autonomous vertical slices never import monolithic engines or ToolWorkspaceComponent', () => {
     const bespokeDirs = [
       'features/images/image-crop',
       'features/images/image-rotate',
+      'features/images/blur-image',
+      'features/images/grayscale-image',
+      'features/images/sepia-filter',
+      'features/images/invert-image',
+      'features/images/duotone-generator',
+      'features/images/posterize-image',
+      'features/images/threshold-image',
+      'features/images/solarize-image',
+      'features/images/gamma-correction',
+      'features/images/hue-shift',
+      'features/images/colorize-image',
+      'features/images/image-color-blindness',
+      'features/images/sharpen-image',
+      'features/images/emboss-image',
+      'features/images/edge-detection',
+      'features/images/photo-to-sketch',
+      'features/images/vignette-effect',
+      'features/images/film-grain',
+      'features/images/halftone-generator',
+      'features/images/image-pixelate',
+      'features/images/pixel-art-maker',
+      'features/images/image-redact',
+      'features/images/remove-white-background',
+      'features/images/remove-background',
+      'features/images/green-screen-remover',
+      'features/images/signature-extractor',
       'features/utilities/percentage-calculator',
       'features/data/json-formatter',
     ];

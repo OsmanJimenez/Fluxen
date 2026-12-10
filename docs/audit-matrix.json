@@ -1,13 +1,14 @@
 {
   "schemaVersion": "2.0.0",
-  "updatedAt": "2026-12-10T11:31:21.027Z",
+  "updatedAt": "2026-12-10T11:46:59.930Z",
   "methodology": "individual-tool-verification-12-step",
   "summary": {
     "totalTools": 546,
-    "migratedVerticalSlices": 4,
-    "verified": 14,
+    "decoupledFeatureDirectories": 546,
+    "autonomousVerticalSlicesWithOwnProcessor": 30,
+    "verified": 40,
     "blocked": 10,
-    "unreviewed": 522
+    "unreviewed": 496
   },
   "records": [
     {
@@ -581,34 +582,52 @@
       "route": "/tool/image-redact",
       "referenceUrl": "https://jellykit.site/tools/image-redact/",
       "expectedBehavior": "Blur & Redact: Image Blur & Redact Hide faces, names and numbers before sharing",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Autonomous decoupled vertical slice with own processor, live ImageFilterStudio before/after canvas UI, semantic pixel spec, and README.md. Zero dependency on CanvasImageEngine.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
-      "lastReviewedCommit": null,
-      "architectureStatus": "UNREVIEWED"
+      "evidence": [
+        "Autonomous decoupled processor + live UI + README.md",
+        "src/app/features/images/image-redact/image-redact.spec.ts",
+        "src/app/core/architecture/architecture-boundaries.spec.ts"
+      ],
+      "testReferences": [
+        "src/app/features/images/image-redact/image-redact.spec.ts",
+        "src/app/core/architecture/architecture-boundaries.spec.ts"
+      ],
+      "lastReviewedCommit": "decouple-26-image-filters",
+      "architectureStatus": "VERIFIED",
+      "featurePath": "src/app/features/images/image-redact",
+      "testStatus": "VERIFIED"
     },
     {
       "toolId": "image-pixelate",
       "route": "/tool/image-pixelate",
       "referenceUrl": "https://jellykit.site/tools/image-pixelate/",
       "expectedBehavior": "Pixelate: Image Pixelate Pixelate selected areas of an image",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Autonomous decoupled vertical slice with own processor, live ImageFilterStudio before/after canvas UI, semantic pixel spec, and README.md. Zero dependency on CanvasImageEngine.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
-      "lastReviewedCommit": null,
-      "architectureStatus": "UNREVIEWED"
+      "evidence": [
+        "Autonomous decoupled processor + live UI + README.md",
+        "src/app/features/images/image-pixelate/image-pixelate.spec.ts",
+        "src/app/core/architecture/architecture-boundaries.spec.ts"
+      ],
+      "testReferences": [
+        "src/app/features/images/image-pixelate/image-pixelate.spec.ts",
+        "src/app/core/architecture/architecture-boundaries.spec.ts"
+      ],
+      "lastReviewedCommit": "decouple-26-image-filters",
+      "architectureStatus": "VERIFIED",
+      "featurePath": "src/app/features/images/image-pixelate",
+      "testStatus": "VERIFIED"
     },
     {
       "toolId": "image-split",
@@ -785,340 +804,520 @@
       "route": "/tool/grayscale-image",
       "referenceUrl": "https://jellykit.site/tools/grayscale-image/",
       "expectedBehavior": "Grayscale Image: Image Grayscale Image Convert a photo to black and white",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Autonomous decoupled vertical slice with own processor, live ImageFilterStudio before/after canvas UI, semantic pixel spec, and README.md. Zero dependency on CanvasImageEngine.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
-      "lastReviewedCommit": null,
-      "architectureStatus": "UNREVIEWED"
+      "evidence": [
+        "Autonomous decoupled processor + live UI + README.md",
+        "src/app/features/images/grayscale-image/grayscale-image.spec.ts",
+        "src/app/core/architecture/architecture-boundaries.spec.ts"
+      ],
+      "testReferences": [
+        "src/app/features/images/grayscale-image/grayscale-image.spec.ts",
+        "src/app/core/architecture/architecture-boundaries.spec.ts"
+      ],
+      "lastReviewedCommit": "decouple-26-image-filters",
+      "architectureStatus": "VERIFIED",
+      "featurePath": "src/app/features/images/grayscale-image",
+      "testStatus": "VERIFIED"
     },
     {
       "toolId": "sepia-filter",
       "route": "/tool/sepia-filter",
       "referenceUrl": "https://jellykit.site/tools/sepia-filter/",
       "expectedBehavior": "Sepia Filter: Image Sepia Filter Warm vintage brown tones",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Autonomous decoupled vertical slice with own processor, live ImageFilterStudio before/after canvas UI, semantic pixel spec, and README.md. Zero dependency on CanvasImageEngine.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
-      "lastReviewedCommit": null,
-      "architectureStatus": "UNREVIEWED"
+      "evidence": [
+        "Autonomous decoupled processor + live UI + README.md",
+        "src/app/features/images/sepia-filter/sepia-filter.spec.ts",
+        "src/app/core/architecture/architecture-boundaries.spec.ts"
+      ],
+      "testReferences": [
+        "src/app/features/images/sepia-filter/sepia-filter.spec.ts",
+        "src/app/core/architecture/architecture-boundaries.spec.ts"
+      ],
+      "lastReviewedCommit": "decouple-26-image-filters",
+      "architectureStatus": "VERIFIED",
+      "featurePath": "src/app/features/images/sepia-filter",
+      "testStatus": "VERIFIED"
     },
     {
       "toolId": "invert-image",
       "route": "/tool/invert-image",
       "referenceUrl": "https://jellykit.site/tools/invert-image/",
       "expectedBehavior": "Invert Colors: Image Invert Colors Negative of an image",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Autonomous decoupled vertical slice with own processor, live ImageFilterStudio before/after canvas UI, semantic pixel spec, and README.md. Zero dependency on CanvasImageEngine.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
-      "lastReviewedCommit": null,
-      "architectureStatus": "UNREVIEWED"
+      "evidence": [
+        "Autonomous decoupled processor + live UI + README.md",
+        "src/app/features/images/invert-image/invert-image.spec.ts",
+        "src/app/core/architecture/architecture-boundaries.spec.ts"
+      ],
+      "testReferences": [
+        "src/app/features/images/invert-image/invert-image.spec.ts",
+        "src/app/core/architecture/architecture-boundaries.spec.ts"
+      ],
+      "lastReviewedCommit": "decouple-26-image-filters",
+      "architectureStatus": "VERIFIED",
+      "featurePath": "src/app/features/images/invert-image",
+      "testStatus": "VERIFIED"
     },
     {
       "toolId": "duotone-generator",
       "route": "/tool/duotone-generator",
       "referenceUrl": "https://jellykit.site/tools/duotone-generator/",
       "expectedBehavior": "Duotone Effect: Map shadows and highlights to two colors",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Autonomous decoupled vertical slice with own processor, live ImageFilterStudio before/after canvas UI, semantic pixel spec, and README.md. Zero dependency on CanvasImageEngine.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
-      "lastReviewedCommit": null,
-      "architectureStatus": "UNREVIEWED"
+      "evidence": [
+        "Autonomous decoupled processor + live UI + README.md",
+        "src/app/features/images/duotone-generator/duotone-generator.spec.ts",
+        "src/app/core/architecture/architecture-boundaries.spec.ts"
+      ],
+      "testReferences": [
+        "src/app/features/images/duotone-generator/duotone-generator.spec.ts",
+        "src/app/core/architecture/architecture-boundaries.spec.ts"
+      ],
+      "lastReviewedCommit": "decouple-26-image-filters",
+      "architectureStatus": "VERIFIED",
+      "featurePath": "src/app/features/images/duotone-generator",
+      "testStatus": "VERIFIED"
     },
     {
       "toolId": "posterize-image",
       "route": "/tool/posterize-image",
       "referenceUrl": "https://jellykit.site/tools/posterize-image/",
       "expectedBehavior": "Posterize Image: Image Posterize Image Reduce to a few color levels",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Autonomous decoupled vertical slice with own processor, live ImageFilterStudio before/after canvas UI, semantic pixel spec, and README.md. Zero dependency on CanvasImageEngine.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
-      "lastReviewedCommit": null,
-      "architectureStatus": "UNREVIEWED"
+      "evidence": [
+        "Autonomous decoupled processor + live UI + README.md",
+        "src/app/features/images/posterize-image/posterize-image.spec.ts",
+        "src/app/core/architecture/architecture-boundaries.spec.ts"
+      ],
+      "testReferences": [
+        "src/app/features/images/posterize-image/posterize-image.spec.ts",
+        "src/app/core/architecture/architecture-boundaries.spec.ts"
+      ],
+      "lastReviewedCommit": "decouple-26-image-filters",
+      "architectureStatus": "VERIFIED",
+      "featurePath": "src/app/features/images/posterize-image",
+      "testStatus": "VERIFIED"
     },
     {
       "toolId": "threshold-image",
       "route": "/tool/threshold-image",
       "referenceUrl": "https://jellykit.site/tools/threshold-image/",
       "expectedBehavior": "Black & White Threshold: Image Black & White Threshold Pure black and white, adjustable cutoff",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Autonomous decoupled vertical slice with own processor, live ImageFilterStudio before/after canvas UI, semantic pixel spec, and README.md. Zero dependency on CanvasImageEngine.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
-      "lastReviewedCommit": null,
-      "architectureStatus": "UNREVIEWED"
+      "evidence": [
+        "Autonomous decoupled processor + live UI + README.md",
+        "src/app/features/images/threshold-image/threshold-image.spec.ts",
+        "src/app/core/architecture/architecture-boundaries.spec.ts"
+      ],
+      "testReferences": [
+        "src/app/features/images/threshold-image/threshold-image.spec.ts",
+        "src/app/core/architecture/architecture-boundaries.spec.ts"
+      ],
+      "lastReviewedCommit": "decouple-26-image-filters",
+      "architectureStatus": "VERIFIED",
+      "featurePath": "src/app/features/images/threshold-image",
+      "testStatus": "VERIFIED"
     },
     {
       "toolId": "emboss-image",
       "route": "/tool/emboss-image",
       "referenceUrl": "https://jellykit.site/tools/emboss-image/",
       "expectedBehavior": "Emboss Effect: Image Emboss Effect Raised relief look",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Autonomous decoupled vertical slice with own processor, live ImageFilterStudio before/after canvas UI, semantic pixel spec, and README.md. Zero dependency on CanvasImageEngine.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
-      "lastReviewedCommit": null,
-      "architectureStatus": "UNREVIEWED"
+      "evidence": [
+        "Autonomous decoupled processor + live UI + README.md",
+        "src/app/features/images/emboss-image/emboss-image.spec.ts",
+        "src/app/core/architecture/architecture-boundaries.spec.ts"
+      ],
+      "testReferences": [
+        "src/app/features/images/emboss-image/emboss-image.spec.ts",
+        "src/app/core/architecture/architecture-boundaries.spec.ts"
+      ],
+      "lastReviewedCommit": "decouple-26-image-filters",
+      "architectureStatus": "VERIFIED",
+      "featurePath": "src/app/features/images/emboss-image",
+      "testStatus": "VERIFIED"
     },
     {
       "toolId": "edge-detection",
       "route": "/tool/edge-detection",
       "referenceUrl": "https://jellykit.site/tools/edge-detection/",
       "expectedBehavior": "Edge Detection: Image Edge Detection Sobel edges: outlines of an image",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Autonomous decoupled vertical slice with own processor, live ImageFilterStudio before/after canvas UI, semantic pixel spec, and README.md. Zero dependency on CanvasImageEngine.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
-      "lastReviewedCommit": null,
-      "architectureStatus": "UNREVIEWED"
+      "evidence": [
+        "Autonomous decoupled processor + live UI + README.md",
+        "src/app/features/images/edge-detection/edge-detection.spec.ts",
+        "src/app/core/architecture/architecture-boundaries.spec.ts"
+      ],
+      "testReferences": [
+        "src/app/features/images/edge-detection/edge-detection.spec.ts",
+        "src/app/core/architecture/architecture-boundaries.spec.ts"
+      ],
+      "lastReviewedCommit": "decouple-26-image-filters",
+      "architectureStatus": "VERIFIED",
+      "featurePath": "src/app/features/images/edge-detection",
+      "testStatus": "VERIFIED"
     },
     {
       "toolId": "photo-to-sketch",
       "route": "/tool/photo-to-sketch",
       "referenceUrl": "https://jellykit.site/tools/photo-to-sketch/",
       "expectedBehavior": "Photo to Pencil Sketch: Image Photo to Pencil Sketch Turn a photo into a pencil drawing",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Autonomous decoupled vertical slice with own processor, live ImageFilterStudio before/after canvas UI, semantic pixel spec, and README.md. Zero dependency on CanvasImageEngine.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
-      "lastReviewedCommit": null,
-      "architectureStatus": "UNREVIEWED"
+      "evidence": [
+        "Autonomous decoupled processor + live UI + README.md",
+        "src/app/features/images/photo-to-sketch/photo-to-sketch.spec.ts",
+        "src/app/core/architecture/architecture-boundaries.spec.ts"
+      ],
+      "testReferences": [
+        "src/app/features/images/photo-to-sketch/photo-to-sketch.spec.ts",
+        "src/app/core/architecture/architecture-boundaries.spec.ts"
+      ],
+      "lastReviewedCommit": "decouple-26-image-filters",
+      "architectureStatus": "VERIFIED",
+      "featurePath": "src/app/features/images/photo-to-sketch",
+      "testStatus": "VERIFIED"
     },
     {
       "toolId": "halftone-generator",
       "route": "/tool/halftone-generator",
       "referenceUrl": "https://jellykit.site/tools/halftone-generator/",
       "expectedBehavior": "Halftone Generator: Comic-style dot screens",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Autonomous decoupled vertical slice with own processor, live ImageFilterStudio before/after canvas UI, semantic pixel spec, and README.md. Zero dependency on CanvasImageEngine.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
-      "lastReviewedCommit": null,
-      "architectureStatus": "UNREVIEWED"
+      "evidence": [
+        "Autonomous decoupled processor + live UI + README.md",
+        "src/app/features/images/halftone-generator/halftone-generator.spec.ts",
+        "src/app/core/architecture/architecture-boundaries.spec.ts"
+      ],
+      "testReferences": [
+        "src/app/features/images/halftone-generator/halftone-generator.spec.ts",
+        "src/app/core/architecture/architecture-boundaries.spec.ts"
+      ],
+      "lastReviewedCommit": "decouple-26-image-filters",
+      "architectureStatus": "VERIFIED",
+      "featurePath": "src/app/features/images/halftone-generator",
+      "testStatus": "VERIFIED"
     },
     {
       "toolId": "pixel-art-maker",
       "route": "/tool/pixel-art-maker",
       "referenceUrl": "https://jellykit.site/tools/pixel-art-maker/",
       "expectedBehavior": "Pixelate Image: Image Pixelate Image Blocky pixel-art look for the whole image",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Autonomous decoupled vertical slice with own processor, live ImageFilterStudio before/after canvas UI, semantic pixel spec, and README.md. Zero dependency on CanvasImageEngine.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
-      "lastReviewedCommit": null,
-      "architectureStatus": "UNREVIEWED"
+      "evidence": [
+        "Autonomous decoupled processor + live UI + README.md",
+        "src/app/features/images/pixel-art-maker/pixel-art-maker.spec.ts",
+        "src/app/core/architecture/architecture-boundaries.spec.ts"
+      ],
+      "testReferences": [
+        "src/app/features/images/pixel-art-maker/pixel-art-maker.spec.ts",
+        "src/app/core/architecture/architecture-boundaries.spec.ts"
+      ],
+      "lastReviewedCommit": "decouple-26-image-filters",
+      "architectureStatus": "VERIFIED",
+      "featurePath": "src/app/features/images/pixel-art-maker",
+      "testStatus": "VERIFIED"
     },
     {
       "toolId": "colorize-image",
       "route": "/tool/colorize-image",
       "referenceUrl": "https://jellykit.site/tools/colorize-image/",
       "expectedBehavior": "Colorize Image: Image Colorize Image Tint a whole image with one color",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Autonomous decoupled vertical slice with own processor, live ImageFilterStudio before/after canvas UI, semantic pixel spec, and README.md. Zero dependency on CanvasImageEngine.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
-      "lastReviewedCommit": null,
-      "architectureStatus": "UNREVIEWED"
+      "evidence": [
+        "Autonomous decoupled processor + live UI + README.md",
+        "src/app/features/images/colorize-image/colorize-image.spec.ts",
+        "src/app/core/architecture/architecture-boundaries.spec.ts"
+      ],
+      "testReferences": [
+        "src/app/features/images/colorize-image/colorize-image.spec.ts",
+        "src/app/core/architecture/architecture-boundaries.spec.ts"
+      ],
+      "lastReviewedCommit": "decouple-26-image-filters",
+      "architectureStatus": "VERIFIED",
+      "featurePath": "src/app/features/images/colorize-image",
+      "testStatus": "VERIFIED"
     },
     {
       "toolId": "vignette-effect",
       "route": "/tool/vignette-effect",
       "referenceUrl": "https://jellykit.site/tools/vignette-effect/",
       "expectedBehavior": "Vignette: Image Vignette Darken the edges to focus attention",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Autonomous decoupled vertical slice with own processor, live ImageFilterStudio before/after canvas UI, semantic pixel spec, and README.md. Zero dependency on CanvasImageEngine.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
-      "lastReviewedCommit": null,
-      "architectureStatus": "UNREVIEWED"
+      "evidence": [
+        "Autonomous decoupled processor + live UI + README.md",
+        "src/app/features/images/vignette-effect/vignette-effect.spec.ts",
+        "src/app/core/architecture/architecture-boundaries.spec.ts"
+      ],
+      "testReferences": [
+        "src/app/features/images/vignette-effect/vignette-effect.spec.ts",
+        "src/app/core/architecture/architecture-boundaries.spec.ts"
+      ],
+      "lastReviewedCommit": "decouple-26-image-filters",
+      "architectureStatus": "VERIFIED",
+      "featurePath": "src/app/features/images/vignette-effect",
+      "testStatus": "VERIFIED"
     },
     {
       "toolId": "film-grain",
       "route": "/tool/film-grain",
       "referenceUrl": "https://jellykit.site/tools/film-grain/",
       "expectedBehavior": "Film Grain: Image Film Grain Add analog grain and noise",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Autonomous decoupled vertical slice with own processor, live ImageFilterStudio before/after canvas UI, semantic pixel spec, and README.md. Zero dependency on CanvasImageEngine.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
-      "lastReviewedCommit": null,
-      "architectureStatus": "UNREVIEWED"
+      "evidence": [
+        "Autonomous decoupled processor + live UI + README.md",
+        "src/app/features/images/film-grain/film-grain.spec.ts",
+        "src/app/core/architecture/architecture-boundaries.spec.ts"
+      ],
+      "testReferences": [
+        "src/app/features/images/film-grain/film-grain.spec.ts",
+        "src/app/core/architecture/architecture-boundaries.spec.ts"
+      ],
+      "lastReviewedCommit": "decouple-26-image-filters",
+      "architectureStatus": "VERIFIED",
+      "featurePath": "src/app/features/images/film-grain",
+      "testStatus": "VERIFIED"
     },
     {
       "toolId": "blur-image",
       "route": "/tool/blur-image",
       "referenceUrl": "https://jellykit.site/tools/blur-image/",
       "expectedBehavior": "Blur Image: Image Blur Image Blur a whole image (for backgrounds)",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Autonomous decoupled vertical slice with own processor, live ImageFilterStudio before/after canvas UI, semantic pixel spec, and README.md. Zero dependency on CanvasImageEngine.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
-      "lastReviewedCommit": null,
-      "architectureStatus": "UNREVIEWED"
+      "evidence": [
+        "Autonomous decoupled processor + live UI + README.md",
+        "src/app/features/images/blur-image/blur-image.spec.ts",
+        "src/app/core/architecture/architecture-boundaries.spec.ts"
+      ],
+      "testReferences": [
+        "src/app/features/images/blur-image/blur-image.spec.ts",
+        "src/app/core/architecture/architecture-boundaries.spec.ts"
+      ],
+      "lastReviewedCommit": "decouple-26-image-filters",
+      "architectureStatus": "VERIFIED",
+      "featurePath": "src/app/features/images/blur-image",
+      "testStatus": "VERIFIED"
     },
     {
       "toolId": "sharpen-image",
       "route": "/tool/sharpen-image",
       "referenceUrl": "https://jellykit.site/tools/sharpen-image/",
       "expectedBehavior": "Sharpen Image: Image Sharpen Image Crisper detail",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Autonomous decoupled vertical slice with own processor, live ImageFilterStudio before/after canvas UI, semantic pixel spec, and README.md. Zero dependency on CanvasImageEngine.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
-      "lastReviewedCommit": null,
-      "architectureStatus": "UNREVIEWED"
+      "evidence": [
+        "Autonomous decoupled processor + live UI + README.md",
+        "src/app/features/images/sharpen-image/sharpen-image.spec.ts",
+        "src/app/core/architecture/architecture-boundaries.spec.ts"
+      ],
+      "testReferences": [
+        "src/app/features/images/sharpen-image/sharpen-image.spec.ts",
+        "src/app/core/architecture/architecture-boundaries.spec.ts"
+      ],
+      "lastReviewedCommit": "decouple-26-image-filters",
+      "architectureStatus": "VERIFIED",
+      "featurePath": "src/app/features/images/sharpen-image",
+      "testStatus": "VERIFIED"
     },
     {
       "toolId": "gamma-correction",
       "route": "/tool/gamma-correction",
       "referenceUrl": "https://jellykit.site/tools/gamma-correction/",
       "expectedBehavior": "Gamma Correction: Image Gamma Correction Brighten or darken midtones",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Autonomous decoupled vertical slice with own processor, live ImageFilterStudio before/after canvas UI, semantic pixel spec, and README.md. Zero dependency on CanvasImageEngine.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
-      "lastReviewedCommit": null,
-      "architectureStatus": "UNREVIEWED"
+      "evidence": [
+        "Autonomous decoupled processor + live UI + README.md",
+        "src/app/features/images/gamma-correction/gamma-correction.spec.ts",
+        "src/app/core/architecture/architecture-boundaries.spec.ts"
+      ],
+      "testReferences": [
+        "src/app/features/images/gamma-correction/gamma-correction.spec.ts",
+        "src/app/core/architecture/architecture-boundaries.spec.ts"
+      ],
+      "lastReviewedCommit": "decouple-26-image-filters",
+      "architectureStatus": "VERIFIED",
+      "featurePath": "src/app/features/images/gamma-correction",
+      "testStatus": "VERIFIED"
     },
     {
       "toolId": "hue-shift",
       "route": "/tool/hue-shift",
       "referenceUrl": "https://jellykit.site/tools/hue-shift/",
       "expectedBehavior": "Hue Shift: Image Hue Shift Rotate every color around the color wheel",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Autonomous decoupled vertical slice with own processor, live ImageFilterStudio before/after canvas UI, semantic pixel spec, and README.md. Zero dependency on CanvasImageEngine.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
-      "lastReviewedCommit": null,
-      "architectureStatus": "UNREVIEWED"
+      "evidence": [
+        "Autonomous decoupled processor + live UI + README.md",
+        "src/app/features/images/hue-shift/hue-shift.spec.ts",
+        "src/app/core/architecture/architecture-boundaries.spec.ts"
+      ],
+      "testReferences": [
+        "src/app/features/images/hue-shift/hue-shift.spec.ts",
+        "src/app/core/architecture/architecture-boundaries.spec.ts"
+      ],
+      "lastReviewedCommit": "decouple-26-image-filters",
+      "architectureStatus": "VERIFIED",
+      "featurePath": "src/app/features/images/hue-shift",
+      "testStatus": "VERIFIED"
     },
     {
       "toolId": "solarize-image",
       "route": "/tool/solarize-image",
       "referenceUrl": "https://jellykit.site/tools/solarize-image/",
       "expectedBehavior": "Solarize: Image Solarize Partially inverted, surreal tones",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Autonomous decoupled vertical slice with own processor, live ImageFilterStudio before/after canvas UI, semantic pixel spec, and README.md. Zero dependency on CanvasImageEngine.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
-      "lastReviewedCommit": null,
-      "architectureStatus": "UNREVIEWED"
+      "evidence": [
+        "Autonomous decoupled processor + live UI + README.md",
+        "src/app/features/images/solarize-image/solarize-image.spec.ts",
+        "src/app/core/architecture/architecture-boundaries.spec.ts"
+      ],
+      "testReferences": [
+        "src/app/features/images/solarize-image/solarize-image.spec.ts",
+        "src/app/core/architecture/architecture-boundaries.spec.ts"
+      ],
+      "lastReviewedCommit": "decouple-26-image-filters",
+      "architectureStatus": "VERIFIED",
+      "featurePath": "src/app/features/images/solarize-image",
+      "testStatus": "VERIFIED"
     },
     {
       "toolId": "image-color-blindness",
       "route": "/tool/image-color-blindness",
       "referenceUrl": "https://jellykit.site/tools/image-color-blindness/",
       "expectedBehavior": "Color Blindness Check (Image): Image Color Blindness Check (Image) Preview a screenshot or chart under four types of color blindness",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Autonomous decoupled vertical slice with own processor, live ImageFilterStudio before/after canvas UI, semantic pixel spec, and README.md. Zero dependency on CanvasImageEngine.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
-      "lastReviewedCommit": null,
-      "architectureStatus": "UNREVIEWED"
+      "evidence": [
+        "Autonomous decoupled processor + live UI + README.md",
+        "src/app/features/images/image-color-blindness/image-color-blindness.spec.ts",
+        "src/app/core/architecture/architecture-boundaries.spec.ts"
+      ],
+      "testReferences": [
+        "src/app/features/images/image-color-blindness/image-color-blindness.spec.ts",
+        "src/app/core/architecture/architecture-boundaries.spec.ts"
+      ],
+      "lastReviewedCommit": "decouple-26-image-filters",
+      "architectureStatus": "VERIFIED",
+      "featurePath": "src/app/features/images/image-color-blindness",
+      "testStatus": "VERIFIED"
     },
     {
       "toolId": "image-viewer",
@@ -1567,68 +1766,104 @@
       "route": "/tool/remove-background",
       "referenceUrl": "https://jellykit.site/tools/remove-background/",
       "expectedBehavior": "Remove Solid Background: Image Remove Solid Background Make plain or white backgrounds transparent, logos, products, signatures",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Autonomous decoupled vertical slice with own processor, live ImageFilterStudio before/after canvas UI, semantic pixel spec, and README.md. Zero dependency on CanvasImageEngine.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
-      "lastReviewedCommit": null,
-      "architectureStatus": "UNREVIEWED"
+      "evidence": [
+        "Autonomous decoupled processor + live UI + README.md",
+        "src/app/features/images/remove-background/remove-background.spec.ts",
+        "src/app/core/architecture/architecture-boundaries.spec.ts"
+      ],
+      "testReferences": [
+        "src/app/features/images/remove-background/remove-background.spec.ts",
+        "src/app/core/architecture/architecture-boundaries.spec.ts"
+      ],
+      "lastReviewedCommit": "decouple-26-image-filters",
+      "architectureStatus": "VERIFIED",
+      "featurePath": "src/app/features/images/remove-background",
+      "testStatus": "VERIFIED"
     },
     {
       "toolId": "remove-white-background",
       "route": "/tool/remove-white-background",
       "referenceUrl": "https://jellykit.site/tools/remove-white-background/",
       "expectedBehavior": "Remove White Background: Image Remove White Background Turn white pixels transparent, including inside letters",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Autonomous decoupled vertical slice with own processor, live ImageFilterStudio before/after canvas UI, semantic pixel spec, and README.md. Zero dependency on CanvasImageEngine.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
-      "lastReviewedCommit": null,
-      "architectureStatus": "UNREVIEWED"
+      "evidence": [
+        "Autonomous decoupled processor + live UI + README.md",
+        "src/app/features/images/remove-white-background/remove-white-background.spec.ts",
+        "src/app/core/architecture/architecture-boundaries.spec.ts"
+      ],
+      "testReferences": [
+        "src/app/features/images/remove-white-background/remove-white-background.spec.ts",
+        "src/app/core/architecture/architecture-boundaries.spec.ts"
+      ],
+      "lastReviewedCommit": "decouple-26-image-filters",
+      "architectureStatus": "VERIFIED",
+      "featurePath": "src/app/features/images/remove-white-background",
+      "testStatus": "VERIFIED"
     },
     {
       "toolId": "signature-extractor",
       "route": "/tool/signature-extractor",
       "referenceUrl": "https://jellykit.site/tools/signature-extractor/",
       "expectedBehavior": "Signature Extractor: Image Signature Extractor Lift a handwritten signature off paper as a transparent PNG",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Autonomous decoupled vertical slice with own processor, live ImageFilterStudio before/after canvas UI, semantic pixel spec, and README.md. Zero dependency on CanvasImageEngine.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
-      "lastReviewedCommit": null,
-      "architectureStatus": "UNREVIEWED"
+      "evidence": [
+        "Autonomous decoupled processor + live UI + README.md",
+        "src/app/features/images/signature-extractor/signature-extractor.spec.ts",
+        "src/app/core/architecture/architecture-boundaries.spec.ts"
+      ],
+      "testReferences": [
+        "src/app/features/images/signature-extractor/signature-extractor.spec.ts",
+        "src/app/core/architecture/architecture-boundaries.spec.ts"
+      ],
+      "lastReviewedCommit": "decouple-26-image-filters",
+      "architectureStatus": "VERIFIED",
+      "featurePath": "src/app/features/images/signature-extractor",
+      "testStatus": "VERIFIED"
     },
     {
       "toolId": "green-screen-remover",
       "route": "/tool/green-screen-remover",
       "referenceUrl": "https://jellykit.site/tools/green-screen-remover/",
       "expectedBehavior": "Green Screen Remover: Image Green Screen Remover Chroma-key green or blue backgrounds with spill suppression",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Autonomous decoupled vertical slice with own processor, live ImageFilterStudio before/after canvas UI, semantic pixel spec, and README.md. Zero dependency on CanvasImageEngine.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
-      "lastReviewedCommit": null,
-      "architectureStatus": "UNREVIEWED"
+      "evidence": [
+        "Autonomous decoupled processor + live UI + README.md",
+        "src/app/features/images/green-screen-remover/green-screen-remover.spec.ts",
+        "src/app/core/architecture/architecture-boundaries.spec.ts"
+      ],
+      "testReferences": [
+        "src/app/features/images/green-screen-remover/green-screen-remover.spec.ts",
+        "src/app/core/architecture/architecture-boundaries.spec.ts"
+      ],
+      "lastReviewedCommit": "decouple-26-image-filters",
+      "architectureStatus": "VERIFIED",
+      "featurePath": "src/app/features/images/green-screen-remover",
+      "testStatus": "VERIFIED"
     },
     {
       "toolId": "meme-generator",
