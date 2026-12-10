@@ -1,7 +1,12 @@
 import { EngineId } from '../models/engine.model';
 import { FileCategory } from '../models/format.model';
 import { ToolArchetype, ToolDefinition, ToolOperationType } from '../models/tool.model';
-import { BLOCKED_REASON, BLOCKED_TOOL_IDS, TOOL_PARAMETER_SCHEMAS } from './tool-parameters.data';
+import {
+  BLOCKED_REASON,
+  BLOCKED_TOOL_IDS,
+  PDF_SESSION_TOOL_IDS,
+  TOOL_PARAMETER_SCHEMAS,
+} from './tool-parameters.data';
 
 type CompactToolTuple = readonly [
   id: string,
@@ -42,6 +47,7 @@ const ARCHETYPE_OP_TYPE: Record<ToolArchetype, ToolOperationType> = {
   recorder: 'record',
   'http-client': 'request',
   playground: 'edit',
+  'pdf-session': 'inspect',
 };
 
 const COMPACT_UNIVERSAL_TOOLS: readonly CompactToolTuple[] = [
@@ -5863,6 +5869,15 @@ export const UNIVERSAL_EXTENDED_TOOLS: readonly ToolDefinition[] = COMPACT_UNIVE
     const isBlocked = BLOCKED_TOOL_IDS.has(id);
     const blockedMsg = BLOCKED_REASON[id];
     const params = TOOL_PARAMETER_SCHEMAS[id] ?? [];
+    const resolvedArchetype: ToolArchetype = PDF_SESSION_TOOL_IDS.has(id) ? 'pdf-session' : archetype;
+    const resolvedOutputFormats: readonly string[] =
+      id === 'pdf-to-png' ? ['png']
+      : id === 'pdf-to-jpg' ? ['jpg']
+      : id === 'pdf-to-webp' ? ['webp']
+      : id === 'pdf-to-text' ? ['txt']
+      : id === 'pdf-to-html' ? ['html']
+      : id === 'pdf-word-counter' ? ['json']
+      : isFile ? [category === 'pdf' ? 'pdf' : category === 'images' ? 'png' : 'bin'] : ['text'];
     return {
       id,
       name,
@@ -5870,16 +5885,20 @@ export const UNIVERSAL_EXTENDED_TOOLS: readonly ToolDefinition[] = COMPACT_UNIVE
       description: shortDescription,
       category,
       icon: CATEGORY_ICONS[category] ?? 'fx-utility',
-      archetype,
+      archetype: resolvedArchetype,
       inputFormats: isFile ? (category === 'images' ? ['png', 'jpg', 'webp'] : category === 'pdf' ? ['pdf'] : ['*']) : ['text'],
       acceptAttribute,
-      outputFormats: isFile ? [category === 'pdf' ? 'pdf' : category === 'images' ? 'png' : 'bin'] : ['text'],
+      outputFormats: resolvedOutputFormats,
       minFiles: isFile ? (id === 'placeholder-image' || id === 'text-favicon' ? 0 : 1) : 0,
-      maxFiles: isFile ? 20 : 1,
+      maxFiles: isFile ? (id.startsWith('pdf-to-') || id === 'pdf-word-counter' ? 1 : 20) : 1,
       engineId,
       operationId: id,
-      operationType: ARCHETYPE_OP_TYPE[archetype],
-      fidelity: category === 'images' || category === 'video' ? 'lossy' : 'lossless',
+      operationType: id === 'pdf-word-counter' ? 'inspect' : ARCHETYPE_OP_TYPE[resolvedArchetype],
+      fidelity:
+        id === 'pdf-to-png' ? 'lossless'
+        : id === 'pdf-to-html' ? 'structural'
+        : id === 'pdf-to-jpg' || id === 'pdf-to-webp' || category === 'images' || category === 'video' ? 'lossy'
+        : 'lossless',
       limitations: blockedMsg
         ? [blockedMsg]
         : isExternal

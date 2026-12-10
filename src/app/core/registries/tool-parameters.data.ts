@@ -1,5 +1,11 @@
 import { ToolParameter } from '../models/tool.model';
 
+export const PDF_SESSION_TOOL_IDS = new Set<string>([
+  'pdf-viewer',
+  'pdf-presentation',
+  'pdf-screenshot',
+]);
+
 export const BLOCKED_TOOL_IDS = new Set<string>([
   'pdf-protect',
   'pdf-unlock',
@@ -134,6 +140,28 @@ export const TOOL_PARAMETER_SCHEMAS: Readonly<Record<string, readonly ToolParame
   ],
   'pdf-resize': [
     { key: 'scale', label: 'Escala de página', type: 'range', defaultValue: 0.85, min: 0.4, max: 2, step: 0.05 },
+  ],
+  'pdf-to-png': [
+    { key: 'scale', label: 'Resolución / Escala (sin pérdida PNG)', type: 'range', defaultValue: 1.5, min: 0.5, max: 3, step: 0.25, unit: 'x' },
+  ],
+  'pdf-to-jpg': [
+    { key: 'scale', label: 'Resolución / Escala', type: 'range', defaultValue: 1.5, min: 0.5, max: 3, step: 0.25, unit: 'x' },
+    { key: 'quality', label: 'Calidad JPEG', type: 'range', defaultValue: 88, min: 15, max: 100, step: 1, unit: '%' },
+    {
+      key: 'backgroundColor',
+      label: 'Color de fondo (JPEG sin transparencia)',
+      type: 'select',
+      defaultValue: '#ffffff',
+      options: [
+        { value: '#ffffff', label: 'Blanco (#FFFFFF)' },
+        { value: '#f8fafc', label: 'Gris claro (#F8FAFC)' },
+        { value: '#000000', label: 'Negro (#000000)' },
+      ],
+    },
+  ],
+  'pdf-to-webp': [
+    { key: 'scale', label: 'Resolución / Escala', type: 'range', defaultValue: 1.5, min: 0.5, max: 3, step: 0.25, unit: 'x' },
+    { key: 'quality', label: 'Calidad WebP', type: 'range', defaultValue: 85, min: 15, max: 100, step: 1, unit: '%' },
   ],
   'encrypt-file': [
     { key: 'password', label: 'Contraseña AES-256-GCM', type: 'text', defaultValue: '' },

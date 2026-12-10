@@ -7,10 +7,24 @@ import {
   EngineResult,
 } from '../../core/models/engine.model';
 import { sanitizeFileName } from '../../core/utilities/file-magic';
+import {
+  MAX_PDF_CANVAS_PIXELS,
+  PdfHtmlExtractionReport,
+  PdfImageFormat,
+  PdfTextExtractionReport,
+  PdfTextItemLike,
+  computeWordStats,
+  extractStructuredBlocks,
+  reconstructPageLines,
+  renderStructuredHtmlDocument,
+  validatePdfRenderParams,
+  validateSelectedPages,
+  verifyBinaryImageSignature,
+} from './pdfjs-extractors';
 
 let workerConfigured = false;
 
-function ensurePdfJsWorker(): void {
+export function ensurePdfJsWorker(): void {
   if (workerConfigured) return;
   workerConfigured = true;
   if (typeof document !== 'undefined') {
@@ -23,157 +37,343 @@ export class PdfJsEngine implements EngineAdapter {
   constructor(readonly descriptor: EngineDescriptor) {}
 
   async execute(operationId: string, context: EngineExecutionContext): Promise<EngineResult> {
-    const imageOps = new Set([
-      'pdf-to-images',
-      'pdf-to-png',
-      'pdf-to-jpg',
-      'pdf-to-webp',
-      'pdf-screenshot',
-      'pdf-viewer',
-      'pdf-presentation',
-    ]);
-    const textOps = new Set(['pdf-to-text', 'pdf-to-html', 'pdf-word-counter']);
-
-    if (!imageOps.has(operationId) && !textOps.has(operationId)) {
-      throw new Error(`Operación PDF.js no soportada: ${operationId}`);
+    switch (operationId) {
+      case 'pdf-to-images':
+        return this.renderPagesToImages(context);
+      case 'pdf-to-png':
+        return this.renderPagesToImages(context, 'png');
+      case 'pdf-to-jpg':
+        return this.renderPagesToImages(context, 'jpg');
+      case 'pdf-to-webp':
+        return this.renderPagesToImages(context, 'webp');
+      case 'pdf-to-text':
+        return this.extractText(context);
+      case 'pdf-to-html':
+        return this.extractHtml(context);
+      case 'pdf-word-counter':
+        return this.countWords(context);
+      case 'pdf-viewer':
+      case 'pdf-presentation':
+      case 'pdf-screenshot':
+        throw new Error(
+          `La operación "${operationId}" es una sesión interactiva dedicada y no debe ejecutarse como exportación por lotes en PdfJsEngine.`
+        );
+      default:
+        throw new Error(`Operación PDF.js no soportada: ${operationId}`);
     }
+  }
 
+  private async openPdfDocument(file: File, signal: AbortSignal): Promise<pdfjsLib.PDFDocumentProxy> {
     ensurePdfJsWorker();
+    if (signal.aborted) {
+      throw new DOMException('Operación cancelada.', 'AbortError');
+    }
+    const data = new Uint8Array(await file.arrayBuffer());
+    if (data.length < 5) {
+      throw new Error(`El archivo "${file.name}" está vacío o no es un PDF válido.`);
+    }
+    const loadingTask = pdfjsLib.getDocument({ data });
+    const onAbort = () => {
+      void loadingTask.destroy();
+    };
+    signal.addEventListener('abort', onAbort, { once: true });
+    try {
+      return await loadingTask.promise;
+    } catch (err) {
+      if (signal.aborted) throw new DOMException('Operación cancelada.', 'AbortError');
+      const name = err instanceof Error ? err.name : '';
+      if (name === 'PasswordException') {
+        throw new Error(`El documento "${file.name}" está protegido con contraseña y no puede abrirse sin desbloquearlo primero.`);
+      }
+      throw new Error(`No se pudo abrir el PDF "${file.name}". Verifica que el archivo no esté corrupto.`);
+    } finally {
+      signal.removeEventListener('abort', onAbort);
+    }
+  }
+
+  private async renderPagesToImages(
+    context: EngineExecutionContext,
+    forcedFormat?: PdfImageFormat
+  ): Promise<EngineResult> {
     const { files, params, signal, onProgress } = context;
     const file = files[0];
-    if (!file) throw new Error('Selecciona un archivo PDF para procesar.');
+    if (!file) throw new Error('Selecciona un archivo PDF para convertir.');
 
-    if (textOps.has(operationId)) {
-      const data = new Uint8Array(await file.arrayBuffer());
-      const pdf = await pdfjsLib.getDocument({ data }).promise;
-      const baseName = sanitizeFileName(file.name.replace(/\.pdf$/i, ''));
-      const pageTexts: string[] = [];
-      try {
-        for (let p = 1; p <= pdf.numPages; p++) {
-          if (signal.aborted) throw new DOMException('Operación cancelada.', 'AbortError');
-          onProgress({ mode: 'determinate', percent: Math.round((p / pdf.numPages) * 100), stage: `Extrayendo texto de página ${p}/${pdf.numPages}...` });
-          const page = await pdf.getPage(p);
-          const content = await page.getTextContent();
-          const line = content.items
-            .map((it) => ('str' in it ? it.str : ''))
-            .join(' ')
-            .replace(/\s+/g, ' ')
-            .trim();
-          pageTexts.push(line);
-        }
-      } finally {
-        await pdf.destroy();
-      }
-      const fullText = pageTexts.map((t, i) => `--- Página ${i + 1} ---\n${t}`).join('\n\n');
-      const words = pageTexts.join(' ').trim().split(/\s+/).filter(Boolean).length;
-
-      if (operationId === 'pdf-word-counter') {
-        const report = `Archivo: ${file.name}\nPáginas: ${pageTexts.length}\nPalabras: ${words}\nCaracteres: ${fullText.length}`;
-        return {
-          outputs: [{ blob: new Blob([report], { type: 'text/plain;charset=utf-8' }), fileName: `${baseName}-conteo.txt`, mimeType: 'text/plain' }],
-          summary: { Páginas: pageTexts.length, Palabras: words },
-        };
-      }
-      if (operationId === 'pdf-to-html') {
-        const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-        const html = `<!doctype html><html><head><meta charset="utf-8"><title>${esc(baseName)}</title></head><body>${pageTexts.map((t, i) => `<section><h2>Página ${i + 1}</h2><p>${esc(t)}</p></section>`).join('\n')}</body></html>`;
-        return {
-          outputs: [{ blob: new Blob([html], { type: 'text/html;charset=utf-8' }), fileName: `${baseName}.html`, mimeType: 'text/html' }],
-          summary: { Páginas: pageTexts.length, Palabras: words },
-        };
-      }
-      return {
-        outputs: [{ blob: new Blob([fullText], { type: 'text/plain;charset=utf-8' }), fileName: `${baseName}.txt`, mimeType: 'text/plain' }],
-        summary: { Páginas: pageTexts.length, Palabras: words },
-      };
-    }
-
-    const format =
-      operationId === 'pdf-to-jpg' ? 'jpg'
-      : operationId === 'pdf-to-webp' ? 'webp'
-      : operationId === 'pdf-to-png' ? 'png'
-      : String(params['format'] ?? 'png');
-    const scale = Number(params['scale'] ?? 1.5);
-    const quality = Number(params['quality'] ?? 90) / 100;
-    const selectedPages = Array.isArray(params['selectedPages'])
-      ? (params['selectedPages'] as number[])
-      : [];
-
-    const mimeType =
-      format === 'jpg' ? 'image/jpeg' : format === 'webp' ? 'image/webp' : 'image/png';
-    const ext = format === 'jpg' ? 'jpg' : format === 'webp' ? 'webp' : 'png';
-
-    const data = new Uint8Array(await file.arrayBuffer());
-    const loadingTask = pdfjsLib.getDocument({ data });
-    const pdf = await loadingTask.promise;
+    const cfg = validatePdfRenderParams(params, forcedFormat);
+    const pdf = await this.openPdfDocument(file, signal);
     const baseName = sanitizeFileName(file.name.replace(/\.pdf$/i, ''));
     const outputs: EngineOutputFile[] = [];
 
-    const pagesToRender =
-      selectedPages.length > 0
-        ? Array.from(new Set(selectedPages.filter((p) => p >= 1 && p <= pdf.numPages))).sort((a, b) => a - b)
-        : Array.from({ length: pdf.numPages }, (_, i) => i + 1);
-
     try {
+      const pagesToRender = validateSelectedPages(params['selectedPages'], pdf.numPages);
+
       for (let i = 0; i < pagesToRender.length; i++) {
         const pageNum = pagesToRender[i];
-        if (signal.aborted) {
-          throw new DOMException('Operación cancelada.', 'AbortError');
-        }
+        if (signal.aborted) throw new DOMException('Operación cancelada.', 'AbortError');
+
         onProgress({
           mode: 'determinate',
           percent: Math.round((i / Math.max(1, pagesToRender.length)) * 100),
-          stage: `Renderizando página ${pageNum} (${i + 1}/${pagesToRender.length})...`,
+          stage: `Renderizando página ${pageNum} (${i + 1}/${pagesToRender.length}) como ${cfg.extension.toUpperCase()}...`,
         });
 
         const page = await pdf.getPage(pageNum);
-        const viewport = page.getViewport({ scale });
-        const canvas = document.createElement('canvas');
-        canvas.width = Math.max(1, Math.floor(viewport.width));
-        canvas.height = Math.max(1, Math.floor(viewport.height));
+        try {
+          const viewport = page.getViewport({ scale: cfg.scale });
+          const width = Math.max(1, Math.floor(viewport.width));
+          const height = Math.max(1, Math.floor(viewport.height));
+          if (width * height > MAX_PDF_CANVAS_PIXELS) {
+            throw new Error(
+              `La página ${pageNum} a escala ${cfg.scale}x supera el límite seguro de memoria (${width}×${height} px). Reduce la escala.`
+            );
+          }
 
-        const ctx = canvas.getContext('2d');
-        if (!ctx) throw new Error('Contexto 2D no disponible para renderizar PDF.');
+          const canvas = document.createElement('canvas');
+          canvas.width = width;
+          canvas.height = height;
+          const ctx = canvas.getContext('2d');
+          if (!ctx) throw new Error('Contexto 2D de Canvas no disponible para renderizar PDF.');
 
-        if (mimeType === 'image/jpeg') {
-          ctx.fillStyle = '#ffffff';
-          ctx.fillRect(0, 0, canvas.width, canvas.height);
+          if (cfg.format === 'jpg') {
+            ctx.fillStyle = cfg.backgroundColor;
+            ctx.fillRect(0, 0, width, height);
+          }
+
+          const renderTask = page.render({ canvasContext: ctx, viewport, canvas });
+          const onAbort = () => renderTask.cancel();
+          signal.addEventListener('abort', onAbort, { once: true });
+          try {
+            await renderTask.promise;
+          } finally {
+            signal.removeEventListener('abort', onAbort);
+          }
+
+          const blob = await new Promise<Blob>((resolve, reject) => {
+            canvas.toBlob(
+              (b) => (b ? resolve(b) : reject(new Error(`No se pudo codificar la página ${pageNum} como ${cfg.extension.toUpperCase()}.`))),
+              cfg.mimeType,
+              cfg.format === 'png' ? undefined : cfg.quality
+            );
+          });
+
+          const headerBytes = new Uint8Array(await blob.slice(0, 16).arrayBuffer());
+          if (!verifyBinaryImageSignature(headerBytes, cfg.format)) {
+            throw new Error(
+              `Tu navegador no codificó un archivo ${cfg.extension.toUpperCase()} binario válido (MIME devuelto: ${blob.type || 'desconocido'}). No se exportará un formato incorrecto renombrado.`
+            );
+          }
+
+          outputs.push({
+            blob,
+            fileName: `${baseName}-pagina-${String(pageNum).padStart(2, '0')}.${cfg.extension}`,
+            mimeType: cfg.mimeType,
+            metadata: { page: pageNum, width, height, format: cfg.format },
+          });
+        } finally {
+          page.cleanup();
         }
-
-        await page.render({ canvasContext: ctx, viewport, canvas }).promise;
-
-        const blob = await new Promise<Blob>((resolve, reject) => {
-          canvas.toBlob(
-            (b) => (b ? resolve(b) : reject(new Error(`No se pudo codificar la página ${pageNum}.`))),
-            mimeType,
-            mimeType === 'image/png' ? undefined : quality
-          );
-        });
-
-        outputs.push({
-          blob,
-          fileName: `${baseName}-pagina-${String(pageNum).padStart(2, '0')}.${ext}`,
-          mimeType,
-          metadata: {
-            page: pageNum,
-            width: canvas.width,
-            height: canvas.height,
-          },
-        });
       }
     } finally {
       await pdf.destroy();
     }
 
     onProgress({ mode: 'determinate', percent: 100, stage: 'Renderizado completado' });
-
     return {
       outputs,
       summary: {
         'Páginas renderizadas': outputs.length,
-        'Formato de salida': ext.toUpperCase(),
-        'Escala': `${scale}x`,
+        'Formato binario': cfg.extension.toUpperCase(),
+        Escala: `${cfg.scale}x`,
       },
+    };
+  }
+
+  private async extractText(context: EngineExecutionContext): Promise<EngineResult> {
+    const { files, params, signal, onProgress } = context;
+    const file = files[0];
+    if (!file) throw new Error('Selecciona un archivo PDF para extraer texto.');
+
+    const pdf = await this.openPdfDocument(file, signal);
+    const baseName = sanitizeFileName(file.name.replace(/\.pdf$/i, ''));
+    const pages: { page: number; text: string }[] = [];
+
+    try {
+      const selected = validateSelectedPages(params['selectedPages'], pdf.numPages);
+      for (let i = 0; i < selected.length; i++) {
+        const pageNum = selected[i];
+        if (signal.aborted) throw new DOMException('Operación cancelada.', 'AbortError');
+        onProgress({
+          mode: 'determinate',
+          percent: Math.round(((i + 1) / selected.length) * 100),
+          stage: `Extrayendo texto de página ${pageNum}/${pdf.numPages}...`,
+        });
+        const page = await pdf.getPage(pageNum);
+        try {
+          const content = await page.getTextContent();
+          const text = reconstructPageLines(content.items as PdfTextItemLike[]);
+          pages.push({ page: pageNum, text });
+        } finally {
+          page.cleanup();
+        }
+      }
+    } finally {
+      await pdf.destroy();
+    }
+
+    const stats = computeWordStats(file.name, pages.map((p) => p.text));
+    const fullText = pages.map((p) => `--- Página ${p.page} ---\n${p.text}`).join('\n\n');
+    const report: PdfTextExtractionReport = {
+      kind: 'pdf-text',
+      fileName: file.name,
+      totalPages: pages.length,
+      totalWords: stats.totalWords,
+      isScannedOrEmpty: stats.isScannedOrEmpty,
+      fullText,
+      pages,
+    };
+
+    const warnings = stats.isScannedOrEmpty
+      ? ['No se encontró capa textual extraíble. Este documento parece escaneado o basado en imágenes (esta herramienta extrae texto embebido y no ejecuta OCR).']
+      : undefined;
+
+    return {
+      outputs: [
+        {
+          blob: new Blob([fullText], { type: 'text/plain;charset=utf-8' }),
+          fileName: `${baseName}.txt`,
+          mimeType: 'text/plain',
+        },
+      ],
+      summary: {
+        Páginas: pages.length,
+        Palabras: stats.totalWords,
+        'Caracteres reales': stats.totalCharacters,
+      },
+      warnings,
+      report,
+    };
+  }
+
+  private async extractHtml(context: EngineExecutionContext): Promise<EngineResult> {
+    const { files, params, signal, onProgress } = context;
+    const file = files[0];
+    if (!file) throw new Error('Selecciona un archivo PDF para convertir a HTML estructural.');
+
+    const pdf = await this.openPdfDocument(file, signal);
+    const baseName = sanitizeFileName(file.name.replace(/\.pdf$/i, ''));
+    const pageBlocks: { page: number; blocks: ReturnType<typeof extractStructuredBlocks> }[] = [];
+
+    try {
+      const selected = validateSelectedPages(params['selectedPages'], pdf.numPages);
+      for (let i = 0; i < selected.length; i++) {
+        const pageNum = selected[i];
+        if (signal.aborted) throw new DOMException('Operación cancelada.', 'AbortError');
+        onProgress({
+          mode: 'determinate',
+          percent: Math.round(((i + 1) / selected.length) * 100),
+          stage: `Analizando estructura de página ${pageNum}/${pdf.numPages}...`,
+        });
+        const page = await pdf.getPage(pageNum);
+        try {
+          const content = await page.getTextContent();
+          const blocks = extractStructuredBlocks(content.items as PdfTextItemLike[]);
+          pageBlocks.push({ page: pageNum, blocks });
+        } finally {
+          page.cleanup();
+        }
+      }
+    } finally {
+      await pdf.destroy();
+    }
+
+    const rendered = renderStructuredHtmlDocument(baseName, pageBlocks);
+    const isScannedOrEmpty = rendered.totalBlocks === 0;
+    const report: PdfHtmlExtractionReport = {
+      kind: 'pdf-html',
+      fileName: file.name,
+      totalPages: pageBlocks.length,
+      totalBlocks: rendered.totalBlocks,
+      isScannedOrEmpty,
+      bodyHtml: rendered.bodyHtml,
+      fullHtml: rendered.fullHtml,
+    };
+
+    const warnings = [
+      'Conversión estructural: reconstruye encabezados y párrafos a partir de la capa de texto y tamaños de fuente del PDF; no reproduce maquetación gráfica ni imágenes embebidas.',
+      ...(isScannedOrEmpty
+        ? ['No se detectaron bloques de texto extraíbles (documento vacío o escaneado sin OCR).']
+        : []),
+    ];
+
+    return {
+      outputs: [
+        {
+          blob: new Blob([rendered.fullHtml], { type: 'text/html;charset=utf-8' }),
+          fileName: `${baseName}.html`,
+          mimeType: 'text/html',
+        },
+      ],
+      summary: {
+        Páginas: pageBlocks.length,
+        'Bloques semánticos': rendered.totalBlocks,
+      },
+      warnings,
+      report,
+    };
+  }
+
+  private async countWords(context: EngineExecutionContext): Promise<EngineResult> {
+    const { files, params, signal, onProgress } = context;
+    const file = files[0];
+    if (!file) throw new Error('Selecciona un archivo PDF para contar palabras y caracteres.');
+
+    const pdf = await this.openPdfDocument(file, signal);
+    const baseName = sanitizeFileName(file.name.replace(/\.pdf$/i, ''));
+    const rawPageTexts: string[] = [];
+
+    try {
+      const selected = validateSelectedPages(params['selectedPages'], pdf.numPages);
+      for (let i = 0; i < selected.length; i++) {
+        const pageNum = selected[i];
+        if (signal.aborted) throw new DOMException('Operación cancelada.', 'AbortError');
+        onProgress({
+          mode: 'determinate',
+          percent: Math.round(((i + 1) / selected.length) * 100),
+          stage: `Analizando página ${pageNum}/${pdf.numPages}...`,
+        });
+        const page = await pdf.getPage(pageNum);
+        try {
+          const content = await page.getTextContent();
+          rawPageTexts.push(reconstructPageLines(content.items as PdfTextItemLike[]));
+        } finally {
+          page.cleanup();
+        }
+      }
+    } finally {
+      await pdf.destroy();
+    }
+
+    const report = computeWordStats(file.name, rawPageTexts);
+    const warnings = report.isScannedOrEmpty
+      ? ['El documento no contiene texto extraíble (0 palabras). Si es un PDF escaneado, requiere OCR antes de contar palabras.']
+      : undefined;
+
+    return {
+      outputs: [
+        {
+          blob: new Blob([JSON.stringify(report, null, 2)], { type: 'application/json;charset=utf-8' }),
+          fileName: `${baseName}-estadisticas.json`,
+          mimeType: 'application/json',
+        },
+      ],
+      summary: {
+        Palabras: report.totalWords,
+        Caracteres: report.totalCharacters,
+        'Sin espacios': report.totalCharactersNoSpaces,
+        Páginas: report.totalPages,
+      },
+      warnings,
+      report,
     };
   }
 }

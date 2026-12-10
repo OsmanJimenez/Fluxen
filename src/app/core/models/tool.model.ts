@@ -24,7 +24,8 @@ export type ToolArchetype =
   | 'audio-synth'
   | 'recorder'
   | 'http-client'
-  | 'playground';
+  | 'playground'
+  | 'pdf-session';
 
 export interface ToolParameterOption {
   readonly value: string;

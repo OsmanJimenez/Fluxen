@@ -31,6 +31,12 @@ import {
 } from '../core/registries/recommendation-engine.service';
 import { ToolRegistryService } from '../core/registries/tool-registry.service';
 import { formatBytes, inspectFileMagic } from '../core/utilities/file-magic';
+import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
+import {
+  PdfHtmlExtractionReport,
+  PdfTextExtractionReport,
+  PdfWordCountReport,
+} from '../engines/pdf/pdfjs-extractors';
 import { FileInspectionEntry } from '../engines/utilities/file-inspector.engine';
 import { FileHashEntry } from '../engines/utilities/web-crypto.engine';
 import { FilePickerComponent } from '../shared/components/file-picker.component';
@@ -43,6 +49,7 @@ import { AudioSynthRecorderWorkspaceComponent } from './archetypes/audio-synth-r
 import { BusinessDocWorkspaceComponent } from './archetypes/business-doc-workspace.component';
 import { CalculatorWorkspaceComponent } from './archetypes/calculator-workspace.component';
 import { GeneratorWorkspaceComponent } from './archetypes/generator-workspace.component';
+import { PdfSessionWorkspaceComponent } from './archetypes/pdf-session-workspace.component';
 import { TextTransformWorkspaceComponent } from './archetypes/text-transform-workspace.component';
 import { WorkspaceHandoffService } from './workspace-handoff.service';
 
@@ -69,6 +76,7 @@ import { WorkspaceHandoffService } from './workspace-handoff.service';
     GeneratorWorkspaceComponent,
     BusinessDocWorkspaceComponent,
     AudioSynthRecorderWorkspaceComponent,
+    PdfSessionWorkspaceComponent,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
@@ -133,7 +141,9 @@ import { WorkspaceHandoffService } from './workspace-handoff.service';
           </div>
         }
 
-        @if (currentTool.archetype === 'text-transform' || currentTool.archetype === 'playground' || currentTool.archetype === 'http-client') {
+        @if (currentTool.archetype === 'pdf-session') {
+          <fx-pdf-session-workspace [tool]="currentTool" />
+        } @else if (currentTool.archetype === 'text-transform' || currentTool.archetype === 'playground' || currentTool.archetype === 'http-client') {
           <fx-text-transform-workspace [tool]="currentTool" />
         } @else if (currentTool.archetype === 'calculator') {
           <fx-calculator-workspace [tool]="currentTool" />
@@ -468,6 +478,61 @@ import { WorkspaceHandoffService } from './workspace-handoff.service';
                       </div>
                     </div>
                   }
+                </div>
+              }
+
+              @if (pdfWordCountReport(); as wc) {
+                <div class="fx-stack">
+                  <div class="fx-row" style="justify-content: space-between;">
+                    <strong>Análisis de palabras y caracteres por página</strong>
+                    <button type="button" atrCopyButton [text]="wc.totalWords + ' palabras · ' + wc.totalCharacters + ' caracteres (' + wc.totalCharactersNoSpaces + ' sin espacios) · ' + wc.totalPages + ' páginas'">
+                      Copiar resumen
+                    </button>
+                  </div>
+                  <div class="fx-table-wrap">
+                    <table class="fx-table">
+                      <thead>
+                        <tr>
+                          <th>Página</th>
+                          <th>Palabras</th>
+                          <th>Caracteres</th>
+                          <th>Sin espacios</th>
+                          <th>Líneas</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        @for (pg of wc.pages; track pg.page) {
+                          <tr>
+                            <td class="fx-mono">{{ pg.page }}</td>
+                            <td class="fx-mono">{{ pg.words }}</td>
+                            <td class="fx-mono">{{ pg.characters }}</td>
+                            <td class="fx-mono">{{ pg.charactersNoSpaces }}</td>
+                            <td class="fx-mono">{{ pg.lines }}</td>
+                          </tr>
+                        }
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              }
+
+              @if (pdfTextReport(); as pt) {
+                <div class="fx-stack">
+                  <div class="fx-row" style="justify-content: space-between;">
+                    <strong>Texto extraído ({{ pt.totalWords }} palabras)</strong>
+                    <button type="button" atrCopyButton [text]="pt.fullText">Copiar texto</button>
+                  </div>
+                  <textarea class="fx-extract-preview" readonly [value]="pt.fullText" aria-label="Texto extraído del PDF"></textarea>
+                </div>
+              }
+
+              @if (pdfHtmlReport(); as ph) {
+                <div class="fx-stack">
+                  <div class="fx-row" style="justify-content: space-between;">
+                    <strong>Vista previa HTML estructural ({{ ph.totalBlocks }} bloques)</strong>
+                    <button type="button" atrCopyButton [text]="ph.fullHtml">Copiar HTML</button>
+                  </div>
+                  <div class="fx-html-preview" [innerHTML]="safePdfHtml()"></div>
                 </div>
               }
 
@@ -884,11 +949,35 @@ import { WorkspaceHandoffService } from './workspace-handoff.service';
       color: var(--fx-text);
       font-size: 0.84rem;
     }
+
+    .fx-extract-preview {
+      width: 100%;
+      min-height: 220px;
+      padding: 0.75rem;
+      border-radius: var(--fx-radius-sm);
+      border: 1px solid var(--fx-border);
+      background: var(--fx-bg-subtle);
+      color: var(--fx-text);
+      font-family: var(--fx-font-mono);
+      font-size: 0.84rem;
+      resize: vertical;
+    }
+
+    .fx-html-preview {
+      max-height: 360px;
+      overflow: auto;
+      padding: 0.9rem 1.1rem;
+      border-radius: var(--fx-radius-sm);
+      border: 1px solid var(--fx-border);
+      background: var(--fx-bg-subtle);
+      line-height: 1.55;
+    }
   `,
 })
 export class ToolWorkspaceComponent implements OnInit, OnDestroy {
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
+  private readonly sanitizer = inject(DomSanitizer);
   private readonly toolRegistry = inject(ToolRegistryService);
   private readonly recommendations = inject(RecommendationEngineService);
   private readonly engineRegistry = inject(EngineRegistryService);
@@ -958,7 +1047,17 @@ export class ToolWorkspaceComponent implements OnInit, OnDestroy {
     if (id === 'pdf-merge') return 'merge';
     if (id === 'pdf-split') return 'split';
     if (id === 'pdf-rotate') return 'rotate';
-    if (id === 'pdf-to-images') return 'select';
+    if (
+      id === 'pdf-to-images' ||
+      id === 'pdf-to-png' ||
+      id === 'pdf-to-jpg' ||
+      id === 'pdf-to-webp' ||
+      id === 'pdf-to-text' ||
+      id === 'pdf-to-html' ||
+      id === 'pdf-word-counter'
+    ) {
+      return 'select';
+    }
     return null;
   });
 
@@ -1015,6 +1114,26 @@ export class ToolWorkspaceComponent implements OnInit, OnDestroy {
   readonly inspectionReport = computed<readonly FileInspectionEntry[] | null>(() => {
     const report = this.taskState()?.report as { kind?: string; entries?: FileInspectionEntry[] } | null;
     return report?.kind === 'inspection' && Array.isArray(report.entries) ? report.entries : null;
+  });
+
+  readonly pdfWordCountReport = computed<PdfWordCountReport | null>(() => {
+    const r = this.taskState()?.report as PdfWordCountReport | null;
+    return r?.kind === 'pdf-word-count' ? r : null;
+  });
+
+  readonly pdfTextReport = computed<PdfTextExtractionReport | null>(() => {
+    const r = this.taskState()?.report as PdfTextExtractionReport | null;
+    return r?.kind === 'pdf-text' ? r : null;
+  });
+
+  readonly pdfHtmlReport = computed<PdfHtmlExtractionReport | null>(() => {
+    const r = this.taskState()?.report as PdfHtmlExtractionReport | null;
+    return r?.kind === 'pdf-html' ? r : null;
+  });
+
+  readonly safePdfHtml = computed<SafeHtml | null>(() => {
+    const r = this.pdfHtmlReport();
+    return r ? this.sanitizer.bypassSecurityTrustHtml(r.bodyHtml) : null;
   });
 
   ngOnInit(): void {
