@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const TEXT_CLEANER_DEFINITION: ToolDefinition = {
   "id": "text-cleaner",
-  "name": "Text Cleaner",
-  "shortDescription": "Text Cleaner 100% local en tu navegador sin subir datos a servidores.",
-  "description": "Text Cleaner 100% local en tu navegador sin subir datos a servidores.",
+  "name": "Limpiador de texto",
+  "shortDescription": "Elimina espacios sobrantes, líneas vacías y caracteres invisibles.",
+  "description": "Elimina espacios sobrantes, líneas vacías y caracteres invisibles.",
   "category": "text",
   "icon": "fx-text",
   "archetype": "text-transform",
@@ -46,8 +46,8 @@ export const TEXT_CLEANER_DEFINITION: ToolDefinition = {
 
 export const TEXT_CLEANER_MANIFEST: FeatureManifest = {
   id: 'text-cleaner',
-  title: "Text Cleaner",
-  shortDescription: "Text Cleaner 100% local en tu navegador sin subir datos a servidores.",
+  title: "Limpiador de texto",
+  shortDescription: "Elimina espacios sobrantes, líneas vacías y caracteres invisibles.",
   category: 'text',
   experienceKind: 'transformer',
   route: 'tool/text-cleaner',

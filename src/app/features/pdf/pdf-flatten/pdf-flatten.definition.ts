@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const PDF_FLATTEN_DEFINITION: ToolDefinition = {
   "id": "pdf-flatten",
-  "name": "Flatten PDF Form",
-  "shortDescription": "PDF Flatten PDF Form Turn filled-in form fields into fixed page content",
-  "description": "PDF Flatten PDF Form Turn filled-in form fields into fixed page content",
+  "name": "Aplanar PDF",
+  "shortDescription": "Consolida campos de formulario y anotaciones en contenido fijo.",
+  "description": "Consolida campos de formulario y anotaciones en contenido fijo.",
   "category": "pdf",
   "icon": "fx-pdf",
   "archetype": "file-workspace",
@@ -45,8 +45,8 @@ export const PDF_FLATTEN_DEFINITION: ToolDefinition = {
 
 export const PDF_FLATTEN_MANIFEST: FeatureManifest = {
   id: 'pdf-flatten',
-  title: "Flatten PDF Form",
-  shortDescription: "PDF Flatten PDF Form Turn filled-in form fields into fixed page content",
+  title: "Aplanar PDF",
+  shortDescription: "Consolida campos de formulario y anotaciones en contenido fijo.",
   category: 'pdf',
   experienceKind: 'transformer',
   route: 'tool/pdf-flatten',

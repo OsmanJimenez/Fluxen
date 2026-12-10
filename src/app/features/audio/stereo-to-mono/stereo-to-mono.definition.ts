@@ -4,8 +4,8 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 export const STEREO_TO_MONO_DEFINITION: ToolDefinition = {
   "id": "stereo-to-mono",
   "name": "Stereo ↔ Mono",
-  "shortDescription": "Audio · Video Stereo ↔ Mono Mix to mono, duplicate to stereo, swap or extract channels",
-  "description": "Audio · Video Stereo ↔ Mono Mix to mono, duplicate to stereo, swap or extract channels",
+  "shortDescription": "Stereo ↔ Mono: edita, analiza y sintetiza pistas de audio con vista previa y exportación directa.",
+  "description": "Stereo ↔ Mono: edita, analiza y sintetiza pistas de audio con vista previa y exportación directa.",
   "category": "audio",
   "icon": "fx-audio",
   "archetype": "file-workspace",
@@ -47,7 +47,7 @@ export const STEREO_TO_MONO_DEFINITION: ToolDefinition = {
 export const STEREO_TO_MONO_MANIFEST: FeatureManifest = {
   id: 'stereo-to-mono',
   title: "Stereo ↔ Mono",
-  shortDescription: "Audio · Video Stereo ↔ Mono Mix to mono, duplicate to stereo, swap or extract channels",
+  shortDescription: "Stereo ↔ Mono: edita, analiza y sintetiza pistas de audio con vista previa y exportación directa.",
   category: 'audio',
   experienceKind: 'transformer',
   route: 'tool/stereo-to-mono',

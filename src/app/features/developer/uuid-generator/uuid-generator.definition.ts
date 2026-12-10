@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const UUID_GENERATOR_DEFINITION: ToolDefinition = {
   "id": "uuid-generator",
-  "name": "UUID Generator",
-  "shortDescription": "UUID Generator 100% local en tu navegador sin subir datos a servidores.",
-  "description": "UUID Generator 100% local en tu navegador sin subir datos a servidores.",
+  "name": "Generador de UUID",
+  "shortDescription": "Genera lotes de identificadores UUID v4 criptográficamente seguros.",
+  "description": "Genera lotes de identificadores UUID v4 criptográficamente seguros.",
   "category": "developer",
   "icon": "fx-dev",
   "archetype": "generator",
@@ -45,8 +45,8 @@ export const UUID_GENERATOR_DEFINITION: ToolDefinition = {
 
 export const UUID_GENERATOR_MANIFEST: FeatureManifest = {
   id: 'uuid-generator',
-  title: "UUID Generator",
-  shortDescription: "UUID Generator 100% local en tu navegador sin subir datos a servidores.",
+  title: "Generador de UUID",
+  shortDescription: "Genera lotes de identificadores UUID v4 criptográficamente seguros.",
   category: 'developer',
   experienceKind: 'generator',
   route: 'tool/uuid-generator',

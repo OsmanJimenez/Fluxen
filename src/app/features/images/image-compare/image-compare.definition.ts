@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const IMAGE_COMPARE_DEFINITION: ToolDefinition = {
   "id": "image-compare",
-  "name": "Image Compare",
-  "shortDescription": "Image Image Compare Compare two images with a slider or difference view",
-  "description": "Image Image Compare Compare two images with a slider or difference view",
+  "name": "Comparar imágenes",
+  "shortDescription": "Contrasta dos imágenes lado a lado o con deslizador antes/después.",
+  "description": "Contrasta dos imágenes lado a lado o con deslizador antes/después.",
   "category": "images",
   "icon": "fx-image",
   "archetype": "file-workspace",
@@ -47,8 +47,8 @@ export const IMAGE_COMPARE_DEFINITION: ToolDefinition = {
 
 export const IMAGE_COMPARE_MANIFEST: FeatureManifest = {
   id: 'image-compare',
-  title: "Image Compare",
-  shortDescription: "Image Image Compare Compare two images with a slider or difference view",
+  title: "Comparar imágenes",
+  shortDescription: "Contrasta dos imágenes lado a lado o con deslizador antes/después.",
   category: 'images',
   experienceKind: 'transformer',
   route: 'tool/image-compare',

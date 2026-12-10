@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const SPRITE_SHEET_GENERATOR_DEFINITION: ToolDefinition = {
   "id": "sprite-sheet-generator",
-  "name": "Sprite Sheet Generator",
-  "shortDescription": "Image Sprite Sheet Generator Pack icons or frames into one PNG with CSS and JSON",
-  "description": "Image Sprite Sheet Generator Pack icons or frames into one PNG with CSS and JSON",
+  "name": "Sprite Sheet Generador",
+  "shortDescription": "Sprite Sheet Generador: procesa y transforma imágenes con vista previa y exportación directa.",
+  "description": "Sprite Sheet Generador: procesa y transforma imágenes con vista previa y exportación directa.",
   "category": "images",
   "icon": "fx-image",
   "archetype": "file-workspace",
@@ -48,8 +48,8 @@ export const SPRITE_SHEET_GENERATOR_DEFINITION: ToolDefinition = {
 
 export const SPRITE_SHEET_GENERATOR_MANIFEST: FeatureManifest = {
   id: 'sprite-sheet-generator',
-  title: "Sprite Sheet Generator",
-  shortDescription: "Image Sprite Sheet Generator Pack icons or frames into one PNG with CSS and JSON",
+  title: "Sprite Sheet Generador",
+  shortDescription: "Sprite Sheet Generador: procesa y transforma imágenes con vista previa y exportación directa.",
   category: 'images',
   experienceKind: 'transformer',
   route: 'tool/sprite-sheet-generator',

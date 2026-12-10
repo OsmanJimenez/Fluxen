@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const BARCODE_GENERATOR_DEFINITION: ToolDefinition = {
   "id": "barcode-generator",
-  "name": "Barcode Generator",
-  "shortDescription": "Barcode Generator Code 128, EAN-13, UPC-A, EAN-8 and Code 39",
-  "description": "Barcode Generator Code 128, EAN-13, UPC-A, EAN-8 and Code 39",
+  "name": "Generador de códigos de barras",
+  "shortDescription": "Crea códigos Code 128, EAN-13, UPC-A, EAN-8 y Code 39 en SVG.",
+  "description": "Crea códigos Code 128, EAN-13, UPC-A, EAN-8 y Code 39 en SVG.",
   "category": "utilities",
   "icon": "fx-calculator",
   "archetype": "generator",
@@ -45,8 +45,8 @@ export const BARCODE_GENERATOR_DEFINITION: ToolDefinition = {
 
 export const BARCODE_GENERATOR_MANIFEST: FeatureManifest = {
   id: 'barcode-generator',
-  title: "Barcode Generator",
-  shortDescription: "Barcode Generator Code 128, EAN-13, UPC-A, EAN-8 and Code 39",
+  title: "Generador de códigos de barras",
+  shortDescription: "Crea códigos Code 128, EAN-13, UPC-A, EAN-8 y Code 39 en SVG.",
   category: 'utilities',
   experienceKind: 'generator',
   route: 'tool/barcode-generator',

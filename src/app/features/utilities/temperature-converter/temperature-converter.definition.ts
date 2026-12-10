@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const TEMPERATURE_CONVERTER_DEFINITION: ToolDefinition = {
   "id": "temperature-converter",
-  "name": "Temperature Converter",
-  "shortDescription": "Temperature Converter Convert temperature units instantly",
-  "description": "Temperature Converter Convert temperature units instantly",
+  "name": "Temperatura Conversor",
+  "shortDescription": "Temperatura Conversor: calcula, convierte o genera resultados al instante con vista previa y exportación directa.",
+  "description": "Temperatura Conversor: calcula, convierte o genera resultados al instante con vista previa y exportación directa.",
   "category": "utilities",
   "icon": "fx-calculator",
   "archetype": "calculator",
@@ -45,8 +45,8 @@ export const TEMPERATURE_CONVERTER_DEFINITION: ToolDefinition = {
 
 export const TEMPERATURE_CONVERTER_MANIFEST: FeatureManifest = {
   id: 'temperature-converter',
-  title: "Temperature Converter",
-  shortDescription: "Temperature Converter Convert temperature units instantly",
+  title: "Temperatura Conversor",
+  shortDescription: "Temperatura Conversor: calcula, convierte o genera resultados al instante con vista previa y exportación directa.",
   category: 'utilities',
   experienceKind: 'calculator',
   route: 'tool/temperature-converter',

@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const HASHTAG_FORMATTER_DEFINITION: ToolDefinition = {
   "id": "hashtag-formatter",
-  "name": "Hashtag Formatter",
-  "shortDescription": "Hashtag Formatter Turn words into clean, unique #CamelCase hashtags",
-  "description": "Hashtag Formatter Turn words into clean, unique #CamelCase hashtags",
+  "name": "Hashtag Formateador",
+  "shortDescription": "Hashtag Formateador: prepara gráficos y contenidos para redes sociales con vista previa y exportación directa.",
+  "description": "Hashtag Formateador: prepara gráficos y contenidos para redes sociales con vista previa y exportación directa.",
   "category": "social",
   "icon": "fx-social",
   "archetype": "text-transform",
@@ -46,8 +46,8 @@ export const HASHTAG_FORMATTER_DEFINITION: ToolDefinition = {
 
 export const HASHTAG_FORMATTER_MANIFEST: FeatureManifest = {
   id: 'hashtag-formatter',
-  title: "Hashtag Formatter",
-  shortDescription: "Hashtag Formatter Turn words into clean, unique #CamelCase hashtags",
+  title: "Hashtag Formateador",
+  shortDescription: "Hashtag Formateador: prepara gráficos y contenidos para redes sociales con vista previa y exportación directa.",
   category: 'social',
   experienceKind: 'transformer',
   route: 'tool/hashtag-formatter',

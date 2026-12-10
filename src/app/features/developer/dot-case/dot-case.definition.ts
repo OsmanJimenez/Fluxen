@@ -4,8 +4,8 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 export const DOT_CASE_DEFINITION: ToolDefinition = {
   "id": "dot-case",
   "name": "dot.case",
-  "shortDescription": "Text dot.case Convert text to dot.case",
-  "description": "Text dot.case Convert text to dot.case",
+  "shortDescription": "dot.case: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
+  "description": "dot.case: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   "category": "developer",
   "icon": "fx-dev",
   "archetype": "text-transform",
@@ -47,7 +47,7 @@ export const DOT_CASE_DEFINITION: ToolDefinition = {
 export const DOT_CASE_MANIFEST: FeatureManifest = {
   id: 'dot-case',
   title: "dot.case",
-  shortDescription: "Text dot.case Convert text to dot.case",
+  shortDescription: "dot.case: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   category: 'developer',
   experienceKind: 'transformer',
   route: 'tool/dot-case',

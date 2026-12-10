@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const UNICODE_CONVERTER_DEFINITION: ToolDefinition = {
   "id": "unicode-converter",
-  "name": "Unicode Escape Converter",
-  "shortDescription": "Text Unicode Escape Converter Text ⇄ \\u escapes, code points and back",
-  "description": "Text Unicode Escape Converter Text ⇄ \\u escapes, code points and back",
+  "name": "Unicode Escape Conversor",
+  "shortDescription": "Unicode Escape Conversor: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
+  "description": "Unicode Escape Conversor: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   "category": "developer",
   "icon": "fx-dev",
   "archetype": "text-transform",
@@ -46,8 +46,8 @@ export const UNICODE_CONVERTER_DEFINITION: ToolDefinition = {
 
 export const UNICODE_CONVERTER_MANIFEST: FeatureManifest = {
   id: 'unicode-converter',
-  title: "Unicode Escape Converter",
-  shortDescription: "Text Unicode Escape Converter Text ⇄ \\u escapes, code points and back",
+  title: "Unicode Escape Conversor",
+  shortDescription: "Unicode Escape Conversor: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   category: 'developer',
   experienceKind: 'transformer',
   route: 'tool/unicode-converter',

@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const CURL_CONVERTER_DEFINITION: ToolDefinition = {
   "id": "curl-converter",
-  "name": "cURL Converter",
-  "shortDescription": "cURL Converter Turn a cURL command into fetch, Axios, Python, Go or PHP",
-  "description": "cURL Converter Turn a cURL command into fetch, Axios, Python, Go or PHP",
+  "name": "cURL Conversor",
+  "shortDescription": "cURL Conversor: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
+  "description": "cURL Conversor: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   "category": "developer",
   "icon": "fx-dev",
   "archetype": "text-transform",
@@ -46,8 +46,8 @@ export const CURL_CONVERTER_DEFINITION: ToolDefinition = {
 
 export const CURL_CONVERTER_MANIFEST: FeatureManifest = {
   id: 'curl-converter',
-  title: "cURL Converter",
-  shortDescription: "cURL Converter Turn a cURL command into fetch, Axios, Python, Go or PHP",
+  title: "cURL Conversor",
+  shortDescription: "cURL Conversor: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   category: 'developer',
   experienceKind: 'transformer',
   route: 'tool/curl-converter',

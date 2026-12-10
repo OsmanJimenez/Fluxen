@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const MOCK_DATA_GENERATOR_DEFINITION: ToolDefinition = {
   "id": "mock-data-generator",
-  "name": "Mock Data Generator",
-  "shortDescription": "Mock Data Generator 100% local en tu navegador sin subir datos a servidores.",
-  "description": "Mock Data Generator 100% local en tu navegador sin subir datos a servidores.",
+  "name": "Datos de prueba Data Generador",
+  "shortDescription": "Datos de prueba Data Generador: convierte, valida y analiza datos estructurados con vista previa y exportación directa.",
+  "description": "Datos de prueba Data Generador: convierte, valida y analiza datos estructurados con vista previa y exportación directa.",
   "category": "data",
   "icon": "fx-data",
   "archetype": "generator",
@@ -46,8 +46,8 @@ export const MOCK_DATA_GENERATOR_DEFINITION: ToolDefinition = {
 
 export const MOCK_DATA_GENERATOR_MANIFEST: FeatureManifest = {
   id: 'mock-data-generator',
-  title: "Mock Data Generator",
-  shortDescription: "Mock Data Generator 100% local en tu navegador sin subir datos a servidores.",
+  title: "Datos de prueba Data Generador",
+  shortDescription: "Datos de prueba Data Generador: convierte, valida y analiza datos estructurados con vista previa y exportación directa.",
   category: 'data',
   experienceKind: 'generator',
   route: 'tool/mock-data-generator',

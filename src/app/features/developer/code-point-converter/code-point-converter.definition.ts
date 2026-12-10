@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const CODE_POINT_CONVERTER_DEFINITION: ToolDefinition = {
   "id": "code-point-converter",
-  "name": "Text ⇄ Unicode Code Points",
-  "shortDescription": "Text Text ⇄ Unicode Code Points U+0041 notation for every character",
-  "description": "Text Text ⇄ Unicode Code Points U+0041 notation for every character",
+  "name": "Texto ⇄ Unicode Code Points",
+  "shortDescription": "Texto ⇄ Unicode Code Points: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
+  "description": "Texto ⇄ Unicode Code Points: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   "category": "developer",
   "icon": "fx-dev",
   "archetype": "text-transform",
@@ -47,8 +47,8 @@ export const CODE_POINT_CONVERTER_DEFINITION: ToolDefinition = {
 
 export const CODE_POINT_CONVERTER_MANIFEST: FeatureManifest = {
   id: 'code-point-converter',
-  title: "Text ⇄ Unicode Code Points",
-  shortDescription: "Text Text ⇄ Unicode Code Points U+0041 notation for every character",
+  title: "Texto ⇄ Unicode Code Points",
+  shortDescription: "Texto ⇄ Unicode Code Points: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   category: 'developer',
   experienceKind: 'transformer',
   route: 'tool/code-point-converter',

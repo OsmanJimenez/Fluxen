@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const EXCEL_TO_PDF_DEFINITION: ToolDefinition = {
   "id": "excel-to-pdf",
-  "name": "Excel (XLSX) a PDF",
-  "shortDescription": "Exporta hojas de cálculo XLSX a tablas paginadas en PDF apaisado.",
-  "description": "Lee hojas y celdas de libros Excel (.xlsx) y las presenta como tablas limpias en PDF.",
+  "name": "Excel a PDF",
+  "shortDescription": "Convierte hojas de cálculo XLSX a tablas paginadas en PDF.",
+  "description": "Convierte hojas de cálculo XLSX a tablas paginadas en PDF.",
   "category": "office",
   "icon": "fx-office",
   "inputFormats": [
@@ -33,6 +33,7 @@ export const EXCEL_TO_PDF_DEFINITION: ToolDefinition = {
   "availability": "available",
   "parameters": [],
   "keywords": [
+    "excel (xlsx) a pdf",
     "excel",
     "xlsx",
     "hoja de calculo",
@@ -44,8 +45,8 @@ export const EXCEL_TO_PDF_DEFINITION: ToolDefinition = {
 
 export const EXCEL_TO_PDF_MANIFEST: FeatureManifest = {
   id: 'excel-to-pdf',
-  title: "Excel (XLSX) a PDF",
-  shortDescription: "Exporta hojas de cálculo XLSX a tablas paginadas en PDF apaisado.",
+  title: "Excel a PDF",
+  shortDescription: "Convierte hojas de cálculo XLSX a tablas paginadas en PDF.",
   category: 'office',
   experienceKind: 'transformer',
   route: 'tool/excel-to-pdf',

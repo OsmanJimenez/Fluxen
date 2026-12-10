@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const VCARD_QR_DEFINITION: ToolDefinition = {
   "id": "vcard-qr",
-  "name": "Contact QR Code (vCard)",
-  "shortDescription": "Contact QR Code (vCard) A scannable business card",
-  "description": "Contact QR Code (vCard) A scannable business card",
+  "name": "Código QR de contacto (vCard)",
+  "shortDescription": "Genera una tarjeta de presentación vCard 3.0 escaneable.",
+  "description": "Genera una tarjeta de presentación vCard 3.0 escaneable.",
   "category": "utilities",
   "icon": "fx-calculator",
   "archetype": "generator",
@@ -45,8 +45,8 @@ export const VCARD_QR_DEFINITION: ToolDefinition = {
 
 export const VCARD_QR_MANIFEST: FeatureManifest = {
   id: 'vcard-qr',
-  title: "Contact QR Code (vCard)",
-  shortDescription: "Contact QR Code (vCard) A scannable business card",
+  title: "Código QR de contacto (vCard)",
+  shortDescription: "Genera una tarjeta de presentación vCard 3.0 escaneable.",
   category: 'utilities',
   experienceKind: 'generator',
   route: 'tool/vcard-qr',

@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const WHITESPACE_VISUALIZER_DEFINITION: ToolDefinition = {
   "id": "whitespace-visualizer",
-  "name": "Whitespace Visualizer",
-  "shortDescription": "Text Whitespace Visualizer Reveal tabs, NBSPs and invisible characters",
-  "description": "Text Whitespace Visualizer Reveal tabs, NBSPs and invisible characters",
+  "name": "Espacios en blanco Visualizador",
+  "shortDescription": "Espacios en blanco Visualizador: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
+  "description": "Espacios en blanco Visualizador: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   "category": "developer",
   "icon": "fx-dev",
   "archetype": "text-transform",
@@ -46,8 +46,8 @@ export const WHITESPACE_VISUALIZER_DEFINITION: ToolDefinition = {
 
 export const WHITESPACE_VISUALIZER_MANIFEST: FeatureManifest = {
   id: 'whitespace-visualizer',
-  title: "Whitespace Visualizer",
-  shortDescription: "Text Whitespace Visualizer Reveal tabs, NBSPs and invisible characters",
+  title: "Espacios en blanco Visualizador",
+  shortDescription: "Espacios en blanco Visualizador: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   category: 'developer',
   experienceKind: 'transformer',
   route: 'tool/whitespace-visualizer',

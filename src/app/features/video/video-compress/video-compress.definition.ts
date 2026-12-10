@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const VIDEO_COMPRESS_DEFINITION: ToolDefinition = {
   "id": "video-compress",
-  "name": "Comprimir video",
+  "name": "Comprimir Video",
   "shortDescription": "Reduce el peso de un video ajustando resolución y bitrate con vista previa.",
-  "description": "Recodifica video localmente mediante WebCodecs y reproduce el resultado para verificar calidad visual.",
+  "description": "Reduce el peso de un video ajustando resolución y bitrate con vista previa.",
   "category": "video",
   "icon": "fx-video",
   "inputFormats": [
@@ -79,7 +79,7 @@ export const VIDEO_COMPRESS_DEFINITION: ToolDefinition = {
 
 export const VIDEO_COMPRESS_MANIFEST: FeatureManifest = {
   id: 'video-compress',
-  title: "Comprimir video",
+  title: "Comprimir Video",
   shortDescription: "Reduce el peso de un video ajustando resolución y bitrate con vista previa.",
   category: 'video',
   experienceKind: 'transformer',

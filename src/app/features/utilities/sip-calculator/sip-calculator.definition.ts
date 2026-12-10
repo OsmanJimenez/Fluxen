@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const SIP_CALCULATOR_DEFINITION: ToolDefinition = {
   "id": "sip-calculator",
-  "name": "SIP Calculator",
-  "shortDescription": "SIP Calculator Future value of a monthly investment plan",
-  "description": "SIP Calculator Future value of a monthly investment plan",
+  "name": "SIP Calculadora",
+  "shortDescription": "SIP Calculadora: calcula, convierte o genera resultados al instante con vista previa y exportación directa.",
+  "description": "SIP Calculadora: calcula, convierte o genera resultados al instante con vista previa y exportación directa.",
   "category": "utilities",
   "icon": "fx-calculator",
   "archetype": "calculator",
@@ -45,8 +45,8 @@ export const SIP_CALCULATOR_DEFINITION: ToolDefinition = {
 
 export const SIP_CALCULATOR_MANIFEST: FeatureManifest = {
   id: 'sip-calculator',
-  title: "SIP Calculator",
-  shortDescription: "SIP Calculator Future value of a monthly investment plan",
+  title: "SIP Calculadora",
+  shortDescription: "SIP Calculadora: calcula, convierte o genera resultados al instante con vista previa y exportación directa.",
   category: 'utilities',
   experienceKind: 'calculator',
   route: 'tool/sip-calculator',

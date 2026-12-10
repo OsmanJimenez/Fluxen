@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const SOCIAL_IMAGE_MAKER_DEFINITION: ToolDefinition = {
   "id": "social-image-maker",
-  "name": "Social Image Maker",
-  "shortDescription": "Social Image Maker 100% local en tu navegador sin subir datos a servidores.",
-  "description": "Social Image Maker 100% local en tu navegador sin subir datos a servidores.",
+  "name": "Social Imagen Creador",
+  "shortDescription": "Social Imagen Creador: prepara gráficos y contenidos para redes sociales con vista previa y exportación directa.",
+  "description": "Social Imagen Creador: prepara gráficos y contenidos para redes sociales con vista previa y exportación directa.",
   "category": "social",
   "icon": "fx-social",
   "archetype": "generator",
@@ -46,8 +46,8 @@ export const SOCIAL_IMAGE_MAKER_DEFINITION: ToolDefinition = {
 
 export const SOCIAL_IMAGE_MAKER_MANIFEST: FeatureManifest = {
   id: 'social-image-maker',
-  title: "Social Image Maker",
-  shortDescription: "Social Image Maker 100% local en tu navegador sin subir datos a servidores.",
+  title: "Social Imagen Creador",
+  shortDescription: "Social Imagen Creador: prepara gráficos y contenidos para redes sociales con vista previa y exportación directa.",
   category: 'social',
   experienceKind: 'generator',
   route: 'tool/social-image-maker',

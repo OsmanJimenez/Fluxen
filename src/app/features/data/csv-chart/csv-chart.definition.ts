@@ -4,8 +4,8 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 export const CSV_CHART_DEFINITION: ToolDefinition = {
   "id": "csv-chart",
   "name": "CSV Charts",
-  "shortDescription": "CSV CSV Charts Bar, line, histogram, scatter and pie charts",
-  "description": "CSV CSV Charts Bar, line, histogram, scatter and pie charts",
+  "shortDescription": "CSV Charts: convierte, valida y analiza datos estructurados con vista previa y exportación directa.",
+  "description": "CSV Charts: convierte, valida y analiza datos estructurados con vista previa y exportación directa.",
   "category": "data",
   "icon": "fx-data",
   "archetype": "text-transform",
@@ -47,7 +47,7 @@ export const CSV_CHART_DEFINITION: ToolDefinition = {
 export const CSV_CHART_MANIFEST: FeatureManifest = {
   id: 'csv-chart',
   title: "CSV Charts",
-  shortDescription: "CSV CSV Charts Bar, line, histogram, scatter and pie charts",
+  shortDescription: "CSV Charts: convierte, valida y analiza datos estructurados con vista previa y exportación directa.",
   category: 'data',
   experienceKind: 'transformer',
   route: 'tool/csv-chart',

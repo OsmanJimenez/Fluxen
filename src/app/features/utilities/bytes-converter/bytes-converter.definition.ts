@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const BYTES_CONVERTER_DEFINITION: ToolDefinition = {
   "id": "bytes-converter",
-  "name": "Bytes Converter",
-  "shortDescription": "Bytes Converter Convert bytes units instantly",
-  "description": "Bytes Converter Convert bytes units instantly",
+  "name": "Bytes Conversor",
+  "shortDescription": "Bytes Conversor: calcula, convierte o genera resultados al instante con vista previa y exportación directa.",
+  "description": "Bytes Conversor: calcula, convierte o genera resultados al instante con vista previa y exportación directa.",
   "category": "utilities",
   "icon": "fx-calculator",
   "archetype": "calculator",
@@ -45,8 +45,8 @@ export const BYTES_CONVERTER_DEFINITION: ToolDefinition = {
 
 export const BYTES_CONVERTER_MANIFEST: FeatureManifest = {
   id: 'bytes-converter',
-  title: "Bytes Converter",
-  shortDescription: "Bytes Converter Convert bytes units instantly",
+  title: "Bytes Conversor",
+  shortDescription: "Bytes Conversor: calcula, convierte o genera resultados al instante con vista previa y exportación directa.",
   category: 'utilities',
   experienceKind: 'calculator',
   route: 'tool/bytes-converter',

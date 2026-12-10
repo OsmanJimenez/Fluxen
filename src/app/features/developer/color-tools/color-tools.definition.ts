@@ -4,8 +4,8 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 export const COLOR_TOOLS_DEFINITION: ToolDefinition = {
   "id": "color-tools",
   "name": "Color Tools",
-  "shortDescription": "Color Tools 100% local en tu navegador sin subir datos a servidores.",
-  "description": "Color Tools 100% local en tu navegador sin subir datos a servidores.",
+  "shortDescription": "Color Tools: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
+  "description": "Color Tools: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   "category": "developer",
   "icon": "fx-dev",
   "archetype": "generator",
@@ -46,7 +46,7 @@ export const COLOR_TOOLS_DEFINITION: ToolDefinition = {
 export const COLOR_TOOLS_MANIFEST: FeatureManifest = {
   id: 'color-tools',
   title: "Color Tools",
-  shortDescription: "Color Tools 100% local en tu navegador sin subir datos a servidores.",
+  shortDescription: "Color Tools: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   category: 'developer',
   experienceKind: 'generator',
   route: 'tool/color-tools',

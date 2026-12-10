@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const PDF_BOOKLET_DEFINITION: ToolDefinition = {
   "id": "pdf-booklet",
-  "name": "PDF Booklet Maker",
-  "shortDescription": "PDF PDF Booklet Maker Impose pages for printing and folding into a booklet",
-  "description": "PDF PDF Booklet Maker Impose pages for printing and folding into a booklet",
+  "name": "PDF en formato folleto",
+  "shortDescription": "Impone las páginas en orden de cuadernillo para imprimir y doblar.",
+  "description": "Impone las páginas en orden de cuadernillo para imprimir y doblar.",
   "category": "pdf",
   "icon": "fx-pdf",
   "archetype": "file-workspace",
@@ -45,8 +45,8 @@ export const PDF_BOOKLET_DEFINITION: ToolDefinition = {
 
 export const PDF_BOOKLET_MANIFEST: FeatureManifest = {
   id: 'pdf-booklet',
-  title: "PDF Booklet Maker",
-  shortDescription: "PDF PDF Booklet Maker Impose pages for printing and folding into a booklet",
+  title: "PDF en formato folleto",
+  shortDescription: "Impone las páginas en orden de cuadernillo para imprimir y doblar.",
   category: 'pdf',
   experienceKind: 'transformer',
   route: 'tool/pdf-booklet',

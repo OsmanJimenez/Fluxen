@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const COLOR_BLINDNESS_SIMULATOR_DEFINITION: ToolDefinition = {
   "id": "color-blindness-simulator",
-  "name": "Color Blindness Simulator",
-  "shortDescription": "Image Color Blindness Simulator See images and palettes as people with color vision deficiencies do",
-  "description": "Image Color Blindness Simulator See images and palettes as people with color vision deficiencies do",
+  "name": "Color Blindness Simulador",
+  "shortDescription": "Color Blindness Simulador: procesa y transforma imágenes con vista previa y exportación directa.",
+  "description": "Color Blindness Simulador: procesa y transforma imágenes con vista previa y exportación directa.",
   "category": "images",
   "icon": "fx-image",
   "archetype": "generator",
@@ -46,8 +46,8 @@ export const COLOR_BLINDNESS_SIMULATOR_DEFINITION: ToolDefinition = {
 
 export const COLOR_BLINDNESS_SIMULATOR_MANIFEST: FeatureManifest = {
   id: 'color-blindness-simulator',
-  title: "Color Blindness Simulator",
-  shortDescription: "Image Color Blindness Simulator See images and palettes as people with color vision deficiencies do",
+  title: "Color Blindness Simulador",
+  shortDescription: "Color Blindness Simulador: procesa y transforma imágenes con vista previa y exportación directa.",
   category: 'images',
   experienceKind: 'generator',
   route: 'tool/color-blindness-simulator',

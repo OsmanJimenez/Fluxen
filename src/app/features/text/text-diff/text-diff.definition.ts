@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const TEXT_DIFF_DEFINITION: ToolDefinition = {
   "id": "text-diff",
-  "name": "Text Diff",
-  "shortDescription": "Text Text Diff Compare two versions of any text",
-  "description": "Text Text Diff Compare two versions of any text",
+  "name": "Texto Diff",
+  "shortDescription": "Texto Diff: analiza, limpia y transforma texto con vista previa y exportación directa.",
+  "description": "Texto Diff: analiza, limpia y transforma texto con vista previa y exportación directa.",
   "category": "text",
   "icon": "fx-text",
   "archetype": "text-transform",
@@ -46,8 +46,8 @@ export const TEXT_DIFF_DEFINITION: ToolDefinition = {
 
 export const TEXT_DIFF_MANIFEST: FeatureManifest = {
   id: 'text-diff',
-  title: "Text Diff",
-  shortDescription: "Text Text Diff Compare two versions of any text",
+  title: "Texto Diff",
+  shortDescription: "Texto Diff: analiza, limpia y transforma texto con vista previa y exportación directa.",
   category: 'text',
   experienceKind: 'transformer',
   route: 'tool/text-diff',

@@ -4,8 +4,8 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 export const SEPIA_FILTER_DEFINITION: ToolDefinition = {
   "id": "sepia-filter",
   "name": "Sepia Filter",
-  "shortDescription": "Image Sepia Filter Warm vintage brown tones",
-  "description": "Image Sepia Filter Warm vintage brown tones",
+  "shortDescription": "Sepia Filter: procesa y transforma imágenes con vista previa y exportación directa.",
+  "description": "Sepia Filter: procesa y transforma imágenes con vista previa y exportación directa.",
   "category": "images",
   "icon": "fx-image",
   "archetype": "file-workspace",
@@ -48,7 +48,7 @@ export const SEPIA_FILTER_DEFINITION: ToolDefinition = {
 export const SEPIA_FILTER_MANIFEST: FeatureManifest = {
   id: 'sepia-filter',
   title: "Sepia Filter",
-  shortDescription: "Image Sepia Filter Warm vintage brown tones",
+  shortDescription: "Sepia Filter: procesa y transforma imágenes con vista previa y exportación directa.",
   category: 'images',
   experienceKind: 'transformer',
   route: 'tool/sepia-filter',

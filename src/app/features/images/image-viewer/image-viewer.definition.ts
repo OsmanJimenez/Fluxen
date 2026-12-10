@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const IMAGE_VIEWER_DEFINITION: ToolDefinition = {
   "id": "image-viewer",
-  "name": "Image Viewer",
-  "shortDescription": "Image Image Viewer Zoom, pan and flip through images with the keyboard",
-  "description": "Image Image Viewer Zoom, pan and flip through images with the keyboard",
+  "name": "Imagen Visor",
+  "shortDescription": "Imagen Visor: procesa y transforma imágenes con vista previa y exportación directa.",
+  "description": "Imagen Visor: procesa y transforma imágenes con vista previa y exportación directa.",
   "category": "images",
   "icon": "fx-image",
   "archetype": "file-workspace",
@@ -47,8 +47,8 @@ export const IMAGE_VIEWER_DEFINITION: ToolDefinition = {
 
 export const IMAGE_VIEWER_MANIFEST: FeatureManifest = {
   id: 'image-viewer',
-  title: "Image Viewer",
-  shortDescription: "Image Image Viewer Zoom, pan and flip through images with the keyboard",
+  title: "Imagen Visor",
+  shortDescription: "Imagen Visor: procesa y transforma imágenes con vista previa y exportación directa.",
   category: 'images',
   experienceKind: 'transformer',
   route: 'tool/image-viewer',

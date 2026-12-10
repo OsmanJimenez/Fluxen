@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const THREAD_SPLITTER_DEFINITION: ToolDefinition = {
   "id": "thread-splitter",
-  "name": "Thread Splitter",
-  "shortDescription": "Text Thread Splitter Split long text into numbered posts for X, Threads, Bluesky or Mastodon",
-  "description": "Text Thread Splitter Split long text into numbered posts for X, Threads, Bluesky or Mastodon",
+  "name": "Thread Divisor",
+  "shortDescription": "Thread Divisor: prepara gráficos y contenidos para redes sociales con vista previa y exportación directa.",
+  "description": "Thread Divisor: prepara gráficos y contenidos para redes sociales con vista previa y exportación directa.",
   "category": "social",
   "icon": "fx-social",
   "archetype": "text-transform",
@@ -46,8 +46,8 @@ export const THREAD_SPLITTER_DEFINITION: ToolDefinition = {
 
 export const THREAD_SPLITTER_MANIFEST: FeatureManifest = {
   id: 'thread-splitter',
-  title: "Thread Splitter",
-  shortDescription: "Text Thread Splitter Split long text into numbered posts for X, Threads, Bluesky or Mastodon",
+  title: "Thread Divisor",
+  shortDescription: "Thread Divisor: prepara gráficos y contenidos para redes sociales con vista previa y exportación directa.",
   category: 'social',
   experienceKind: 'transformer',
   route: 'tool/thread-splitter',

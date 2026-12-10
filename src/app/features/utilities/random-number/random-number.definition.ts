@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const RANDOM_NUMBER_DEFINITION: ToolDefinition = {
   "id": "random-number",
-  "name": "Random Number Generator",
-  "shortDescription": "Random Number Generator Secure random numbers in any range, unique or sorted",
-  "description": "Random Number Generator Secure random numbers in any range, unique or sorted",
+  "name": "Aleatorio Número Generador",
+  "shortDescription": "Aleatorio Número Generador: calcula, convierte o genera resultados al instante con vista previa y exportación directa.",
+  "description": "Aleatorio Número Generador: calcula, convierte o genera resultados al instante con vista previa y exportación directa.",
   "category": "utilities",
   "icon": "fx-calculator",
   "archetype": "calculator",
@@ -45,8 +45,8 @@ export const RANDOM_NUMBER_DEFINITION: ToolDefinition = {
 
 export const RANDOM_NUMBER_MANIFEST: FeatureManifest = {
   id: 'random-number',
-  title: "Random Number Generator",
-  shortDescription: "Random Number Generator Secure random numbers in any range, unique or sorted",
+  title: "Aleatorio Número Generador",
+  shortDescription: "Aleatorio Número Generador: calcula, convierte o genera resultados al instante con vista previa y exportación directa.",
   category: 'utilities',
   experienceKind: 'calculator',
   route: 'tool/random-number',

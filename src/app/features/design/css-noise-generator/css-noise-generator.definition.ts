@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const CSS_NOISE_GENERATOR_DEFINITION: ToolDefinition = {
   "id": "css-noise-generator",
-  "name": "CSS Noise Generator",
-  "shortDescription": "CSS Noise Generator Grain texture as a tiny inline SVG",
-  "description": "CSS Noise Generator Grain texture as a tiny inline SVG",
+  "name": "CSS Noise Generador",
+  "shortDescription": "CSS Noise Generador: crea y ajusta estilos visuales, color y css con vista previa y exportación directa.",
+  "description": "CSS Noise Generador: crea y ajusta estilos visuales, color y css con vista previa y exportación directa.",
   "category": "design",
   "icon": "fx-design",
   "archetype": "generator",
@@ -46,8 +46,8 @@ export const CSS_NOISE_GENERATOR_DEFINITION: ToolDefinition = {
 
 export const CSS_NOISE_GENERATOR_MANIFEST: FeatureManifest = {
   id: 'css-noise-generator',
-  title: "CSS Noise Generator",
-  shortDescription: "CSS Noise Generator Grain texture as a tiny inline SVG",
+  title: "CSS Noise Generador",
+  shortDescription: "CSS Noise Generador: crea y ajusta estilos visuales, color y css con vista previa y exportación directa.",
   category: 'design',
   experienceKind: 'generator',
   route: 'tool/css-noise-generator',

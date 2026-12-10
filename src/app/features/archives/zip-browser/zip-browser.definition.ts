@@ -4,8 +4,8 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 export const ZIP_BROWSER_DEFINITION: ToolDefinition = {
   "id": "zip-browser",
   "name": "Archive Browser",
-  "shortDescription": "ZIP archive Archive Browser Look inside ZIP files without extracting",
-  "description": "ZIP archive Archive Browser Look inside ZIP files without extracting",
+  "shortDescription": "Archive Browser: crea, inspecciona y extrae archivos comprimidos con vista previa y exportación directa.",
+  "description": "Archive Browser: crea, inspecciona y extrae archivos comprimidos con vista previa y exportación directa.",
   "category": "archives",
   "icon": "fx-archive",
   "archetype": "file-workspace",
@@ -46,7 +46,7 @@ export const ZIP_BROWSER_DEFINITION: ToolDefinition = {
 export const ZIP_BROWSER_MANIFEST: FeatureManifest = {
   id: 'zip-browser',
   title: "Archive Browser",
-  shortDescription: "ZIP archive Archive Browser Look inside ZIP files without extracting",
+  shortDescription: "Archive Browser: crea, inspecciona y extrae archivos comprimidos con vista previa y exportación directa.",
   category: 'archives',
   experienceKind: 'transformer',
   route: 'tool/zip-browser',

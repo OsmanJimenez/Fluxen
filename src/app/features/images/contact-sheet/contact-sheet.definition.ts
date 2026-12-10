@@ -4,8 +4,8 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 export const CONTACT_SHEET_DEFINITION: ToolDefinition = {
   "id": "contact-sheet",
   "name": "Contact Sheet",
-  "shortDescription": "Lay out many images in a captioned grid",
-  "description": "Lay out many images in a captioned grid",
+  "shortDescription": "Contact Sheet: procesa y transforma imágenes con vista previa y exportación directa.",
+  "description": "Contact Sheet: procesa y transforma imágenes con vista previa y exportación directa.",
   "category": "images",
   "icon": "fx-image",
   "archetype": "file-workspace",
@@ -48,7 +48,7 @@ export const CONTACT_SHEET_DEFINITION: ToolDefinition = {
 export const CONTACT_SHEET_MANIFEST: FeatureManifest = {
   id: 'contact-sheet',
   title: "Contact Sheet",
-  shortDescription: "Lay out many images in a captioned grid",
+  shortDescription: "Contact Sheet: procesa y transforma imágenes con vista previa y exportación directa.",
   category: 'images',
   experienceKind: 'transformer',
   route: 'tool/contact-sheet',

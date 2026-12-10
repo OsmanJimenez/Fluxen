@@ -4,8 +4,8 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 export const JSON_STUDIO_DEFINITION: ToolDefinition = {
   "id": "json-studio",
   "name": "JSON Studio",
-  "shortDescription": "JSON JSON Studio Format, validate, explore and convert JSON",
-  "description": "JSON JSON Studio Format, validate, explore and convert JSON",
+  "shortDescription": "JSON Studio: convierte, valida y analiza datos estructurados con vista previa y exportación directa.",
+  "description": "JSON Studio: convierte, valida y analiza datos estructurados con vista previa y exportación directa.",
   "category": "data",
   "icon": "fx-data",
   "archetype": "text-transform",
@@ -47,7 +47,7 @@ export const JSON_STUDIO_DEFINITION: ToolDefinition = {
 export const JSON_STUDIO_MANIFEST: FeatureManifest = {
   id: 'json-studio',
   title: "JSON Studio",
-  shortDescription: "JSON JSON Studio Format, validate, explore and convert JSON",
+  shortDescription: "JSON Studio: convierte, valida y analiza datos estructurados con vista previa y exportación directa.",
   category: 'data',
   experienceKind: 'transformer',
   route: 'tool/json-studio',

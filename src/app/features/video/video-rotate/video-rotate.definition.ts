@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const VIDEO_ROTATE_DEFINITION: ToolDefinition = {
   "id": "video-rotate",
-  "name": "Rotate / Flip Video",
-  "shortDescription": "Video Rotate / Flip Video Turn a sideways video upright or mirror it",
-  "description": "Video Rotate / Flip Video Turn a sideways video upright or mirror it",
+  "name": "Rotar / Voltear Video",
+  "shortDescription": "Rotar / Voltear Video: edita, recorta y convierte archivos de video con vista previa y exportación directa.",
+  "description": "Rotar / Voltear Video: edita, recorta y convierte archivos de video con vista previa y exportación directa.",
   "category": "video",
   "icon": "fx-video",
   "archetype": "file-workspace",
@@ -45,8 +45,8 @@ export const VIDEO_ROTATE_DEFINITION: ToolDefinition = {
 
 export const VIDEO_ROTATE_MANIFEST: FeatureManifest = {
   id: 'video-rotate',
-  title: "Rotate / Flip Video",
-  shortDescription: "Video Rotate / Flip Video Turn a sideways video upright or mirror it",
+  title: "Rotar / Voltear Video",
+  shortDescription: "Rotar / Voltear Video: edita, recorta y convierte archivos de video con vista previa y exportación directa.",
   category: 'video',
   experienceKind: 'transformer',
   route: 'tool/video-rotate',

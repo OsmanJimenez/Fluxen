@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const STOPWATCH_DEFINITION: ToolDefinition = {
   "id": "stopwatch",
-  "name": "Stopwatch",
-  "shortDescription": "Stopwatch Precise stopwatch with lap times",
-  "description": "Stopwatch Precise stopwatch with lap times",
+  "name": "Cronómetro",
+  "shortDescription": "Cronómetro preciso con registro de vueltas parciales.",
+  "description": "Cronómetro preciso con registro de vueltas parciales.",
   "category": "utilities",
   "icon": "fx-calculator",
   "archetype": "audio-synth",
@@ -44,8 +44,8 @@ export const STOPWATCH_DEFINITION: ToolDefinition = {
 
 export const STOPWATCH_MANIFEST: FeatureManifest = {
   id: 'stopwatch',
-  title: "Stopwatch",
-  shortDescription: "Stopwatch Precise stopwatch with lap times",
+  title: "Cronómetro",
+  shortDescription: "Cronómetro preciso con registro de vueltas parciales.",
   category: 'utilities',
   experienceKind: 'generator',
   route: 'tool/stopwatch',

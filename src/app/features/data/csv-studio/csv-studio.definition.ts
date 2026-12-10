@@ -4,8 +4,8 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 export const CSV_STUDIO_DEFINITION: ToolDefinition = {
   "id": "csv-studio",
   "name": "CSV Studio",
-  "shortDescription": "CSV Studio 100% local en tu navegador sin subir datos a servidores.",
-  "description": "CSV Studio 100% local en tu navegador sin subir datos a servidores.",
+  "shortDescription": "CSV Studio: convierte, valida y analiza datos estructurados con vista previa y exportación directa.",
+  "description": "CSV Studio: convierte, valida y analiza datos estructurados con vista previa y exportación directa.",
   "category": "data",
   "icon": "fx-data",
   "archetype": "text-transform",
@@ -47,7 +47,7 @@ export const CSV_STUDIO_DEFINITION: ToolDefinition = {
 export const CSV_STUDIO_MANIFEST: FeatureManifest = {
   id: 'csv-studio',
   title: "CSV Studio",
-  shortDescription: "CSV Studio 100% local en tu navegador sin subir datos a servidores.",
+  shortDescription: "CSV Studio: convierte, valida y analiza datos estructurados con vista previa y exportación directa.",
   category: 'data',
   experienceKind: 'transformer',
   route: 'tool/csv-studio',

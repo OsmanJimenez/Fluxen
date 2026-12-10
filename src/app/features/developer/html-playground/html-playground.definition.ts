@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const HTML_PLAYGROUND_DEFINITION: ToolDefinition = {
   "id": "html-playground",
-  "name": "HTML / CSS / JS Playground",
-  "shortDescription": "HTML / CSS / JS Playground Write code and see it run in a locked-down sandbox",
-  "description": "HTML / CSS / JS Playground Write code and see it run in a locked-down sandbox",
+  "name": "HTML / CSS / JS Laboratorio",
+  "shortDescription": "HTML / CSS / JS Laboratorio: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
+  "description": "HTML / CSS / JS Laboratorio: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   "category": "developer",
   "icon": "fx-dev",
   "archetype": "playground",
@@ -46,8 +46,8 @@ export const HTML_PLAYGROUND_DEFINITION: ToolDefinition = {
 
 export const HTML_PLAYGROUND_MANIFEST: FeatureManifest = {
   id: 'html-playground',
-  title: "HTML / CSS / JS Playground",
-  shortDescription: "HTML / CSS / JS Playground Write code and see it run in a locked-down sandbox",
+  title: "HTML / CSS / JS Laboratorio",
+  shortDescription: "HTML / CSS / JS Laboratorio: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   category: 'developer',
   experienceKind: 'playground',
   route: 'tool/html-playground',

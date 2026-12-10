@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const IMAGE_COMBINE_DEFINITION: ToolDefinition = {
   "id": "image-combine",
-  "name": "Image Combiner",
-  "shortDescription": "Image Image Combiner Join images side by side or stacked",
-  "description": "Image Image Combiner Join images side by side or stacked",
+  "name": "Imagen Combiner",
+  "shortDescription": "Imagen Combiner: procesa y transforma imágenes con vista previa y exportación directa.",
+  "description": "Imagen Combiner: procesa y transforma imágenes con vista previa y exportación directa.",
   "category": "images",
   "icon": "fx-image",
   "archetype": "file-workspace",
@@ -47,8 +47,8 @@ export const IMAGE_COMBINE_DEFINITION: ToolDefinition = {
 
 export const IMAGE_COMBINE_MANIFEST: FeatureManifest = {
   id: 'image-combine',
-  title: "Image Combiner",
-  shortDescription: "Image Image Combiner Join images side by side or stacked",
+  title: "Imagen Combiner",
+  shortDescription: "Imagen Combiner: procesa y transforma imágenes con vista previa y exportación directa.",
   category: 'images',
   experienceKind: 'transformer',
   route: 'tool/image-combine',

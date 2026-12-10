@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const NANOID_GENERATOR_DEFINITION: ToolDefinition = {
   "id": "nanoid-generator",
-  "name": "Nano ID Generator",
-  "shortDescription": "Nano ID Generator Short, URL-safe random IDs with custom alphabets",
-  "description": "Nano ID Generator Short, URL-safe random IDs with custom alphabets",
+  "name": "Generador de Nano ID",
+  "shortDescription": "Crea identificadores cortos URL-safe con alfabeto configurable.",
+  "description": "Crea identificadores cortos URL-safe con alfabeto configurable.",
   "category": "developer",
   "icon": "fx-dev",
   "archetype": "generator",
@@ -45,8 +45,8 @@ export const NANOID_GENERATOR_DEFINITION: ToolDefinition = {
 
 export const NANOID_GENERATOR_MANIFEST: FeatureManifest = {
   id: 'nanoid-generator',
-  title: "Nano ID Generator",
-  shortDescription: "Nano ID Generator Short, URL-safe random IDs with custom alphabets",
+  title: "Generador de Nano ID",
+  shortDescription: "Crea identificadores cortos URL-safe con alfabeto configurable.",
   category: 'developer',
   experienceKind: 'generator',
   route: 'tool/nanoid-generator',

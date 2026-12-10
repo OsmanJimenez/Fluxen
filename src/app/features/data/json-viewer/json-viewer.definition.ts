@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const JSON_VIEWER_DEFINITION: ToolDefinition = {
   "id": "json-viewer",
-  "name": "JSON Viewer",
-  "shortDescription": "JSON JSON Viewer Collapsible tree view for large documents",
-  "description": "JSON JSON Viewer Collapsible tree view for large documents",
+  "name": "JSON Visor",
+  "shortDescription": "JSON Visor: convierte, valida y analiza datos estructurados con vista previa y exportación directa.",
+  "description": "JSON Visor: convierte, valida y analiza datos estructurados con vista previa y exportación directa.",
   "category": "data",
   "icon": "fx-data",
   "archetype": "text-transform",
@@ -46,8 +46,8 @@ export const JSON_VIEWER_DEFINITION: ToolDefinition = {
 
 export const JSON_VIEWER_MANIFEST: FeatureManifest = {
   id: 'json-viewer',
-  title: "JSON Viewer",
-  shortDescription: "JSON JSON Viewer Collapsible tree view for large documents",
+  title: "JSON Visor",
+  shortDescription: "JSON Visor: convierte, valida y analiza datos estructurados con vista previa y exportación directa.",
   category: 'data',
   experienceKind: 'transformer',
   route: 'tool/json-viewer',

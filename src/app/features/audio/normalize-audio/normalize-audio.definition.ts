@@ -4,8 +4,8 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 export const NORMALIZE_AUDIO_DEFINITION: ToolDefinition = {
   "id": "normalize-audio",
   "name": "Normalize Audio",
-  "shortDescription": "Audio · Video Normalize Audio Raise the level so the loudest peak hits a target",
-  "description": "Audio · Video Normalize Audio Raise the level so the loudest peak hits a target",
+  "shortDescription": "Normalize Audio: edita, analiza y sintetiza pistas de audio con vista previa y exportación directa.",
+  "description": "Normalize Audio: edita, analiza y sintetiza pistas de audio con vista previa y exportación directa.",
   "category": "audio",
   "icon": "fx-audio",
   "archetype": "file-workspace",
@@ -46,7 +46,7 @@ export const NORMALIZE_AUDIO_DEFINITION: ToolDefinition = {
 export const NORMALIZE_AUDIO_MANIFEST: FeatureManifest = {
   id: 'normalize-audio',
   title: "Normalize Audio",
-  shortDescription: "Audio · Video Normalize Audio Raise the level so the loudest peak hits a target",
+  shortDescription: "Normalize Audio: edita, analiza y sintetiza pistas de audio con vista previa y exportación directa.",
   category: 'audio',
   experienceKind: 'transformer',
   route: 'tool/normalize-audio',

@@ -1,0 +1,222 @@
+<div class="fx-cat-layout">
+  <!-- Navegación lateral por categorías -->
+  <aside class="fx-cat-sidebar" [class.is-open]="mobileSidebarOpen()" aria-label="Categorías del catálogo">
+    <div class="fx-cat-sidebar__head">
+      <strong>Categorías</strong>
+      <button type="button" class="fx-mobile-close" atrButton appearance="text" size="small" (click)="mobileSidebarOpen.set(false)">
+        Cerrar
+      </button>
+    </div>
+
+    <div class="fx-side-section">
+      <button
+        type="button"
+        class="fx-side-item"
+        [class.is-active]="selectedCategory() === 'all'"
+        (click)="selectCategory('all')"
+      >
+        <span>Todas las herramientas</span>
+        <span class="fx-side-count">{{ registry.getAvailableTools().length }}</span>
+      </button>
+      <button
+        type="button"
+        class="fx-side-item"
+        [class.is-active]="selectedCategory() === 'favorites'"
+        (click)="selectCategory('favorites')"
+      >
+        <span class="fx-side-item__label"><atr-icon name="fx-star" /> Favoritas</span>
+        <span class="fx-side-count">{{ preferences.favoriteToolIds().length }}</span>
+      </button>
+    </div>
+
+    @for (group of categoryGroups; track group.id) {
+      <div class="fx-side-section">
+        <span class="fx-side-kicker">{{ group.label }}</span>
+        @for (catId of group.categories; track catId) {
+          @if (getCategoryMeta(catId); as cat) {
+            <button
+              type="button"
+              class="fx-side-item"
+              [class.is-active]="selectedCategory() === cat.id"
+              [style.--side-accent]="cat.color"
+              (click)="selectCategory(cat.id)"
+            >
+              <span class="fx-side-item__label">
+                <span class="fx-side-dot" [style.background]="cat.color" aria-hidden="true"></span>
+                <span>{{ cat.label }}</span>
+              </span>
+              <span class="fx-side-count">{{ getCategoryCount(cat.id) }}</span>
+            </button>
+          }
+        }
+      </div>
+    }
+  </aside>
+
+  <!-- Área principal del catálogo -->
+  <section class="fx-cat-main">
+    <header class="fx-cat-header">
+      <div class="fx-cat-header__copy">
+        <h1>
+          @if (selectedCategory() === 'favorites') {
+            Tus herramientas favoritas
+          } @else if (currentCategoryMeta(); as meta) {
+            {{ meta.label }}
+          } @else if (currentIntentMeta(); as intent) {
+            {{ intent.label }}
+          } @else {
+            Catálogo de herramientas
+          }
+        </h1>
+        <p>
+          @if (currentCategoryMeta(); as meta) {
+            {{ meta.description }}
+          } @else if (currentIntentMeta(); as intent) {
+            {{ intent.description }}
+          } @else {
+            Explora, filtra y busca entre todas las capacidades locales de Fluxen.
+          }
+        </p>
+      </div>
+
+      <button
+        type="button"
+        class="fx-mobile-cats-btn"
+        atrButton
+        appearance="outlined"
+        size="small"
+        (click)="mobileSidebarOpen.set(!mobileSidebarOpen())"
+      >
+        Categorías
+      </button>
+    </header>
+
+    <!-- Barra de búsqueda, ordenamiento y modo de visualización -->
+    <div class="fx-cat-toolbar">
+      <div class="fx-cat-search">
+        <atr-icon name="fx-search" />
+        <label for="fx-catalog-search" class="fx-sr-only">Filtrar herramientas en el catálogo</label>
+        <input
+          id="fx-catalog-search"
+          type="search"
+          [ngModel]="searchQuery()"
+          (ngModelChange)="onSearchChange($event)"
+          placeholder="Buscar por nombre, formato o acción (ej. comprimir, PDF, JSON, QR)..."
+        />
+      </div>
+
+      <div class="fx-cat-controls">
+        <label class="fx-sort-wrap">
+          <span class="fx-sr-only">Ordenar resultados</span>
+          <select [ngModel]="sortBy()" (ngModelChange)="sortBy.set($event)">
+            <option value="relevance">Relevancia</option>
+            <option value="name">Nombre (A–Z)</option>
+            <option value="favorites">Favoritas primero</option>
+            <option value="recent">Usadas recientemente</option>
+            <option value="frequent">Más usadas</option>
+          </select>
+        </label>
+
+        <div class="fx-view-toggle" role="group" aria-label="Modo de visualización">
+          <button
+            type="button"
+            class="fx-view-btn"
+            [class.is-active]="viewMode() === 'grid'"
+            [attr.aria-pressed]="viewMode() === 'grid'"
+            aria-label="Vista en cuadrícula"
+            (click)="setViewMode('grid')"
+          >
+            <atr-icon name="fx-grid" />
+          </button>
+          <button
+            type="button"
+            class="fx-view-btn"
+            [class.is-active]="viewMode() === 'list'"
+            [attr.aria-pressed]="viewMode() === 'list'"
+            aria-label="Vista en lista"
+            (click)="setViewMode('list')"
+          >
+            <atr-icon name="fx-list" />
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Filtros de intención -->
+    <div class="fx-intent-bar" role="group" aria-label="Filtrar por intención">
+      <button
+        type="button"
+        class="fx-intent-chip"
+        [class.is-active]="selectedIntent() === 'all'"
+        (click)="selectedIntent.set('all')"
+      >
+        Todas las acciones
+      </button>
+      @for (intent of intents; track intent.id) {
+        <button
+          type="button"
+          class="fx-intent-chip"
+          [class.is-active]="selectedIntent() === intent.id"
+          (click)="selectIntent(intent.id)"
+        >
+          {{ intent.label }}
+        </button>
+      }
+    </div>
+
+    <div class="fx-results-meta">
+      <span>{{ filteredTools().length }} {{ filteredTools().length === 1 ? 'herramienta' : 'herramientas' }}</span>
+      @if (selectedCategory() !== 'all' || selectedIntent() !== 'all' || searchQuery().trim()) {
+        <button type="button" atrButton appearance="text" size="small" (click)="resetAll()">
+          Restablecer filtros
+        </button>
+      }
+    </div>
+
+    <!-- Resultados -->
+    @if (filteredTools().length === 0) {
+      <atr-empty-state
+        title="Sin herramientas coincidentes"
+        description="Prueba ajustando la búsqueda, cambiando de categoría o limpiando los filtros."
+      >
+        <button type="button" atrButton appearance="outlined" atrEmptyStatePrimary (click)="resetAll()">
+          Mostrar todo el catálogo
+        </button>
+      </atr-empty-state>
+    } @else if (subcategoryGroups().length > 0) {
+      <div class="fx-subgroups">
+        @for (sub of subcategoryGroups(); track sub.id) {
+          <section class="fx-subgroup">
+            <div class="fx-subgroup__head">
+              <h2>{{ sub.label }}</h2>
+              <span>{{ sub.tools.length }}</span>
+            </div>
+            <div [class]="viewMode() === 'list' ? 'fx-tools-list' : 'fx-tools-grid'">
+              @for (tool of sub.tools; track tool.id) {
+                <fx-tool-item [tool]="tool" [mode]="viewMode()" [showCategory]="false" />
+              }
+            </div>
+          </section>
+        }
+      </div>
+    } @else {
+      <div [class]="viewMode() === 'list' ? 'fx-tools-list' : 'fx-tools-grid'">
+        @for (tool of visibleTools(); track tool.id) {
+          <fx-tool-item
+            [tool]="tool"
+            [mode]="viewMode()"
+            [showCategory]="selectedCategory() === 'all' || selectedCategory() === 'favorites'"
+          />
+        }
+      </div>
+
+      @if (hasMore()) {
+        <div class="fx-load-more">
+          <button type="button" atrButton appearance="outlined" (click)="loadMore()">
+            Mostrar más ({{ filteredTools().length - visibleTools().length }} restantes)
+          </button>
+        </div>
+      }
+    }
+  </section>
+</div>

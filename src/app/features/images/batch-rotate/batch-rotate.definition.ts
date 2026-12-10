@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const BATCH_ROTATE_DEFINITION: ToolDefinition = {
   "id": "batch-rotate",
-  "name": "Batch Rotate",
-  "shortDescription": "Image Batch Rotate Rotate or flip many images at once",
-  "description": "Image Batch Rotate Rotate or flip many images at once",
+  "name": "Batch Rotar",
+  "shortDescription": "Batch Rotar: procesa y transforma imágenes con vista previa y exportación directa.",
+  "description": "Batch Rotar: procesa y transforma imágenes con vista previa y exportación directa.",
   "category": "images",
   "icon": "fx-image",
   "archetype": "file-workspace",
@@ -68,8 +68,8 @@ export const BATCH_ROTATE_DEFINITION: ToolDefinition = {
 
 export const BATCH_ROTATE_MANIFEST: FeatureManifest = {
   id: 'batch-rotate',
-  title: "Batch Rotate",
-  shortDescription: "Image Batch Rotate Rotate or flip many images at once",
+  title: "Batch Rotar",
+  shortDescription: "Batch Rotar: procesa y transforma imágenes con vista previa y exportación directa.",
   category: 'images',
   experienceKind: 'transformer',
   route: 'tool/batch-rotate',

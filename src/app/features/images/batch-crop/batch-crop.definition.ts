@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const BATCH_CROP_DEFINITION: ToolDefinition = {
   "id": "batch-crop",
-  "name": "Batch Crop to Ratio",
-  "shortDescription": "Image Batch Crop to Ratio Crop many images to 1:1, 4:5, 16:9 and more",
-  "description": "Image Batch Crop to Ratio Crop many images to 1:1, 4:5, 16:9 and more",
+  "name": "Batch Recortar a Razones",
+  "shortDescription": "Batch Recortar a Razones: procesa y transforma imágenes con vista previa y exportación directa.",
+  "description": "Batch Recortar a Razones: procesa y transforma imágenes con vista previa y exportación directa.",
   "category": "images",
   "icon": "fx-image",
   "archetype": "file-workspace",
@@ -88,8 +88,8 @@ export const BATCH_CROP_DEFINITION: ToolDefinition = {
 
 export const BATCH_CROP_MANIFEST: FeatureManifest = {
   id: 'batch-crop',
-  title: "Batch Crop to Ratio",
-  shortDescription: "Image Batch Crop to Ratio Crop many images to 1:1, 4:5, 16:9 and more",
+  title: "Batch Recortar a Razones",
+  shortDescription: "Batch Recortar a Razones: procesa y transforma imágenes con vista previa y exportación directa.",
   category: 'images',
   experienceKind: 'transformer',
   route: 'tool/batch-crop',

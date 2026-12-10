@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const PDF_EDITOR_DEFINITION: ToolDefinition = {
   "id": "pdf-editor",
-  "name": "PDF Editor",
-  "shortDescription": "PDF Editor 100% local en tu navegador sin subir datos a servidores.",
-  "description": "PDF Editor 100% local en tu navegador sin subir datos a servidores.",
+  "name": "Editor de PDF",
+  "shortDescription": "Añade texto, sellos y anotaciones sobre páginas de un documento PDF.",
+  "description": "Añade texto, sellos y anotaciones sobre páginas de un documento PDF.",
   "category": "pdf",
   "icon": "fx-pdf",
   "archetype": "file-workspace",
@@ -45,8 +45,8 @@ export const PDF_EDITOR_DEFINITION: ToolDefinition = {
 
 export const PDF_EDITOR_MANIFEST: FeatureManifest = {
   id: 'pdf-editor',
-  title: "PDF Editor",
-  shortDescription: "PDF Editor 100% local en tu navegador sin subir datos a servidores.",
+  title: "Editor de PDF",
+  shortDescription: "Añade texto, sellos y anotaciones sobre páginas de un documento PDF.",
   category: 'pdf',
   experienceKind: 'transformer',
   route: 'tool/pdf-editor',

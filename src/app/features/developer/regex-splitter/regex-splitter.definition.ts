@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const REGEX_SPLITTER_DEFINITION: ToolDefinition = {
   "id": "regex-splitter",
-  "name": "Regex Splitter",
-  "shortDescription": "Regex Splitter Split text on a regular expression",
-  "description": "Regex Splitter Split text on a regular expression",
+  "name": "Regex Divisor",
+  "shortDescription": "Regex Divisor: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
+  "description": "Regex Divisor: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   "category": "developer",
   "icon": "fx-dev",
   "archetype": "text-transform",
@@ -46,8 +46,8 @@ export const REGEX_SPLITTER_DEFINITION: ToolDefinition = {
 
 export const REGEX_SPLITTER_MANIFEST: FeatureManifest = {
   id: 'regex-splitter',
-  title: "Regex Splitter",
-  shortDescription: "Regex Splitter Split text on a regular expression",
+  title: "Regex Divisor",
+  shortDescription: "Regex Divisor: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   category: 'developer',
   experienceKind: 'transformer',
   route: 'tool/regex-splitter',

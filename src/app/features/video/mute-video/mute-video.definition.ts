@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const MUTE_VIDEO_DEFINITION: ToolDefinition = {
   "id": "mute-video",
-  "name": "Remove Audio from Video",
-  "shortDescription": "Video Remove Audio from Video A silent copy of your video",
-  "description": "Video Remove Audio from Video A silent copy of your video",
+  "name": "Eliminar Audio from Video",
+  "shortDescription": "Eliminar Audio from Video: edita, recorta y convierte archivos de video con vista previa y exportación directa.",
+  "description": "Eliminar Audio from Video: edita, recorta y convierte archivos de video con vista previa y exportación directa.",
   "category": "video",
   "icon": "fx-video",
   "archetype": "file-workspace",
@@ -45,8 +45,8 @@ export const MUTE_VIDEO_DEFINITION: ToolDefinition = {
 
 export const MUTE_VIDEO_MANIFEST: FeatureManifest = {
   id: 'mute-video',
-  title: "Remove Audio from Video",
-  shortDescription: "Video Remove Audio from Video A silent copy of your video",
+  title: "Eliminar Audio from Video",
+  shortDescription: "Eliminar Audio from Video: edita, recorta y convierte archivos de video con vista previa y exportación directa.",
   category: 'video',
   experienceKind: 'transformer',
   route: 'tool/mute-video',

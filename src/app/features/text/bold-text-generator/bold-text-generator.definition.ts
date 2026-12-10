@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const BOLD_TEXT_GENERATOR_DEFINITION: ToolDefinition = {
   "id": "bold-text-generator",
-  "name": "Bold Text Generator",
-  "shortDescription": "Bold Text Generator 𝐁𝐨𝐥𝐝 Unicode text for posts and bios",
-  "description": "Bold Text Generator 𝐁𝐨𝐥𝐝 Unicode text for posts and bios",
+  "name": "Negrita Texto Generador",
+  "shortDescription": "Negrita Texto Generador: analiza, limpia y transforma texto con vista previa y exportación directa.",
+  "description": "Negrita Texto Generador: analiza, limpia y transforma texto con vista previa y exportación directa.",
   "category": "text",
   "icon": "fx-text",
   "archetype": "text-transform",
@@ -47,8 +47,8 @@ export const BOLD_TEXT_GENERATOR_DEFINITION: ToolDefinition = {
 
 export const BOLD_TEXT_GENERATOR_MANIFEST: FeatureManifest = {
   id: 'bold-text-generator',
-  title: "Bold Text Generator",
-  shortDescription: "Bold Text Generator 𝐁𝐨𝐥𝐝 Unicode text for posts and bios",
+  title: "Negrita Texto Generador",
+  shortDescription: "Negrita Texto Generador: analiza, limpia y transforma texto con vista previa y exportación directa.",
   category: 'text',
   experienceKind: 'transformer',
   route: 'tool/bold-text-generator',

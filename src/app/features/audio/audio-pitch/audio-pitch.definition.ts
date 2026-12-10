@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const AUDIO_PITCH_DEFINITION: ToolDefinition = {
   "id": "audio-pitch",
-  "name": "Pitch Shifter",
-  "shortDescription": "Audio · Video Pitch Shifter Shift pitch up or down in semitones, keeping the length",
-  "description": "Audio · Video Pitch Shifter Shift pitch up or down in semitones, keeping the length",
+  "name": "Tono Shifter",
+  "shortDescription": "Tono Shifter: edita, analiza y sintetiza pistas de audio con vista previa y exportación directa.",
+  "description": "Tono Shifter: edita, analiza y sintetiza pistas de audio con vista previa y exportación directa.",
   "category": "audio",
   "icon": "fx-audio",
   "archetype": "file-workspace",
@@ -45,8 +45,8 @@ export const AUDIO_PITCH_DEFINITION: ToolDefinition = {
 
 export const AUDIO_PITCH_MANIFEST: FeatureManifest = {
   id: 'audio-pitch',
-  title: "Pitch Shifter",
-  shortDescription: "Audio · Video Pitch Shifter Shift pitch up or down in semitones, keeping the length",
+  title: "Tono Shifter",
+  shortDescription: "Tono Shifter: edita, analiza y sintetiza pistas de audio con vista previa y exportación directa.",
   category: 'audio',
   experienceKind: 'transformer',
   route: 'tool/audio-pitch',

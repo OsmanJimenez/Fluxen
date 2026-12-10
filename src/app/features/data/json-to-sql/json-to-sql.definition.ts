@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const JSON_TO_SQL_DEFINITION: ToolDefinition = {
   "id": "json-to-sql",
-  "name": "JSON to SQL INSERT",
-  "shortDescription": "JSON JSON to SQL INSERT INSERT statements from an array of JSON objects",
-  "description": "JSON JSON to SQL INSERT INSERT statements from an array of JSON objects",
+  "name": "JSON a SQL INSERT",
+  "shortDescription": "JSON a SQL INSERT: convierte, valida y analiza datos estructurados con vista previa y exportación directa.",
+  "description": "JSON a SQL INSERT: convierte, valida y analiza datos estructurados con vista previa y exportación directa.",
   "category": "data",
   "icon": "fx-data",
   "archetype": "text-transform",
@@ -47,8 +47,8 @@ export const JSON_TO_SQL_DEFINITION: ToolDefinition = {
 
 export const JSON_TO_SQL_MANIFEST: FeatureManifest = {
   id: 'json-to-sql',
-  title: "JSON to SQL INSERT",
-  shortDescription: "JSON JSON to SQL INSERT INSERT statements from an array of JSON objects",
+  title: "JSON a SQL INSERT",
+  shortDescription: "JSON a SQL INSERT: convierte, valida y analiza datos estructurados con vista previa y exportación directa.",
   category: 'data',
   experienceKind: 'transformer',
   route: 'tool/json-to-sql',

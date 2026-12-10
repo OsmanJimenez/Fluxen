@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const INVOICE_HOURS_DEFINITION: ToolDefinition = {
   "id": "invoice-hours",
-  "name": "Timesheet to Invoice",
-  "shortDescription": "Timesheet to Invoice Turn hours × rate into an invoice",
-  "description": "Timesheet to Invoice Turn hours × rate into an invoice",
+  "name": "Timesheet a Factura",
+  "shortDescription": "Timesheet a Factura: genera documentos comerciales y métricas de negocio con vista previa y exportación directa.",
+  "description": "Timesheet a Factura: genera documentos comerciales y métricas de negocio con vista previa y exportación directa.",
   "category": "business",
   "icon": "fx-business",
   "archetype": "business-doc",
@@ -45,8 +45,8 @@ export const INVOICE_HOURS_DEFINITION: ToolDefinition = {
 
 export const INVOICE_HOURS_MANIFEST: FeatureManifest = {
   id: 'invoice-hours',
-  title: "Timesheet to Invoice",
-  shortDescription: "Timesheet to Invoice Turn hours × rate into an invoice",
+  title: "Timesheet a Factura",
+  shortDescription: "Timesheet a Factura: genera documentos comerciales y métricas de negocio con vista previa y exportación directa.",
   category: 'business',
   experienceKind: 'generator',
   route: 'tool/invoice-hours',

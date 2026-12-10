@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const SIMPLE_INTEREST_DEFINITION: ToolDefinition = {
   "id": "simple-interest",
-  "name": "Simple Interest",
-  "shortDescription": "Simple Interest Interest on a principal without compounding",
-  "description": "Simple Interest Interest on a principal without compounding",
+  "name": "Interés simple",
+  "shortDescription": "Interés simple: calcula, convierte o genera resultados al instante con vista previa y exportación directa.",
+  "description": "Interés simple: calcula, convierte o genera resultados al instante con vista previa y exportación directa.",
   "category": "utilities",
   "icon": "fx-calculator",
   "archetype": "calculator",
@@ -45,8 +45,8 @@ export const SIMPLE_INTEREST_DEFINITION: ToolDefinition = {
 
 export const SIMPLE_INTEREST_MANIFEST: FeatureManifest = {
   id: 'simple-interest',
-  title: "Simple Interest",
-  shortDescription: "Simple Interest Interest on a principal without compounding",
+  title: "Interés simple",
+  shortDescription: "Interés simple: calcula, convierte o genera resultados al instante con vista previa y exportación directa.",
   category: 'utilities',
   experienceKind: 'calculator',
   route: 'tool/simple-interest',

@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const REVERSE_LINES_DEFINITION: ToolDefinition = {
   "id": "reverse-lines",
-  "name": "Reverse Lines",
-  "shortDescription": "Text Reverse Lines Flip the order of lines",
-  "description": "Text Reverse Lines Flip the order of lines",
+  "name": "Invertir Líneas",
+  "shortDescription": "Invertir Líneas: analiza, limpia y transforma texto con vista previa y exportación directa.",
+  "description": "Invertir Líneas: analiza, limpia y transforma texto con vista previa y exportación directa.",
   "category": "text",
   "icon": "fx-text",
   "archetype": "text-transform",
@@ -46,8 +46,8 @@ export const REVERSE_LINES_DEFINITION: ToolDefinition = {
 
 export const REVERSE_LINES_MANIFEST: FeatureManifest = {
   id: 'reverse-lines',
-  title: "Reverse Lines",
-  shortDescription: "Text Reverse Lines Flip the order of lines",
+  title: "Invertir Líneas",
+  shortDescription: "Invertir Líneas: analiza, limpia y transforma texto con vista previa y exportación directa.",
   category: 'text',
   experienceKind: 'transformer',
   route: 'tool/reverse-lines',

@@ -4,8 +4,8 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 export const FREQUENCY_SWEEP_DEFINITION: ToolDefinition = {
   "id": "frequency-sweep",
   "name": "Frequency Sweep",
-  "shortDescription": "Frequency Sweep A tone gliding from low to high, test speakers and hearing",
-  "description": "Frequency Sweep A tone gliding from low to high, test speakers and hearing",
+  "shortDescription": "Frequency Sweep: edita, recorta y convierte archivos de video con vista previa y exportación directa.",
+  "description": "Frequency Sweep: edita, recorta y convierte archivos de video con vista previa y exportación directa.",
   "category": "video",
   "icon": "fx-video",
   "archetype": "audio-synth",
@@ -46,7 +46,7 @@ export const FREQUENCY_SWEEP_DEFINITION: ToolDefinition = {
 export const FREQUENCY_SWEEP_MANIFEST: FeatureManifest = {
   id: 'frequency-sweep',
   title: "Frequency Sweep",
-  shortDescription: "Frequency Sweep A tone gliding from low to high, test speakers and hearing",
+  shortDescription: "Frequency Sweep: edita, recorta y convierte archivos de video con vista previa y exportación directa.",
   category: 'video',
   experienceKind: 'generator',
   route: 'tool/frequency-sweep',

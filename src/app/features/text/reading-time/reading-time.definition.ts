@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const READING_TIME_DEFINITION: ToolDefinition = {
   "id": "reading-time",
-  "name": "Reading Time",
-  "shortDescription": "Text Reading Time Estimate reading and speaking time",
-  "description": "Text Reading Time Estimate reading and speaking time",
+  "name": "Lectura Tiempo",
+  "shortDescription": "Lectura Tiempo: analiza, limpia y transforma texto con vista previa y exportación directa.",
+  "description": "Lectura Tiempo: analiza, limpia y transforma texto con vista previa y exportación directa.",
   "category": "text",
   "icon": "fx-text",
   "archetype": "text-transform",
@@ -46,8 +46,8 @@ export const READING_TIME_DEFINITION: ToolDefinition = {
 
 export const READING_TIME_MANIFEST: FeatureManifest = {
   id: 'reading-time',
-  title: "Reading Time",
-  shortDescription: "Text Reading Time Estimate reading and speaking time",
+  title: "Lectura Tiempo",
+  shortDescription: "Lectura Tiempo: analiza, limpia y transforma texto con vista previa y exportación directa.",
   category: 'text',
   experienceKind: 'transformer',
   route: 'tool/reading-time',

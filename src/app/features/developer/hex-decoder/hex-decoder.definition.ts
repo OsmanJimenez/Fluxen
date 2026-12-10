@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const HEX_DECODER_DEFINITION: ToolDefinition = {
   "id": "hex-decoder",
-  "name": "Hex Decoder",
-  "shortDescription": "Text Hex Decoder Hexadecimal bytes back to text",
-  "description": "Text Hex Decoder Hexadecimal bytes back to text",
+  "name": "Hex Decodificador",
+  "shortDescription": "Hex Decodificador: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
+  "description": "Hex Decodificador: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   "category": "developer",
   "icon": "fx-dev",
   "archetype": "text-transform",
@@ -46,8 +46,8 @@ export const HEX_DECODER_DEFINITION: ToolDefinition = {
 
 export const HEX_DECODER_MANIFEST: FeatureManifest = {
   id: 'hex-decoder',
-  title: "Hex Decoder",
-  shortDescription: "Text Hex Decoder Hexadecimal bytes back to text",
+  title: "Hex Decodificador",
+  shortDescription: "Hex Decodificador: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   category: 'developer',
   experienceKind: 'transformer',
   route: 'tool/hex-decoder',

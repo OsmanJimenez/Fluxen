@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const BROWSER_INFO_DEFINITION: ToolDefinition = {
   "id": "browser-info",
-  "name": "Browser Info",
-  "shortDescription": "Browser Info Screen, features and capabilities of this browser",
-  "description": "Browser Info Screen, features and capabilities of this browser",
+  "name": "Info del navegador",
+  "shortDescription": "Info del navegador: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
+  "description": "Info del navegador: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   "category": "developer",
   "icon": "fx-dev",
   "archetype": "text-transform",
@@ -46,8 +46,8 @@ export const BROWSER_INFO_DEFINITION: ToolDefinition = {
 
 export const BROWSER_INFO_MANIFEST: FeatureManifest = {
   id: 'browser-info',
-  title: "Browser Info",
-  shortDescription: "Browser Info Screen, features and capabilities of this browser",
+  title: "Info del navegador",
+  shortDescription: "Info del navegador: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   category: 'developer',
   experienceKind: 'transformer',
   route: 'tool/browser-info',

@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const IMAGE_RESIZE_DEFINITION: ToolDefinition = {
   "id": "image-resize",
-  "name": "Redimensionar imágenes",
-  "shortDescription": "Cambia dimensiones por píxeles o porcentaje manteniendo la proporción.",
-  "description": "Ajusta ancho, alto o escala porcentual y compara visualmente el resultado.",
+  "name": "Redimensionar imagen",
+  "shortDescription": "Cambia el ancho y alto exactos manteniendo o ajustando la proporción.",
+  "description": "Cambia el ancho y alto exactos manteniendo o ajustando la proporción.",
   "category": "images",
   "icon": "fx-image",
   "inputFormats": [
@@ -105,6 +105,7 @@ export const IMAGE_RESIZE_DEFINITION: ToolDefinition = {
     }
   ],
   "keywords": [
+    "redimensionar imágenes",
     "redimensionar",
     "resize",
     "tamano",
@@ -118,8 +119,8 @@ export const IMAGE_RESIZE_DEFINITION: ToolDefinition = {
 
 export const IMAGE_RESIZE_MANIFEST: FeatureManifest = {
   id: 'image-resize',
-  title: "Redimensionar imágenes",
-  shortDescription: "Cambia dimensiones por píxeles o porcentaje manteniendo la proporción.",
+  title: "Redimensionar imagen",
+  shortDescription: "Cambia el ancho y alto exactos manteniendo o ajustando la proporción.",
   category: 'images',
   experienceKind: 'transformer',
   route: 'tool/image-resize',

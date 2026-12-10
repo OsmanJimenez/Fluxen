@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const PDF_IMAGES_DEFINITION: ToolDefinition = {
   "id": "pdf-images",
-  "name": "Extract PDF Images",
-  "shortDescription": "PDF Extract PDF Images Save the images embedded inside a PDF",
-  "description": "PDF Extract PDF Images Save the images embedded inside a PDF",
+  "name": "Extraer PDF Imágenes",
+  "shortDescription": "Extraer PDF Imágenes: procesa y transforma imágenes con vista previa y exportación directa.",
+  "description": "Extraer PDF Imágenes: procesa y transforma imágenes con vista previa y exportación directa.",
   "category": "images",
   "icon": "fx-image",
   "archetype": "file-workspace",
@@ -47,8 +47,8 @@ export const PDF_IMAGES_DEFINITION: ToolDefinition = {
 
 export const PDF_IMAGES_MANIFEST: FeatureManifest = {
   id: 'pdf-images',
-  title: "Extract PDF Images",
-  shortDescription: "PDF Extract PDF Images Save the images embedded inside a PDF",
+  title: "Extraer PDF Imágenes",
+  shortDescription: "Extraer PDF Imágenes: procesa y transforma imágenes con vista previa y exportación directa.",
   category: 'images',
   experienceKind: 'transformer',
   route: 'tool/pdf-images',

@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const XML_FORMATTER_DEFINITION: ToolDefinition = {
   "id": "xml-formatter",
-  "name": "XML Formatter",
-  "shortDescription": "XML XML Formatter Pretty-print, minify and validate XML",
-  "description": "XML XML Formatter Pretty-print, minify and validate XML",
+  "name": "XML Formateador",
+  "shortDescription": "XML Formateador: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
+  "description": "XML Formateador: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   "category": "developer",
   "icon": "fx-dev",
   "archetype": "text-transform",
@@ -46,8 +46,8 @@ export const XML_FORMATTER_DEFINITION: ToolDefinition = {
 
 export const XML_FORMATTER_MANIFEST: FeatureManifest = {
   id: 'xml-formatter',
-  title: "XML Formatter",
-  shortDescription: "XML XML Formatter Pretty-print, minify and validate XML",
+  title: "XML Formateador",
+  shortDescription: "XML Formateador: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   category: 'developer',
   experienceKind: 'transformer',
   route: 'tool/xml-formatter',

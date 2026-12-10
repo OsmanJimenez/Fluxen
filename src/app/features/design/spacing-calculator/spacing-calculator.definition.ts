@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const SPACING_CALCULATOR_DEFINITION: ToolDefinition = {
   "id": "spacing-calculator",
-  "name": "Spacing Calculator",
-  "shortDescription": "Spacing Calculator px ⇄ rem and spacing scales as CSS tokens",
-  "description": "Spacing Calculator px ⇄ rem and spacing scales as CSS tokens",
+  "name": "Spacing Calculadora",
+  "shortDescription": "Spacing Calculadora: crea y ajusta estilos visuales, color y css con vista previa y exportación directa.",
+  "description": "Spacing Calculadora: crea y ajusta estilos visuales, color y css con vista previa y exportación directa.",
   "category": "design",
   "icon": "fx-design",
   "archetype": "calculator",
@@ -45,8 +45,8 @@ export const SPACING_CALCULATOR_DEFINITION: ToolDefinition = {
 
 export const SPACING_CALCULATOR_MANIFEST: FeatureManifest = {
   id: 'spacing-calculator',
-  title: "Spacing Calculator",
-  shortDescription: "Spacing Calculator px ⇄ rem and spacing scales as CSS tokens",
+  title: "Spacing Calculadora",
+  shortDescription: "Spacing Calculadora: crea y ajusta estilos visuales, color y css con vista previa y exportación directa.",
   category: 'design',
   experienceKind: 'calculator',
   route: 'tool/spacing-calculator',

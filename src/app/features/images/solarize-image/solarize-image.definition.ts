@@ -4,8 +4,8 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 export const SOLARIZE_IMAGE_DEFINITION: ToolDefinition = {
   "id": "solarize-image",
   "name": "Solarize",
-  "shortDescription": "Image Solarize Partially inverted, surreal tones",
-  "description": "Image Solarize Partially inverted, surreal tones",
+  "shortDescription": "Solarize: procesa y transforma imágenes con vista previa y exportación directa.",
+  "description": "Solarize: procesa y transforma imágenes con vista previa y exportación directa.",
   "category": "images",
   "icon": "fx-image",
   "archetype": "file-workspace",
@@ -58,7 +58,7 @@ export const SOLARIZE_IMAGE_DEFINITION: ToolDefinition = {
 export const SOLARIZE_IMAGE_MANIFEST: FeatureManifest = {
   id: 'solarize-image',
   title: "Solarize",
-  shortDescription: "Image Solarize Partially inverted, surreal tones",
+  shortDescription: "Solarize: procesa y transforma imágenes con vista previa y exportación directa.",
   category: 'images',
   experienceKind: 'transformer',
   route: 'tool/solarize-image',

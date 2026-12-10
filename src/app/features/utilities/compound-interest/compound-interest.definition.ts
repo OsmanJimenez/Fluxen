@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const COMPOUND_INTEREST_DEFINITION: ToolDefinition = {
   "id": "compound-interest",
-  "name": "Compound Interest",
-  "shortDescription": "Compound Interest 100% local en tu navegador sin subir datos a servidores.",
-  "description": "Compound Interest 100% local en tu navegador sin subir datos a servidores.",
+  "name": "Interés compuesto",
+  "shortDescription": "Calcula el crecimiento de una inversión con aportes periódicos y capitalización.",
+  "description": "Calcula el crecimiento de una inversión con aportes periódicos y capitalización.",
   "category": "utilities",
   "icon": "fx-calculator",
   "archetype": "calculator",
@@ -45,8 +45,8 @@ export const COMPOUND_INTEREST_DEFINITION: ToolDefinition = {
 
 export const COMPOUND_INTEREST_MANIFEST: FeatureManifest = {
   id: 'compound-interest',
-  title: "Compound Interest",
-  shortDescription: "Compound Interest 100% local en tu navegador sin subir datos a servidores.",
+  title: "Interés compuesto",
+  shortDescription: "Calcula el crecimiento de una inversión con aportes periódicos y capitalización.",
   category: 'utilities',
   experienceKind: 'calculator',
   route: 'tool/compound-interest',

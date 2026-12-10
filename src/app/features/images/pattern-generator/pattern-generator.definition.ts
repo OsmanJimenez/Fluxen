@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const PATTERN_GENERATOR_DEFINITION: ToolDefinition = {
   "id": "pattern-generator",
-  "name": "Pattern Generator",
-  "shortDescription": "Pattern Generator Dots, grids, stripes, waves, checks and geometric patterns",
-  "description": "Pattern Generator Dots, grids, stripes, waves, checks and geometric patterns",
+  "name": "Patrón Generador",
+  "shortDescription": "Patrón Generador: procesa y transforma imágenes con vista previa y exportación directa.",
+  "description": "Patrón Generador: procesa y transforma imágenes con vista previa y exportación directa.",
   "category": "images",
   "icon": "fx-image",
   "archetype": "generator",
@@ -45,8 +45,8 @@ export const PATTERN_GENERATOR_DEFINITION: ToolDefinition = {
 
 export const PATTERN_GENERATOR_MANIFEST: FeatureManifest = {
   id: 'pattern-generator',
-  title: "Pattern Generator",
-  shortDescription: "Pattern Generator Dots, grids, stripes, waves, checks and geometric patterns",
+  title: "Patrón Generador",
+  shortDescription: "Patrón Generador: procesa y transforma imágenes con vista previa y exportación directa.",
   category: 'images',
   experienceKind: 'generator',
   route: 'tool/pattern-generator',

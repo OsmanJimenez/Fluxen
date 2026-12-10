@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const PX_TO_REM_DEFINITION: ToolDefinition = {
   "id": "px-to-rem",
-  "name": "px ⇄ rem / em Converter",
-  "shortDescription": "px ⇄ rem / em Converter Pixels to rem and em (and back) for any root size",
-  "description": "px ⇄ rem / em Converter Pixels to rem and em (and back) for any root size",
+  "name": "px ⇄ rem / em Conversor",
+  "shortDescription": "px ⇄ rem / em Conversor: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
+  "description": "px ⇄ rem / em Conversor: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   "category": "developer",
   "icon": "fx-dev",
   "archetype": "calculator",
@@ -46,8 +46,8 @@ export const PX_TO_REM_DEFINITION: ToolDefinition = {
 
 export const PX_TO_REM_MANIFEST: FeatureManifest = {
   id: 'px-to-rem',
-  title: "px ⇄ rem / em Converter",
-  shortDescription: "px ⇄ rem / em Converter Pixels to rem and em (and back) for any root size",
+  title: "px ⇄ rem / em Conversor",
+  shortDescription: "px ⇄ rem / em Conversor: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   category: 'developer',
   experienceKind: 'calculator',
   route: 'tool/px-to-rem',

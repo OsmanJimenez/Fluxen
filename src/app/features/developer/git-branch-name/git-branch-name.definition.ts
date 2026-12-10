@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const GIT_BRANCH_NAME_DEFINITION: ToolDefinition = {
   "id": "git-branch-name",
-  "name": "Git Branch Name Generator",
-  "shortDescription": "Git Branch Name Generator Clean branch names from a ticket and description",
-  "description": "Git Branch Name Generator Clean branch names from a ticket and description",
+  "name": "Git Nombre de rama Generador",
+  "shortDescription": "Git Nombre de rama Generador: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
+  "description": "Git Nombre de rama Generador: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   "category": "developer",
   "icon": "fx-dev",
   "archetype": "text-transform",
@@ -47,8 +47,8 @@ export const GIT_BRANCH_NAME_DEFINITION: ToolDefinition = {
 
 export const GIT_BRANCH_NAME_MANIFEST: FeatureManifest = {
   id: 'git-branch-name',
-  title: "Git Branch Name Generator",
-  shortDescription: "Git Branch Name Generator Clean branch names from a ticket and description",
+  title: "Git Nombre de rama Generador",
+  shortDescription: "Git Nombre de rama Generador: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   category: 'developer',
   experienceKind: 'transformer',
   route: 'tool/git-branch-name',

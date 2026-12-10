@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const NOISE_TEXTURE_GENERATOR_DEFINITION: ToolDefinition = {
   "id": "noise-texture-generator",
-  "name": "Noise Texture Generator",
-  "shortDescription": "Noise Texture Generator Grainy textures as PNG",
-  "description": "Noise Texture Generator Grainy textures as PNG",
+  "name": "Noise Texture Generador",
+  "shortDescription": "Noise Texture Generador: procesa y transforma imágenes con vista previa y exportación directa.",
+  "description": "Noise Texture Generador: procesa y transforma imágenes con vista previa y exportación directa.",
   "category": "images",
   "icon": "fx-image",
   "archetype": "generator",
@@ -46,8 +46,8 @@ export const NOISE_TEXTURE_GENERATOR_DEFINITION: ToolDefinition = {
 
 export const NOISE_TEXTURE_GENERATOR_MANIFEST: FeatureManifest = {
   id: 'noise-texture-generator',
-  title: "Noise Texture Generator",
-  shortDescription: "Noise Texture Generator Grainy textures as PNG",
+  title: "Noise Texture Generador",
+  shortDescription: "Noise Texture Generador: procesa y transforma imágenes con vista previa y exportación directa.",
   category: 'images',
   experienceKind: 'generator',
   route: 'tool/noise-texture-generator',

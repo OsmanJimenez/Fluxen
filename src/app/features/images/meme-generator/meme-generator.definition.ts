@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const MEME_GENERATOR_DEFINITION: ToolDefinition = {
   "id": "meme-generator",
-  "name": "Meme Generator",
-  "shortDescription": "Image Meme Generator Classic top and bottom text on any image",
-  "description": "Image Meme Generator Classic top and bottom text on any image",
+  "name": "Generador de memes",
+  "shortDescription": "Añade texto superior e inferior clásico sobre cualquier imagen.",
+  "description": "Añade texto superior e inferior clásico sobre cualquier imagen.",
   "category": "images",
   "icon": "fx-image",
   "archetype": "file-workspace",
@@ -54,8 +54,8 @@ export const MEME_GENERATOR_DEFINITION: ToolDefinition = {
 
 export const MEME_GENERATOR_MANIFEST: FeatureManifest = {
   id: 'meme-generator',
-  title: "Meme Generator",
-  shortDescription: "Image Meme Generator Classic top and bottom text on any image",
+  title: "Generador de memes",
+  shortDescription: "Añade texto superior e inferior clásico sobre cualquier imagen.",
   category: 'images',
   experienceKind: 'transformer',
   route: 'tool/meme-generator',

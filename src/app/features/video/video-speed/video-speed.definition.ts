@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const VIDEO_SPEED_DEFINITION: ToolDefinition = {
   "id": "video-speed",
-  "name": "Change Video Speed",
-  "shortDescription": "Video Change Video Speed Speed up or slow down a video (audio pitch is kept)",
-  "description": "Video Change Video Speed Speed up or slow down a video (audio pitch is kept)",
+  "name": "Change Video Velocidad",
+  "shortDescription": "Change Video Velocidad: edita, recorta y convierte archivos de video con vista previa y exportación directa.",
+  "description": "Change Video Velocidad: edita, recorta y convierte archivos de video con vista previa y exportación directa.",
   "category": "video",
   "icon": "fx-video",
   "archetype": "file-workspace",
@@ -45,8 +45,8 @@ export const VIDEO_SPEED_DEFINITION: ToolDefinition = {
 
 export const VIDEO_SPEED_MANIFEST: FeatureManifest = {
   id: 'video-speed',
-  title: "Change Video Speed",
-  shortDescription: "Video Change Video Speed Speed up or slow down a video (audio pitch is kept)",
+  title: "Change Video Velocidad",
+  shortDescription: "Change Video Velocidad: edita, recorta y convierte archivos de video con vista previa y exportación directa.",
   category: 'video',
   experienceKind: 'transformer',
   route: 'tool/video-speed',

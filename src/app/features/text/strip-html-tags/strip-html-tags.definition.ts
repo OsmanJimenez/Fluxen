@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const STRIP_HTML_TAGS_DEFINITION: ToolDefinition = {
   "id": "strip-html-tags",
-  "name": "Strip HTML Tags",
-  "shortDescription": "Text Strip HTML Tags Plain text from HTML markup",
-  "description": "Text Strip HTML Tags Plain text from HTML markup",
+  "name": "Limpiar HTML Tags",
+  "shortDescription": "Limpiar HTML Tags: analiza, limpia y transforma texto con vista previa y exportación directa.",
+  "description": "Limpiar HTML Tags: analiza, limpia y transforma texto con vista previa y exportación directa.",
   "category": "text",
   "icon": "fx-text",
   "archetype": "text-transform",
@@ -47,8 +47,8 @@ export const STRIP_HTML_TAGS_DEFINITION: ToolDefinition = {
 
 export const STRIP_HTML_TAGS_MANIFEST: FeatureManifest = {
   id: 'strip-html-tags',
-  title: "Strip HTML Tags",
-  shortDescription: "Text Strip HTML Tags Plain text from HTML markup",
+  title: "Limpiar HTML Tags",
+  shortDescription: "Limpiar HTML Tags: analiza, limpia y transforma texto con vista previa y exportación directa.",
   category: 'text',
   experienceKind: 'transformer',
   route: 'tool/strip-html-tags',

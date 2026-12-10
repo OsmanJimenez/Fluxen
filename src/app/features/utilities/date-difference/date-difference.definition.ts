@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const DATE_DIFFERENCE_DEFINITION: ToolDefinition = {
   "id": "date-difference",
-  "name": "Date Difference",
-  "shortDescription": "Date Difference Days, weeks and business days between dates",
-  "description": "Date Difference Days, weeks and business days between dates",
+  "name": "Fecha Diferencia",
+  "shortDescription": "Fecha Diferencia: calcula, convierte o genera resultados al instante con vista previa y exportación directa.",
+  "description": "Fecha Diferencia: calcula, convierte o genera resultados al instante con vista previa y exportación directa.",
   "category": "utilities",
   "icon": "fx-calculator",
   "archetype": "calculator",
@@ -45,8 +45,8 @@ export const DATE_DIFFERENCE_DEFINITION: ToolDefinition = {
 
 export const DATE_DIFFERENCE_MANIFEST: FeatureManifest = {
   id: 'date-difference',
-  title: "Date Difference",
-  shortDescription: "Date Difference Days, weeks and business days between dates",
+  title: "Fecha Diferencia",
+  shortDescription: "Fecha Diferencia: calcula, convierte o genera resultados al instante con vista previa y exportación directa.",
   category: 'utilities',
   experienceKind: 'calculator',
   route: 'tool/date-difference',

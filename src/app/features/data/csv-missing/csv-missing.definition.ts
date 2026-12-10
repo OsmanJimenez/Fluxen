@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const CSV_MISSING_DEFINITION: ToolDefinition = {
   "id": "csv-missing",
-  "name": "Missing Value Analyzer",
-  "shortDescription": "Find empty cells per column at a glance",
-  "description": "Find empty cells per column at a glance",
+  "name": "Missing Value Analizador",
+  "shortDescription": "Missing Value Analizador: convierte, valida y analiza datos estructurados con vista previa y exportación directa.",
+  "description": "Missing Value Analizador: convierte, valida y analiza datos estructurados con vista previa y exportación directa.",
   "category": "data",
   "icon": "fx-data",
   "archetype": "text-transform",
@@ -46,8 +46,8 @@ export const CSV_MISSING_DEFINITION: ToolDefinition = {
 
 export const CSV_MISSING_MANIFEST: FeatureManifest = {
   id: 'csv-missing',
-  title: "Missing Value Analyzer",
-  shortDescription: "Find empty cells per column at a glance",
+  title: "Missing Value Analizador",
+  shortDescription: "Missing Value Analizador: convierte, valida y analiza datos estructurados con vista previa y exportación directa.",
   category: 'data',
   experienceKind: 'transformer',
   route: 'tool/csv-missing',

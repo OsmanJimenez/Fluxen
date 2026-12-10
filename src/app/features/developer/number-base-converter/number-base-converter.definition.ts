@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const NUMBER_BASE_CONVERTER_DEFINITION: ToolDefinition = {
   "id": "number-base-converter",
-  "name": "Number Base Converter",
-  "shortDescription": "Number Base Converter Binary, octal, decimal, hex and any base 2–36, any size",
-  "description": "Number Base Converter Binary, octal, decimal, hex and any base 2–36, any size",
+  "name": "Número Base Conversor",
+  "shortDescription": "Número Base Conversor: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
+  "description": "Número Base Conversor: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   "category": "developer",
   "icon": "fx-dev",
   "archetype": "calculator",
@@ -46,8 +46,8 @@ export const NUMBER_BASE_CONVERTER_DEFINITION: ToolDefinition = {
 
 export const NUMBER_BASE_CONVERTER_MANIFEST: FeatureManifest = {
   id: 'number-base-converter',
-  title: "Number Base Converter",
-  shortDescription: "Number Base Converter Binary, octal, decimal, hex and any base 2–36, any size",
+  title: "Número Base Conversor",
+  shortDescription: "Número Base Conversor: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   category: 'developer',
   experienceKind: 'calculator',
   route: 'tool/number-base-converter',

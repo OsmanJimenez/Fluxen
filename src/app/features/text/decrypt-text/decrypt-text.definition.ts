@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const DECRYPT_TEXT_DEFINITION: ToolDefinition = {
   "id": "decrypt-text",
-  "name": "Decrypt Text",
-  "shortDescription": "Text Decrypt Text Read a message encrypted with Encrypt Text",
-  "description": "Text Decrypt Text Read a message encrypted with Encrypt Text",
+  "name": "Descifrar texto",
+  "shortDescription": "Recupera el mensaje original de un texto cifrado con Fluxen.",
+  "description": "Recupera el mensaje original de un texto cifrado con Fluxen.",
   "category": "text",
   "icon": "fx-text",
   "archetype": "text-transform",
@@ -46,8 +46,8 @@ export const DECRYPT_TEXT_DEFINITION: ToolDefinition = {
 
 export const DECRYPT_TEXT_MANIFEST: FeatureManifest = {
   id: 'decrypt-text',
-  title: "Decrypt Text",
-  shortDescription: "Text Decrypt Text Read a message encrypted with Encrypt Text",
+  title: "Descifrar texto",
+  shortDescription: "Recupera el mensaje original de un texto cifrado con Fluxen.",
   category: 'text',
   experienceKind: 'transformer',
   route: 'tool/decrypt-text',

@@ -4,8 +4,8 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 export const LAPTOP_MOCKUP_DEFINITION: ToolDefinition = {
   "id": "laptop-mockup",
   "name": "Laptop Mockup",
-  "shortDescription": "Image Laptop Mockup Screenshot on a laptop screen",
-  "description": "Image Laptop Mockup Screenshot on a laptop screen",
+  "shortDescription": "Laptop Mockup: procesa y transforma imágenes con vista previa y exportación directa.",
+  "description": "Laptop Mockup: procesa y transforma imágenes con vista previa y exportación directa.",
   "category": "images",
   "icon": "fx-image",
   "archetype": "file-workspace",
@@ -48,7 +48,7 @@ export const LAPTOP_MOCKUP_DEFINITION: ToolDefinition = {
 export const LAPTOP_MOCKUP_MANIFEST: FeatureManifest = {
   id: 'laptop-mockup',
   title: "Laptop Mockup",
-  shortDescription: "Image Laptop Mockup Screenshot on a laptop screen",
+  shortDescription: "Laptop Mockup: procesa y transforma imágenes con vista previa y exportación directa.",
   category: 'images',
   experienceKind: 'transformer',
   route: 'tool/laptop-mockup',

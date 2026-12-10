@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const PDF_REDACT_DEFINITION: ToolDefinition = {
   "id": "pdf-redact",
-  "name": "PDF Redact",
-  "shortDescription": "PDF Redact PDF (secure) Black out text so it’s truly removed, search or draw, then flatten",
-  "description": "PDF Redact PDF (secure) Black out text so it’s truly removed, search or draw, then flatten",
+  "name": "Censurar PDF",
+  "shortDescription": "Redacción irreversible de flujo PDF (requiere reescritor de contenido).",
+  "description": "Redacción irreversible de flujo PDF (requiere reescritor de contenido).",
   "category": "pdf",
   "icon": "fx-pdf",
   "archetype": "file-workspace",
@@ -45,8 +45,8 @@ export const PDF_REDACT_DEFINITION: ToolDefinition = {
 
 export const PDF_REDACT_MANIFEST: FeatureManifest = {
   id: 'pdf-redact',
-  title: "PDF Redact",
-  shortDescription: "PDF Redact PDF (secure) Black out text so it’s truly removed, search or draw, then flatten",
+  title: "Censurar PDF",
+  shortDescription: "Redacción irreversible de flujo PDF (requiere reescritor de contenido).",
   category: 'pdf',
   experienceKind: 'transformer',
   route: 'tool/pdf-redact',

@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const FANCY_TO_PLAIN_TEXT_DEFINITION: ToolDefinition = {
   "id": "fancy-to-plain-text",
-  "name": "Fancy Text to Plain Text",
-  "shortDescription": "Text Fancy Text to Plain Text Turn Unicode-styled text back into normal letters",
-  "description": "Text Fancy Text to Plain Text Turn Unicode-styled text back into normal letters",
+  "name": "Decorativo Texto a Plano Texto",
+  "shortDescription": "Decorativo Texto a Plano Texto: analiza, limpia y transforma texto con vista previa y exportación directa.",
+  "description": "Decorativo Texto a Plano Texto: analiza, limpia y transforma texto con vista previa y exportación directa.",
   "category": "text",
   "icon": "fx-text",
   "archetype": "text-transform",
@@ -48,8 +48,8 @@ export const FANCY_TO_PLAIN_TEXT_DEFINITION: ToolDefinition = {
 
 export const FANCY_TO_PLAIN_TEXT_MANIFEST: FeatureManifest = {
   id: 'fancy-to-plain-text',
-  title: "Fancy Text to Plain Text",
-  shortDescription: "Text Fancy Text to Plain Text Turn Unicode-styled text back into normal letters",
+  title: "Decorativo Texto a Plano Texto",
+  shortDescription: "Decorativo Texto a Plano Texto: analiza, limpia y transforma texto con vista previa y exportación directa.",
   category: 'text',
   experienceKind: 'transformer',
   route: 'tool/fancy-to-plain-text',

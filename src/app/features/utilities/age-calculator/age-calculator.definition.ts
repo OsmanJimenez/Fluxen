@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const AGE_CALCULATOR_DEFINITION: ToolDefinition = {
   "id": "age-calculator",
-  "name": "Age Calculator",
-  "shortDescription": "Age Calculator Exact age in years, months and days, and the next birthday",
-  "description": "Age Calculator Exact age in years, months and days, and the next birthday",
+  "name": "Age Calculadora",
+  "shortDescription": "Age Calculadora: calcula, convierte o genera resultados al instante con vista previa y exportación directa.",
+  "description": "Age Calculadora: calcula, convierte o genera resultados al instante con vista previa y exportación directa.",
   "category": "utilities",
   "icon": "fx-calculator",
   "archetype": "calculator",
@@ -45,8 +45,8 @@ export const AGE_CALCULATOR_DEFINITION: ToolDefinition = {
 
 export const AGE_CALCULATOR_MANIFEST: FeatureManifest = {
   id: 'age-calculator',
-  title: "Age Calculator",
-  shortDescription: "Age Calculator Exact age in years, months and days, and the next birthday",
+  title: "Age Calculadora",
+  shortDescription: "Age Calculadora: calcula, convierte o genera resultados al instante con vista previa y exportación directa.",
   category: 'utilities',
   experienceKind: 'calculator',
   route: 'tool/age-calculator',

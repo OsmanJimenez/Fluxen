@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const FOLDER_INSPECTOR_DEFINITION: ToolDefinition = {
   "id": "folder-inspector",
-  "name": "Folder Overview",
-  "shortDescription": "Folder Overview Count files by type across a dropped folder",
-  "description": "Folder Overview Count files by type across a dropped folder",
+  "name": "Carpeta Resumen",
+  "shortDescription": "Carpeta Resumen: calcula, convierte o genera resultados al instante con vista previa y exportación directa.",
+  "description": "Carpeta Resumen: calcula, convierte o genera resultados al instante con vista previa y exportación directa.",
   "category": "utilities",
   "icon": "fx-calculator",
   "archetype": "file-workspace",
@@ -45,8 +45,8 @@ export const FOLDER_INSPECTOR_DEFINITION: ToolDefinition = {
 
 export const FOLDER_INSPECTOR_MANIFEST: FeatureManifest = {
   id: 'folder-inspector',
-  title: "Folder Overview",
-  shortDescription: "Folder Overview Count files by type across a dropped folder",
+  title: "Carpeta Resumen",
+  shortDescription: "Carpeta Resumen: calcula, convierte o genera resultados al instante con vista previa y exportación directa.",
   category: 'utilities',
   experienceKind: 'transformer',
   route: 'tool/folder-inspector',

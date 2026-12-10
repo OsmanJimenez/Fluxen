@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const STANDARD_DEVIATION_DEFINITION: ToolDefinition = {
   "id": "standard-deviation",
-  "name": "Standard Deviation Calculator",
-  "shortDescription": "Standard Deviation Calculator Sample and population standard deviation and variance",
-  "description": "Standard Deviation Calculator Sample and population standard deviation and variance",
+  "name": "Standard Deviation Calculadora",
+  "shortDescription": "Standard Deviation Calculadora: convierte, valida y analiza datos estructurados con vista previa y exportación directa.",
+  "description": "Standard Deviation Calculadora: convierte, valida y analiza datos estructurados con vista previa y exportación directa.",
   "category": "data",
   "icon": "fx-data",
   "archetype": "calculator",
@@ -45,8 +45,8 @@ export const STANDARD_DEVIATION_DEFINITION: ToolDefinition = {
 
 export const STANDARD_DEVIATION_MANIFEST: FeatureManifest = {
   id: 'standard-deviation',
-  title: "Standard Deviation Calculator",
-  shortDescription: "Standard Deviation Calculator Sample and population standard deviation and variance",
+  title: "Standard Deviation Calculadora",
+  shortDescription: "Standard Deviation Calculadora: convierte, valida y analiza datos estructurados con vista previa y exportación directa.",
   category: 'data',
   experienceKind: 'calculator',
   route: 'tool/standard-deviation',

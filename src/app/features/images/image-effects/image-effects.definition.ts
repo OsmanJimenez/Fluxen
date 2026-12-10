@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const IMAGE_EFFECTS_DEFINITION: ToolDefinition = {
   "id": "image-effects",
-  "name": "Image Effects",
-  "shortDescription": "Image Image Effects 21 effects: duotone, halftone, sketch, emboss, edges, posterize and more",
-  "description": "Image Image Effects 21 effects: duotone, halftone, sketch, emboss, edges, posterize and more",
+  "name": "Imagen Effects",
+  "shortDescription": "Imagen Effects: procesa y transforma imágenes con vista previa y exportación directa.",
+  "description": "Imagen Effects: procesa y transforma imágenes con vista previa y exportación directa.",
   "category": "images",
   "icon": "fx-image",
   "archetype": "file-workspace",
@@ -47,8 +47,8 @@ export const IMAGE_EFFECTS_DEFINITION: ToolDefinition = {
 
 export const IMAGE_EFFECTS_MANIFEST: FeatureManifest = {
   id: 'image-effects',
-  title: "Image Effects",
-  shortDescription: "Image Image Effects 21 effects: duotone, halftone, sketch, emboss, edges, posterize and more",
+  title: "Imagen Effects",
+  shortDescription: "Imagen Effects: procesa y transforma imágenes con vista previa y exportación directa.",
   category: 'images',
   experienceKind: 'transformer',
   route: 'tool/image-effects',

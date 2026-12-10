@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const PDF_TO_TEXT_DEFINITION: ToolDefinition = {
   "id": "pdf-to-text",
-  "name": "PDF to Text",
-  "shortDescription": "PDF PDF to Text Extract the text layer from every page",
-  "description": "PDF PDF to Text Extract the text layer from every page",
+  "name": "PDF a texto",
+  "shortDescription": "Extrae la capa textual de un PDF conservando separación por páginas.",
+  "description": "Extrae la capa textual de un PDF conservando separación por páginas.",
   "category": "pdf",
   "icon": "fx-pdf",
   "archetype": "file-workspace",
@@ -46,8 +46,8 @@ export const PDF_TO_TEXT_DEFINITION: ToolDefinition = {
 
 export const PDF_TO_TEXT_MANIFEST: FeatureManifest = {
   id: 'pdf-to-text',
-  title: "PDF to Text",
-  shortDescription: "PDF PDF to Text Extract the text layer from every page",
+  title: "PDF a texto",
+  shortDescription: "Extrae la capa textual de un PDF conservando separación por páginas.",
   category: 'pdf',
   experienceKind: 'transformer',
   route: 'tool/pdf-to-text',

@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const ZIP_CREATE_DEFINITION: ToolDefinition = {
   "id": "zip-create",
-  "name": "Crear ZIP",
-  "shortDescription": "Empaqueta múltiples archivos en un único archivo ZIP con nivel configurable.",
-  "description": "Comprime cualquier conjunto de archivos localmente en un contenedor ZIP estándar.",
+  "name": "Crear archivo ZIP",
+  "shortDescription": "Empaqueta varios archivos en un contenedor ZIP descargable.",
+  "description": "Empaqueta varios archivos en un contenedor ZIP descargable.",
   "category": "archives",
   "icon": "fx-archive",
   "inputFormats": [
@@ -50,6 +50,7 @@ export const ZIP_CREATE_DEFINITION: ToolDefinition = {
     }
   ],
   "keywords": [
+    "crear zip",
     "zip",
     "comprimir",
     "empaquetar",
@@ -60,8 +61,8 @@ export const ZIP_CREATE_DEFINITION: ToolDefinition = {
 
 export const ZIP_CREATE_MANIFEST: FeatureManifest = {
   id: 'zip-create',
-  title: "Crear ZIP",
-  shortDescription: "Empaqueta múltiples archivos en un único archivo ZIP con nivel configurable.",
+  title: "Crear archivo ZIP",
+  shortDescription: "Empaqueta varios archivos en un contenedor ZIP descargable.",
   category: 'archives',
   experienceKind: 'transformer',
   route: 'tool/zip-create',

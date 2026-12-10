@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const NEO_BRUTALISM_GENERATOR_DEFINITION: ToolDefinition = {
   "id": "neo-brutalism-generator",
-  "name": "Neo-Brutalism Generator",
-  "shortDescription": "Neo-Brutalism Generator Thick borders, hard shadows and tactile states",
-  "description": "Neo-Brutalism Generator Thick borders, hard shadows and tactile states",
+  "name": "Neo-Brutalism Generador",
+  "shortDescription": "Neo-Brutalism Generador: crea y ajusta estilos visuales, color y css con vista previa y exportación directa.",
+  "description": "Neo-Brutalism Generador: crea y ajusta estilos visuales, color y css con vista previa y exportación directa.",
   "category": "design",
   "icon": "fx-design",
   "archetype": "generator",
@@ -46,8 +46,8 @@ export const NEO_BRUTALISM_GENERATOR_DEFINITION: ToolDefinition = {
 
 export const NEO_BRUTALISM_GENERATOR_MANIFEST: FeatureManifest = {
   id: 'neo-brutalism-generator',
-  title: "Neo-Brutalism Generator",
-  shortDescription: "Neo-Brutalism Generator Thick borders, hard shadows and tactile states",
+  title: "Neo-Brutalism Generador",
+  shortDescription: "Neo-Brutalism Generador: crea y ajusta estilos visuales, color y css con vista previa y exportación directa.",
   category: 'design',
   experienceKind: 'generator',
   route: 'tool/neo-brutalism-generator',

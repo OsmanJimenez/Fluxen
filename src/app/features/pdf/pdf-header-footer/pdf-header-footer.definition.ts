@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const PDF_HEADER_FOOTER_DEFINITION: ToolDefinition = {
   "id": "pdf-header-footer",
-  "name": "PDF Header & Footer",
-  "shortDescription": "PDF PDF Header & Footer Add file name, dates and page numbers to the top and bottom",
-  "description": "PDF PDF Header & Footer Add file name, dates and page numbers to the top and bottom",
+  "name": "Cabecera y pie de PDF",
+  "shortDescription": "Agrega encabezados y pies de página dinámicos en todo el documento.",
+  "description": "Agrega encabezados y pies de página dinámicos en todo el documento.",
   "category": "pdf",
   "icon": "fx-pdf",
   "archetype": "file-workspace",
@@ -46,8 +46,8 @@ export const PDF_HEADER_FOOTER_DEFINITION: ToolDefinition = {
 
 export const PDF_HEADER_FOOTER_MANIFEST: FeatureManifest = {
   id: 'pdf-header-footer',
-  title: "PDF Header & Footer",
-  shortDescription: "PDF PDF Header & Footer Add file name, dates and page numbers to the top and bottom",
+  title: "Cabecera y pie de PDF",
+  shortDescription: "Agrega encabezados y pies de página dinámicos en todo el documento.",
   category: 'pdf',
   experienceKind: 'transformer',
   route: 'tool/pdf-header-footer',

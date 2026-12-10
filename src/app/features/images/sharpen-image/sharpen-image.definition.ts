@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const SHARPEN_IMAGE_DEFINITION: ToolDefinition = {
   "id": "sharpen-image",
-  "name": "Sharpen Image",
-  "shortDescription": "Image Sharpen Image Crisper detail",
-  "description": "Image Sharpen Image Crisper detail",
+  "name": "Sharpen Imagen",
+  "shortDescription": "Sharpen Imagen: procesa y transforma imágenes con vista previa y exportación directa.",
+  "description": "Sharpen Imagen: procesa y transforma imágenes con vista previa y exportación directa.",
   "category": "images",
   "icon": "fx-image",
   "archetype": "file-workspace",
@@ -47,8 +47,8 @@ export const SHARPEN_IMAGE_DEFINITION: ToolDefinition = {
 
 export const SHARPEN_IMAGE_MANIFEST: FeatureManifest = {
   id: 'sharpen-image',
-  title: "Sharpen Image",
-  shortDescription: "Image Sharpen Image Crisper detail",
+  title: "Sharpen Imagen",
+  shortDescription: "Sharpen Imagen: procesa y transforma imágenes con vista previa y exportación directa.",
   category: 'images',
   experienceKind: 'transformer',
   route: 'tool/sharpen-image',

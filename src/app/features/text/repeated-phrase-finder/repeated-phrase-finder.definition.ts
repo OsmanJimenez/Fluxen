@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const REPEATED_PHRASE_FINDER_DEFINITION: ToolDefinition = {
   "id": "repeated-phrase-finder",
-  "name": "Repeated Phrase Finder",
-  "shortDescription": "Text Repeated Phrase Finder Phrases you used more than once",
-  "description": "Text Repeated Phrase Finder Phrases you used more than once",
+  "name": "Frases repetidas Buscador",
+  "shortDescription": "Frases repetidas Buscador: analiza, limpia y transforma texto con vista previa y exportación directa.",
+  "description": "Frases repetidas Buscador: analiza, limpia y transforma texto con vista previa y exportación directa.",
   "category": "text",
   "icon": "fx-text",
   "archetype": "text-transform",
@@ -47,8 +47,8 @@ export const REPEATED_PHRASE_FINDER_DEFINITION: ToolDefinition = {
 
 export const REPEATED_PHRASE_FINDER_MANIFEST: FeatureManifest = {
   id: 'repeated-phrase-finder',
-  title: "Repeated Phrase Finder",
-  shortDescription: "Text Repeated Phrase Finder Phrases you used more than once",
+  title: "Frases repetidas Buscador",
+  shortDescription: "Frases repetidas Buscador: analiza, limpia y transforma texto con vista previa y exportación directa.",
   category: 'text',
   experienceKind: 'transformer',
   route: 'tool/repeated-phrase-finder',

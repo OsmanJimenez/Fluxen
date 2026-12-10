@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const NEUMORPHISM_GENERATOR_DEFINITION: ToolDefinition = {
   "id": "neumorphism-generator",
-  "name": "Neumorphism Generator",
-  "shortDescription": "Neumorphism Generator Soft UI surfaces: flat, concave, convex, pressed",
-  "description": "Neumorphism Generator Soft UI surfaces: flat, concave, convex, pressed",
+  "name": "Neumorphism Generador",
+  "shortDescription": "Neumorphism Generador: crea y ajusta estilos visuales, color y css con vista previa y exportación directa.",
+  "description": "Neumorphism Generador: crea y ajusta estilos visuales, color y css con vista previa y exportación directa.",
   "category": "design",
   "icon": "fx-design",
   "archetype": "generator",
@@ -45,8 +45,8 @@ export const NEUMORPHISM_GENERATOR_DEFINITION: ToolDefinition = {
 
 export const NEUMORPHISM_GENERATOR_MANIFEST: FeatureManifest = {
   id: 'neumorphism-generator',
-  title: "Neumorphism Generator",
-  shortDescription: "Neumorphism Generator Soft UI surfaces: flat, concave, convex, pressed",
+  title: "Neumorphism Generador",
+  shortDescription: "Neumorphism Generador: crea y ajusta estilos visuales, color y css con vista previa y exportación directa.",
   category: 'design',
   experienceKind: 'generator',
   route: 'tool/neumorphism-generator',

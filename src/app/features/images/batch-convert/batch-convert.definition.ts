@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const BATCH_CONVERT_DEFINITION: ToolDefinition = {
   "id": "batch-convert",
-  "name": "Batch Converter",
-  "shortDescription": "Image Batch Converter Convert many images to one format",
-  "description": "Image Batch Converter Convert many images to one format",
+  "name": "Batch Conversor",
+  "shortDescription": "Batch Conversor: procesa y transforma imágenes con vista previa y exportación directa.",
+  "description": "Batch Conversor: procesa y transforma imágenes con vista previa y exportación directa.",
   "category": "images",
   "icon": "fx-image",
   "archetype": "file-workspace",
@@ -47,8 +47,8 @@ export const BATCH_CONVERT_DEFINITION: ToolDefinition = {
 
 export const BATCH_CONVERT_MANIFEST: FeatureManifest = {
   id: 'batch-convert',
-  title: "Batch Converter",
-  shortDescription: "Image Batch Converter Convert many images to one format",
+  title: "Batch Conversor",
+  shortDescription: "Batch Conversor: procesa y transforma imágenes con vista previa y exportación directa.",
   category: 'images',
   experienceKind: 'transformer',
   route: 'tool/batch-convert',

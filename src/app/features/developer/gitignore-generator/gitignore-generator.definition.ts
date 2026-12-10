@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const GITIGNORE_GENERATOR_DEFINITION: ToolDefinition = {
   "id": "gitignore-generator",
-  "name": "Gitignore Generator",
-  "shortDescription": "Gitignore Generator Combine templates for Node, Python, Go, Rust, Next.js, IDEs and OSes",
-  "description": "Gitignore Generator Combine templates for Node, Python, Go, Rust, Next.js, IDEs and OSes",
+  "name": "Gitignore Generador",
+  "shortDescription": "Gitignore Generador: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
+  "description": "Gitignore Generador: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   "category": "developer",
   "icon": "fx-dev",
   "archetype": "text-transform",
@@ -46,8 +46,8 @@ export const GITIGNORE_GENERATOR_DEFINITION: ToolDefinition = {
 
 export const GITIGNORE_GENERATOR_MANIFEST: FeatureManifest = {
   id: 'gitignore-generator',
-  title: "Gitignore Generator",
-  shortDescription: "Gitignore Generator Combine templates for Node, Python, Go, Rust, Next.js, IDEs and OSes",
+  title: "Gitignore Generador",
+  shortDescription: "Gitignore Generador: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   category: 'developer',
   experienceKind: 'transformer',
   route: 'tool/gitignore-generator',

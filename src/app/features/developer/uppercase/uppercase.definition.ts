@@ -4,8 +4,8 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 export const UPPERCASE_DEFINITION: ToolDefinition = {
   "id": "uppercase",
   "name": "UPPERCASE",
-  "shortDescription": "Text UPPERCASE Convert text to UPPERCASE",
-  "description": "Text UPPERCASE Convert text to UPPERCASE",
+  "shortDescription": "UPPERCASE: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
+  "description": "UPPERCASE: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   "category": "developer",
   "icon": "fx-dev",
   "archetype": "text-transform",
@@ -46,7 +46,7 @@ export const UPPERCASE_DEFINITION: ToolDefinition = {
 export const UPPERCASE_MANIFEST: FeatureManifest = {
   id: 'uppercase',
   title: "UPPERCASE",
-  shortDescription: "Text UPPERCASE Convert text to UPPERCASE",
+  shortDescription: "UPPERCASE: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   category: 'developer',
   experienceKind: 'transformer',
   route: 'tool/uppercase',

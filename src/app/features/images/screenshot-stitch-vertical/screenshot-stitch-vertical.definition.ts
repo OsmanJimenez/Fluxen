@@ -4,8 +4,8 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 export const SCREENSHOT_STITCH_VERTICAL_DEFINITION: ToolDefinition = {
   "id": "screenshot-stitch-vertical",
   "name": "Stitch Screenshots (Vertical)",
-  "shortDescription": "Image Stitch Screenshots (Vertical) Combine screenshots into one long image",
-  "description": "Image Stitch Screenshots (Vertical) Combine screenshots into one long image",
+  "shortDescription": "Stitch Screenshots (Vertical): procesa y transforma imágenes con vista previa y exportación directa.",
+  "description": "Stitch Screenshots (Vertical): procesa y transforma imágenes con vista previa y exportación directa.",
   "category": "images",
   "icon": "fx-image",
   "archetype": "file-workspace",
@@ -49,7 +49,7 @@ export const SCREENSHOT_STITCH_VERTICAL_DEFINITION: ToolDefinition = {
 export const SCREENSHOT_STITCH_VERTICAL_MANIFEST: FeatureManifest = {
   id: 'screenshot-stitch-vertical',
   title: "Stitch Screenshots (Vertical)",
-  shortDescription: "Image Stitch Screenshots (Vertical) Combine screenshots into one long image",
+  shortDescription: "Stitch Screenshots (Vertical): procesa y transforma imágenes con vista previa y exportación directa.",
   category: 'images',
   experienceKind: 'transformer',
   route: 'tool/screenshot-stitch-vertical',

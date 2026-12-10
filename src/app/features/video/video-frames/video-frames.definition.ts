@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const VIDEO_FRAMES_DEFINITION: ToolDefinition = {
   "id": "video-frames",
-  "name": "Video Frame Extractor",
-  "shortDescription": "Video Frame Extractor 100% local en tu navegador sin subir datos a servidores.",
-  "description": "Video Frame Extractor 100% local en tu navegador sin subir datos a servidores.",
+  "name": "Video Fotograma Extractor",
+  "shortDescription": "Video Fotograma Extractor: edita, recorta y convierte archivos de video con vista previa y exportación directa.",
+  "description": "Video Fotograma Extractor: edita, recorta y convierte archivos de video con vista previa y exportación directa.",
   "category": "video",
   "icon": "fx-video",
   "archetype": "file-workspace",
@@ -45,8 +45,8 @@ export const VIDEO_FRAMES_DEFINITION: ToolDefinition = {
 
 export const VIDEO_FRAMES_MANIFEST: FeatureManifest = {
   id: 'video-frames',
-  title: "Video Frame Extractor",
-  shortDescription: "Video Frame Extractor 100% local en tu navegador sin subir datos a servidores.",
+  title: "Video Fotograma Extractor",
+  shortDescription: "Video Fotograma Extractor: edita, recorta y convierte archivos de video con vista previa y exportación directa.",
   category: 'video',
   experienceKind: 'transformer',
   route: 'tool/video-frames',

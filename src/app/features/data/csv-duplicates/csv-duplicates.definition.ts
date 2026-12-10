@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const CSV_DUPLICATES_DEFINITION: ToolDefinition = {
   "id": "csv-duplicates",
-  "name": "Duplicate Row Finder",
-  "shortDescription": "CSV Duplicate Row Finder Count and remove exact duplicate rows",
-  "description": "CSV Duplicate Row Finder Count and remove exact duplicate rows",
+  "name": "Duplicados Row Buscador",
+  "shortDescription": "Duplicados Row Buscador: convierte, valida y analiza datos estructurados con vista previa y exportación directa.",
+  "description": "Duplicados Row Buscador: convierte, valida y analiza datos estructurados con vista previa y exportación directa.",
   "category": "data",
   "icon": "fx-data",
   "archetype": "text-transform",
@@ -46,8 +46,8 @@ export const CSV_DUPLICATES_DEFINITION: ToolDefinition = {
 
 export const CSV_DUPLICATES_MANIFEST: FeatureManifest = {
   id: 'csv-duplicates',
-  title: "Duplicate Row Finder",
-  shortDescription: "CSV Duplicate Row Finder Count and remove exact duplicate rows",
+  title: "Duplicados Row Buscador",
+  shortDescription: "Duplicados Row Buscador: convierte, valida y analiza datos estructurados con vista previa y exportación directa.",
   category: 'data',
   experienceKind: 'transformer',
   route: 'tool/csv-duplicates',

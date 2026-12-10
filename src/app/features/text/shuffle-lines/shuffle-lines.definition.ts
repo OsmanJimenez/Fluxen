@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const SHUFFLE_LINES_DEFINITION: ToolDefinition = {
   "id": "shuffle-lines",
-  "name": "Shuffle Lines",
-  "shortDescription": "Text Shuffle Lines Randomize the order of lines",
-  "description": "Text Shuffle Lines Randomize the order of lines",
+  "name": "Mezclar Líneas",
+  "shortDescription": "Mezclar Líneas: analiza, limpia y transforma texto con vista previa y exportación directa.",
+  "description": "Mezclar Líneas: analiza, limpia y transforma texto con vista previa y exportación directa.",
   "category": "text",
   "icon": "fx-text",
   "archetype": "text-transform",
@@ -46,8 +46,8 @@ export const SHUFFLE_LINES_DEFINITION: ToolDefinition = {
 
 export const SHUFFLE_LINES_MANIFEST: FeatureManifest = {
   id: 'shuffle-lines',
-  title: "Shuffle Lines",
-  shortDescription: "Text Shuffle Lines Randomize the order of lines",
+  title: "Mezclar Líneas",
+  shortDescription: "Mezclar Líneas: analiza, limpia y transforma texto con vista previa y exportación directa.",
   category: 'text',
   experienceKind: 'transformer',
   route: 'tool/shuffle-lines',

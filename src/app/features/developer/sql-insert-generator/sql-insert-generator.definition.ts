@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const SQL_INSERT_GENERATOR_DEFINITION: ToolDefinition = {
   "id": "sql-insert-generator",
-  "name": "SQL INSERT Generator",
-  "shortDescription": "SQL INSERT Generator Batch INSERTs for PostgreSQL, MySQL, SQLite and SQL Server",
-  "description": "SQL INSERT Generator Batch INSERTs for PostgreSQL, MySQL, SQLite and SQL Server",
+  "name": "SQL INSERT Generador",
+  "shortDescription": "SQL INSERT Generador: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
+  "description": "SQL INSERT Generador: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   "category": "developer",
   "icon": "fx-dev",
   "archetype": "text-transform",
@@ -47,8 +47,8 @@ export const SQL_INSERT_GENERATOR_DEFINITION: ToolDefinition = {
 
 export const SQL_INSERT_GENERATOR_MANIFEST: FeatureManifest = {
   id: 'sql-insert-generator',
-  title: "SQL INSERT Generator",
-  shortDescription: "SQL INSERT Generator Batch INSERTs for PostgreSQL, MySQL, SQLite and SQL Server",
+  title: "SQL INSERT Generador",
+  shortDescription: "SQL INSERT Generador: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   category: 'developer',
   experienceKind: 'transformer',
   route: 'tool/sql-insert-generator',

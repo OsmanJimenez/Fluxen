@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const HALFTONE_GENERATOR_DEFINITION: ToolDefinition = {
   "id": "halftone-generator",
-  "name": "Halftone Generator",
-  "shortDescription": "Comic-style dot screens",
-  "description": "Comic-style dot screens",
+  "name": "Halftone Generador",
+  "shortDescription": "Halftone Generador: procesa y transforma imágenes con vista previa y exportación directa.",
+  "description": "Halftone Generador: procesa y transforma imágenes con vista previa y exportación directa.",
   "category": "images",
   "icon": "fx-image",
   "archetype": "file-workspace",
@@ -47,8 +47,8 @@ export const HALFTONE_GENERATOR_DEFINITION: ToolDefinition = {
 
 export const HALFTONE_GENERATOR_MANIFEST: FeatureManifest = {
   id: 'halftone-generator',
-  title: "Halftone Generator",
-  shortDescription: "Comic-style dot screens",
+  title: "Halftone Generador",
+  shortDescription: "Halftone Generador: procesa y transforma imágenes con vista previa y exportación directa.",
   category: 'images',
   experienceKind: 'transformer',
   route: 'tool/halftone-generator',

@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const ASCII_CONVERTER_DEFINITION: ToolDefinition = {
   "id": "ascii-converter",
-  "name": "Text ⇄ ASCII Codes",
-  "shortDescription": "Text Text ⇄ ASCII Codes Characters to decimal byte values and back",
-  "description": "Text Text ⇄ ASCII Codes Characters to decimal byte values and back",
+  "name": "Texto ⇄ ASCII Codes",
+  "shortDescription": "Texto ⇄ ASCII Codes: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
+  "description": "Texto ⇄ ASCII Codes: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   "category": "developer",
   "icon": "fx-dev",
   "archetype": "text-transform",
@@ -46,8 +46,8 @@ export const ASCII_CONVERTER_DEFINITION: ToolDefinition = {
 
 export const ASCII_CONVERTER_MANIFEST: FeatureManifest = {
   id: 'ascii-converter',
-  title: "Text ⇄ ASCII Codes",
-  shortDescription: "Text Text ⇄ ASCII Codes Characters to decimal byte values and back",
+  title: "Texto ⇄ ASCII Codes",
+  shortDescription: "Texto ⇄ ASCII Codes: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   category: 'developer',
   experienceKind: 'transformer',
   route: 'tool/ascii-converter',

@@ -4,8 +4,8 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 export const FONT_PAIRING_DEFINITION: ToolDefinition = {
   "id": "font-pairing",
   "name": "Font Pairing",
-  "shortDescription": "Font Pairing Try heading and body font combinations",
-  "description": "Font Pairing Try heading and body font combinations",
+  "shortDescription": "Font Pairing: crea y ajusta estilos visuales, color y css con vista previa y exportación directa.",
+  "description": "Font Pairing: crea y ajusta estilos visuales, color y css con vista previa y exportación directa.",
   "category": "design",
   "icon": "fx-design",
   "archetype": "generator",
@@ -46,7 +46,7 @@ export const FONT_PAIRING_DEFINITION: ToolDefinition = {
 export const FONT_PAIRING_MANIFEST: FeatureManifest = {
   id: 'font-pairing',
   title: "Font Pairing",
-  shortDescription: "Font Pairing Try heading and body font combinations",
+  shortDescription: "Font Pairing: crea y ajusta estilos visuales, color y css con vista previa y exportación directa.",
   category: 'design',
   experienceKind: 'generator',
   route: 'tool/font-pairing',

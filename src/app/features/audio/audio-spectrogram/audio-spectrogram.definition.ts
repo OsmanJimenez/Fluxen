@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const AUDIO_SPECTROGRAM_DEFINITION: ToolDefinition = {
   "id": "audio-spectrogram",
-  "name": "Audio Spectrogram",
-  "shortDescription": "Audio Audio Spectrogram See frequencies over time; find the dominant pitch",
-  "description": "Audio Audio Spectrogram See frequencies over time; find the dominant pitch",
+  "name": "Audio Espectrograma",
+  "shortDescription": "Audio Espectrograma: edita, analiza y sintetiza pistas de audio con vista previa y exportación directa.",
+  "description": "Audio Espectrograma: edita, analiza y sintetiza pistas de audio con vista previa y exportación directa.",
   "category": "audio",
   "icon": "fx-audio",
   "archetype": "file-workspace",
@@ -45,8 +45,8 @@ export const AUDIO_SPECTROGRAM_DEFINITION: ToolDefinition = {
 
 export const AUDIO_SPECTROGRAM_MANIFEST: FeatureManifest = {
   id: 'audio-spectrogram',
-  title: "Audio Spectrogram",
-  shortDescription: "Audio Audio Spectrogram See frequencies over time; find the dominant pitch",
+  title: "Audio Espectrograma",
+  shortDescription: "Audio Espectrograma: edita, analiza y sintetiza pistas de audio con vista previa y exportación directa.",
   category: 'audio',
   experienceKind: 'transformer',
   route: 'tool/audio-spectrogram',

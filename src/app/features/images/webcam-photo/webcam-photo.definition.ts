@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const WEBCAM_PHOTO_DEFINITION: ToolDefinition = {
   "id": "webcam-photo",
-  "name": "Webcam Photo",
-  "shortDescription": "Webcam Photo Take photos with your camera, with a countdown",
-  "description": "Webcam Photo Take photos with your camera, with a countdown",
+  "name": "Cámara web Foto",
+  "shortDescription": "Cámara web Foto: procesa y transforma imágenes con vista previa y exportación directa.",
+  "description": "Cámara web Foto: procesa y transforma imágenes con vista previa y exportación directa.",
   "category": "images",
   "icon": "fx-image",
   "archetype": "recorder",
@@ -45,8 +45,8 @@ export const WEBCAM_PHOTO_DEFINITION: ToolDefinition = {
 
 export const WEBCAM_PHOTO_MANIFEST: FeatureManifest = {
   id: 'webcam-photo',
-  title: "Webcam Photo",
-  shortDescription: "Webcam Photo Take photos with your camera, with a countdown",
+  title: "Cámara web Foto",
+  shortDescription: "Cámara web Foto: procesa y transforma imágenes con vista previa y exportación directa.",
   category: 'images',
   experienceKind: 'capturer',
   route: 'tool/webcam-photo',

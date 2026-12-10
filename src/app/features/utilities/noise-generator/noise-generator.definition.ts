@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const NOISE_GENERATOR_DEFINITION: ToolDefinition = {
   "id": "noise-generator",
-  "name": "White / Pink / Brown Noise",
-  "shortDescription": "White / Pink / Brown Noise Noise for focus, sleep or acoustic testing",
-  "description": "White / Pink / Brown Noise Noise for focus, sleep or acoustic testing",
+  "name": "Ruido blanco, rosa y marrón",
+  "shortDescription": "Genera ruido acústico continuo para enfoque, descanso o pruebas.",
+  "description": "Genera ruido acústico continuo para enfoque, descanso o pruebas.",
   "category": "utilities",
   "icon": "fx-calculator",
   "archetype": "audio-synth",
@@ -45,8 +45,8 @@ export const NOISE_GENERATOR_DEFINITION: ToolDefinition = {
 
 export const NOISE_GENERATOR_MANIFEST: FeatureManifest = {
   id: 'noise-generator',
-  title: "White / Pink / Brown Noise",
-  shortDescription: "White / Pink / Brown Noise Noise for focus, sleep or acoustic testing",
+  title: "Ruido blanco, rosa y marrón",
+  shortDescription: "Genera ruido acústico continuo para enfoque, descanso o pruebas.",
   category: 'utilities',
   experienceKind: 'generator',
   route: 'tool/noise-generator',

@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const ENCRYPT_FILE_DEFINITION: ToolDefinition = {
   "id": "encrypt-file",
-  "name": "Encrypt File",
-  "shortDescription": "Encrypt File Lock any file with a password (AES-256-GCM)",
-  "description": "Encrypt File Lock any file with a password (AES-256-GCM)",
+  "name": "Cifrar archivo",
+  "shortDescription": "Protege cualquier archivo con contraseña usando AES-256-GCM local.",
+  "description": "Protege cualquier archivo con contraseña usando AES-256-GCM local.",
   "category": "utilities",
   "icon": "fx-calculator",
   "archetype": "file-workspace",
@@ -52,8 +52,8 @@ export const ENCRYPT_FILE_DEFINITION: ToolDefinition = {
 
 export const ENCRYPT_FILE_MANIFEST: FeatureManifest = {
   id: 'encrypt-file',
-  title: "Encrypt File",
-  shortDescription: "Encrypt File Lock any file with a password (AES-256-GCM)",
+  title: "Cifrar archivo",
+  shortDescription: "Protege cualquier archivo con contraseña usando AES-256-GCM local.",
   category: 'utilities',
   experienceKind: 'transformer',
   route: 'tool/encrypt-file',

@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const MARKDOWN_TO_PDF_DEFINITION: ToolDefinition = {
   "id": "markdown-to-pdf",
-  "name": "Markdown to PDF",
-  "shortDescription": "Markdown Markdown to PDF Print Markdown as a styled PDF (any language)",
-  "description": "Markdown Markdown to PDF Print Markdown as a styled PDF (any language)",
+  "name": "Markdown a PDF",
+  "shortDescription": "Genera un PDF estructurado a partir de documentos Markdown.",
+  "description": "Genera un PDF estructurado a partir de documentos Markdown.",
   "category": "pdf",
   "icon": "fx-pdf",
   "archetype": "text-transform",
@@ -47,8 +47,8 @@ export const MARKDOWN_TO_PDF_DEFINITION: ToolDefinition = {
 
 export const MARKDOWN_TO_PDF_MANIFEST: FeatureManifest = {
   id: 'markdown-to-pdf',
-  title: "Markdown to PDF",
-  shortDescription: "Markdown Markdown to PDF Print Markdown as a styled PDF (any language)",
+  title: "Markdown a PDF",
+  shortDescription: "Genera un PDF estructurado a partir de documentos Markdown.",
   category: 'pdf',
   experienceKind: 'transformer',
   route: 'tool/markdown-to-pdf',

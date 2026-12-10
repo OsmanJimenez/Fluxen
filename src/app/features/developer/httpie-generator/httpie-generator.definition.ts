@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const HTTPIE_GENERATOR_DEFINITION: ToolDefinition = {
   "id": "httpie-generator",
-  "name": "HTTPie Command Generator",
-  "shortDescription": "HTTPie Command Generator HTTPie commands for any request",
-  "description": "HTTPie Command Generator HTTPie commands for any request",
+  "name": "HTTPie Command Generador",
+  "shortDescription": "HTTPie Command Generador: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
+  "description": "HTTPie Command Generador: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   "category": "developer",
   "icon": "fx-dev",
   "archetype": "text-transform",
@@ -46,8 +46,8 @@ export const HTTPIE_GENERATOR_DEFINITION: ToolDefinition = {
 
 export const HTTPIE_GENERATOR_MANIFEST: FeatureManifest = {
   id: 'httpie-generator',
-  title: "HTTPie Command Generator",
-  shortDescription: "HTTPie Command Generator HTTPie commands for any request",
+  title: "HTTPie Command Generador",
+  shortDescription: "HTTPie Command Generador: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   category: 'developer',
   experienceKind: 'transformer',
   route: 'tool/httpie-generator',

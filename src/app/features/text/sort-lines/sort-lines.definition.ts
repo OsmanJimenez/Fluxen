@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const SORT_LINES_DEFINITION: ToolDefinition = {
   "id": "sort-lines",
-  "name": "Sort Lines",
-  "shortDescription": "Text Sort Lines Alphabetical, natural or by length",
-  "description": "Text Sort Lines Alphabetical, natural or by length",
+  "name": "Ordenar Líneas",
+  "shortDescription": "Ordenar Líneas: analiza, limpia y transforma texto con vista previa y exportación directa.",
+  "description": "Ordenar Líneas: analiza, limpia y transforma texto con vista previa y exportación directa.",
   "category": "text",
   "icon": "fx-text",
   "archetype": "text-transform",
@@ -46,8 +46,8 @@ export const SORT_LINES_DEFINITION: ToolDefinition = {
 
 export const SORT_LINES_MANIFEST: FeatureManifest = {
   id: 'sort-lines',
-  title: "Sort Lines",
-  shortDescription: "Text Sort Lines Alphabetical, natural or by length",
+  title: "Ordenar Líneas",
+  shortDescription: "Ordenar Líneas: analiza, limpia y transforma texto con vista previa y exportación directa.",
   category: 'text',
   experienceKind: 'transformer',
   route: 'tool/sort-lines',

@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const WIFI_QR_DEFINITION: ToolDefinition = {
   "id": "wifi-qr",
-  "name": "Wi-Fi QR Code",
-  "shortDescription": "Wi-Fi QR Code Let guests join your Wi-Fi by scanning",
-  "description": "Wi-Fi QR Code Let guests join your Wi-Fi by scanning",
+  "name": "Código QR Wi-Fi",
+  "shortDescription": "Permite conectar invitados a tu red Wi-Fi escaneando un código QR.",
+  "description": "Permite conectar invitados a tu red Wi-Fi escaneando un código QR.",
   "category": "utilities",
   "icon": "fx-calculator",
   "archetype": "generator",
@@ -45,8 +45,8 @@ export const WIFI_QR_DEFINITION: ToolDefinition = {
 
 export const WIFI_QR_MANIFEST: FeatureManifest = {
   id: 'wifi-qr',
-  title: "Wi-Fi QR Code",
-  shortDescription: "Wi-Fi QR Code Let guests join your Wi-Fi by scanning",
+  title: "Código QR Wi-Fi",
+  shortDescription: "Permite conectar invitados a tu red Wi-Fi escaneando un código QR.",
   category: 'utilities',
   experienceKind: 'generator',
   route: 'tool/wifi-qr',

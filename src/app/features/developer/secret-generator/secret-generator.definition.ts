@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const SECRET_GENERATOR_DEFINITION: ToolDefinition = {
   "id": "secret-generator",
-  "name": "Secret Key Generator",
-  "shortDescription": "Secret Key Generator 256-bit keys as hex, Base64 or Base64URL",
-  "description": "Secret Key Generator 256-bit keys as hex, Base64 or Base64URL",
+  "name": "Clave secreta Generador",
+  "shortDescription": "Clave secreta Generador: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
+  "description": "Clave secreta Generador: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   "category": "developer",
   "icon": "fx-dev",
   "archetype": "generator",
@@ -45,8 +45,8 @@ export const SECRET_GENERATOR_DEFINITION: ToolDefinition = {
 
 export const SECRET_GENERATOR_MANIFEST: FeatureManifest = {
   id: 'secret-generator',
-  title: "Secret Key Generator",
-  shortDescription: "Secret Key Generator 256-bit keys as hex, Base64 or Base64URL",
+  title: "Clave secreta Generador",
+  shortDescription: "Clave secreta Generador: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   category: 'developer',
   experienceKind: 'generator',
   route: 'tool/secret-generator',

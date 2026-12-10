@@ -5,7 +5,7 @@ export const CSV_TO_JSON_DEFINITION: ToolDefinition = {
   "id": "csv-to-json",
   "name": "CSV a JSON",
   "shortDescription": "Previsualiza tablas CSV y conviértelas en arreglos JSON estructurados.",
-  "description": "Inspecciona filas y columnas de tu CSV antes de convertirlo a JSON según RFC 4180.",
+  "description": "Previsualiza tablas CSV y conviértelas en arreglos JSON estructurados.",
   "category": "data",
   "icon": "fx-data",
   "inputFormats": [

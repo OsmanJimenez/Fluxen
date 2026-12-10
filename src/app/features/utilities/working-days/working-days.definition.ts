@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const WORKING_DAYS_DEFINITION: ToolDefinition = {
   "id": "working-days",
-  "name": "Working Days Calculator",
-  "shortDescription": "Working Days Calculator Business days between dates, skipping weekends and holidays",
-  "description": "Working Days Calculator Business days between dates, skipping weekends and holidays",
+  "name": "Laborables Días Calculadora",
+  "shortDescription": "Laborables Días Calculadora: calcula, convierte o genera resultados al instante con vista previa y exportación directa.",
+  "description": "Laborables Días Calculadora: calcula, convierte o genera resultados al instante con vista previa y exportación directa.",
   "category": "utilities",
   "icon": "fx-calculator",
   "archetype": "calculator",
@@ -45,8 +45,8 @@ export const WORKING_DAYS_DEFINITION: ToolDefinition = {
 
 export const WORKING_DAYS_MANIFEST: FeatureManifest = {
   id: 'working-days',
-  title: "Working Days Calculator",
-  shortDescription: "Working Days Calculator Business days between dates, skipping weekends and holidays",
+  title: "Laborables Días Calculadora",
+  shortDescription: "Laborables Días Calculadora: calcula, convierte o genera resultados al instante con vista previa y exportación directa.",
   category: 'utilities',
   experienceKind: 'calculator',
   route: 'tool/working-days',

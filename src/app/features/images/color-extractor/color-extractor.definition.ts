@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const COLOR_EXTRACTOR_DEFINITION: ToolDefinition = {
   "id": "color-extractor",
-  "name": "Color Extractor",
-  "shortDescription": "Image Color Extractor Pull the dominant colors out of an image",
-  "description": "Image Color Extractor Pull the dominant colors out of an image",
+  "name": "Extractor de colores",
+  "shortDescription": "Obtiene la paleta dominante real a partir de los píxeles de una imagen.",
+  "description": "Obtiene la paleta dominante real a partir de los píxeles de una imagen.",
   "category": "images",
   "icon": "fx-image",
   "archetype": "file-workspace",
@@ -47,8 +47,8 @@ export const COLOR_EXTRACTOR_DEFINITION: ToolDefinition = {
 
 export const COLOR_EXTRACTOR_MANIFEST: FeatureManifest = {
   id: 'color-extractor',
-  title: "Color Extractor",
-  shortDescription: "Image Color Extractor Pull the dominant colors out of an image",
+  title: "Extractor de colores",
+  shortDescription: "Obtiene la paleta dominante real a partir de los píxeles de una imagen.",
   category: 'images',
   experienceKind: 'transformer',
   route: 'tool/color-extractor',

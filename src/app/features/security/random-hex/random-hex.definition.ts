@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const RANDOM_HEX_DEFINITION: ToolDefinition = {
   "id": "random-hex",
-  "name": "Random Hex Generator",
-  "shortDescription": "Random Hex Generator Secure random hexadecimal strings",
-  "description": "Random Hex Generator Secure random hexadecimal strings",
+  "name": "Aleatorio Hex Generador",
+  "shortDescription": "Aleatorio Hex Generador: protege datos y verifica integridad criptográfica con vista previa y exportación directa.",
+  "description": "Aleatorio Hex Generador: protege datos y verifica integridad criptográfica con vista previa y exportación directa.",
   "category": "security",
   "icon": "fx-security",
   "archetype": "generator",
@@ -45,8 +45,8 @@ export const RANDOM_HEX_DEFINITION: ToolDefinition = {
 
 export const RANDOM_HEX_MANIFEST: FeatureManifest = {
   id: 'random-hex',
-  title: "Random Hex Generator",
-  shortDescription: "Random Hex Generator Secure random hexadecimal strings",
+  title: "Aleatorio Hex Generador",
+  shortDescription: "Aleatorio Hex Generador: protege datos y verifica integridad criptográfica con vista previa y exportación directa.",
   category: 'security',
   experienceKind: 'generator',
   route: 'tool/random-hex',

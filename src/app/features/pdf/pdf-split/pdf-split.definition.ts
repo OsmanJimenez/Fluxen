@@ -4,8 +4,8 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 export const PDF_SPLIT_DEFINITION: ToolDefinition = {
   "id": "pdf-split",
   "name": "Dividir PDF",
-  "shortDescription": "Selecciona páginas visualmente, por rangos o en bloques fijos para extraer nuevos PDF.",
-  "description": "Previsualiza las páginas de un PDF y extrae únicamente las seleccionadas, bloques de N páginas o archivos individuales.",
+  "shortDescription": "Separa un PDF en documentos independientes por rangos o páginas.",
+  "description": "Separa un PDF en documentos independientes por rangos o páginas.",
   "category": "pdf",
   "icon": "fx-pdf",
   "inputFormats": [
@@ -81,7 +81,7 @@ export const PDF_SPLIT_DEFINITION: ToolDefinition = {
 export const PDF_SPLIT_MANIFEST: FeatureManifest = {
   id: 'pdf-split',
   title: "Dividir PDF",
-  shortDescription: "Selecciona páginas visualmente, por rangos o en bloques fijos para extraer nuevos PDF.",
+  shortDescription: "Separa un PDF en documentos independientes por rangos o páginas.",
   category: 'pdf',
   experienceKind: 'transformer',
   route: 'tool/pdf-split',

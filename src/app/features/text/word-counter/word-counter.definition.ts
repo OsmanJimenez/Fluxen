@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const WORD_COUNTER_DEFINITION: ToolDefinition = {
   "id": "word-counter",
-  "name": "Word Counter",
-  "shortDescription": "Word Counter 100% local en tu navegador sin subir datos a servidores.",
-  "description": "Word Counter 100% local en tu navegador sin subir datos a servidores.",
+  "name": "Contador de palabras",
+  "shortDescription": "Cuenta palabras, caracteres, oraciones y tiempo estimado de lectura.",
+  "description": "Cuenta palabras, caracteres, oraciones y tiempo estimado de lectura.",
   "category": "text",
   "icon": "fx-text",
   "archetype": "text-transform",
@@ -46,8 +46,8 @@ export const WORD_COUNTER_DEFINITION: ToolDefinition = {
 
 export const WORD_COUNTER_MANIFEST: FeatureManifest = {
   id: 'word-counter',
-  title: "Word Counter",
-  shortDescription: "Word Counter 100% local en tu navegador sin subir datos a servidores.",
+  title: "Contador de palabras",
+  shortDescription: "Cuenta palabras, caracteres, oraciones y tiempo estimado de lectura.",
   category: 'text',
   experienceKind: 'transformer',
   route: 'tool/word-counter',

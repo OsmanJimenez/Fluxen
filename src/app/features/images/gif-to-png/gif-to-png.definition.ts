@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const GIF_TO_PNG_DEFINITION: ToolDefinition = {
   "id": "gif-to-png",
-  "name": "GIF to PNG",
-  "shortDescription": "Image GIF to PNG Convert GIF images to PNG, one or many",
-  "description": "Image GIF to PNG Convert GIF images to PNG, one or many",
+  "name": "GIF a PNG",
+  "shortDescription": "GIF a PNG: procesa y transforma imágenes con vista previa y exportación directa.",
+  "description": "GIF a PNG: procesa y transforma imágenes con vista previa y exportación directa.",
   "category": "images",
   "icon": "fx-image",
   "archetype": "file-workspace",
@@ -48,8 +48,8 @@ export const GIF_TO_PNG_DEFINITION: ToolDefinition = {
 
 export const GIF_TO_PNG_MANIFEST: FeatureManifest = {
   id: 'gif-to-png',
-  title: "GIF to PNG",
-  shortDescription: "Image GIF to PNG Convert GIF images to PNG, one or many",
+  title: "GIF a PNG",
+  shortDescription: "GIF a PNG: procesa y transforma imágenes con vista previa y exportación directa.",
   category: 'images',
   experienceKind: 'transformer',
   route: 'tool/gif-to-png',

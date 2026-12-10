@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const SQL_FORMATTER_DEFINITION: ToolDefinition = {
   "id": "sql-formatter",
-  "name": "SQL Formatter",
-  "shortDescription": "SQL SQL Formatter Format and highlight SQL for many dialects",
-  "description": "SQL SQL Formatter Format and highlight SQL for many dialects",
+  "name": "SQL Formateador",
+  "shortDescription": "SQL Formateador: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
+  "description": "SQL Formateador: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   "category": "developer",
   "icon": "fx-dev",
   "archetype": "text-transform",
@@ -46,8 +46,8 @@ export const SQL_FORMATTER_DEFINITION: ToolDefinition = {
 
 export const SQL_FORMATTER_MANIFEST: FeatureManifest = {
   id: 'sql-formatter',
-  title: "SQL Formatter",
-  shortDescription: "SQL SQL Formatter Format and highlight SQL for many dialects",
+  title: "SQL Formateador",
+  shortDescription: "SQL Formateador: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   category: 'developer',
   experienceKind: 'transformer',
   route: 'tool/sql-formatter',

@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const PDF_SIGN_DEFINITION: ToolDefinition = {
   "id": "pdf-sign",
-  "name": "Sign PDF",
-  "shortDescription": "PDF Sign PDF Draw or type a signature and place it",
-  "description": "PDF Sign PDF Draw or type a signature and place it",
+  "name": "Firmar PDF",
+  "shortDescription": "Dibuja o inserta tu firma visual sobre el documento PDF.",
+  "description": "Dibuja o inserta tu firma visual sobre el documento PDF.",
   "category": "pdf",
   "icon": "fx-pdf",
   "archetype": "file-workspace",
@@ -45,8 +45,8 @@ export const PDF_SIGN_DEFINITION: ToolDefinition = {
 
 export const PDF_SIGN_MANIFEST: FeatureManifest = {
   id: 'pdf-sign',
-  title: "Sign PDF",
-  shortDescription: "PDF Sign PDF Draw or type a signature and place it",
+  title: "Firmar PDF",
+  shortDescription: "Dibuja o inserta tu firma visual sobre el documento PDF.",
   category: 'pdf',
   experienceKind: 'transformer',
   route: 'tool/pdf-sign',

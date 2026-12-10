@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const IMAGE_METADATA_DEFINITION: ToolDefinition = {
   "id": "image-metadata",
-  "name": "Image Metadata",
-  "shortDescription": "Image Image Metadata Inspect EXIF, camera, GPS and dimensions",
-  "description": "Image Image Metadata Inspect EXIF, camera, GPS and dimensions",
+  "name": "Imagen Metadata",
+  "shortDescription": "Imagen Metadata: procesa y transforma imágenes con vista previa y exportación directa.",
+  "description": "Imagen Metadata: procesa y transforma imágenes con vista previa y exportación directa.",
   "category": "images",
   "icon": "fx-image",
   "archetype": "file-workspace",
@@ -47,8 +47,8 @@ export const IMAGE_METADATA_DEFINITION: ToolDefinition = {
 
 export const IMAGE_METADATA_MANIFEST: FeatureManifest = {
   id: 'image-metadata',
-  title: "Image Metadata",
-  shortDescription: "Image Image Metadata Inspect EXIF, camera, GPS and dimensions",
+  title: "Imagen Metadata",
+  shortDescription: "Imagen Metadata: procesa y transforma imágenes con vista previa y exportación directa.",
   category: 'images',
   experienceKind: 'transformer',
   route: 'tool/image-metadata',

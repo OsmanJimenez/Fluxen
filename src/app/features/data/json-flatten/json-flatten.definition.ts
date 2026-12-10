@@ -4,8 +4,8 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 export const JSON_FLATTEN_DEFINITION: ToolDefinition = {
   "id": "json-flatten",
   "name": "JSON Flatten",
-  "shortDescription": "JSON JSON Flatten Nested objects to dot-path keys",
-  "description": "JSON JSON Flatten Nested objects to dot-path keys",
+  "shortDescription": "JSON Flatten: convierte, valida y analiza datos estructurados con vista previa y exportación directa.",
+  "description": "JSON Flatten: convierte, valida y analiza datos estructurados con vista previa y exportación directa.",
   "category": "data",
   "icon": "fx-data",
   "archetype": "text-transform",
@@ -47,7 +47,7 @@ export const JSON_FLATTEN_DEFINITION: ToolDefinition = {
 export const JSON_FLATTEN_MANIFEST: FeatureManifest = {
   id: 'json-flatten',
   title: "JSON Flatten",
-  shortDescription: "JSON JSON Flatten Nested objects to dot-path keys",
+  shortDescription: "JSON Flatten: convierte, valida y analiza datos estructurados con vista previa y exportación directa.",
   category: 'data',
   experienceKind: 'transformer',
   route: 'tool/json-flatten',

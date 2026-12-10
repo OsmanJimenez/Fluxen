@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const CONVERSION_RATE_DEFINITION: ToolDefinition = {
   "id": "conversion-rate",
-  "name": "Conversion Rate Calculator",
-  "shortDescription": "Conversion Rate Calculator Conversions as a share of visitors",
-  "description": "Conversion Rate Calculator Conversions as a share of visitors",
+  "name": "Conversion Rate Calculadora",
+  "shortDescription": "Conversion Rate Calculadora: genera documentos comerciales y métricas de negocio con vista previa y exportación directa.",
+  "description": "Conversion Rate Calculadora: genera documentos comerciales y métricas de negocio con vista previa y exportación directa.",
   "category": "business",
   "icon": "fx-business",
   "archetype": "calculator",
@@ -45,8 +45,8 @@ export const CONVERSION_RATE_DEFINITION: ToolDefinition = {
 
 export const CONVERSION_RATE_MANIFEST: FeatureManifest = {
   id: 'conversion-rate',
-  title: "Conversion Rate Calculator",
-  shortDescription: "Conversion Rate Calculator Conversions as a share of visitors",
+  title: "Conversion Rate Calculadora",
+  shortDescription: "Conversion Rate Calculadora: genera documentos comerciales y métricas de negocio con vista previa y exportación directa.",
   category: 'business',
   experienceKind: 'calculator',
   route: 'tool/conversion-rate',

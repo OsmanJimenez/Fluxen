@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const CSS_SHADOW_DEFINITION: ToolDefinition = {
   "id": "css-shadow",
-  "name": "Shadow Generator",
-  "shortDescription": "Shadow Generator Layered CSS box-shadows with live preview",
-  "description": "Shadow Generator Layered CSS box-shadows with live preview",
+  "name": "Sombra Generador",
+  "shortDescription": "Sombra Generador: crea y ajusta estilos visuales, color y css con vista previa y exportación directa.",
+  "description": "Sombra Generador: crea y ajusta estilos visuales, color y css con vista previa y exportación directa.",
   "category": "design",
   "icon": "fx-design",
   "archetype": "generator",
@@ -45,8 +45,8 @@ export const CSS_SHADOW_DEFINITION: ToolDefinition = {
 
 export const CSS_SHADOW_MANIFEST: FeatureManifest = {
   id: 'css-shadow',
-  title: "Shadow Generator",
-  shortDescription: "Shadow Generator Layered CSS box-shadows with live preview",
+  title: "Sombra Generador",
+  shortDescription: "Sombra Generador: crea y ajusta estilos visuales, color y css con vista previa y exportación directa.",
   category: 'design',
   experienceKind: 'generator',
   route: 'tool/css-shadow',

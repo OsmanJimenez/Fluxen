@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const CURSIVE_TEXT_GENERATOR_DEFINITION: ToolDefinition = {
   "id": "cursive-text-generator",
-  "name": "Cursive Text Generator",
-  "shortDescription": "Cursive Text Generator 𝒮𝒸𝓇𝒾𝓅𝓉 and cursive Unicode letters",
-  "description": "Cursive Text Generator 𝒮𝒸𝓇𝒾𝓅𝓉 and cursive Unicode letters",
+  "name": "Manuscrita Texto Generador",
+  "shortDescription": "Manuscrita Texto Generador: analiza, limpia y transforma texto con vista previa y exportación directa.",
+  "description": "Manuscrita Texto Generador: analiza, limpia y transforma texto con vista previa y exportación directa.",
   "category": "text",
   "icon": "fx-text",
   "archetype": "text-transform",
@@ -47,8 +47,8 @@ export const CURSIVE_TEXT_GENERATOR_DEFINITION: ToolDefinition = {
 
 export const CURSIVE_TEXT_GENERATOR_MANIFEST: FeatureManifest = {
   id: 'cursive-text-generator',
-  title: "Cursive Text Generator",
-  shortDescription: "Cursive Text Generator 𝒮𝒸𝓇𝒾𝓅𝓉 and cursive Unicode letters",
+  title: "Manuscrita Texto Generador",
+  shortDescription: "Manuscrita Texto Generador: analiza, limpia y transforma texto con vista previa y exportación directa.",
   category: 'text',
   experienceKind: 'transformer',
   route: 'tool/cursive-text-generator',

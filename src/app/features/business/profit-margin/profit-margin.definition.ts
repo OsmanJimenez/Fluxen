@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const PROFIT_MARGIN_DEFINITION: ToolDefinition = {
   "id": "profit-margin",
-  "name": "Profit Margin Calculator",
-  "shortDescription": "Profit Margin Calculator Margin, markup and profit from cost and price",
-  "description": "Profit Margin Calculator Margin, markup and profit from cost and price",
+  "name": "Margen de ganancia Calculadora",
+  "shortDescription": "Margen de ganancia Calculadora: genera documentos comerciales y métricas de negocio con vista previa y exportación directa.",
+  "description": "Margen de ganancia Calculadora: genera documentos comerciales y métricas de negocio con vista previa y exportación directa.",
   "category": "business",
   "icon": "fx-business",
   "archetype": "calculator",
@@ -45,8 +45,8 @@ export const PROFIT_MARGIN_DEFINITION: ToolDefinition = {
 
 export const PROFIT_MARGIN_MANIFEST: FeatureManifest = {
   id: 'profit-margin',
-  title: "Profit Margin Calculator",
-  shortDescription: "Profit Margin Calculator Margin, markup and profit from cost and price",
+  title: "Margen de ganancia Calculadora",
+  shortDescription: "Margen de ganancia Calculadora: genera documentos comerciales y métricas de negocio con vista previa y exportación directa.",
   category: 'business',
   experienceKind: 'calculator',
   route: 'tool/profit-margin',

@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const BACKGROUND_GENERATOR_DEFINITION: ToolDefinition = {
   "id": "background-generator",
-  "name": "Background Generator",
-  "shortDescription": "Background Generator Wallpapers: mesh, gradients, noise and patterns at any size",
-  "description": "Background Generator Wallpapers: mesh, gradients, noise and patterns at any size",
+  "name": "Fondo Generador",
+  "shortDescription": "Fondo Generador: procesa y transforma imágenes con vista previa y exportación directa.",
+  "description": "Fondo Generador: procesa y transforma imágenes con vista previa y exportación directa.",
   "category": "images",
   "icon": "fx-image",
   "archetype": "generator",
@@ -45,8 +45,8 @@ export const BACKGROUND_GENERATOR_DEFINITION: ToolDefinition = {
 
 export const BACKGROUND_GENERATOR_MANIFEST: FeatureManifest = {
   id: 'background-generator',
-  title: "Background Generator",
-  shortDescription: "Background Generator Wallpapers: mesh, gradients, noise and patterns at any size",
+  title: "Fondo Generador",
+  shortDescription: "Fondo Generador: procesa y transforma imágenes con vista previa y exportación directa.",
   category: 'images',
   experienceKind: 'generator',
   route: 'tool/background-generator',

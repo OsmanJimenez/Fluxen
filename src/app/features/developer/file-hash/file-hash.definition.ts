@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const FILE_HASH_DEFINITION: ToolDefinition = {
   "id": "file-hash",
-  "name": "File Hash / Checksum",
-  "shortDescription": "File Hash / Checksum SHA-256, SHA-384, SHA-512 and SHA-1 of any file, verify downloads",
-  "description": "File Hash / Checksum SHA-256, SHA-384, SHA-512 and SHA-1 of any file, verify downloads",
+  "name": "Archivo Hash / Checksum",
+  "shortDescription": "Archivo Hash / Checksum: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
+  "description": "Archivo Hash / Checksum: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   "category": "developer",
   "icon": "fx-dev",
   "archetype": "file-workspace",
@@ -45,8 +45,8 @@ export const FILE_HASH_DEFINITION: ToolDefinition = {
 
 export const FILE_HASH_MANIFEST: FeatureManifest = {
   id: 'file-hash',
-  title: "File Hash / Checksum",
-  shortDescription: "File Hash / Checksum SHA-256, SHA-384, SHA-512 and SHA-1 of any file, verify downloads",
+  title: "Archivo Hash / Checksum",
+  shortDescription: "Archivo Hash / Checksum: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   category: 'developer',
   experienceKind: 'transformer',
   route: 'tool/file-hash',

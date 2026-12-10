@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const PDF_WATERMARK_DEFINITION: ToolDefinition = {
   "id": "pdf-watermark",
-  "name": "Add Watermark",
-  "shortDescription": "PDF Add Watermark Stamp text diagonally across pages",
-  "description": "PDF Add Watermark Stamp text diagonally across pages",
+  "name": "Marca de agua en PDF",
+  "shortDescription": "Superpone texto semitransparente con ángulo y opacidad configurables.",
+  "description": "Superpone texto semitransparente con ángulo y opacidad configurables.",
   "category": "pdf",
   "icon": "fx-pdf",
   "archetype": "file-workspace",
@@ -52,8 +52,8 @@ export const PDF_WATERMARK_DEFINITION: ToolDefinition = {
 
 export const PDF_WATERMARK_MANIFEST: FeatureManifest = {
   id: 'pdf-watermark',
-  title: "Add Watermark",
-  shortDescription: "PDF Add Watermark Stamp text diagonally across pages",
+  title: "Marca de agua en PDF",
+  shortDescription: "Superpone texto semitransparente con ángulo y opacidad configurables.",
   category: 'pdf',
   experienceKind: 'transformer',
   route: 'tool/pdf-watermark',

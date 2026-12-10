@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const BASE64_DECODE_DEFINITION: ToolDefinition = {
   "id": "base64-decode",
-  "name": "Base64 Decoder",
-  "shortDescription": "Text Base64 Decoder Decode Base64 back to text or a file",
-  "description": "Text Base64 Decoder Decode Base64 back to text or a file",
+  "name": "Base64 Decodificador",
+  "shortDescription": "Base64 Decodificador: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
+  "description": "Base64 Decodificador: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   "category": "developer",
   "icon": "fx-dev",
   "archetype": "text-transform",
@@ -46,8 +46,8 @@ export const BASE64_DECODE_DEFINITION: ToolDefinition = {
 
 export const BASE64_DECODE_MANIFEST: FeatureManifest = {
   id: 'base64-decode',
-  title: "Base64 Decoder",
-  shortDescription: "Text Base64 Decoder Decode Base64 back to text or a file",
+  title: "Base64 Decodificador",
+  shortDescription: "Base64 Decodificador: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   category: 'developer',
   experienceKind: 'transformer',
   route: 'tool/base64-decode',

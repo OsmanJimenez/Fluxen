@@ -4,8 +4,8 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 export const CONSTANT_CASE_DEFINITION: ToolDefinition = {
   "id": "constant-case",
   "name": "CONSTANT_CASE",
-  "shortDescription": "Text CONSTANT_CASE Convert text to CONSTANT_CASE",
-  "description": "Text CONSTANT_CASE Convert text to CONSTANT_CASE",
+  "shortDescription": "CONSTANT_CASE: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
+  "description": "CONSTANT_CASE: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   "category": "developer",
   "icon": "fx-dev",
   "archetype": "text-transform",
@@ -47,7 +47,7 @@ export const CONSTANT_CASE_DEFINITION: ToolDefinition = {
 export const CONSTANT_CASE_MANIFEST: FeatureManifest = {
   id: 'constant-case',
   title: "CONSTANT_CASE",
-  shortDescription: "Text CONSTANT_CASE Convert text to CONSTANT_CASE",
+  shortDescription: "CONSTANT_CASE: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   category: 'developer',
   experienceKind: 'transformer',
   route: 'tool/constant-case',

@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const PARAGRAPH_COUNTER_DEFINITION: ToolDefinition = {
   "id": "paragraph-counter",
-  "name": "Paragraph Counter",
-  "shortDescription": "Text Paragraph Counter How many paragraphs, words per paragraph",
-  "description": "Text Paragraph Counter How many paragraphs, words per paragraph",
+  "name": "Párrafos Contador",
+  "shortDescription": "Párrafos Contador: analiza, limpia y transforma texto con vista previa y exportación directa.",
+  "description": "Párrafos Contador: analiza, limpia y transforma texto con vista previa y exportación directa.",
   "category": "text",
   "icon": "fx-text",
   "archetype": "text-transform",
@@ -46,8 +46,8 @@ export const PARAGRAPH_COUNTER_DEFINITION: ToolDefinition = {
 
 export const PARAGRAPH_COUNTER_MANIFEST: FeatureManifest = {
   id: 'paragraph-counter',
-  title: "Paragraph Counter",
-  shortDescription: "Text Paragraph Counter How many paragraphs, words per paragraph",
+  title: "Párrafos Contador",
+  shortDescription: "Párrafos Contador: analiza, limpia y transforma texto con vista previa y exportación directa.",
   category: 'text',
   experienceKind: 'transformer',
   route: 'tool/paragraph-counter',

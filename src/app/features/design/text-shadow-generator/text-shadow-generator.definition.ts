@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const TEXT_SHADOW_GENERATOR_DEFINITION: ToolDefinition = {
   "id": "text-shadow-generator",
-  "name": "Text Shadow Generator",
-  "shortDescription": "Text Shadow Generator Layered, 3D and neo-brutal text shadows",
-  "description": "Text Shadow Generator Layered, 3D and neo-brutal text shadows",
+  "name": "Texto Sombra Generador",
+  "shortDescription": "Texto Sombra Generador: crea y ajusta estilos visuales, color y css con vista previa y exportación directa.",
+  "description": "Texto Sombra Generador: crea y ajusta estilos visuales, color y css con vista previa y exportación directa.",
   "category": "design",
   "icon": "fx-design",
   "archetype": "generator",
@@ -46,8 +46,8 @@ export const TEXT_SHADOW_GENERATOR_DEFINITION: ToolDefinition = {
 
 export const TEXT_SHADOW_GENERATOR_MANIFEST: FeatureManifest = {
   id: 'text-shadow-generator',
-  title: "Text Shadow Generator",
-  shortDescription: "Text Shadow Generator Layered, 3D and neo-brutal text shadows",
+  title: "Texto Sombra Generador",
+  shortDescription: "Texto Sombra Generador: crea y ajusta estilos visuales, color y css con vista previa y exportación directa.",
   category: 'design',
   experienceKind: 'generator',
   route: 'tool/text-shadow-generator',

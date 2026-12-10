@@ -4,8 +4,8 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 export const THRESHOLD_IMAGE_DEFINITION: ToolDefinition = {
   "id": "threshold-image",
   "name": "Black & White Threshold",
-  "shortDescription": "Image Black & White Threshold Pure black and white, adjustable cutoff",
-  "description": "Image Black & White Threshold Pure black and white, adjustable cutoff",
+  "shortDescription": "Black & White Threshold: procesa y transforma imágenes con vista previa y exportación directa.",
+  "description": "Black & White Threshold: procesa y transforma imágenes con vista previa y exportación directa.",
   "category": "images",
   "icon": "fx-image",
   "archetype": "file-workspace",
@@ -58,7 +58,7 @@ export const THRESHOLD_IMAGE_DEFINITION: ToolDefinition = {
 export const THRESHOLD_IMAGE_MANIFEST: FeatureManifest = {
   id: 'threshold-image',
   title: "Black & White Threshold",
-  shortDescription: "Image Black & White Threshold Pure black and white, adjustable cutoff",
+  shortDescription: "Black & White Threshold: procesa y transforma imágenes con vista previa y exportación directa.",
   category: 'images',
   experienceKind: 'transformer',
   route: 'tool/threshold-image',

@@ -4,8 +4,8 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 export const JWT_INSPECT_DEFINITION: ToolDefinition = {
   "id": "jwt-inspect",
   "name": "Token Inspector",
-  "shortDescription": "Token Inspector Check a JWT’s claims and expiry before using it",
-  "description": "Token Inspector Check a JWT’s claims and expiry before using it",
+  "shortDescription": "Token Inspector: protege datos y verifica integridad criptográfica con vista previa y exportación directa.",
+  "description": "Token Inspector: protege datos y verifica integridad criptográfica con vista previa y exportación directa.",
   "category": "security",
   "icon": "fx-security",
   "archetype": "text-transform",
@@ -47,7 +47,7 @@ export const JWT_INSPECT_DEFINITION: ToolDefinition = {
 export const JWT_INSPECT_MANIFEST: FeatureManifest = {
   id: 'jwt-inspect',
   title: "Token Inspector",
-  shortDescription: "Token Inspector Check a JWT’s claims and expiry before using it",
+  shortDescription: "Token Inspector: protege datos y verifica integridad criptográfica con vista previa y exportación directa.",
   category: 'security',
   experienceKind: 'transformer',
   route: 'tool/jwt-inspect',

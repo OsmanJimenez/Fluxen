@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const CSS_PLAYGROUND_DEFINITION: ToolDefinition = {
   "id": "css-playground",
-  "name": "CSS Playground",
-  "shortDescription": "CSS Playground Try CSS against live HTML",
-  "description": "CSS Playground Try CSS against live HTML",
+  "name": "CSS Laboratorio",
+  "shortDescription": "CSS Laboratorio: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
+  "description": "CSS Laboratorio: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   "category": "developer",
   "icon": "fx-dev",
   "archetype": "playground",
@@ -46,8 +46,8 @@ export const CSS_PLAYGROUND_DEFINITION: ToolDefinition = {
 
 export const CSS_PLAYGROUND_MANIFEST: FeatureManifest = {
   id: 'css-playground',
-  title: "CSS Playground",
-  shortDescription: "CSS Playground Try CSS against live HTML",
+  title: "CSS Laboratorio",
+  shortDescription: "CSS Laboratorio: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   category: 'developer',
   experienceKind: 'playground',
   route: 'tool/css-playground',

@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const GLASSMORPHISM_GENERATOR_DEFINITION: ToolDefinition = {
   "id": "glassmorphism-generator",
-  "name": "Glassmorphism Generator",
-  "shortDescription": "Glassmorphism Generator Frosted-glass cards with backdrop blur",
-  "description": "Glassmorphism Generator Frosted-glass cards with backdrop blur",
+  "name": "Glassmorphism Generador",
+  "shortDescription": "Glassmorphism Generador: crea y ajusta estilos visuales, color y css con vista previa y exportación directa.",
+  "description": "Glassmorphism Generador: crea y ajusta estilos visuales, color y css con vista previa y exportación directa.",
   "category": "design",
   "icon": "fx-design",
   "archetype": "generator",
@@ -45,8 +45,8 @@ export const GLASSMORPHISM_GENERATOR_DEFINITION: ToolDefinition = {
 
 export const GLASSMORPHISM_GENERATOR_MANIFEST: FeatureManifest = {
   id: 'glassmorphism-generator',
-  title: "Glassmorphism Generator",
-  shortDescription: "Glassmorphism Generator Frosted-glass cards with backdrop blur",
+  title: "Glassmorphism Generador",
+  shortDescription: "Glassmorphism Generador: crea y ajusta estilos visuales, color y css con vista previa y exportación directa.",
   category: 'design',
   experienceKind: 'generator',
   route: 'tool/glassmorphism-generator',

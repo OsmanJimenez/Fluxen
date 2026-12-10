@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const TIMER_DEFINITION: ToolDefinition = {
   "id": "timer",
-  "name": "Countdown Timer",
-  "shortDescription": "Countdown Timer Minutes-and-seconds timer with an alarm",
-  "description": "Countdown Timer Minutes-and-seconds timer with an alarm",
+  "name": "Temporizador",
+  "shortDescription": "Cuenta atrás de minutos y segundos con control de pausa y reinicio.",
+  "description": "Cuenta atrás de minutos y segundos con control de pausa y reinicio.",
   "category": "utilities",
   "icon": "fx-calculator",
   "archetype": "audio-synth",
@@ -44,8 +44,8 @@ export const TIMER_DEFINITION: ToolDefinition = {
 
 export const TIMER_MANIFEST: FeatureManifest = {
   id: 'timer',
-  title: "Countdown Timer",
-  shortDescription: "Countdown Timer Minutes-and-seconds timer with an alarm",
+  title: "Temporizador",
+  shortDescription: "Cuenta atrás de minutos y segundos con control de pausa y reinicio.",
   category: 'utilities',
   experienceKind: 'generator',
   route: 'tool/timer',

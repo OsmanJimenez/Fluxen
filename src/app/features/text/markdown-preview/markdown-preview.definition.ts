@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const MARKDOWN_PREVIEW_DEFINITION: ToolDefinition = {
   "id": "markdown-preview",
-  "name": "Markdown Preview",
-  "shortDescription": "Markdown Markdown Preview Render a Markdown file full-width",
-  "description": "Markdown Markdown Preview Render a Markdown file full-width",
+  "name": "Markdown Vista previa",
+  "shortDescription": "Markdown Vista previa: analiza, limpia y transforma texto con vista previa y exportación directa.",
+  "description": "Markdown Vista previa: analiza, limpia y transforma texto con vista previa y exportación directa.",
   "category": "text",
   "icon": "fx-text",
   "archetype": "text-transform",
@@ -46,8 +46,8 @@ export const MARKDOWN_PREVIEW_DEFINITION: ToolDefinition = {
 
 export const MARKDOWN_PREVIEW_MANIFEST: FeatureManifest = {
   id: 'markdown-preview',
-  title: "Markdown Preview",
-  shortDescription: "Markdown Markdown Preview Render a Markdown file full-width",
+  title: "Markdown Vista previa",
+  shortDescription: "Markdown Vista previa: analiza, limpia y transforma texto con vista previa y exportación directa.",
   category: 'text',
   experienceKind: 'transformer',
   route: 'tool/markdown-preview',

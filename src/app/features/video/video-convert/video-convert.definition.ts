@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const VIDEO_CONVERT_DEFINITION: ToolDefinition = {
   "id": "video-convert",
-  "name": "Convertir video",
+  "name": "Convertir Video",
   "shortDescription": "Previsualiza y convierte videos entre MP4 y WebM con WebCodecs acelerado.",
-  "description": "Reproduce tu video original, convierte localmente entre MP4 y WebM con Mediabunny y compara el resultado.",
+  "description": "Previsualiza y convierte videos entre MP4 y WebM con WebCodecs acelerado.",
   "category": "video",
   "icon": "fx-video",
   "inputFormats": [
@@ -74,7 +74,7 @@ export const VIDEO_CONVERT_DEFINITION: ToolDefinition = {
 
 export const VIDEO_CONVERT_MANIFEST: FeatureManifest = {
   id: 'video-convert',
-  title: "Convertir video",
+  title: "Convertir Video",
   shortDescription: "Previsualiza y convierte videos entre MP4 y WebM con WebCodecs acelerado.",
   category: 'video',
   experienceKind: 'transformer',

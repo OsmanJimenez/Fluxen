@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const PHOTO_EDITOR_DEFINITION: ToolDefinition = {
   "id": "photo-editor",
-  "name": "Photo Editor",
-  "shortDescription": "Photo Editor 100% local en tu navegador sin subir datos a servidores.",
-  "description": "Photo Editor 100% local en tu navegador sin subir datos a servidores.",
+  "name": "Foto Editor",
+  "shortDescription": "Foto Editor: procesa y transforma imágenes con vista previa y exportación directa.",
+  "description": "Foto Editor: procesa y transforma imágenes con vista previa y exportación directa.",
   "category": "images",
   "icon": "fx-image",
   "archetype": "file-workspace",
@@ -47,8 +47,8 @@ export const PHOTO_EDITOR_DEFINITION: ToolDefinition = {
 
 export const PHOTO_EDITOR_MANIFEST: FeatureManifest = {
   id: 'photo-editor',
-  title: "Photo Editor",
-  shortDescription: "Photo Editor 100% local en tu navegador sin subir datos a servidores.",
+  title: "Foto Editor",
+  shortDescription: "Foto Editor: procesa y transforma imágenes con vista previa y exportación directa.",
   category: 'images',
   experienceKind: 'transformer',
   route: 'tool/photo-editor',

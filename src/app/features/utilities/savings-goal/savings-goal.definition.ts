@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const SAVINGS_GOAL_DEFINITION: ToolDefinition = {
   "id": "savings-goal",
-  "name": "Savings Goal Calculator",
-  "shortDescription": "Savings Goal Calculator How long until you reach a savings target",
-  "description": "Savings Goal Calculator How long until you reach a savings target",
+  "name": "Meta de ahorro Calculadora",
+  "shortDescription": "Meta de ahorro Calculadora: calcula, convierte o genera resultados al instante con vista previa y exportación directa.",
+  "description": "Meta de ahorro Calculadora: calcula, convierte o genera resultados al instante con vista previa y exportación directa.",
   "category": "utilities",
   "icon": "fx-calculator",
   "archetype": "calculator",
@@ -45,8 +45,8 @@ export const SAVINGS_GOAL_DEFINITION: ToolDefinition = {
 
 export const SAVINGS_GOAL_MANIFEST: FeatureManifest = {
   id: 'savings-goal',
-  title: "Savings Goal Calculator",
-  shortDescription: "Savings Goal Calculator How long until you reach a savings target",
+  title: "Meta de ahorro Calculadora",
+  shortDescription: "Meta de ahorro Calculadora: calcula, convierte o genera resultados al instante con vista previa y exportación directa.",
   category: 'utilities',
   experienceKind: 'calculator',
   route: 'tool/savings-goal',

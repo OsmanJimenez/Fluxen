@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const SEMVER_PARSER_DEFINITION: ToolDefinition = {
   "id": "semver-parser",
-  "name": "SemVer Parser",
-  "shortDescription": "SemVer Parser Major, minor, patch, pre-release and build parts",
-  "description": "SemVer Parser Major, minor, patch, pre-release and build parts",
+  "name": "SemVer Analizador",
+  "shortDescription": "SemVer Analizador: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
+  "description": "SemVer Analizador: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   "category": "developer",
   "icon": "fx-dev",
   "archetype": "text-transform",
@@ -46,8 +46,8 @@ export const SEMVER_PARSER_DEFINITION: ToolDefinition = {
 
 export const SEMVER_PARSER_MANIFEST: FeatureManifest = {
   id: 'semver-parser',
-  title: "SemVer Parser",
-  shortDescription: "SemVer Parser Major, minor, patch, pre-release and build parts",
+  title: "SemVer Analizador",
+  shortDescription: "SemVer Analizador: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   category: 'developer',
   experienceKind: 'transformer',
   route: 'tool/semver-parser',

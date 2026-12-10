@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const MESH_GRADIENT_GENERATOR_DEFINITION: ToolDefinition = {
   "id": "mesh-gradient-generator",
-  "name": "Mesh Gradient Generator",
-  "shortDescription": "Mesh Gradient Generator Soft, blended multi-color gradients",
-  "description": "Mesh Gradient Generator Soft, blended multi-color gradients",
+  "name": "Mesh Gradiente Generador",
+  "shortDescription": "Mesh Gradiente Generador: procesa y transforma imágenes con vista previa y exportación directa.",
+  "description": "Mesh Gradiente Generador: procesa y transforma imágenes con vista previa y exportación directa.",
   "category": "images",
   "icon": "fx-image",
   "archetype": "generator",
@@ -46,8 +46,8 @@ export const MESH_GRADIENT_GENERATOR_DEFINITION: ToolDefinition = {
 
 export const MESH_GRADIENT_GENERATOR_MANIFEST: FeatureManifest = {
   id: 'mesh-gradient-generator',
-  title: "Mesh Gradient Generator",
-  shortDescription: "Mesh Gradient Generator Soft, blended multi-color gradients",
+  title: "Mesh Gradiente Generador",
+  shortDescription: "Mesh Gradiente Generador: procesa y transforma imágenes con vista previa y exportación directa.",
   category: 'images',
   experienceKind: 'generator',
   route: 'tool/mesh-gradient-generator',

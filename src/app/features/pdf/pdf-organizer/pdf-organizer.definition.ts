@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const PDF_ORGANIZER_DEFINITION: ToolDefinition = {
   "id": "pdf-organizer",
-  "name": "Page Organizer",
-  "shortDescription": "Visual page grid for any document",
-  "description": "Visual page grid for any document",
+  "name": "Organizador de PDF",
+  "shortDescription": "Visualiza miniaturas, rota, elimina y reordena páginas en un solo lugar.",
+  "description": "Visualiza miniaturas, rota, elimina y reordena páginas en un solo lugar.",
   "category": "pdf",
   "icon": "fx-pdf",
   "archetype": "file-workspace",
@@ -45,8 +45,8 @@ export const PDF_ORGANIZER_DEFINITION: ToolDefinition = {
 
 export const PDF_ORGANIZER_MANIFEST: FeatureManifest = {
   id: 'pdf-organizer',
-  title: "Page Organizer",
-  shortDescription: "Visual page grid for any document",
+  title: "Organizador de PDF",
+  shortDescription: "Visualiza miniaturas, rota, elimina y reordena páginas en un solo lugar.",
   category: 'pdf',
   experienceKind: 'transformer',
   route: 'tool/pdf-organizer',

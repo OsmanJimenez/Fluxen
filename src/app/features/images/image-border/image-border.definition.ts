@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const IMAGE_BORDER_DEFINITION: ToolDefinition = {
   "id": "image-border",
-  "name": "Add Border & Frame",
-  "shortDescription": "Borders, padding, shadows and a background around photos",
-  "description": "Borders, padding, shadows and a background around photos",
+  "name": "Añadir Borde & Fotograma",
+  "shortDescription": "Añadir Borde & Fotograma: procesa y transforma imágenes con vista previa y exportación directa.",
+  "description": "Añadir Borde & Fotograma: procesa y transforma imágenes con vista previa y exportación directa.",
   "category": "images",
   "icon": "fx-image",
   "archetype": "file-workspace",
@@ -64,8 +64,8 @@ export const IMAGE_BORDER_DEFINITION: ToolDefinition = {
 
 export const IMAGE_BORDER_MANIFEST: FeatureManifest = {
   id: 'image-border',
-  title: "Add Border & Frame",
-  shortDescription: "Borders, padding, shadows and a background around photos",
+  title: "Añadir Borde & Fotograma",
+  shortDescription: "Añadir Borde & Fotograma: procesa y transforma imágenes con vista previa y exportación directa.",
   category: 'images',
   experienceKind: 'transformer',
   route: 'tool/image-border',

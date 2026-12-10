@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const CSS_FORMATTER_DEFINITION: ToolDefinition = {
   "id": "css-formatter",
-  "name": "CSS Formatter",
-  "shortDescription": "CSS Formatter Beautify CSS rules and media queries",
-  "description": "CSS Formatter Beautify CSS rules and media queries",
+  "name": "CSS Formateador",
+  "shortDescription": "CSS Formateador: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
+  "description": "CSS Formateador: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   "category": "developer",
   "icon": "fx-dev",
   "archetype": "text-transform",
@@ -46,8 +46,8 @@ export const CSS_FORMATTER_DEFINITION: ToolDefinition = {
 
 export const CSS_FORMATTER_MANIFEST: FeatureManifest = {
   id: 'css-formatter',
-  title: "CSS Formatter",
-  shortDescription: "CSS Formatter Beautify CSS rules and media queries",
+  title: "CSS Formateador",
+  shortDescription: "CSS Formateador: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   category: 'developer',
   experienceKind: 'transformer',
   route: 'tool/css-formatter',

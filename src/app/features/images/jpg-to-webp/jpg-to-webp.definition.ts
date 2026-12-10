@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const JPG_TO_WEBP_DEFINITION: ToolDefinition = {
   "id": "jpg-to-webp",
-  "name": "JPG to WebP",
-  "shortDescription": "Image JPG to WebP Convert JPG images to WebP, one or many",
-  "description": "Image JPG to WebP Convert JPG images to WebP, one or many",
+  "name": "JPG a WebP",
+  "shortDescription": "JPG a WebP: procesa y transforma imágenes con vista previa y exportación directa.",
+  "description": "JPG a WebP: procesa y transforma imágenes con vista previa y exportación directa.",
   "category": "images",
   "icon": "fx-image",
   "archetype": "file-workspace",
@@ -48,8 +48,8 @@ export const JPG_TO_WEBP_DEFINITION: ToolDefinition = {
 
 export const JPG_TO_WEBP_MANIFEST: FeatureManifest = {
   id: 'jpg-to-webp',
-  title: "JPG to WebP",
-  shortDescription: "Image JPG to WebP Convert JPG images to WebP, one or many",
+  title: "JPG a WebP",
+  shortDescription: "JPG a WebP: procesa y transforma imágenes con vista previa y exportación directa.",
   category: 'images',
   experienceKind: 'transformer',
   route: 'tool/jpg-to-webp',

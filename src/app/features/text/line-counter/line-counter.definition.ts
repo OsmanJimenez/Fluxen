@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const LINE_COUNTER_DEFINITION: ToolDefinition = {
   "id": "line-counter",
-  "name": "Line Counter",
-  "shortDescription": "Text Line Counter Lines, blank lines and the longest line",
-  "description": "Text Line Counter Lines, blank lines and the longest line",
+  "name": "Línea Contador",
+  "shortDescription": "Línea Contador: analiza, limpia y transforma texto con vista previa y exportación directa.",
+  "description": "Línea Contador: analiza, limpia y transforma texto con vista previa y exportación directa.",
   "category": "text",
   "icon": "fx-text",
   "archetype": "text-transform",
@@ -46,8 +46,8 @@ export const LINE_COUNTER_DEFINITION: ToolDefinition = {
 
 export const LINE_COUNTER_MANIFEST: FeatureManifest = {
   id: 'line-counter',
-  title: "Line Counter",
-  shortDescription: "Text Line Counter Lines, blank lines and the longest line",
+  title: "Línea Contador",
+  shortDescription: "Línea Contador: analiza, limpia y transforma texto con vista previa y exportación directa.",
   category: 'text',
   experienceKind: 'transformer',
   route: 'tool/line-counter',

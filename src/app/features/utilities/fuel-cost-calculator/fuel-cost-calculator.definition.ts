@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const FUEL_COST_CALCULATOR_DEFINITION: ToolDefinition = {
   "id": "fuel-cost-calculator",
-  "name": "Fuel Cost Calculator",
-  "shortDescription": "Fuel Cost Calculator Trip fuel cost from distance, economy and price",
-  "description": "Fuel Cost Calculator Trip fuel cost from distance, economy and price",
+  "name": "Costo de combustible Calculadora",
+  "shortDescription": "Costo de combustible Calculadora: calcula, convierte o genera resultados al instante con vista previa y exportación directa.",
+  "description": "Costo de combustible Calculadora: calcula, convierte o genera resultados al instante con vista previa y exportación directa.",
   "category": "utilities",
   "icon": "fx-calculator",
   "archetype": "calculator",
@@ -46,8 +46,8 @@ export const FUEL_COST_CALCULATOR_DEFINITION: ToolDefinition = {
 
 export const FUEL_COST_CALCULATOR_MANIFEST: FeatureManifest = {
   id: 'fuel-cost-calculator',
-  title: "Fuel Cost Calculator",
-  shortDescription: "Fuel Cost Calculator Trip fuel cost from distance, economy and price",
+  title: "Costo de combustible Calculadora",
+  shortDescription: "Costo de combustible Calculadora: calcula, convierte o genera resultados al instante con vista previa y exportación directa.",
   category: 'utilities',
   experienceKind: 'calculator',
   route: 'tool/fuel-cost-calculator',

@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const REMOVE_EXTRA_SPACES_DEFINITION: ToolDefinition = {
   "id": "remove-extra-spaces",
-  "name": "Remove Extra Spaces",
-  "shortDescription": "Text Remove Extra Spaces Collapse runs of spaces into one",
-  "description": "Text Remove Extra Spaces Collapse runs of spaces into one",
+  "name": "Eliminar Extra Espacios",
+  "shortDescription": "Eliminar Extra Espacios: analiza, limpia y transforma texto con vista previa y exportación directa.",
+  "description": "Eliminar Extra Espacios: analiza, limpia y transforma texto con vista previa y exportación directa.",
   "category": "text",
   "icon": "fx-text",
   "archetype": "text-transform",
@@ -47,8 +47,8 @@ export const REMOVE_EXTRA_SPACES_DEFINITION: ToolDefinition = {
 
 export const REMOVE_EXTRA_SPACES_MANIFEST: FeatureManifest = {
   id: 'remove-extra-spaces',
-  title: "Remove Extra Spaces",
-  shortDescription: "Text Remove Extra Spaces Collapse runs of spaces into one",
+  title: "Eliminar Extra Espacios",
+  shortDescription: "Eliminar Extra Espacios: analiza, limpia y transforma texto con vista previa y exportación directa.",
   category: 'text',
   experienceKind: 'transformer',
   route: 'tool/remove-extra-spaces',

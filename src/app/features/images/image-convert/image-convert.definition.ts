@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const IMAGE_CONVERT_DEFINITION: ToolDefinition = {
   "id": "image-convert",
-  "name": "Convertir imágenes",
-  "shortDescription": "Conversor universal PNG, JPG y WebP con calidad, fondo y redimensionamiento en una sola pasada.",
-  "description": "Detecta el formato original automáticamente y convierte a WebP, JPG o PNG con comparación visual antes/después.",
+  "name": "Convertir imagen",
+  "shortDescription": "Transforma imágenes entre PNG, JPG, WebP y AVIF al instante.",
+  "description": "Transforma imágenes entre PNG, JPG, WebP y AVIF al instante.",
   "category": "images",
   "icon": "fx-image",
   "inputFormats": [
@@ -113,6 +113,7 @@ export const IMAGE_CONVERT_DEFINITION: ToolDefinition = {
     }
   ],
   "keywords": [
+    "convertir imágenes",
     "convertir",
     "imagen",
     "png",
@@ -128,8 +129,8 @@ export const IMAGE_CONVERT_DEFINITION: ToolDefinition = {
 
 export const IMAGE_CONVERT_MANIFEST: FeatureManifest = {
   id: 'image-convert',
-  title: "Convertir imágenes",
-  shortDescription: "Conversor universal PNG, JPG y WebP con calidad, fondo y redimensionamiento en una sola pasada.",
+  title: "Convertir imagen",
+  shortDescription: "Transforma imágenes entre PNG, JPG, WebP y AVIF al instante.",
   category: 'images',
   experienceKind: 'transformer',
   route: 'tool/image-convert',

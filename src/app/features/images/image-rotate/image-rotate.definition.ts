@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const IMAGE_ROTATE_DEFINITION: ToolDefinition = {
   "id": "image-rotate",
-  "name": "Image Rotator",
-  "shortDescription": "Image Image Rotator Rotate, flip and straighten images",
-  "description": "Image Image Rotator Rotate, flip and straighten images",
+  "name": "Rotar imagen",
+  "shortDescription": "Gira imágenes en incrementos de 90° o ángulos personalizados.",
+  "description": "Gira imágenes en incrementos de 90° o ángulos personalizados.",
   "category": "images",
   "icon": "fx-image",
   "archetype": "file-workspace",
@@ -68,8 +68,8 @@ export const IMAGE_ROTATE_DEFINITION: ToolDefinition = {
 
 export const IMAGE_ROTATE_MANIFEST: FeatureManifest = {
   id: 'image-rotate',
-  title: "Image Rotator",
-  shortDescription: "Image Image Rotator Rotate, flip and straighten images",
+  title: "Rotar imagen",
+  shortDescription: "Gira imágenes en incrementos de 90° o ángulos personalizados.",
   category: 'images',
   experienceKind: 'transformer',
   route: 'tool/image-rotate',

@@ -4,8 +4,8 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 export const YOUTUBE_BANNER_IMAGE_DEFINITION: ToolDefinition = {
   "id": "youtube-banner-image",
   "name": "YouTube Banner (2560×1440)",
-  "shortDescription": "Image YouTube Banner (2560×1440) Channel art with the TV/desktop/mobile safe area",
-  "description": "Image YouTube Banner (2560×1440) Channel art with the TV/desktop/mobile safe area",
+  "shortDescription": "YouTube Banner (2560×1440): prepara gráficos y contenidos para redes sociales con vista previa y exportación directa.",
+  "description": "YouTube Banner (2560×1440): prepara gráficos y contenidos para redes sociales con vista previa y exportación directa.",
   "category": "social",
   "icon": "fx-social",
   "archetype": "generator",
@@ -47,7 +47,7 @@ export const YOUTUBE_BANNER_IMAGE_DEFINITION: ToolDefinition = {
 export const YOUTUBE_BANNER_IMAGE_MANIFEST: FeatureManifest = {
   id: 'youtube-banner-image',
   title: "YouTube Banner (2560×1440)",
-  shortDescription: "Image YouTube Banner (2560×1440) Channel art with the TV/desktop/mobile safe area",
+  shortDescription: "YouTube Banner (2560×1440): prepara gráficos y contenidos para redes sociales con vista previa y exportación directa.",
   category: 'social',
   experienceKind: 'generator',
   route: 'tool/youtube-banner-image',

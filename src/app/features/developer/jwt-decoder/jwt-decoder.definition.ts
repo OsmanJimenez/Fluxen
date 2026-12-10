@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const JWT_DECODER_DEFINITION: ToolDefinition = {
   "id": "jwt-decoder",
-  "name": "JWT Decoder",
-  "shortDescription": "JWT Decoder 100% local en tu navegador sin subir datos a servidores.",
-  "description": "JWT Decoder 100% local en tu navegador sin subir datos a servidores.",
+  "name": "Decodificador JWT",
+  "shortDescription": "Inspecciona cabecera y payload de tokens JWT localmente.",
+  "description": "Inspecciona cabecera y payload de tokens JWT localmente.",
   "category": "developer",
   "icon": "fx-dev",
   "archetype": "text-transform",
@@ -46,8 +46,8 @@ export const JWT_DECODER_DEFINITION: ToolDefinition = {
 
 export const JWT_DECODER_MANIFEST: FeatureManifest = {
   id: 'jwt-decoder',
-  title: "JWT Decoder",
-  shortDescription: "JWT Decoder 100% local en tu navegador sin subir datos a servidores.",
+  title: "Decodificador JWT",
+  shortDescription: "Inspecciona cabecera y payload de tokens JWT localmente.",
   category: 'developer',
   experienceKind: 'transformer',
   route: 'tool/jwt-decoder',

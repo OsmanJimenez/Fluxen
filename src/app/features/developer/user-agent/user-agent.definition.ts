@@ -4,8 +4,8 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 export const USER_AGENT_DEFINITION: ToolDefinition = {
   "id": "user-agent",
   "name": "User-Agent Inspector",
-  "shortDescription": "User-Agent Inspector Parse browser, engine, OS and device from a UA string",
-  "description": "User-Agent Inspector Parse browser, engine, OS and device from a UA string",
+  "shortDescription": "User-Agent Inspector: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
+  "description": "User-Agent Inspector: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   "category": "developer",
   "icon": "fx-dev",
   "archetype": "text-transform",
@@ -47,7 +47,7 @@ export const USER_AGENT_DEFINITION: ToolDefinition = {
 export const USER_AGENT_MANIFEST: FeatureManifest = {
   id: 'user-agent',
   title: "User-Agent Inspector",
-  shortDescription: "User-Agent Inspector Parse browser, engine, OS and device from a UA string",
+  shortDescription: "User-Agent Inspector: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   category: 'developer',
   experienceKind: 'transformer',
   route: 'tool/user-agent',

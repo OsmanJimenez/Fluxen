@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const GIF_MAKER_MEDIA_DEFINITION: ToolDefinition = {
   "id": "gif-maker-media",
-  "name": "Images to GIF",
-  "shortDescription": "Image Images to GIF Turn a set of images into an animated GIF",
-  "description": "Image Images to GIF Turn a set of images into an animated GIF",
+  "name": "Imágenes a GIF",
+  "shortDescription": "Imágenes a GIF: edita, recorta y convierte archivos de video con vista previa y exportación directa.",
+  "description": "Imágenes a GIF: edita, recorta y convierte archivos de video con vista previa y exportación directa.",
   "category": "video",
   "icon": "fx-video",
   "archetype": "file-workspace",
@@ -46,8 +46,8 @@ export const GIF_MAKER_MEDIA_DEFINITION: ToolDefinition = {
 
 export const GIF_MAKER_MEDIA_MANIFEST: FeatureManifest = {
   id: 'gif-maker-media',
-  title: "Images to GIF",
-  shortDescription: "Image Images to GIF Turn a set of images into an animated GIF",
+  title: "Imágenes a GIF",
+  shortDescription: "Imágenes a GIF: edita, recorta y convierte archivos de video con vista previa y exportación directa.",
   category: 'video',
   experienceKind: 'transformer',
   route: 'tool/gif-maker-media',

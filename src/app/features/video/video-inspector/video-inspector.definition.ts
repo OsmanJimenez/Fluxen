@@ -4,8 +4,8 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 export const VIDEO_INSPECTOR_DEFINITION: ToolDefinition = {
   "id": "video-inspector",
   "name": "Video Metadata",
-  "shortDescription": "Video Video Metadata Duration, resolution and frame preview",
-  "description": "Video Video Metadata Duration, resolution and frame preview",
+  "shortDescription": "Video Metadata: edita, recorta y convierte archivos de video con vista previa y exportación directa.",
+  "description": "Video Metadata: edita, recorta y convierte archivos de video con vista previa y exportación directa.",
   "category": "video",
   "icon": "fx-video",
   "archetype": "file-workspace",
@@ -46,7 +46,7 @@ export const VIDEO_INSPECTOR_DEFINITION: ToolDefinition = {
 export const VIDEO_INSPECTOR_MANIFEST: FeatureManifest = {
   id: 'video-inspector',
   title: "Video Metadata",
-  shortDescription: "Video Video Metadata Duration, resolution and frame preview",
+  shortDescription: "Video Metadata: edita, recorta y convierte archivos de video con vista previa y exportación directa.",
   category: 'video',
   experienceKind: 'transformer',
   route: 'tool/video-inspector',

@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const AUDIO_TRIMMER_DEFINITION: ToolDefinition = {
   "id": "audio-trimmer",
-  "name": "Audio Trimmer",
-  "shortDescription": "Audio Trimmer 100% local en tu navegador sin subir datos a servidores.",
-  "description": "Audio Trimmer 100% local en tu navegador sin subir datos a servidores.",
+  "name": "Audio Recortador",
+  "shortDescription": "Audio Recortador: edita, analiza y sintetiza pistas de audio con vista previa y exportación directa.",
+  "description": "Audio Recortador: edita, analiza y sintetiza pistas de audio con vista previa y exportación directa.",
   "category": "audio",
   "icon": "fx-audio",
   "archetype": "file-workspace",
@@ -45,8 +45,8 @@ export const AUDIO_TRIMMER_DEFINITION: ToolDefinition = {
 
 export const AUDIO_TRIMMER_MANIFEST: FeatureManifest = {
   id: 'audio-trimmer',
-  title: "Audio Trimmer",
-  shortDescription: "Audio Trimmer 100% local en tu navegador sin subir datos a servidores.",
+  title: "Audio Recortador",
+  shortDescription: "Audio Recortador: edita, analiza y sintetiza pistas de audio con vista previa y exportación directa.",
   category: 'audio',
   experienceKind: 'transformer',
   route: 'tool/audio-trimmer',

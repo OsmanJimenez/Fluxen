@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const HTML_FORMATTER_DEFINITION: ToolDefinition = {
   "id": "html-formatter",
-  "name": "HTML Formatter",
-  "shortDescription": "HTML HTML Formatter Beautify HTML with consistent indentation",
-  "description": "HTML HTML Formatter Beautify HTML with consistent indentation",
+  "name": "HTML Formateador",
+  "shortDescription": "HTML Formateador: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
+  "description": "HTML Formateador: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   "category": "developer",
   "icon": "fx-dev",
   "archetype": "text-transform",
@@ -46,8 +46,8 @@ export const HTML_FORMATTER_DEFINITION: ToolDefinition = {
 
 export const HTML_FORMATTER_MANIFEST: FeatureManifest = {
   id: 'html-formatter',
-  title: "HTML Formatter",
-  shortDescription: "HTML HTML Formatter Beautify HTML with consistent indentation",
+  title: "HTML Formateador",
+  shortDescription: "HTML Formateador: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   category: 'developer',
   experienceKind: 'transformer',
   route: 'tool/html-formatter',

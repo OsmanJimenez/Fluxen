@@ -4,8 +4,8 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 export const FILM_GRAIN_DEFINITION: ToolDefinition = {
   "id": "film-grain",
   "name": "Film Grain",
-  "shortDescription": "Image Film Grain Add analog grain and noise",
-  "description": "Image Film Grain Add analog grain and noise",
+  "shortDescription": "Film Grain: procesa y transforma imágenes con vista previa y exportación directa.",
+  "description": "Film Grain: procesa y transforma imágenes con vista previa y exportación directa.",
   "category": "images",
   "icon": "fx-image",
   "archetype": "file-workspace",
@@ -58,7 +58,7 @@ export const FILM_GRAIN_DEFINITION: ToolDefinition = {
 export const FILM_GRAIN_MANIFEST: FeatureManifest = {
   id: 'film-grain',
   title: "Film Grain",
-  shortDescription: "Image Film Grain Add analog grain and noise",
+  shortDescription: "Film Grain: procesa y transforma imágenes con vista previa y exportación directa.",
   category: 'images',
   experienceKind: 'transformer',
   route: 'tool/film-grain',

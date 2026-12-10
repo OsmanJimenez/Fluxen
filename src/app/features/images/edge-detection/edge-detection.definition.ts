@@ -4,8 +4,8 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 export const EDGE_DETECTION_DEFINITION: ToolDefinition = {
   "id": "edge-detection",
   "name": "Edge Detection",
-  "shortDescription": "Image Edge Detection Sobel edges: outlines of an image",
-  "description": "Image Edge Detection Sobel edges: outlines of an image",
+  "shortDescription": "Edge Detection: procesa y transforma imágenes con vista previa y exportación directa.",
+  "description": "Edge Detection: procesa y transforma imágenes con vista previa y exportación directa.",
   "category": "images",
   "icon": "fx-image",
   "archetype": "file-workspace",
@@ -48,7 +48,7 @@ export const EDGE_DETECTION_DEFINITION: ToolDefinition = {
 export const EDGE_DETECTION_MANIFEST: FeatureManifest = {
   id: 'edge-detection',
   title: "Edge Detection",
-  shortDescription: "Image Edge Detection Sobel edges: outlines of an image",
+  shortDescription: "Edge Detection: procesa y transforma imágenes con vista previa y exportación directa.",
   category: 'images',
   experienceKind: 'transformer',
   route: 'tool/edge-detection',

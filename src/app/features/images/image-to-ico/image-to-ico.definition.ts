@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const IMAGE_TO_ICO_DEFINITION: ToolDefinition = {
   "id": "image-to-ico",
-  "name": "Image to ICO",
-  "shortDescription": "Image · SVG Image to ICO Convert PNG, JPG or SVG to a multi-size .ico file",
-  "description": "Image · SVG Image to ICO Convert PNG, JPG or SVG to a multi-size .ico file",
+  "name": "Imagen a ICO",
+  "shortDescription": "Imagen a ICO: procesa y transforma imágenes con vista previa y exportación directa.",
+  "description": "Imagen a ICO: procesa y transforma imágenes con vista previa y exportación directa.",
   "category": "images",
   "icon": "fx-image",
   "archetype": "file-workspace",
@@ -73,8 +73,8 @@ export const IMAGE_TO_ICO_DEFINITION: ToolDefinition = {
 
 export const IMAGE_TO_ICO_MANIFEST: FeatureManifest = {
   id: 'image-to-ico',
-  title: "Image to ICO",
-  shortDescription: "Image · SVG Image to ICO Convert PNG, JPG or SVG to a multi-size .ico file",
+  title: "Imagen a ICO",
+  shortDescription: "Imagen a ICO: procesa y transforma imágenes con vista previa y exportación directa.",
   category: 'images',
   experienceKind: 'transformer',
   route: 'tool/image-to-ico',

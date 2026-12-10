@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const AVIF_TO_JPG_DEFINITION: ToolDefinition = {
   "id": "avif-to-jpg",
-  "name": "AVIF to JPG",
-  "shortDescription": "Image AVIF to JPG Convert AVIF images to JPG, one or many",
-  "description": "Image AVIF to JPG Convert AVIF images to JPG, one or many",
+  "name": "AVIF a JPG",
+  "shortDescription": "AVIF a JPG: procesa y transforma imágenes con vista previa y exportación directa.",
+  "description": "AVIF a JPG: procesa y transforma imágenes con vista previa y exportación directa.",
   "category": "images",
   "icon": "fx-image",
   "archetype": "file-workspace",
@@ -48,8 +48,8 @@ export const AVIF_TO_JPG_DEFINITION: ToolDefinition = {
 
 export const AVIF_TO_JPG_MANIFEST: FeatureManifest = {
   id: 'avif-to-jpg',
-  title: "AVIF to JPG",
-  shortDescription: "Image AVIF to JPG Convert AVIF images to JPG, one or many",
+  title: "AVIF a JPG",
+  shortDescription: "AVIF a JPG: procesa y transforma imágenes con vista previa y exportación directa.",
   category: 'images',
   experienceKind: 'transformer',
   route: 'tool/avif-to-jpg',

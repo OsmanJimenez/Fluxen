@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const BMP_TO_PNG_DEFINITION: ToolDefinition = {
   "id": "bmp-to-png",
-  "name": "BMP to PNG",
-  "shortDescription": "Image BMP to PNG Convert BMP images to PNG, one or many",
-  "description": "Image BMP to PNG Convert BMP images to PNG, one or many",
+  "name": "BMP a PNG",
+  "shortDescription": "BMP a PNG: procesa y transforma imágenes con vista previa y exportación directa.",
+  "description": "BMP a PNG: procesa y transforma imágenes con vista previa y exportación directa.",
   "category": "images",
   "icon": "fx-image",
   "archetype": "file-workspace",
@@ -48,8 +48,8 @@ export const BMP_TO_PNG_DEFINITION: ToolDefinition = {
 
 export const BMP_TO_PNG_MANIFEST: FeatureManifest = {
   id: 'bmp-to-png',
-  title: "BMP to PNG",
-  shortDescription: "Image BMP to PNG Convert BMP images to PNG, one or many",
+  title: "BMP a PNG",
+  shortDescription: "BMP a PNG: procesa y transforma imágenes con vista previa y exportación directa.",
   category: 'images',
   experienceKind: 'transformer',
   route: 'tool/bmp-to-png',

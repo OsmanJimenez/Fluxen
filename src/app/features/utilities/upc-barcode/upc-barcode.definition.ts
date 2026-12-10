@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const UPC_BARCODE_DEFINITION: ToolDefinition = {
   "id": "upc-barcode",
-  "name": "UPC-A Barcode",
-  "shortDescription": "UPC-A Barcode US/Canada retail barcodes",
-  "description": "UPC-A Barcode US/Canada retail barcodes",
+  "name": "Código de barras UPC-A",
+  "shortDescription": "Genera códigos de barras UPC-A estándar con verificación automática.",
+  "description": "Genera códigos de barras UPC-A estándar con verificación automática.",
   "category": "utilities",
   "icon": "fx-calculator",
   "archetype": "generator",
@@ -45,8 +45,8 @@ export const UPC_BARCODE_DEFINITION: ToolDefinition = {
 
 export const UPC_BARCODE_MANIFEST: FeatureManifest = {
   id: 'upc-barcode',
-  title: "UPC-A Barcode",
-  shortDescription: "UPC-A Barcode US/Canada retail barcodes",
+  title: "Código de barras UPC-A",
+  shortDescription: "Genera códigos de barras UPC-A estándar con verificación automática.",
   category: 'utilities',
   experienceKind: 'generator',
   route: 'tool/upc-barcode',

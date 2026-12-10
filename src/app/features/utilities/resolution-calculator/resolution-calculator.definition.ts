@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const RESOLUTION_CALCULATOR_DEFINITION: ToolDefinition = {
   "id": "resolution-calculator",
-  "name": "Resolution Calculator",
-  "shortDescription": "Resolution Calculator Megapixels, aspect ratio and pixel density",
-  "description": "Resolution Calculator Megapixels, aspect ratio and pixel density",
+  "name": "Resolución y PPI Calculadora",
+  "shortDescription": "Resolución y PPI Calculadora: calcula, convierte o genera resultados al instante con vista previa y exportación directa.",
+  "description": "Resolución y PPI Calculadora: calcula, convierte o genera resultados al instante con vista previa y exportación directa.",
   "category": "utilities",
   "icon": "fx-calculator",
   "archetype": "calculator",
@@ -45,8 +45,8 @@ export const RESOLUTION_CALCULATOR_DEFINITION: ToolDefinition = {
 
 export const RESOLUTION_CALCULATOR_MANIFEST: FeatureManifest = {
   id: 'resolution-calculator',
-  title: "Resolution Calculator",
-  shortDescription: "Resolution Calculator Megapixels, aspect ratio and pixel density",
+  title: "Resolución y PPI Calculadora",
+  shortDescription: "Resolución y PPI Calculadora: calcula, convierte o genera resultados al instante con vista previa y exportación directa.",
   category: 'utilities',
   experienceKind: 'calculator',
   route: 'tool/resolution-calculator',

@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const CIDR_SPLITTER_DEFINITION: ToolDefinition = {
   "id": "cidr-splitter",
-  "name": "Subnet Splitter",
-  "shortDescription": "Subnet Splitter Divide a network into equal smaller subnets",
-  "description": "Subnet Splitter Divide a network into equal smaller subnets",
+  "name": "Subnet Divisor",
+  "shortDescription": "Subnet Divisor: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
+  "description": "Subnet Divisor: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   "category": "developer",
   "icon": "fx-dev",
   "archetype": "calculator",
@@ -45,8 +45,8 @@ export const CIDR_SPLITTER_DEFINITION: ToolDefinition = {
 
 export const CIDR_SPLITTER_MANIFEST: FeatureManifest = {
   id: 'cidr-splitter',
-  title: "Subnet Splitter",
-  shortDescription: "Subnet Splitter Divide a network into equal smaller subnets",
+  title: "Subnet Divisor",
+  shortDescription: "Subnet Divisor: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   category: 'developer',
   experienceKind: 'calculator',
   route: 'tool/cidr-splitter',

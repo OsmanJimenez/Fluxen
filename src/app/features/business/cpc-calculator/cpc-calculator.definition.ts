@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const CPC_CALCULATOR_DEFINITION: ToolDefinition = {
   "id": "cpc-calculator",
-  "name": "CPC Calculator",
-  "shortDescription": "CPC Calculator Cost per click",
-  "description": "CPC Calculator Cost per click",
+  "name": "CPC Calculadora",
+  "shortDescription": "CPC Calculadora: genera documentos comerciales y métricas de negocio con vista previa y exportación directa.",
+  "description": "CPC Calculadora: genera documentos comerciales y métricas de negocio con vista previa y exportación directa.",
   "category": "business",
   "icon": "fx-business",
   "archetype": "calculator",
@@ -45,8 +45,8 @@ export const CPC_CALCULATOR_DEFINITION: ToolDefinition = {
 
 export const CPC_CALCULATOR_MANIFEST: FeatureManifest = {
   id: 'cpc-calculator',
-  title: "CPC Calculator",
-  shortDescription: "CPC Calculator Cost per click",
+  title: "CPC Calculadora",
+  shortDescription: "CPC Calculadora: genera documentos comerciales y métricas de negocio con vista previa y exportación directa.",
   category: 'business',
   experienceKind: 'calculator',
   route: 'tool/cpc-calculator',

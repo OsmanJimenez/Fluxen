@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const HTML_TO_PDF_DEFINITION: ToolDefinition = {
   "id": "html-to-pdf",
-  "name": "HTML to PDF",
-  "shortDescription": "HTML HTML to PDF Print sanitized HTML as a PDF via your browser",
-  "description": "HTML HTML to PDF Print sanitized HTML as a PDF via your browser",
+  "name": "HTML a PDF",
+  "shortDescription": "HTML a PDF: gestiona y transforma documentos pdf con vista previa y exportación directa.",
+  "description": "HTML a PDF: gestiona y transforma documentos pdf con vista previa y exportación directa.",
   "category": "pdf",
   "icon": "fx-pdf",
   "archetype": "text-transform",
@@ -47,8 +47,8 @@ export const HTML_TO_PDF_DEFINITION: ToolDefinition = {
 
 export const HTML_TO_PDF_MANIFEST: FeatureManifest = {
   id: 'html-to-pdf',
-  title: "HTML to PDF",
-  shortDescription: "HTML HTML to PDF Print sanitized HTML as a PDF via your browser",
+  title: "HTML a PDF",
+  shortDescription: "HTML a PDF: gestiona y transforma documentos pdf con vista previa y exportación directa.",
   category: 'pdf',
   experienceKind: 'transformer',
   route: 'tool/html-to-pdf',

@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const EXTRACT_MENTIONS_DEFINITION: ToolDefinition = {
   "id": "extract-mentions",
-  "name": "Extract Mentions",
-  "shortDescription": "Text Extract Mentions Collect @mentions from posts",
-  "description": "Text Extract Mentions Collect @mentions from posts",
+  "name": "Extraer Mentions",
+  "shortDescription": "Extraer Mentions: analiza, limpia y transforma texto con vista previa y exportación directa.",
+  "description": "Extraer Mentions: analiza, limpia y transforma texto con vista previa y exportación directa.",
   "category": "text",
   "icon": "fx-text",
   "archetype": "text-transform",
@@ -46,8 +46,8 @@ export const EXTRACT_MENTIONS_DEFINITION: ToolDefinition = {
 
 export const EXTRACT_MENTIONS_MANIFEST: FeatureManifest = {
   id: 'extract-mentions',
-  title: "Extract Mentions",
-  shortDescription: "Text Extract Mentions Collect @mentions from posts",
+  title: "Extraer Mentions",
+  shortDescription: "Extraer Mentions: analiza, limpia y transforma texto con vista previa y exportación directa.",
   category: 'text',
   experienceKind: 'transformer',
   route: 'tool/extract-mentions',

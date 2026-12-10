@@ -4,8 +4,8 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 export const TEXT_FAVICON_DEFINITION: ToolDefinition = {
   "id": "text-favicon",
   "name": "Letter / Emoji Favicon",
-  "shortDescription": "Letter / Emoji Favicon A favicon from a letter, initials or an emoji",
-  "description": "Letter / Emoji Favicon A favicon from a letter, initials or an emoji",
+  "shortDescription": "Letter / Emoji Favicon: procesa y transforma imágenes con vista previa y exportación directa.",
+  "description": "Letter / Emoji Favicon: procesa y transforma imágenes con vista previa y exportación directa.",
   "category": "images",
   "icon": "fx-image",
   "archetype": "file-workspace",
@@ -48,7 +48,7 @@ export const TEXT_FAVICON_DEFINITION: ToolDefinition = {
 export const TEXT_FAVICON_MANIFEST: FeatureManifest = {
   id: 'text-favicon',
   title: "Letter / Emoji Favicon",
-  shortDescription: "Letter / Emoji Favicon A favicon from a letter, initials or an emoji",
+  shortDescription: "Letter / Emoji Favicon: procesa y transforma imágenes con vista previa y exportación directa.",
   category: 'images',
   experienceKind: 'transformer',
   route: 'tool/text-favicon',

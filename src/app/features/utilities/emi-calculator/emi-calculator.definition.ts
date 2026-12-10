@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const EMI_CALCULATOR_DEFINITION: ToolDefinition = {
   "id": "emi-calculator",
-  "name": "EMI Calculator",
-  "shortDescription": "EMI Calculator Equated monthly installment for any loan",
-  "description": "EMI Calculator Equated monthly installment for any loan",
+  "name": "EMI Calculadora",
+  "shortDescription": "EMI Calculadora: calcula, convierte o genera resultados al instante con vista previa y exportación directa.",
+  "description": "EMI Calculadora: calcula, convierte o genera resultados al instante con vista previa y exportación directa.",
   "category": "utilities",
   "icon": "fx-calculator",
   "archetype": "calculator",
@@ -45,8 +45,8 @@ export const EMI_CALCULATOR_DEFINITION: ToolDefinition = {
 
 export const EMI_CALCULATOR_MANIFEST: FeatureManifest = {
   id: 'emi-calculator',
-  title: "EMI Calculator",
-  shortDescription: "EMI Calculator Equated monthly installment for any loan",
+  title: "EMI Calculadora",
+  shortDescription: "EMI Calculadora: calcula, convierte o genera resultados al instante con vista previa y exportación directa.",
   category: 'utilities',
   experienceKind: 'calculator',
   route: 'tool/emi-calculator',

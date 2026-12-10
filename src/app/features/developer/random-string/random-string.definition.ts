@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const RANDOM_STRING_DEFINITION: ToolDefinition = {
   "id": "random-string",
-  "name": "Random String Generator",
-  "shortDescription": "Random String Generator Random strings from any character set",
-  "description": "Random String Generator Random strings from any character set",
+  "name": "Aleatorio String Generador",
+  "shortDescription": "Aleatorio String Generador: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
+  "description": "Aleatorio String Generador: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   "category": "developer",
   "icon": "fx-dev",
   "archetype": "generator",
@@ -45,8 +45,8 @@ export const RANDOM_STRING_DEFINITION: ToolDefinition = {
 
 export const RANDOM_STRING_MANIFEST: FeatureManifest = {
   id: 'random-string',
-  title: "Random String Generator",
-  shortDescription: "Random String Generator Random strings from any character set",
+  title: "Aleatorio String Generador",
+  shortDescription: "Aleatorio String Generador: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   category: 'developer',
   experienceKind: 'generator',
   route: 'tool/random-string',

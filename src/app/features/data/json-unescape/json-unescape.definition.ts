@@ -4,8 +4,8 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 export const JSON_UNESCAPE_DEFINITION: ToolDefinition = {
   "id": "json-unescape",
   "name": "JSON Unescape",
-  "shortDescription": "JSON JSON Unescape Turn a JSON string literal back into text",
-  "description": "JSON JSON Unescape Turn a JSON string literal back into text",
+  "shortDescription": "JSON Unescape: convierte, valida y analiza datos estructurados con vista previa y exportación directa.",
+  "description": "JSON Unescape: convierte, valida y analiza datos estructurados con vista previa y exportación directa.",
   "category": "data",
   "icon": "fx-data",
   "archetype": "text-transform",
@@ -47,7 +47,7 @@ export const JSON_UNESCAPE_DEFINITION: ToolDefinition = {
 export const JSON_UNESCAPE_MANIFEST: FeatureManifest = {
   id: 'json-unescape',
   title: "JSON Unescape",
-  shortDescription: "JSON JSON Unescape Turn a JSON string literal back into text",
+  shortDescription: "JSON Unescape: convierte, valida y analiza datos estructurados con vista previa y exportación directa.",
   category: 'data',
   experienceKind: 'transformer',
   route: 'tool/json-unescape',

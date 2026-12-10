@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const METRONOME_DEFINITION: ToolDefinition = {
   "id": "metronome",
-  "name": "Metronome",
-  "shortDescription": "Metronome Accurate clicks with accents, 30–260 BPM",
-  "description": "Metronome Accurate clicks with accents, 30–260 BPM",
+  "name": "Metrónomo",
+  "shortDescription": "Pulso acústico preciso con acento de compás entre 30 y 260 BPM.",
+  "description": "Pulso acústico preciso con acento de compás entre 30 y 260 BPM.",
   "category": "utilities",
   "icon": "fx-calculator",
   "archetype": "audio-synth",
@@ -44,8 +44,8 @@ export const METRONOME_DEFINITION: ToolDefinition = {
 
 export const METRONOME_MANIFEST: FeatureManifest = {
   id: 'metronome',
-  title: "Metronome",
-  shortDescription: "Metronome Accurate clicks with accents, 30–260 BPM",
+  title: "Metrónomo",
+  shortDescription: "Pulso acústico preciso con acento de compás entre 30 y 260 BPM.",
   category: 'utilities',
   experienceKind: 'generator',
   route: 'tool/metronome',

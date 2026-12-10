@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const PIN_GENERATOR_DEFINITION: ToolDefinition = {
   "id": "pin-generator",
-  "name": "PIN Generator",
-  "shortDescription": "PIN Generator Random numeric PINs",
-  "description": "PIN Generator Random numeric PINs",
+  "name": "PIN Generador",
+  "shortDescription": "PIN Generador: protege datos y verifica integridad criptográfica con vista previa y exportación directa.",
+  "description": "PIN Generador: protege datos y verifica integridad criptográfica con vista previa y exportación directa.",
   "category": "security",
   "icon": "fx-security",
   "archetype": "generator",
@@ -45,8 +45,8 @@ export const PIN_GENERATOR_DEFINITION: ToolDefinition = {
 
 export const PIN_GENERATOR_MANIFEST: FeatureManifest = {
   id: 'pin-generator',
-  title: "PIN Generator",
-  shortDescription: "PIN Generator Random numeric PINs",
+  title: "PIN Generador",
+  shortDescription: "PIN Generador: protege datos y verifica integridad criptográfica con vista previa y exportación directa.",
   category: 'security',
   experienceKind: 'generator',
   route: 'tool/pin-generator',

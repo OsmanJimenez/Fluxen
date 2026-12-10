@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const IMAGE_DIMENSIONS_DEFINITION: ToolDefinition = {
   "id": "image-dimensions",
-  "name": "Image Dimensions",
-  "shortDescription": "Image Image Dimensions Width, height, aspect ratio and megapixels",
-  "description": "Image Image Dimensions Width, height, aspect ratio and megapixels",
+  "name": "Imagen Dimensions",
+  "shortDescription": "Imagen Dimensions: procesa y transforma imágenes con vista previa y exportación directa.",
+  "description": "Imagen Dimensions: procesa y transforma imágenes con vista previa y exportación directa.",
   "category": "images",
   "icon": "fx-image",
   "archetype": "file-workspace",
@@ -47,8 +47,8 @@ export const IMAGE_DIMENSIONS_DEFINITION: ToolDefinition = {
 
 export const IMAGE_DIMENSIONS_MANIFEST: FeatureManifest = {
   id: 'image-dimensions',
-  title: "Image Dimensions",
-  shortDescription: "Image Image Dimensions Width, height, aspect ratio and megapixels",
+  title: "Imagen Dimensions",
+  shortDescription: "Imagen Dimensions: procesa y transforma imágenes con vista previa y exportación directa.",
   category: 'images',
   experienceKind: 'transformer',
   route: 'tool/image-dimensions',

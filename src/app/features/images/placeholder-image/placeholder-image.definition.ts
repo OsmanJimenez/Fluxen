@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const PLACEHOLDER_IMAGE_DEFINITION: ToolDefinition = {
   "id": "placeholder-image",
-  "name": "Placeholder Image Generator",
-  "shortDescription": "Placeholder Image Generator Dummy images of any size as PNG, JPG, WebP or SVG",
-  "description": "Placeholder Image Generator Dummy images of any size as PNG, JPG, WebP or SVG",
+  "name": "Placeholder Imagen Generador",
+  "shortDescription": "Placeholder Imagen Generador: procesa y transforma imágenes con vista previa y exportación directa.",
+  "description": "Placeholder Imagen Generador: procesa y transforma imágenes con vista previa y exportación directa.",
   "category": "images",
   "icon": "fx-image",
   "archetype": "file-workspace",
@@ -47,8 +47,8 @@ export const PLACEHOLDER_IMAGE_DEFINITION: ToolDefinition = {
 
 export const PLACEHOLDER_IMAGE_MANIFEST: FeatureManifest = {
   id: 'placeholder-image',
-  title: "Placeholder Image Generator",
-  shortDescription: "Placeholder Image Generator Dummy images of any size as PNG, JPG, WebP or SVG",
+  title: "Placeholder Imagen Generador",
+  shortDescription: "Placeholder Imagen Generador: procesa y transforma imágenes con vista previa y exportación directa.",
   category: 'images',
   experienceKind: 'transformer',
   route: 'tool/placeholder-image',

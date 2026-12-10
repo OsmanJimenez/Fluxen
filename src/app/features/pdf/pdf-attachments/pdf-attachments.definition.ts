@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const PDF_ATTACHMENTS_DEFINITION: ToolDefinition = {
   "id": "pdf-attachments",
-  "name": "PDF Attachment Extractor",
-  "shortDescription": "PDF PDF Attachment Extractor List and save files embedded inside a PDF",
-  "description": "PDF PDF Attachment Extractor List and save files embedded inside a PDF",
+  "name": "Adjuntos de PDF",
+  "shortDescription": "Inspecciona y extrae archivos embebidos dentro de un PDF.",
+  "description": "Inspecciona y extrae archivos embebidos dentro de un PDF.",
   "category": "pdf",
   "icon": "fx-pdf",
   "archetype": "file-workspace",
@@ -45,8 +45,8 @@ export const PDF_ATTACHMENTS_DEFINITION: ToolDefinition = {
 
 export const PDF_ATTACHMENTS_MANIFEST: FeatureManifest = {
   id: 'pdf-attachments',
-  title: "PDF Attachment Extractor",
-  shortDescription: "PDF PDF Attachment Extractor List and save files embedded inside a PDF",
+  title: "Adjuntos de PDF",
+  shortDescription: "Inspecciona y extrae archivos embebidos dentro de un PDF.",
   category: 'pdf',
   experienceKind: 'transformer',
   route: 'tool/pdf-attachments',

@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const SUBNET_CALCULATOR_DEFINITION: ToolDefinition = {
   "id": "subnet-calculator",
-  "name": "Subnet / CIDR Calculator",
-  "shortDescription": "Subnet / CIDR Calculator Network, broadcast, host range and mask for any IPv4 CIDR",
-  "description": "Subnet / CIDR Calculator Network, broadcast, host range and mask for any IPv4 CIDR",
+  "name": "Calculadora de subredes CIDR",
+  "shortDescription": "Calcula red, máscara, broadcast y rango de hosts para cualquier bloque IPv4.",
+  "description": "Calcula red, máscara, broadcast y rango de hosts para cualquier bloque IPv4.",
   "category": "developer",
   "icon": "fx-dev",
   "archetype": "calculator",
@@ -45,8 +45,8 @@ export const SUBNET_CALCULATOR_DEFINITION: ToolDefinition = {
 
 export const SUBNET_CALCULATOR_MANIFEST: FeatureManifest = {
   id: 'subnet-calculator',
-  title: "Subnet / CIDR Calculator",
-  shortDescription: "Subnet / CIDR Calculator Network, broadcast, host range and mask for any IPv4 CIDR",
+  title: "Calculadora de subredes CIDR",
+  shortDescription: "Calcula red, máscara, broadcast y rango de hosts para cualquier bloque IPv4.",
   category: 'developer',
   experienceKind: 'calculator',
   route: 'tool/subnet-calculator',

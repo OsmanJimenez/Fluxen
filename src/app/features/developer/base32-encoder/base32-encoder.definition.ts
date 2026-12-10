@@ -4,8 +4,8 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 export const BASE32_ENCODER_DEFINITION: ToolDefinition = {
   "id": "base32-encoder",
   "name": "Base32 Encode / Decode",
-  "shortDescription": "Text Base32 Encode / Decode RFC 4648 Base32 (used by TOTP secrets)",
-  "description": "Text Base32 Encode / Decode RFC 4648 Base32 (used by TOTP secrets)",
+  "shortDescription": "Base32 Encode / Decode: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
+  "description": "Base32 Encode / Decode: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   "category": "developer",
   "icon": "fx-dev",
   "archetype": "text-transform",
@@ -47,7 +47,7 @@ export const BASE32_ENCODER_DEFINITION: ToolDefinition = {
 export const BASE32_ENCODER_MANIFEST: FeatureManifest = {
   id: 'base32-encoder',
   title: "Base32 Encode / Decode",
-  shortDescription: "Text Base32 Encode / Decode RFC 4648 Base32 (used by TOTP secrets)",
+  shortDescription: "Base32 Encode / Decode: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   category: 'developer',
   experienceKind: 'transformer',
   route: 'tool/base32-encoder',

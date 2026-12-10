@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const PIXEL_ART_MAKER_DEFINITION: ToolDefinition = {
   "id": "pixel-art-maker",
-  "name": "Pixelate Image",
-  "shortDescription": "Image Pixelate Image Blocky pixel-art look for the whole image",
-  "description": "Image Pixelate Image Blocky pixel-art look for the whole image",
+  "name": "Pixelate Imagen",
+  "shortDescription": "Pixelate Imagen: procesa y transforma imágenes con vista previa y exportación directa.",
+  "description": "Pixelate Imagen: procesa y transforma imágenes con vista previa y exportación directa.",
   "category": "images",
   "icon": "fx-image",
   "archetype": "file-workspace",
@@ -59,8 +59,8 @@ export const PIXEL_ART_MAKER_DEFINITION: ToolDefinition = {
 
 export const PIXEL_ART_MAKER_MANIFEST: FeatureManifest = {
   id: 'pixel-art-maker',
-  title: "Pixelate Image",
-  shortDescription: "Image Pixelate Image Blocky pixel-art look for the whole image",
+  title: "Pixelate Imagen",
+  shortDescription: "Pixelate Imagen: procesa y transforma imágenes con vista previa y exportación directa.",
   category: 'images',
   experienceKind: 'transformer',
   route: 'tool/pixel-art-maker',

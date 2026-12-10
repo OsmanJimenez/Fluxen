@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const UNIT_CONVERTER_DEFINITION: ToolDefinition = {
   "id": "unit-converter",
-  "name": "Unit Converter",
-  "shortDescription": "Unit Converter 100% local en tu navegador sin subir datos a servidores.",
-  "description": "Unit Converter 100% local en tu navegador sin subir datos a servidores.",
+  "name": "Conversor de unidades",
+  "shortDescription": "Convierte longitud, peso, volumen, área, velocidad y datos al instante.",
+  "description": "Convierte longitud, peso, volumen, área, velocidad y datos al instante.",
   "category": "utilities",
   "icon": "fx-calculator",
   "archetype": "calculator",
@@ -45,8 +45,8 @@ export const UNIT_CONVERTER_DEFINITION: ToolDefinition = {
 
 export const UNIT_CONVERTER_MANIFEST: FeatureManifest = {
   id: 'unit-converter',
-  title: "Unit Converter",
-  shortDescription: "Unit Converter 100% local en tu navegador sin subir datos a servidores.",
+  title: "Conversor de unidades",
+  shortDescription: "Convierte longitud, peso, volumen, área, velocidad y datos al instante.",
   category: 'utilities',
   experienceKind: 'calculator',
   route: 'tool/unit-converter',

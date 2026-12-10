@@ -4,8 +4,8 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 export const SIGNATURE_EXTRACTOR_DEFINITION: ToolDefinition = {
   "id": "signature-extractor",
   "name": "Signature Extractor",
-  "shortDescription": "Image Signature Extractor Lift a handwritten signature off paper as a transparent PNG",
-  "description": "Image Signature Extractor Lift a handwritten signature off paper as a transparent PNG",
+  "shortDescription": "Signature Extractor: procesa y transforma imágenes con vista previa y exportación directa.",
+  "description": "Signature Extractor: procesa y transforma imágenes con vista previa y exportación directa.",
   "category": "images",
   "icon": "fx-image",
   "archetype": "file-workspace",
@@ -48,7 +48,7 @@ export const SIGNATURE_EXTRACTOR_DEFINITION: ToolDefinition = {
 export const SIGNATURE_EXTRACTOR_MANIFEST: FeatureManifest = {
   id: 'signature-extractor',
   title: "Signature Extractor",
-  shortDescription: "Image Signature Extractor Lift a handwritten signature off paper as a transparent PNG",
+  shortDescription: "Signature Extractor: procesa y transforma imágenes con vista previa y exportación directa.",
   category: 'images',
   experienceKind: 'transformer',
   route: 'tool/signature-extractor',

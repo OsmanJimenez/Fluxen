@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const PDF_STUDIO_DEFINITION: ToolDefinition = {
   "id": "pdf-studio",
-  "name": "PDF Studio",
-  "shortDescription": "PDF Studio 100% local en tu navegador sin subir datos a servidores.",
-  "description": "PDF Studio 100% local en tu navegador sin subir datos a servidores.",
+  "name": "Estudio PDF",
+  "shortDescription": "Edita, combina, anota y reorganiza documentos PDF de forma integral.",
+  "description": "Edita, combina, anota y reorganiza documentos PDF de forma integral.",
   "category": "pdf",
   "icon": "fx-pdf",
   "archetype": "file-workspace",
@@ -45,8 +45,8 @@ export const PDF_STUDIO_DEFINITION: ToolDefinition = {
 
 export const PDF_STUDIO_MANIFEST: FeatureManifest = {
   id: 'pdf-studio',
-  title: "PDF Studio",
-  shortDescription: "PDF Studio 100% local en tu navegador sin subir datos a servidores.",
+  title: "Estudio PDF",
+  shortDescription: "Edita, combina, anota y reorganiza documentos PDF de forma integral.",
   category: 'pdf',
   experienceKind: 'transformer',
   route: 'tool/pdf-studio',

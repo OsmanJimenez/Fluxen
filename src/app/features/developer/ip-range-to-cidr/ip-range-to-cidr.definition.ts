@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const IP_RANGE_TO_CIDR_DEFINITION: ToolDefinition = {
   "id": "ip-range-to-cidr",
-  "name": "IP Range to CIDR",
-  "shortDescription": "IP Range to CIDR The smallest set of CIDR blocks covering a range",
-  "description": "IP Range to CIDR The smallest set of CIDR blocks covering a range",
+  "name": "IP Range a CIDR",
+  "shortDescription": "IP Range a CIDR: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
+  "description": "IP Range a CIDR: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   "category": "developer",
   "icon": "fx-dev",
   "archetype": "calculator",
@@ -47,8 +47,8 @@ export const IP_RANGE_TO_CIDR_DEFINITION: ToolDefinition = {
 
 export const IP_RANGE_TO_CIDR_MANIFEST: FeatureManifest = {
   id: 'ip-range-to-cidr',
-  title: "IP Range to CIDR",
-  shortDescription: "IP Range to CIDR The smallest set of CIDR blocks covering a range",
+  title: "IP Range a CIDR",
+  shortDescription: "IP Range a CIDR: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   category: 'developer',
   experienceKind: 'calculator',
   route: 'tool/ip-range-to-cidr',

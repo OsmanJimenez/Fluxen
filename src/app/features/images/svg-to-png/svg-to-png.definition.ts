@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const SVG_TO_PNG_DEFINITION: ToolDefinition = {
   "id": "svg-to-png",
-  "name": "SVG to PNG",
-  "shortDescription": "SVG SVG to PNG Rasterize SVG at any size",
-  "description": "SVG SVG to PNG Rasterize SVG at any size",
+  "name": "SVG a PNG",
+  "shortDescription": "SVG a PNG: procesa y transforma imágenes con vista previa y exportación directa.",
+  "description": "SVG a PNG: procesa y transforma imágenes con vista previa y exportación directa.",
   "category": "images",
   "icon": "fx-image",
   "archetype": "file-workspace",
@@ -48,8 +48,8 @@ export const SVG_TO_PNG_DEFINITION: ToolDefinition = {
 
 export const SVG_TO_PNG_MANIFEST: FeatureManifest = {
   id: 'svg-to-png',
-  title: "SVG to PNG",
-  shortDescription: "SVG SVG to PNG Rasterize SVG at any size",
+  title: "SVG a PNG",
+  shortDescription: "SVG a PNG: procesa y transforma imágenes con vista previa y exportación directa.",
   category: 'images',
   experienceKind: 'transformer',
   route: 'tool/svg-to-png',

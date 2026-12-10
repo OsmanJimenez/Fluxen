@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const BREAK_EVEN_CALCULATOR_DEFINITION: ToolDefinition = {
   "id": "break-even-calculator",
-  "name": "Break-even Calculator",
-  "shortDescription": "Break-even Calculator Units and revenue needed to cover costs",
-  "description": "Break-even Calculator Units and revenue needed to cover costs",
+  "name": "Punto de equilibrio Calculadora",
+  "shortDescription": "Punto de equilibrio Calculadora: genera documentos comerciales y métricas de negocio con vista previa y exportación directa.",
+  "description": "Punto de equilibrio Calculadora: genera documentos comerciales y métricas de negocio con vista previa y exportación directa.",
   "category": "business",
   "icon": "fx-business",
   "archetype": "calculator",
@@ -46,8 +46,8 @@ export const BREAK_EVEN_CALCULATOR_DEFINITION: ToolDefinition = {
 
 export const BREAK_EVEN_CALCULATOR_MANIFEST: FeatureManifest = {
   id: 'break-even-calculator',
-  title: "Break-even Calculator",
-  shortDescription: "Break-even Calculator Units and revenue needed to cover costs",
+  title: "Punto de equilibrio Calculadora",
+  shortDescription: "Punto de equilibrio Calculadora: genera documentos comerciales y métricas de negocio con vista previa y exportación directa.",
   category: 'business',
   experienceKind: 'calculator',
   route: 'tool/break-even-calculator',

@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const PDF_DELETE_PAGES_DEFINITION: ToolDefinition = {
   "id": "pdf-delete-pages",
-  "name": "Delete Pages",
-  "shortDescription": "PDF Delete Pages Remove unwanted pages",
-  "description": "PDF Delete Pages Remove unwanted pages",
+  "name": "Eliminar páginas PDF",
+  "shortDescription": "Quita páginas específicas de un documento PDF.",
+  "description": "Quita páginas específicas de un documento PDF.",
   "category": "pdf",
   "icon": "fx-pdf",
   "archetype": "file-workspace",
@@ -53,8 +53,8 @@ export const PDF_DELETE_PAGES_DEFINITION: ToolDefinition = {
 
 export const PDF_DELETE_PAGES_MANIFEST: FeatureManifest = {
   id: 'pdf-delete-pages',
-  title: "Delete Pages",
-  shortDescription: "PDF Delete Pages Remove unwanted pages",
+  title: "Eliminar páginas PDF",
+  shortDescription: "Quita páginas específicas de un documento PDF.",
   category: 'pdf',
   experienceKind: 'transformer',
   route: 'tool/pdf-delete-pages',

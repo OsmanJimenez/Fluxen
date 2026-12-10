@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const CRON_HELPER_DEFINITION: ToolDefinition = {
   "id": "cron-helper",
-  "name": "Cron Expression Helper",
-  "shortDescription": "Cron Expression Helper Explain cron schedules and preview next runs",
-  "description": "Cron Expression Helper Explain cron schedules and preview next runs",
+  "name": "Asistente de expresiones Cron",
+  "shortDescription": "Interpreta expresiones Cron de 5 campos y calcula próximas ejecuciones.",
+  "description": "Interpreta expresiones Cron de 5 campos y calcula próximas ejecuciones.",
   "category": "developer",
   "icon": "fx-dev",
   "archetype": "text-transform",
@@ -46,8 +46,8 @@ export const CRON_HELPER_DEFINITION: ToolDefinition = {
 
 export const CRON_HELPER_MANIFEST: FeatureManifest = {
   id: 'cron-helper',
-  title: "Cron Expression Helper",
-  shortDescription: "Cron Expression Helper Explain cron schedules and preview next runs",
+  title: "Asistente de expresiones Cron",
+  shortDescription: "Interpreta expresiones Cron de 5 campos y calcula próximas ejecuciones.",
   category: 'developer',
   experienceKind: 'transformer',
   route: 'tool/cron-helper',

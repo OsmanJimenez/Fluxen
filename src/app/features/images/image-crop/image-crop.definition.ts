@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const IMAGE_CROP_DEFINITION: ToolDefinition = {
   "id": "image-crop",
-  "name": "Image Cropper",
-  "shortDescription": "Image Image Cropper Crop to any aspect ratio, then export",
-  "description": "Image Image Cropper Crop to any aspect ratio, then export",
+  "name": "Recortar imagen",
+  "shortDescription": "Selecciona visualmente y conserva únicamente la región deseada.",
+  "description": "Selecciona visualmente y conserva únicamente la región deseada.",
   "category": "images",
   "icon": "fx-image",
   "archetype": "file-workspace",
@@ -88,8 +88,8 @@ export const IMAGE_CROP_DEFINITION: ToolDefinition = {
 
 export const IMAGE_CROP_MANIFEST: FeatureManifest = {
   id: 'image-crop',
-  title: "Image Cropper",
-  shortDescription: "Image Image Cropper Crop to any aspect ratio, then export",
+  title: "Recortar imagen",
+  shortDescription: "Selecciona visualmente y conserva únicamente la región deseada.",
   category: 'images',
   experienceKind: 'editor',
   route: 'tool/image-crop',

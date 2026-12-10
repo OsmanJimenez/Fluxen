@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const SCIENTIFIC_CALCULATOR_DEFINITION: ToolDefinition = {
   "id": "scientific-calculator",
-  "name": "Scientific Calculator",
-  "shortDescription": "Scientific Calculator Trigonometry, logs, powers, factorials and history",
-  "description": "Scientific Calculator Trigonometry, logs, powers, factorials and history",
+  "name": "Calculadora científica",
+  "shortDescription": "Evalúa expresiones matemáticas con trigonometría, logaritmos y factoriales.",
+  "description": "Evalúa expresiones matemáticas con trigonometría, logaritmos y factoriales.",
   "category": "utilities",
   "icon": "fx-calculator",
   "archetype": "calculator",
@@ -45,8 +45,8 @@ export const SCIENTIFIC_CALCULATOR_DEFINITION: ToolDefinition = {
 
 export const SCIENTIFIC_CALCULATOR_MANIFEST: FeatureManifest = {
   id: 'scientific-calculator',
-  title: "Scientific Calculator",
-  shortDescription: "Scientific Calculator Trigonometry, logs, powers, factorials and history",
+  title: "Calculadora científica",
+  shortDescription: "Evalúa expresiones matemáticas con trigonometría, logaritmos y factoriales.",
   category: 'utilities',
   experienceKind: 'calculator',
   route: 'tool/scientific-calculator',

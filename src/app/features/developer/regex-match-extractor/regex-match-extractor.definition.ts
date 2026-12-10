@@ -4,8 +4,8 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 export const REGEX_MATCH_EXTRACTOR_DEFINITION: ToolDefinition = {
   "id": "regex-match-extractor",
   "name": "Regex Match Extractor",
-  "shortDescription": "Regex Match Extractor Pull every match or capture group into a list",
-  "description": "Regex Match Extractor Pull every match or capture group into a list",
+  "shortDescription": "Regex Match Extractor: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
+  "description": "Regex Match Extractor: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   "category": "developer",
   "icon": "fx-dev",
   "archetype": "text-transform",
@@ -48,7 +48,7 @@ export const REGEX_MATCH_EXTRACTOR_DEFINITION: ToolDefinition = {
 export const REGEX_MATCH_EXTRACTOR_MANIFEST: FeatureManifest = {
   id: 'regex-match-extractor',
   title: "Regex Match Extractor",
-  shortDescription: "Regex Match Extractor Pull every match or capture group into a list",
+  shortDescription: "Regex Match Extractor: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   category: 'developer',
   experienceKind: 'transformer',
   route: 'tool/regex-match-extractor',

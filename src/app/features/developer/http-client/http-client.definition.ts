@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const HTTP_CLIENT_DEFINITION: ToolDefinition = {
   "id": "http-client",
-  "name": "HTTP Client",
-  "shortDescription": "HTTP Client Send GET, POST, PUT, PATCH and DELETE requests from your browser",
-  "description": "HTTP Client Send GET, POST, PUT, PATCH and DELETE requests from your browser",
+  "name": "Cliente HTTP",
+  "shortDescription": "Envía peticiones GET, POST, PUT, PATCH y DELETE directamente desde el navegador.",
+  "description": "Envía peticiones GET, POST, PUT, PATCH y DELETE directamente desde el navegador.",
   "category": "developer",
   "icon": "fx-dev",
   "archetype": "http-client",
@@ -45,8 +45,8 @@ export const HTTP_CLIENT_DEFINITION: ToolDefinition = {
 
 export const HTTP_CLIENT_MANIFEST: FeatureManifest = {
   id: 'http-client',
-  title: "HTTP Client",
-  shortDescription: "HTTP Client Send GET, POST, PUT, PATCH and DELETE requests from your browser",
+  title: "Cliente HTTP",
+  shortDescription: "Envía peticiones GET, POST, PUT, PATCH y DELETE directamente desde el navegador.",
   category: 'developer',
   experienceKind: 'transformer',
   route: 'tool/http-client',

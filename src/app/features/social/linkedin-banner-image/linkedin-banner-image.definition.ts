@@ -4,8 +4,8 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 export const LINKEDIN_BANNER_IMAGE_DEFINITION: ToolDefinition = {
   "id": "linkedin-banner-image",
   "name": "LinkedIn Banner (1584×396)",
-  "shortDescription": "Image LinkedIn Banner (1584×396) Profile background banner",
-  "description": "Image LinkedIn Banner (1584×396) Profile background banner",
+  "shortDescription": "LinkedIn Banner (1584×396): prepara gráficos y contenidos para redes sociales con vista previa y exportación directa.",
+  "description": "LinkedIn Banner (1584×396): prepara gráficos y contenidos para redes sociales con vista previa y exportación directa.",
   "category": "social",
   "icon": "fx-social",
   "archetype": "generator",
@@ -47,7 +47,7 @@ export const LINKEDIN_BANNER_IMAGE_DEFINITION: ToolDefinition = {
 export const LINKEDIN_BANNER_IMAGE_MANIFEST: FeatureManifest = {
   id: 'linkedin-banner-image',
   title: "LinkedIn Banner (1584×396)",
-  shortDescription: "Image LinkedIn Banner (1584×396) Profile background banner",
+  shortDescription: "LinkedIn Banner (1584×396): prepara gráficos y contenidos para redes sociales con vista previa y exportación directa.",
   category: 'social',
   experienceKind: 'generator',
   route: 'tool/linkedin-banner-image',

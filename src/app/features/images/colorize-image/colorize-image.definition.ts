@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const COLORIZE_IMAGE_DEFINITION: ToolDefinition = {
   "id": "colorize-image",
-  "name": "Colorize Image",
-  "shortDescription": "Image Colorize Image Tint a whole image with one color",
-  "description": "Image Colorize Image Tint a whole image with one color",
+  "name": "Colorize Imagen",
+  "shortDescription": "Colorize Imagen: procesa y transforma imágenes con vista previa y exportación directa.",
+  "description": "Colorize Imagen: procesa y transforma imágenes con vista previa y exportación directa.",
   "category": "images",
   "icon": "fx-image",
   "archetype": "file-workspace",
@@ -47,8 +47,8 @@ export const COLORIZE_IMAGE_DEFINITION: ToolDefinition = {
 
 export const COLORIZE_IMAGE_MANIFEST: FeatureManifest = {
   id: 'colorize-image',
-  title: "Colorize Image",
-  shortDescription: "Image Colorize Image Tint a whole image with one color",
+  title: "Colorize Imagen",
+  shortDescription: "Colorize Imagen: procesa y transforma imágenes con vista previa y exportación directa.",
   category: 'images',
   experienceKind: 'transformer',
   route: 'tool/colorize-image',

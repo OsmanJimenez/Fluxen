@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const MARKDOWN_TO_HTML_DEFINITION: ToolDefinition = {
   "id": "markdown-to-html",
-  "name": "Markdown to HTML",
-  "shortDescription": "Markdown Markdown to HTML Convert Markdown to clean, sanitized HTML",
-  "description": "Markdown Markdown to HTML Convert Markdown to clean, sanitized HTML",
+  "name": "Markdown a HTML",
+  "shortDescription": "Markdown a HTML: analiza, limpia y transforma texto con vista previa y exportación directa.",
+  "description": "Markdown a HTML: analiza, limpia y transforma texto con vista previa y exportación directa.",
   "category": "text",
   "icon": "fx-text",
   "archetype": "text-transform",
@@ -47,8 +47,8 @@ export const MARKDOWN_TO_HTML_DEFINITION: ToolDefinition = {
 
 export const MARKDOWN_TO_HTML_MANIFEST: FeatureManifest = {
   id: 'markdown-to-html',
-  title: "Markdown to HTML",
-  shortDescription: "Markdown Markdown to HTML Convert Markdown to clean, sanitized HTML",
+  title: "Markdown a HTML",
+  shortDescription: "Markdown a HTML: analiza, limpia y transforma texto con vista previa y exportación directa.",
   category: 'text',
   experienceKind: 'transformer',
   route: 'tool/markdown-to-html',

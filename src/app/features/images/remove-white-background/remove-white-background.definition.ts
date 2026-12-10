@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const REMOVE_WHITE_BACKGROUND_DEFINITION: ToolDefinition = {
   "id": "remove-white-background",
-  "name": "Remove White Background",
-  "shortDescription": "Image Remove White Background Turn white pixels transparent, including inside letters",
-  "description": "Image Remove White Background Turn white pixels transparent, including inside letters",
+  "name": "Eliminar White Fondo",
+  "shortDescription": "Eliminar White Fondo: procesa y transforma imágenes con vista previa y exportación directa.",
+  "description": "Eliminar White Fondo: procesa y transforma imágenes con vista previa y exportación directa.",
   "category": "images",
   "icon": "fx-image",
   "archetype": "file-workspace",
@@ -58,8 +58,8 @@ export const REMOVE_WHITE_BACKGROUND_DEFINITION: ToolDefinition = {
 
 export const REMOVE_WHITE_BACKGROUND_MANIFEST: FeatureManifest = {
   id: 'remove-white-background',
-  title: "Remove White Background",
-  shortDescription: "Image Remove White Background Turn white pixels transparent, including inside letters",
+  title: "Eliminar White Fondo",
+  shortDescription: "Eliminar White Fondo: procesa y transforma imágenes con vista previa y exportación directa.",
   category: 'images',
   experienceKind: 'transformer',
   route: 'tool/remove-white-background',

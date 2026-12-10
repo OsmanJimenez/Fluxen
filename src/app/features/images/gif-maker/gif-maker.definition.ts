@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const GIF_MAKER_DEFINITION: ToolDefinition = {
   "id": "gif-maker",
-  "name": "GIF Maker",
-  "shortDescription": "Image GIF Maker Animated GIFs from a sequence of images",
-  "description": "Image GIF Maker Animated GIFs from a sequence of images",
+  "name": "GIF Creador",
+  "shortDescription": "GIF Creador: procesa y transforma imágenes con vista previa y exportación directa.",
+  "description": "GIF Creador: procesa y transforma imágenes con vista previa y exportación directa.",
   "category": "images",
   "icon": "fx-image",
   "archetype": "file-workspace",
@@ -47,8 +47,8 @@ export const GIF_MAKER_DEFINITION: ToolDefinition = {
 
 export const GIF_MAKER_MANIFEST: FeatureManifest = {
   id: 'gif-maker',
-  title: "GIF Maker",
-  shortDescription: "Image GIF Maker Animated GIFs from a sequence of images",
+  title: "GIF Creador",
+  shortDescription: "GIF Creador: procesa y transforma imágenes con vista previa y exportación directa.",
   category: 'images',
   experienceKind: 'transformer',
   route: 'tool/gif-maker',

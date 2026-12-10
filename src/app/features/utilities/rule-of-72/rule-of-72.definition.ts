@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const RULE_OF_72_DEFINITION: ToolDefinition = {
   "id": "rule-of-72",
-  "name": "Rule of 72",
-  "shortDescription": "Rule of 72 Years for an investment to double",
-  "description": "Rule of 72 Years for an investment to double",
+  "name": "Regla del 72",
+  "shortDescription": "Regla del 72: calcula, convierte o genera resultados al instante con vista previa y exportación directa.",
+  "description": "Regla del 72: calcula, convierte o genera resultados al instante con vista previa y exportación directa.",
   "category": "utilities",
   "icon": "fx-calculator",
   "archetype": "calculator",
@@ -46,8 +46,8 @@ export const RULE_OF_72_DEFINITION: ToolDefinition = {
 
 export const RULE_OF_72_MANIFEST: FeatureManifest = {
   id: 'rule-of-72',
-  title: "Rule of 72",
-  shortDescription: "Rule of 72 Years for an investment to double",
+  title: "Regla del 72",
+  shortDescription: "Regla del 72: calcula, convierte o genera resultados al instante con vista previa y exportación directa.",
   category: 'utilities',
   experienceKind: 'calculator',
   route: 'tool/rule-of-72',

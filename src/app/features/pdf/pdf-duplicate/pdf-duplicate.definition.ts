@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const PDF_DUPLICATE_DEFINITION: ToolDefinition = {
   "id": "pdf-duplicate",
-  "name": "Duplicate Pages",
-  "shortDescription": "PDF Duplicate Pages Copy pages within a document",
-  "description": "PDF Duplicate Pages Copy pages within a document",
+  "name": "Duplicar páginas PDF",
+  "shortDescription": "Repite páginas seleccionadas dentro del mismo documento PDF.",
+  "description": "Repite páginas seleccionadas dentro del mismo documento PDF.",
   "category": "pdf",
   "icon": "fx-pdf",
   "archetype": "file-workspace",
@@ -45,8 +45,8 @@ export const PDF_DUPLICATE_DEFINITION: ToolDefinition = {
 
 export const PDF_DUPLICATE_MANIFEST: FeatureManifest = {
   id: 'pdf-duplicate',
-  title: "Duplicate Pages",
-  shortDescription: "PDF Duplicate Pages Copy pages within a document",
+  title: "Duplicar páginas PDF",
+  shortDescription: "Repite páginas seleccionadas dentro del mismo documento PDF.",
   category: 'pdf',
   experienceKind: 'transformer',
   route: 'tool/pdf-duplicate',

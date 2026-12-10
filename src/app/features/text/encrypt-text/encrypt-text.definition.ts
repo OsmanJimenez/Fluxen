@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const ENCRYPT_TEXT_DEFINITION: ToolDefinition = {
   "id": "encrypt-text",
-  "name": "Encrypt Text",
-  "shortDescription": "Text Encrypt Text Turn a message into password-protected Base64",
-  "description": "Text Encrypt Text Turn a message into password-protected Base64",
+  "name": "Cifrar texto",
+  "shortDescription": "Convierte un mensaje en texto cifrado con contraseña (AES-256-GCM).",
+  "description": "Convierte un mensaje en texto cifrado con contraseña (AES-256-GCM).",
   "category": "text",
   "icon": "fx-text",
   "archetype": "text-transform",
@@ -46,8 +46,8 @@ export const ENCRYPT_TEXT_DEFINITION: ToolDefinition = {
 
 export const ENCRYPT_TEXT_MANIFEST: FeatureManifest = {
   id: 'encrypt-text',
-  title: "Encrypt Text",
-  shortDescription: "Text Encrypt Text Turn a message into password-protected Base64",
+  title: "Cifrar texto",
+  shortDescription: "Convierte un mensaje en texto cifrado con contraseña (AES-256-GCM).",
   category: 'text',
   experienceKind: 'transformer',
   route: 'tool/encrypt-text',

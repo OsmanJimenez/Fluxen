@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const CSS_MINIFIER_DEFINITION: ToolDefinition = {
   "id": "css-minifier",
-  "name": "CSS Minifier",
-  "shortDescription": "CSS Minifier Smaller CSS with strings and comments handled safely",
-  "description": "CSS Minifier Smaller CSS with strings and comments handled safely",
+  "name": "CSS Minificador",
+  "shortDescription": "CSS Minificador: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
+  "description": "CSS Minificador: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   "category": "developer",
   "icon": "fx-dev",
   "archetype": "text-transform",
@@ -46,8 +46,8 @@ export const CSS_MINIFIER_DEFINITION: ToolDefinition = {
 
 export const CSS_MINIFIER_MANIFEST: FeatureManifest = {
   id: 'css-minifier',
-  title: "CSS Minifier",
-  shortDescription: "CSS Minifier Smaller CSS with strings and comments handled safely",
+  title: "CSS Minificador",
+  shortDescription: "CSS Minificador: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   category: 'developer',
   experienceKind: 'transformer',
   route: 'tool/css-minifier',

@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const ZIP_TOOL_DEFINITION: ToolDefinition = {
   "id": "zip-tool",
-  "name": "ZIP Extractor",
-  "shortDescription": "ZIP Extractor 100% local en tu navegador sin subir datos a servidores.",
-  "description": "ZIP Extractor 100% local en tu navegador sin subir datos a servidores.",
+  "name": "Gestor ZIP",
+  "shortDescription": "Crea, inspecciona y extrae archivos ZIP directamente en tu dispositivo.",
+  "description": "Crea, inspecciona y extrae archivos ZIP directamente en tu dispositivo.",
   "category": "archives",
   "icon": "fx-archive",
   "archetype": "file-workspace",
@@ -45,8 +45,8 @@ export const ZIP_TOOL_DEFINITION: ToolDefinition = {
 
 export const ZIP_TOOL_MANIFEST: FeatureManifest = {
   id: 'zip-tool',
-  title: "ZIP Extractor",
-  shortDescription: "ZIP Extractor 100% local en tu navegador sin subir datos a servidores.",
+  title: "Gestor ZIP",
+  shortDescription: "Crea, inspecciona y extrae archivos ZIP directamente en tu dispositivo.",
   category: 'archives',
   experienceKind: 'transformer',
   route: 'tool/zip-tool',

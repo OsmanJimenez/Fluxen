@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const FILE_COMPARE_DEFINITION: ToolDefinition = {
   "id": "file-compare",
-  "name": "File Compare",
-  "shortDescription": "File Compare Check whether two files are byte-for-byte identical",
-  "description": "File Compare Check whether two files are byte-for-byte identical",
+  "name": "Comparar archivos",
+  "shortDescription": "Comprueba si dos archivos son idénticos byte a byte y ubica diferencias.",
+  "description": "Comprueba si dos archivos son idénticos byte a byte y ubica diferencias.",
   "category": "utilities",
   "icon": "fx-calculator",
   "archetype": "file-workspace",
@@ -45,8 +45,8 @@ export const FILE_COMPARE_DEFINITION: ToolDefinition = {
 
 export const FILE_COMPARE_MANIFEST: FeatureManifest = {
   id: 'file-compare',
-  title: "File Compare",
-  shortDescription: "File Compare Check whether two files are byte-for-byte identical",
+  title: "Comparar archivos",
+  shortDescription: "Comprueba si dos archivos son idénticos byte a byte y ubica diferencias.",
   category: 'utilities',
   experienceKind: 'transformer',
   route: 'tool/file-compare',

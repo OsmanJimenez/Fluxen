@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const COUNTDOWN_TIMER_DEFINITION: ToolDefinition = {
   "id": "countdown-timer",
-  "name": "Countdown",
-  "shortDescription": "Countdown Live countdown to (or time since) any date",
-  "description": "Countdown Live countdown to (or time since) any date",
+  "name": "Cuenta regresiva",
+  "shortDescription": "Muestra el tiempo restante o transcurrido respecto a cualquier fecha.",
+  "description": "Muestra el tiempo restante o transcurrido respecto a cualquier fecha.",
   "category": "utilities",
   "icon": "fx-calculator",
   "archetype": "audio-synth",
@@ -45,8 +45,8 @@ export const COUNTDOWN_TIMER_DEFINITION: ToolDefinition = {
 
 export const COUNTDOWN_TIMER_MANIFEST: FeatureManifest = {
   id: 'countdown-timer',
-  title: "Countdown",
-  shortDescription: "Countdown Live countdown to (or time since) any date",
+  title: "Cuenta regresiva",
+  shortDescription: "Muestra el tiempo restante o transcurrido respecto a cualquier fecha.",
   category: 'utilities',
   experienceKind: 'generator',
   route: 'tool/countdown-timer',

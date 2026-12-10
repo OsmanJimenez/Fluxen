@@ -4,8 +4,8 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 export const EMBOSS_IMAGE_DEFINITION: ToolDefinition = {
   "id": "emboss-image",
   "name": "Emboss Effect",
-  "shortDescription": "Image Emboss Effect Raised relief look",
-  "description": "Image Emboss Effect Raised relief look",
+  "shortDescription": "Emboss Effect: procesa y transforma imágenes con vista previa y exportación directa.",
+  "description": "Emboss Effect: procesa y transforma imágenes con vista previa y exportación directa.",
   "category": "images",
   "icon": "fx-image",
   "archetype": "file-workspace",
@@ -48,7 +48,7 @@ export const EMBOSS_IMAGE_DEFINITION: ToolDefinition = {
 export const EMBOSS_IMAGE_MANIFEST: FeatureManifest = {
   id: 'emboss-image',
   title: "Emboss Effect",
-  shortDescription: "Image Emboss Effect Raised relief look",
+  shortDescription: "Emboss Effect: procesa y transforma imágenes con vista previa y exportación directa.",
   category: 'images',
   experienceKind: 'transformer',
   route: 'tool/emboss-image',

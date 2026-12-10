@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const AXIOS_GENERATOR_DEFINITION: ToolDefinition = {
   "id": "axios-generator",
-  "name": "Axios Code Generator",
-  "shortDescription": "Axios Code Generator Axios request code for any request",
-  "description": "Axios Code Generator Axios request code for any request",
+  "name": "Axios Code Generador",
+  "shortDescription": "Axios Code Generador: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
+  "description": "Axios Code Generador: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   "category": "developer",
   "icon": "fx-dev",
   "archetype": "text-transform",
@@ -46,8 +46,8 @@ export const AXIOS_GENERATOR_DEFINITION: ToolDefinition = {
 
 export const AXIOS_GENERATOR_MANIFEST: FeatureManifest = {
   id: 'axios-generator',
-  title: "Axios Code Generator",
-  shortDescription: "Axios Code Generator Axios request code for any request",
+  title: "Axios Code Generador",
+  shortDescription: "Axios Code Generador: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   category: 'developer',
   experienceKind: 'transformer',
   route: 'tool/axios-generator',

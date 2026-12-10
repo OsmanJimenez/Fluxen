@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const PDF_UNLOCK_DEFINITION: ToolDefinition = {
   "id": "pdf-unlock",
-  "name": "PDF Unlock",
-  "shortDescription": "PDF Unlock 100% local en tu navegador sin subir datos a servidores.",
-  "description": "PDF Unlock 100% local en tu navegador sin subir datos a servidores.",
+  "name": "Desbloquear PDF",
+  "shortDescription": "Eliminación de contraseña PDF (requiere motor nativo externo; estado documentado).",
+  "description": "Eliminación de contraseña PDF (requiere motor nativo externo; estado documentado).",
   "category": "pdf",
   "icon": "fx-pdf",
   "archetype": "file-workspace",
@@ -45,8 +45,8 @@ export const PDF_UNLOCK_DEFINITION: ToolDefinition = {
 
 export const PDF_UNLOCK_MANIFEST: FeatureManifest = {
   id: 'pdf-unlock',
-  title: "PDF Unlock",
-  shortDescription: "PDF Unlock 100% local en tu navegador sin subir datos a servidores.",
+  title: "Desbloquear PDF",
+  shortDescription: "Eliminación de contraseña PDF (requiere motor nativo externo; estado documentado).",
   category: 'pdf',
   experienceKind: 'transformer',
   route: 'tool/pdf-unlock',

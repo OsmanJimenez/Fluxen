@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const PDF_N_UP_DEFINITION: ToolDefinition = {
   "id": "pdf-n-up",
-  "name": "N-up PDF (Pages per Sheet)",
-  "shortDescription": "Put 2, 4, 6, 9 or 16 pages on each sheet to save paper",
-  "description": "Put 2, 4, 6, 9 or 16 pages on each sheet to save paper",
+  "name": "Múltiples páginas por hoja (N-Up)",
+  "shortDescription": "Agrupa 2, 4 o más páginas PDF en una sola hoja para impresión.",
+  "description": "Agrupa 2, 4 o más páginas PDF en una sola hoja para impresión.",
   "category": "pdf",
   "icon": "fx-pdf",
   "archetype": "file-workspace",
@@ -46,8 +46,8 @@ export const PDF_N_UP_DEFINITION: ToolDefinition = {
 
 export const PDF_N_UP_MANIFEST: FeatureManifest = {
   id: 'pdf-n-up',
-  title: "N-up PDF (Pages per Sheet)",
-  shortDescription: "Put 2, 4, 6, 9 or 16 pages on each sheet to save paper",
+  title: "Múltiples páginas por hoja (N-Up)",
+  shortDescription: "Agrupa 2, 4 o más páginas PDF en una sola hoja para impresión.",
   category: 'pdf',
   experienceKind: 'transformer',
   route: 'tool/pdf-n-up',

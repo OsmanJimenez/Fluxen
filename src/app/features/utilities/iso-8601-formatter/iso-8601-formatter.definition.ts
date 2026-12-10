@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const ISO_8601_FORMATTER_DEFINITION: ToolDefinition = {
   "id": "iso-8601-formatter",
-  "name": "ISO 8601 Formatter",
-  "shortDescription": "ISO 8601 Formatter A date in ISO 8601, RFC 2822, Unix and more",
-  "description": "ISO 8601 Formatter A date in ISO 8601, RFC 2822, Unix and more",
+  "name": "ISO 8601 Formateador",
+  "shortDescription": "ISO 8601 Formateador: calcula, convierte o genera resultados al instante con vista previa y exportación directa.",
+  "description": "ISO 8601 Formateador: calcula, convierte o genera resultados al instante con vista previa y exportación directa.",
   "category": "utilities",
   "icon": "fx-calculator",
   "archetype": "calculator",
@@ -46,8 +46,8 @@ export const ISO_8601_FORMATTER_DEFINITION: ToolDefinition = {
 
 export const ISO_8601_FORMATTER_MANIFEST: FeatureManifest = {
   id: 'iso-8601-formatter',
-  title: "ISO 8601 Formatter",
-  shortDescription: "ISO 8601 Formatter A date in ISO 8601, RFC 2822, Unix and more",
+  title: "ISO 8601 Formateador",
+  shortDescription: "ISO 8601 Formateador: calcula, convierte o genera resultados al instante con vista previa y exportación directa.",
   category: 'utilities',
   experienceKind: 'calculator',
   route: 'tool/iso-8601-formatter',

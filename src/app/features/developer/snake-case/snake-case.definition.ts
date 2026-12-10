@@ -4,8 +4,8 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 export const SNAKE_CASE_DEFINITION: ToolDefinition = {
   "id": "snake-case",
   "name": "snake_case",
-  "shortDescription": "Text snake_case Convert text to snake_case",
-  "description": "Text snake_case Convert text to snake_case",
+  "shortDescription": "snake_case: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
+  "description": "snake_case: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   "category": "developer",
   "icon": "fx-dev",
   "archetype": "text-transform",
@@ -47,7 +47,7 @@ export const SNAKE_CASE_DEFINITION: ToolDefinition = {
 export const SNAKE_CASE_MANIFEST: FeatureManifest = {
   id: 'snake-case',
   title: "snake_case",
-  shortDescription: "Text snake_case Convert text to snake_case",
+  shortDescription: "snake_case: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   category: 'developer',
   experienceKind: 'transformer',
   route: 'tool/snake-case',

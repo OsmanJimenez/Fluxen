@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const SQL_IN_CLAUSE_DEFINITION: ToolDefinition = {
   "id": "sql-in-clause",
-  "name": "SQL IN Clause Generator",
-  "shortDescription": "SQL IN Clause Generator Turn a list of values into IN (…)",
-  "description": "SQL IN Clause Generator Turn a list of values into IN (…)",
+  "name": "SQL IN Clause Generador",
+  "shortDescription": "SQL IN Clause Generador: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
+  "description": "SQL IN Clause Generador: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   "category": "developer",
   "icon": "fx-dev",
   "archetype": "text-transform",
@@ -47,8 +47,8 @@ export const SQL_IN_CLAUSE_DEFINITION: ToolDefinition = {
 
 export const SQL_IN_CLAUSE_MANIFEST: FeatureManifest = {
   id: 'sql-in-clause',
-  title: "SQL IN Clause Generator",
-  shortDescription: "SQL IN Clause Generator Turn a list of values into IN (…)",
+  title: "SQL IN Clause Generador",
+  shortDescription: "SQL IN Clause Generador: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   category: 'developer',
   experienceKind: 'transformer',
   route: 'tool/sql-in-clause',

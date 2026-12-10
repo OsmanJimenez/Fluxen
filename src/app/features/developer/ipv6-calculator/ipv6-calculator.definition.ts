@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const IPV6_CALCULATOR_DEFINITION: ToolDefinition = {
   "id": "ipv6-calculator",
-  "name": "IPv6 Calculator",
-  "shortDescription": "IPv6 Calculator Compress, expand and analyse IPv6 addresses and prefixes",
-  "description": "IPv6 Calculator Compress, expand and analyse IPv6 addresses and prefixes",
+  "name": "IPv6 Calculadora",
+  "shortDescription": "IPv6 Calculadora: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
+  "description": "IPv6 Calculadora: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   "category": "developer",
   "icon": "fx-dev",
   "archetype": "calculator",
@@ -45,8 +45,8 @@ export const IPV6_CALCULATOR_DEFINITION: ToolDefinition = {
 
 export const IPV6_CALCULATOR_MANIFEST: FeatureManifest = {
   id: 'ipv6-calculator',
-  title: "IPv6 Calculator",
-  shortDescription: "IPv6 Calculator Compress, expand and analyse IPv6 addresses and prefixes",
+  title: "IPv6 Calculadora",
+  shortDescription: "IPv6 Calculadora: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   category: 'developer',
   experienceKind: 'calculator',
   route: 'tool/ipv6-calculator',

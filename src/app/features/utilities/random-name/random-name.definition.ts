@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const RANDOM_NAME_DEFINITION: ToolDefinition = {
   "id": "random-name",
-  "name": "Random Name Generator",
-  "shortDescription": "Random Name Generator Made-up names and usernames for testing",
-  "description": "Random Name Generator Made-up names and usernames for testing",
+  "name": "Aleatorio Nombres Generador",
+  "shortDescription": "Aleatorio Nombres Generador: calcula, convierte o genera resultados al instante con vista previa y exportación directa.",
+  "description": "Aleatorio Nombres Generador: calcula, convierte o genera resultados al instante con vista previa y exportación directa.",
   "category": "utilities",
   "icon": "fx-calculator",
   "archetype": "calculator",
@@ -45,8 +45,8 @@ export const RANDOM_NAME_DEFINITION: ToolDefinition = {
 
 export const RANDOM_NAME_MANIFEST: FeatureManifest = {
   id: 'random-name',
-  title: "Random Name Generator",
-  shortDescription: "Random Name Generator Made-up names and usernames for testing",
+  title: "Aleatorio Nombres Generador",
+  shortDescription: "Aleatorio Nombres Generador: calcula, convierte o genera resultados al instante con vista previa y exportación directa.",
   category: 'utilities',
   experienceKind: 'calculator',
   route: 'tool/random-name',

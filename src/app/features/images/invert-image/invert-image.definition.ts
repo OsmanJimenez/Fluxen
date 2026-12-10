@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const INVERT_IMAGE_DEFINITION: ToolDefinition = {
   "id": "invert-image",
-  "name": "Invert Colors",
-  "shortDescription": "Image Invert Colors Negative of an image",
-  "description": "Image Invert Colors Negative of an image",
+  "name": "Invert Colores",
+  "shortDescription": "Invert Colores: procesa y transforma imágenes con vista previa y exportación directa.",
+  "description": "Invert Colores: procesa y transforma imágenes con vista previa y exportación directa.",
   "category": "images",
   "icon": "fx-image",
   "archetype": "file-workspace",
@@ -47,8 +47,8 @@ export const INVERT_IMAGE_DEFINITION: ToolDefinition = {
 
 export const INVERT_IMAGE_MANIFEST: FeatureManifest = {
   id: 'invert-image',
-  title: "Invert Colors",
-  shortDescription: "Image Invert Colors Negative of an image",
+  title: "Invert Colores",
+  shortDescription: "Invert Colores: procesa y transforma imágenes con vista previa y exportación directa.",
   category: 'images',
   experienceKind: 'transformer',
   route: 'tool/invert-image',

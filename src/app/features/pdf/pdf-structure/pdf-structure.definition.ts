@@ -4,8 +4,8 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 export const PDF_STRUCTURE_DEFINITION: ToolDefinition = {
   "id": "pdf-structure",
   "name": "PDF Structure Inspector",
-  "shortDescription": "PDF PDF Structure Inspector Version, pages, fonts, attachments, color spaces and annotations",
-  "description": "PDF PDF Structure Inspector Version, pages, fonts, attachments, color spaces and annotations",
+  "shortDescription": "PDF Structure Inspector: gestiona y transforma documentos pdf con vista previa y exportación directa.",
+  "description": "PDF Structure Inspector: gestiona y transforma documentos pdf con vista previa y exportación directa.",
   "category": "pdf",
   "icon": "fx-pdf",
   "archetype": "file-workspace",
@@ -46,7 +46,7 @@ export const PDF_STRUCTURE_DEFINITION: ToolDefinition = {
 export const PDF_STRUCTURE_MANIFEST: FeatureManifest = {
   id: 'pdf-structure',
   title: "PDF Structure Inspector",
-  shortDescription: "PDF PDF Structure Inspector Version, pages, fonts, attachments, color spaces and annotations",
+  shortDescription: "PDF Structure Inspector: gestiona y transforma documentos pdf con vista previa y exportación directa.",
   category: 'pdf',
   experienceKind: 'transformer',
   route: 'tool/pdf-structure',

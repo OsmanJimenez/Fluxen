@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const MORTGAGE_CALCULATOR_DEFINITION: ToolDefinition = {
   "id": "mortgage-calculator",
-  "name": "Mortgage Calculator",
-  "shortDescription": "Mortgage Calculator Monthly payment, total interest and amortization",
-  "description": "Mortgage Calculator Monthly payment, total interest and amortization",
+  "name": "Calculadora de hipoteca",
+  "shortDescription": "Estima cuota hipotecaria mensual incluyendo enganche e impuestos.",
+  "description": "Estima cuota hipotecaria mensual incluyendo enganche e impuestos.",
   "category": "utilities",
   "icon": "fx-calculator",
   "archetype": "calculator",
@@ -45,8 +45,8 @@ export const MORTGAGE_CALCULATOR_DEFINITION: ToolDefinition = {
 
 export const MORTGAGE_CALCULATOR_MANIFEST: FeatureManifest = {
   id: 'mortgage-calculator',
-  title: "Mortgage Calculator",
-  shortDescription: "Mortgage Calculator Monthly payment, total interest and amortization",
+  title: "Calculadora de hipoteca",
+  shortDescription: "Estima cuota hipotecaria mensual incluyendo enganche e impuestos.",
   category: 'utilities',
   experienceKind: 'calculator',
   route: 'tool/mortgage-calculator',

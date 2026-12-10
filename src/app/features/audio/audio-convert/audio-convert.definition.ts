@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const AUDIO_CONVERT_DEFINITION: ToolDefinition = {
   "id": "audio-convert",
-  "name": "Convertir audio",
+  "name": "Convertir Audio",
   "shortDescription": "Reproduce y convierte pistas de audio entre WAV, M4A y OGG.",
-  "description": "Convierte archivos MP3, WAV, FLAC, OGG o M4A localmente con reproductor integrado para original y resultado.",
+  "description": "Reproduce y convierte pistas de audio entre WAV, M4A y OGG.",
   "category": "audio",
   "icon": "fx-audio",
   "inputFormats": [
@@ -72,7 +72,7 @@ export const AUDIO_CONVERT_DEFINITION: ToolDefinition = {
 
 export const AUDIO_CONVERT_MANIFEST: FeatureManifest = {
   id: 'audio-convert',
-  title: "Convertir audio",
+  title: "Convertir Audio",
   shortDescription: "Reproduce y convierte pistas de audio entre WAV, M4A y OGG.",
   category: 'audio',
   experienceKind: 'transformer',

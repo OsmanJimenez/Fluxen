@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const VIDEO_THUMBNAILS_DEFINITION: ToolDefinition = {
   "id": "video-thumbnails",
-  "name": "Video Thumbnails",
-  "shortDescription": "Video Video Thumbnails A grid of evenly spaced thumbnails from a video",
-  "description": "Video Video Thumbnails A grid of evenly spaced thumbnails from a video",
+  "name": "Video Miniaturas",
+  "shortDescription": "Video Miniaturas: edita, recorta y convierte archivos de video con vista previa y exportación directa.",
+  "description": "Video Miniaturas: edita, recorta y convierte archivos de video con vista previa y exportación directa.",
   "category": "video",
   "icon": "fx-video",
   "archetype": "file-workspace",
@@ -45,8 +45,8 @@ export const VIDEO_THUMBNAILS_DEFINITION: ToolDefinition = {
 
 export const VIDEO_THUMBNAILS_MANIFEST: FeatureManifest = {
   id: 'video-thumbnails',
-  title: "Video Thumbnails",
-  shortDescription: "Video Video Thumbnails A grid of evenly spaced thumbnails from a video",
+  title: "Video Miniaturas",
+  shortDescription: "Video Miniaturas: edita, recorta y convierte archivos de video con vista previa y exportación directa.",
   category: 'video',
   experienceKind: 'transformer',
   route: 'tool/video-thumbnails',

@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const WINDOWS_WINDOW_FRAME_DEFINITION: ToolDefinition = {
   "id": "windows-window-frame",
-  "name": "Windows Window Frame",
-  "shortDescription": "Image Windows Window Frame Screenshot in a Windows-style title bar",
-  "description": "Image Windows Window Frame Screenshot in a Windows-style title bar",
+  "name": "Windows Window Fotograma",
+  "shortDescription": "Windows Window Fotograma: procesa y transforma imágenes con vista previa y exportación directa.",
+  "description": "Windows Window Fotograma: procesa y transforma imágenes con vista previa y exportación directa.",
   "category": "images",
   "icon": "fx-image",
   "archetype": "file-workspace",
@@ -48,8 +48,8 @@ export const WINDOWS_WINDOW_FRAME_DEFINITION: ToolDefinition = {
 
 export const WINDOWS_WINDOW_FRAME_MANIFEST: FeatureManifest = {
   id: 'windows-window-frame',
-  title: "Windows Window Frame",
-  shortDescription: "Image Windows Window Frame Screenshot in a Windows-style title bar",
+  title: "Windows Window Fotograma",
+  shortDescription: "Windows Window Fotograma: procesa y transforma imágenes con vista previa y exportación directa.",
   category: 'images',
   experienceKind: 'transformer',
   route: 'tool/windows-window-frame',

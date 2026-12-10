@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const EXIF_VIEWER_DEFINITION: ToolDefinition = {
   "id": "exif-viewer",
-  "name": "EXIF Viewer",
-  "shortDescription": "Image EXIF Viewer See exactly what your photos reveal",
-  "description": "Image EXIF Viewer See exactly what your photos reveal",
+  "name": "Inspector EXIF",
+  "shortDescription": "Lee modelo de cámara, exposición, fecha y coordenadas GPS de una foto.",
+  "description": "Lee modelo de cámara, exposición, fecha y coordenadas GPS de una foto.",
   "category": "security",
   "icon": "fx-security",
   "archetype": "file-workspace",
@@ -45,8 +45,8 @@ export const EXIF_VIEWER_DEFINITION: ToolDefinition = {
 
 export const EXIF_VIEWER_MANIFEST: FeatureManifest = {
   id: 'exif-viewer',
-  title: "EXIF Viewer",
-  shortDescription: "Image EXIF Viewer See exactly what your photos reveal",
+  title: "Inspector EXIF",
+  shortDescription: "Lee modelo de cámara, exposición, fecha y coordenadas GPS de una foto.",
   category: 'security',
   experienceKind: 'transformer',
   route: 'tool/exif-viewer',

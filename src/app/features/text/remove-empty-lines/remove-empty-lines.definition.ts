@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const REMOVE_EMPTY_LINES_DEFINITION: ToolDefinition = {
   "id": "remove-empty-lines",
-  "name": "Remove Empty Lines",
-  "shortDescription": "Text Remove Empty Lines Delete blank lines",
-  "description": "Text Remove Empty Lines Delete blank lines",
+  "name": "Eliminar Vacías Líneas",
+  "shortDescription": "Eliminar Vacías Líneas: analiza, limpia y transforma texto con vista previa y exportación directa.",
+  "description": "Eliminar Vacías Líneas: analiza, limpia y transforma texto con vista previa y exportación directa.",
   "category": "text",
   "icon": "fx-text",
   "archetype": "text-transform",
@@ -47,8 +47,8 @@ export const REMOVE_EMPTY_LINES_DEFINITION: ToolDefinition = {
 
 export const REMOVE_EMPTY_LINES_MANIFEST: FeatureManifest = {
   id: 'remove-empty-lines',
-  title: "Remove Empty Lines",
-  shortDescription: "Text Remove Empty Lines Delete blank lines",
+  title: "Eliminar Vacías Líneas",
+  shortDescription: "Eliminar Vacías Líneas: analiza, limpia y transforma texto con vista previa y exportación directa.",
   category: 'text',
   experienceKind: 'transformer',
   route: 'tool/remove-empty-lines',

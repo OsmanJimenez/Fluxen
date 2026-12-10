@@ -4,8 +4,8 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 export const LINKEDIN_POST_IMAGE_DEFINITION: ToolDefinition = {
   "id": "linkedin-post-image",
   "name": "LinkedIn Post (1200×627)",
-  "shortDescription": "Image LinkedIn Post (1200×627) Feed images and article covers",
-  "description": "Image LinkedIn Post (1200×627) Feed images and article covers",
+  "shortDescription": "LinkedIn Post (1200×627): prepara gráficos y contenidos para redes sociales con vista previa y exportación directa.",
+  "description": "LinkedIn Post (1200×627): prepara gráficos y contenidos para redes sociales con vista previa y exportación directa.",
   "category": "social",
   "icon": "fx-social",
   "archetype": "generator",
@@ -47,7 +47,7 @@ export const LINKEDIN_POST_IMAGE_DEFINITION: ToolDefinition = {
 export const LINKEDIN_POST_IMAGE_MANIFEST: FeatureManifest = {
   id: 'linkedin-post-image',
   title: "LinkedIn Post (1200×627)",
-  shortDescription: "Image LinkedIn Post (1200×627) Feed images and article covers",
+  shortDescription: "LinkedIn Post (1200×627): prepara gráficos y contenidos para redes sociales con vista previa y exportación directa.",
   category: 'social',
   experienceKind: 'generator',
   route: 'tool/linkedin-post-image',

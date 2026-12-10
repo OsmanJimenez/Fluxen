@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const FILE_SIZE_ANALYZER_DEFINITION: ToolDefinition = {
   "id": "file-size-analyzer",
-  "name": "File Size Analyzer",
-  "shortDescription": "File Size Analyzer See what takes up space in a folder",
-  "description": "File Size Analyzer See what takes up space in a folder",
+  "name": "Archivo Tamaño Analizador",
+  "shortDescription": "Archivo Tamaño Analizador: calcula, convierte o genera resultados al instante con vista previa y exportación directa.",
+  "description": "Archivo Tamaño Analizador: calcula, convierte o genera resultados al instante con vista previa y exportación directa.",
   "category": "utilities",
   "icon": "fx-calculator",
   "archetype": "file-workspace",
@@ -46,8 +46,8 @@ export const FILE_SIZE_ANALYZER_DEFINITION: ToolDefinition = {
 
 export const FILE_SIZE_ANALYZER_MANIFEST: FeatureManifest = {
   id: 'file-size-analyzer',
-  title: "File Size Analyzer",
-  shortDescription: "File Size Analyzer See what takes up space in a folder",
+  title: "Archivo Tamaño Analizador",
+  shortDescription: "Archivo Tamaño Analizador: calcula, convierte o genera resultados al instante con vista previa y exportación directa.",
   category: 'utilities',
   experienceKind: 'transformer',
   route: 'tool/file-size-analyzer',

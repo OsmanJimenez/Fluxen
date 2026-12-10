@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const SPEED_CONVERTER_DEFINITION: ToolDefinition = {
   "id": "speed-converter",
-  "name": "Speed Converter",
-  "shortDescription": "Speed Converter Convert speed units instantly",
-  "description": "Speed Converter Convert speed units instantly",
+  "name": "Velocidad Conversor",
+  "shortDescription": "Velocidad Conversor: calcula, convierte o genera resultados al instante con vista previa y exportación directa.",
+  "description": "Velocidad Conversor: calcula, convierte o genera resultados al instante con vista previa y exportación directa.",
   "category": "utilities",
   "icon": "fx-calculator",
   "archetype": "calculator",
@@ -45,8 +45,8 @@ export const SPEED_CONVERTER_DEFINITION: ToolDefinition = {
 
 export const SPEED_CONVERTER_MANIFEST: FeatureManifest = {
   id: 'speed-converter',
-  title: "Speed Converter",
-  shortDescription: "Speed Converter Convert speed units instantly",
+  title: "Velocidad Conversor",
+  shortDescription: "Velocidad Conversor: calcula, convierte o genera resultados al instante con vista previa y exportación directa.",
   category: 'utilities',
   experienceKind: 'calculator',
   route: 'tool/speed-converter',

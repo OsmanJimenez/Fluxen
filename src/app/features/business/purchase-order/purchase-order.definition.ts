@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const PURCHASE_ORDER_DEFINITION: ToolDefinition = {
   "id": "purchase-order",
-  "name": "Purchase Order Generator",
-  "shortDescription": "Purchase Order Generator Purchase orders to send to suppliers",
-  "description": "Purchase Order Generator Purchase orders to send to suppliers",
+  "name": "Orden de compra Generador",
+  "shortDescription": "Orden de compra Generador: genera documentos comerciales y métricas de negocio con vista previa y exportación directa.",
+  "description": "Orden de compra Generador: genera documentos comerciales y métricas de negocio con vista previa y exportación directa.",
   "category": "business",
   "icon": "fx-business",
   "archetype": "business-doc",
@@ -45,8 +45,8 @@ export const PURCHASE_ORDER_DEFINITION: ToolDefinition = {
 
 export const PURCHASE_ORDER_MANIFEST: FeatureManifest = {
   id: 'purchase-order',
-  title: "Purchase Order Generator",
-  shortDescription: "Purchase Order Generator Purchase orders to send to suppliers",
+  title: "Orden de compra Generador",
+  shortDescription: "Orden de compra Generador: genera documentos comerciales y métricas de negocio con vista previa y exportación directa.",
   category: 'business',
   experienceKind: 'generator',
   route: 'tool/purchase-order',

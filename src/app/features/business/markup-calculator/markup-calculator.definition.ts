@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const MARKUP_CALCULATOR_DEFINITION: ToolDefinition = {
   "id": "markup-calculator",
-  "name": "Markup Calculator",
-  "shortDescription": "Markup Calculator Selling price from cost and markup",
-  "description": "Markup Calculator Selling price from cost and markup",
+  "name": "Markup Calculadora",
+  "shortDescription": "Markup Calculadora: genera documentos comerciales y métricas de negocio con vista previa y exportación directa.",
+  "description": "Markup Calculadora: genera documentos comerciales y métricas de negocio con vista previa y exportación directa.",
   "category": "business",
   "icon": "fx-business",
   "archetype": "calculator",
@@ -45,8 +45,8 @@ export const MARKUP_CALCULATOR_DEFINITION: ToolDefinition = {
 
 export const MARKUP_CALCULATOR_MANIFEST: FeatureManifest = {
   id: 'markup-calculator',
-  title: "Markup Calculator",
-  shortDescription: "Markup Calculator Selling price from cost and markup",
+  title: "Markup Calculadora",
+  shortDescription: "Markup Calculadora: genera documentos comerciales y métricas de negocio con vista previa y exportación directa.",
   category: 'business',
   experienceKind: 'calculator',
   route: 'tool/markup-calculator',

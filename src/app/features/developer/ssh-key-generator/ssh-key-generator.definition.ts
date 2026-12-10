@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const SSH_KEY_GENERATOR_DEFINITION: ToolDefinition = {
   "id": "ssh-key-generator",
-  "name": "SSH Key Generator",
-  "shortDescription": "SSH Key Generator id_ed25519 / id_rsa key pairs ready for ~/.ssh and GitHub",
-  "description": "SSH Key Generator id_ed25519 / id_rsa key pairs ready for ~/.ssh and GitHub",
+  "name": "SSH Key Generador",
+  "shortDescription": "SSH Key Generador: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
+  "description": "SSH Key Generador: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   "category": "developer",
   "icon": "fx-dev",
   "archetype": "generator",
@@ -46,8 +46,8 @@ export const SSH_KEY_GENERATOR_DEFINITION: ToolDefinition = {
 
 export const SSH_KEY_GENERATOR_MANIFEST: FeatureManifest = {
   id: 'ssh-key-generator',
-  title: "SSH Key Generator",
-  shortDescription: "SSH Key Generator id_ed25519 / id_rsa key pairs ready for ~/.ssh and GitHub",
+  title: "SSH Key Generador",
+  shortDescription: "SSH Key Generador: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   category: 'developer',
   experienceKind: 'generator',
   route: 'tool/ssh-key-generator',

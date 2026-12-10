@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const PERCENTAGE_CHANGE_DEFINITION: ToolDefinition = {
   "id": "percentage-change",
-  "name": "Percentage Change",
-  "shortDescription": "Percentage Change Increase or decrease between two values",
-  "description": "Percentage Change Increase or decrease between two values",
+  "name": "Cambio porcentual",
+  "shortDescription": "Cambio porcentual: calcula, convierte o genera resultados al instante con vista previa y exportación directa.",
+  "description": "Cambio porcentual: calcula, convierte o genera resultados al instante con vista previa y exportación directa.",
   "category": "utilities",
   "icon": "fx-calculator",
   "archetype": "calculator",
@@ -45,8 +45,8 @@ export const PERCENTAGE_CHANGE_DEFINITION: ToolDefinition = {
 
 export const PERCENTAGE_CHANGE_MANIFEST: FeatureManifest = {
   id: 'percentage-change',
-  title: "Percentage Change",
-  shortDescription: "Percentage Change Increase or decrease between two values",
+  title: "Cambio porcentual",
+  shortDescription: "Cambio porcentual: calcula, convierte o genera resultados al instante con vista previa y exportación directa.",
   category: 'utilities',
   experienceKind: 'calculator',
   route: 'tool/percentage-change',

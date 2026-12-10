@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const AUDIO_VOLUME_DEFINITION: ToolDefinition = {
   "id": "audio-volume",
-  "name": "Change Audio Volume",
-  "shortDescription": "Audio Change Audio Volume Make audio louder or quieter, with fades",
-  "description": "Audio Change Audio Volume Make audio louder or quieter, with fades",
+  "name": "Change Audio Volumen",
+  "shortDescription": "Change Audio Volumen: edita, analiza y sintetiza pistas de audio con vista previa y exportación directa.",
+  "description": "Change Audio Volumen: edita, analiza y sintetiza pistas de audio con vista previa y exportación directa.",
   "category": "audio",
   "icon": "fx-audio",
   "archetype": "file-workspace",
@@ -56,8 +56,8 @@ export const AUDIO_VOLUME_DEFINITION: ToolDefinition = {
 
 export const AUDIO_VOLUME_MANIFEST: FeatureManifest = {
   id: 'audio-volume',
-  title: "Change Audio Volume",
-  shortDescription: "Audio Change Audio Volume Make audio louder or quieter, with fades",
+  title: "Change Audio Volumen",
+  shortDescription: "Change Audio Volumen: edita, analiza y sintetiza pistas de audio con vista previa y exportación directa.",
   category: 'audio',
   experienceKind: 'transformer',
   route: 'tool/audio-volume',

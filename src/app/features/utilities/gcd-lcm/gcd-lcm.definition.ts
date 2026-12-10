@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const GCD_LCM_DEFINITION: ToolDefinition = {
   "id": "gcd-lcm",
-  "name": "GCD & LCM Calculator",
-  "shortDescription": "GCD & LCM Calculator Greatest common divisor and least common multiple",
-  "description": "GCD & LCM Calculator Greatest common divisor and least common multiple",
+  "name": "GCD & LCM Calculadora",
+  "shortDescription": "GCD & LCM Calculadora: calcula, convierte o genera resultados al instante con vista previa y exportación directa.",
+  "description": "GCD & LCM Calculadora: calcula, convierte o genera resultados al instante con vista previa y exportación directa.",
   "category": "utilities",
   "icon": "fx-calculator",
   "archetype": "calculator",
@@ -45,8 +45,8 @@ export const GCD_LCM_DEFINITION: ToolDefinition = {
 
 export const GCD_LCM_MANIFEST: FeatureManifest = {
   id: 'gcd-lcm',
-  title: "GCD & LCM Calculator",
-  shortDescription: "GCD & LCM Calculator Greatest common divisor and least common multiple",
+  title: "GCD & LCM Calculadora",
+  shortDescription: "GCD & LCM Calculadora: calcula, convierte o genera resultados al instante con vista previa y exportación directa.",
   category: 'utilities',
   experienceKind: 'calculator',
   route: 'tool/gcd-lcm',

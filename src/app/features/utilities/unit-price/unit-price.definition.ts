@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const UNIT_PRICE_DEFINITION: ToolDefinition = {
   "id": "unit-price",
-  "name": "Unit Price Comparison",
-  "shortDescription": "Unit Price Comparison Which pack is better value per gram, ml or piece",
-  "description": "Unit Price Comparison Which pack is better value per gram, ml or piece",
+  "name": "Precio unitario Comparación",
+  "shortDescription": "Precio unitario Comparación: calcula, convierte o genera resultados al instante con vista previa y exportación directa.",
+  "description": "Precio unitario Comparación: calcula, convierte o genera resultados al instante con vista previa y exportación directa.",
   "category": "utilities",
   "icon": "fx-calculator",
   "archetype": "calculator",
@@ -45,8 +45,8 @@ export const UNIT_PRICE_DEFINITION: ToolDefinition = {
 
 export const UNIT_PRICE_MANIFEST: FeatureManifest = {
   id: 'unit-price',
-  title: "Unit Price Comparison",
-  shortDescription: "Unit Price Comparison Which pack is better value per gram, ml or piece",
+  title: "Precio unitario Comparación",
+  shortDescription: "Precio unitario Comparación: calcula, convierte o genera resultados al instante con vista previa y exportación directa.",
   category: 'utilities',
   experienceKind: 'calculator',
   route: 'tool/unit-price',

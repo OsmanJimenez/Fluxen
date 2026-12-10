@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const MARKDOWN_EDITOR_DEFINITION: ToolDefinition = {
   "id": "markdown-editor",
-  "name": "Markdown Editor",
-  "shortDescription": "Markdown Editor 100% local en tu navegador sin subir datos a servidores.",
-  "description": "Markdown Editor 100% local en tu navegador sin subir datos a servidores.",
+  "name": "Editor Markdown",
+  "shortDescription": "Escribe Markdown con vista previa en vivo y exportación limpia.",
+  "description": "Escribe Markdown con vista previa en vivo y exportación limpia.",
   "category": "text",
   "icon": "fx-text",
   "archetype": "text-transform",
@@ -46,8 +46,8 @@ export const MARKDOWN_EDITOR_DEFINITION: ToolDefinition = {
 
 export const MARKDOWN_EDITOR_MANIFEST: FeatureManifest = {
   id: 'markdown-editor',
-  title: "Markdown Editor",
-  shortDescription: "Markdown Editor 100% local en tu navegador sin subir datos a servidores.",
+  title: "Editor Markdown",
+  shortDescription: "Escribe Markdown con vista previa en vivo y exportación limpia.",
   category: 'text',
   experienceKind: 'transformer',
   route: 'tool/markdown-editor',

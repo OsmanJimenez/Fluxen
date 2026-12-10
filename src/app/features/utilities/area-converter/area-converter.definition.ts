@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const AREA_CONVERTER_DEFINITION: ToolDefinition = {
   "id": "area-converter",
-  "name": "Area Converter",
-  "shortDescription": "Area Converter Convert area units instantly",
-  "description": "Area Converter Convert area units instantly",
+  "name": "Área Conversor",
+  "shortDescription": "Área Conversor: calcula, convierte o genera resultados al instante con vista previa y exportación directa.",
+  "description": "Área Conversor: calcula, convierte o genera resultados al instante con vista previa y exportación directa.",
   "category": "utilities",
   "icon": "fx-calculator",
   "archetype": "calculator",
@@ -45,8 +45,8 @@ export const AREA_CONVERTER_DEFINITION: ToolDefinition = {
 
 export const AREA_CONVERTER_MANIFEST: FeatureManifest = {
   id: 'area-converter',
-  title: "Area Converter",
-  shortDescription: "Area Converter Convert area units instantly",
+  title: "Área Conversor",
+  shortDescription: "Área Conversor: calcula, convierte o genera resultados al instante con vista previa y exportación directa.",
   category: 'utilities',
   experienceKind: 'calculator',
   route: 'tool/area-converter',

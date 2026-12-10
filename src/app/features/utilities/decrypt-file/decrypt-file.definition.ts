@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const DECRYPT_FILE_DEFINITION: ToolDefinition = {
   "id": "decrypt-file",
-  "name": "Decrypt File",
-  "shortDescription": "Decrypt File Open a .enc file encrypted with Encrypt File",
-  "description": "Decrypt File Open a .enc file encrypted with Encrypt File",
+  "name": "Descifrar archivo",
+  "shortDescription": "Abre archivos .enc cifrados con Fluxen verificando su integridad.",
+  "description": "Abre archivos .enc cifrados con Fluxen verificando su integridad.",
   "category": "utilities",
   "icon": "fx-calculator",
   "archetype": "file-workspace",
@@ -52,8 +52,8 @@ export const DECRYPT_FILE_DEFINITION: ToolDefinition = {
 
 export const DECRYPT_FILE_MANIFEST: FeatureManifest = {
   id: 'decrypt-file',
-  title: "Decrypt File",
-  shortDescription: "Decrypt File Open a .enc file encrypted with Encrypt File",
+  title: "Descifrar archivo",
+  shortDescription: "Abre archivos .enc cifrados con Fluxen verificando su integridad.",
   category: 'utilities',
   experienceKind: 'transformer',
   route: 'tool/decrypt-file',

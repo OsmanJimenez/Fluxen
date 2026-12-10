@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const PNG_TO_WEBP_DEFINITION: ToolDefinition = {
   "id": "png-to-webp",
-  "name": "PNG to WebP",
-  "shortDescription": "Image PNG to WebP Convert PNG images to WebP, one or many",
-  "description": "Image PNG to WebP Convert PNG images to WebP, one or many",
+  "name": "PNG a WebP",
+  "shortDescription": "PNG a WebP: procesa y transforma imágenes con vista previa y exportación directa.",
+  "description": "PNG a WebP: procesa y transforma imágenes con vista previa y exportación directa.",
   "category": "images",
   "icon": "fx-image",
   "archetype": "file-workspace",
@@ -48,8 +48,8 @@ export const PNG_TO_WEBP_DEFINITION: ToolDefinition = {
 
 export const PNG_TO_WEBP_MANIFEST: FeatureManifest = {
   id: 'png-to-webp',
-  title: "PNG to WebP",
-  shortDescription: "Image PNG to WebP Convert PNG images to WebP, one or many",
+  title: "PNG a WebP",
+  shortDescription: "PNG a WebP: procesa y transforma imágenes con vista previa y exportación directa.",
   category: 'images',
   experienceKind: 'transformer',
   route: 'tool/png-to-webp',

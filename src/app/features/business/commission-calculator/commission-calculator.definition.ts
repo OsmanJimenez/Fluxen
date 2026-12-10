@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const COMMISSION_CALCULATOR_DEFINITION: ToolDefinition = {
   "id": "commission-calculator",
-  "name": "Commission Calculator",
-  "shortDescription": "Commission Calculator Sales commission and total earnings",
-  "description": "Commission Calculator Sales commission and total earnings",
+  "name": "Commission Calculadora",
+  "shortDescription": "Commission Calculadora: genera documentos comerciales y métricas de negocio con vista previa y exportación directa.",
+  "description": "Commission Calculadora: genera documentos comerciales y métricas de negocio con vista previa y exportación directa.",
   "category": "business",
   "icon": "fx-business",
   "archetype": "calculator",
@@ -45,8 +45,8 @@ export const COMMISSION_CALCULATOR_DEFINITION: ToolDefinition = {
 
 export const COMMISSION_CALCULATOR_MANIFEST: FeatureManifest = {
   id: 'commission-calculator',
-  title: "Commission Calculator",
-  shortDescription: "Commission Calculator Sales commission and total earnings",
+  title: "Commission Calculadora",
+  shortDescription: "Commission Calculadora: genera documentos comerciales y métricas de negocio con vista previa y exportación directa.",
   category: 'business',
   experienceKind: 'calculator',
   route: 'tool/commission-calculator',

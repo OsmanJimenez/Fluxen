@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const DIFF_CHECKER_DEFINITION: ToolDefinition = {
   "id": "diff-checker",
-  "name": "Diff Checker",
-  "shortDescription": "Diff Checker 100% local en tu navegador sin subir datos a servidores.",
-  "description": "Diff Checker 100% local en tu navegador sin subir datos a servidores.",
+  "name": "Comparador de texto y código",
+  "shortDescription": "Resalta líneas añadidas y eliminadas entre dos versiones.",
+  "description": "Resalta líneas añadidas y eliminadas entre dos versiones.",
   "category": "developer",
   "icon": "fx-dev",
   "archetype": "text-transform",
@@ -46,8 +46,8 @@ export const DIFF_CHECKER_DEFINITION: ToolDefinition = {
 
 export const DIFF_CHECKER_MANIFEST: FeatureManifest = {
   id: 'diff-checker',
-  title: "Diff Checker",
-  shortDescription: "Diff Checker 100% local en tu navegador sin subir datos a servidores.",
+  title: "Comparador de texto y código",
+  shortDescription: "Resalta líneas añadidas y eliminadas entre dos versiones.",
   category: 'developer',
   experienceKind: 'transformer',
   route: 'tool/diff-checker',

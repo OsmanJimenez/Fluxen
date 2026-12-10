@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const PPTX_TO_PDF_DEFINITION: ToolDefinition = {
   "id": "pptx-to-pdf",
-  "name": "PowerPoint (PPTX) a PDF",
-  "shortDescription": "Reconstrucción estructural de diapositivas PPTX a páginas PDF 16:9.",
-  "description": "Extrae el contenido textual de cada diapositiva de un archivo .pptx en un PDF apaisado 16:9.",
+  "name": "PowerPoint a PDF",
+  "shortDescription": "Convierte presentaciones PPTX a diapositivas en formato PDF.",
+  "description": "Convierte presentaciones PPTX a diapositivas en formato PDF.",
   "category": "office",
   "icon": "fx-office",
   "inputFormats": [
@@ -33,6 +33,7 @@ export const PPTX_TO_PDF_DEFINITION: ToolDefinition = {
   "availability": "available",
   "parameters": [],
   "keywords": [
+    "powerpoint (pptx) a pdf",
     "powerpoint",
     "pptx",
     "diapositivas",
@@ -44,8 +45,8 @@ export const PPTX_TO_PDF_DEFINITION: ToolDefinition = {
 
 export const PPTX_TO_PDF_MANIFEST: FeatureManifest = {
   id: 'pptx-to-pdf',
-  title: "PowerPoint (PPTX) a PDF",
-  shortDescription: "Reconstrucción estructural de diapositivas PPTX a páginas PDF 16:9.",
+  title: "PowerPoint a PDF",
+  shortDescription: "Convierte presentaciones PPTX a diapositivas en formato PDF.",
   category: 'office',
   experienceKind: 'transformer',
   route: 'tool/pptx-to-pdf',

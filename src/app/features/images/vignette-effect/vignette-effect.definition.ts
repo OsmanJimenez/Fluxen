@@ -4,8 +4,8 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 export const VIGNETTE_EFFECT_DEFINITION: ToolDefinition = {
   "id": "vignette-effect",
   "name": "Vignette",
-  "shortDescription": "Image Vignette Darken the edges to focus attention",
-  "description": "Image Vignette Darken the edges to focus attention",
+  "shortDescription": "Vignette: procesa y transforma imágenes con vista previa y exportación directa.",
+  "description": "Vignette: procesa y transforma imágenes con vista previa y exportación directa.",
   "category": "images",
   "icon": "fx-image",
   "archetype": "file-workspace",
@@ -59,7 +59,7 @@ export const VIGNETTE_EFFECT_DEFINITION: ToolDefinition = {
 export const VIGNETTE_EFFECT_MANIFEST: FeatureManifest = {
   id: 'vignette-effect',
   title: "Vignette",
-  shortDescription: "Image Vignette Darken the edges to focus attention",
+  shortDescription: "Vignette: procesa y transforma imágenes con vista previa y exportación directa.",
   category: 'images',
   experienceKind: 'transformer',
   route: 'tool/vignette-effect',

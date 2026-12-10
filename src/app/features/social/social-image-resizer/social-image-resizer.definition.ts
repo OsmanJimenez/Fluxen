@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const SOCIAL_IMAGE_RESIZER_DEFINITION: ToolDefinition = {
   "id": "social-image-resizer",
-  "name": "Social Image Resizer",
-  "shortDescription": "Image Social Image Resizer Fit a photo to any platform size with safe areas",
-  "description": "Image Social Image Resizer Fit a photo to any platform size with safe areas",
+  "name": "Social Imagen Redimensionador",
+  "shortDescription": "Social Imagen Redimensionador: prepara gráficos y contenidos para redes sociales con vista previa y exportación directa.",
+  "description": "Social Imagen Redimensionador: prepara gráficos y contenidos para redes sociales con vista previa y exportación directa.",
   "category": "social",
   "icon": "fx-social",
   "archetype": "generator",
@@ -46,8 +46,8 @@ export const SOCIAL_IMAGE_RESIZER_DEFINITION: ToolDefinition = {
 
 export const SOCIAL_IMAGE_RESIZER_MANIFEST: FeatureManifest = {
   id: 'social-image-resizer',
-  title: "Social Image Resizer",
-  shortDescription: "Image Social Image Resizer Fit a photo to any platform size with safe areas",
+  title: "Social Imagen Redimensionador",
+  shortDescription: "Social Imagen Redimensionador: prepara gráficos y contenidos para redes sociales con vista previa y exportación directa.",
   category: 'social',
   experienceKind: 'generator',
   route: 'tool/social-image-resizer',

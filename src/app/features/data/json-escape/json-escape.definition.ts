@@ -4,8 +4,8 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 export const JSON_ESCAPE_DEFINITION: ToolDefinition = {
   "id": "json-escape",
   "name": "JSON Escape",
-  "shortDescription": "JSON JSON Escape Turn text into a JSON string literal",
-  "description": "JSON JSON Escape Turn text into a JSON string literal",
+  "shortDescription": "JSON Escape: convierte, valida y analiza datos estructurados con vista previa y exportación directa.",
+  "description": "JSON Escape: convierte, valida y analiza datos estructurados con vista previa y exportación directa.",
   "category": "data",
   "icon": "fx-data",
   "archetype": "text-transform",
@@ -47,7 +47,7 @@ export const JSON_ESCAPE_DEFINITION: ToolDefinition = {
 export const JSON_ESCAPE_MANIFEST: FeatureManifest = {
   id: 'json-escape',
   title: "JSON Escape",
-  shortDescription: "JSON JSON Escape Turn text into a JSON string literal",
+  shortDescription: "JSON Escape: convierte, valida y analiza datos estructurados con vista previa y exportación directa.",
   category: 'data',
   experienceKind: 'transformer',
   route: 'tool/json-escape',

@@ -1,0 +1,48 @@
+<article
+  class="fx-ti"
+  [class.fx-ti--list]="mode() === 'list'"
+  [style.--ti-accent]="categoryMeta()?.color ?? 'var(--fx-accent)'"
+>
+  <a
+    class="fx-ti__link"
+    [routerLink]="['/tool', tool().id]"
+    (click)="onNavigate()"
+  >
+    <span class="fx-ti__icon" aria-hidden="true">
+      <atr-icon [name]="actionIcon()" />
+    </span>
+
+    <div class="fx-ti__body">
+      <div class="fx-ti__title-row">
+        <span class="fx-ti__title">{{ tool().name }}</span>
+        @if (showCategory() && categoryMeta(); as meta) {
+          <span class="fx-ti__cat">{{ meta.label }}</span>
+        }
+      </div>
+      <p class="fx-ti__desc">{{ tool().shortDescription }}</p>
+    </div>
+
+    <div class="fx-ti__meta">
+      @if (formatBadge(); as fmt) {
+        <span class="fx-ti__fmt fx-mono">{{ fmt }}</span>
+      }
+      @if (tool().requiresExternalNetwork) {
+        <atr-badge tone="info" appearance="soft" size="small">Red</atr-badge>
+      }
+    </div>
+  </a>
+
+  <button
+    type="button"
+    class="fx-ti__fav"
+    atrIconButton
+    [class.is-fav]="isFavorite()"
+    [atrTooltip]="isFavorite() ? 'Quitar de favoritos' : 'Guardar en favoritos'"
+    [tooltipId]="'ti-fav-' + tool().id"
+    [attr.aria-label]="isFavorite() ? 'Quitar ' + tool().name + ' de favoritos' : 'Guardar ' + tool().name + ' en favoritos'"
+    [attr.aria-pressed]="isFavorite()"
+    (click)="onToggleFavorite($event)"
+  >
+    <atr-icon name="fx-star" />
+  </button>
+</article>

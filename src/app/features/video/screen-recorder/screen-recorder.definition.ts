@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const SCREEN_RECORDER_DEFINITION: ToolDefinition = {
   "id": "screen-recorder",
-  "name": "Screen Recorder",
-  "shortDescription": "Screen Recorder Record your screen, a window or a tab, with mic and system audio",
-  "description": "Screen Recorder Record your screen, a window or a tab, with mic and system audio",
+  "name": "Pantalla Grabador",
+  "shortDescription": "Pantalla Grabador: edita, recorta y convierte archivos de video con vista previa y exportación directa.",
+  "description": "Pantalla Grabador: edita, recorta y convierte archivos de video con vista previa y exportación directa.",
   "category": "video",
   "icon": "fx-video",
   "archetype": "recorder",
@@ -45,8 +45,8 @@ export const SCREEN_RECORDER_DEFINITION: ToolDefinition = {
 
 export const SCREEN_RECORDER_MANIFEST: FeatureManifest = {
   id: 'screen-recorder',
-  title: "Screen Recorder",
-  shortDescription: "Screen Recorder Record your screen, a window or a tab, with mic and system audio",
+  title: "Pantalla Grabador",
+  shortDescription: "Pantalla Grabador: edita, recorta y convierte archivos de video con vista previa y exportación directa.",
   category: 'video',
   experienceKind: 'capturer',
   route: 'tool/screen-recorder',

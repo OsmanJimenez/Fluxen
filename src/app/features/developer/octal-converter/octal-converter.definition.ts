@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const OCTAL_CONVERTER_DEFINITION: ToolDefinition = {
   "id": "octal-converter",
-  "name": "Text ⇄ Octal",
-  "shortDescription": "Text Text ⇄ Octal Characters to octal byte values",
-  "description": "Text Text ⇄ Octal Characters to octal byte values",
+  "name": "Texto ⇄ Octal",
+  "shortDescription": "Texto ⇄ Octal: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
+  "description": "Texto ⇄ Octal: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   "category": "developer",
   "icon": "fx-dev",
   "archetype": "text-transform",
@@ -46,8 +46,8 @@ export const OCTAL_CONVERTER_DEFINITION: ToolDefinition = {
 
 export const OCTAL_CONVERTER_MANIFEST: FeatureManifest = {
   id: 'octal-converter',
-  title: "Text ⇄ Octal",
-  shortDescription: "Text Text ⇄ Octal Characters to octal byte values",
+  title: "Texto ⇄ Octal",
+  shortDescription: "Texto ⇄ Octal: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   category: 'developer',
   experienceKind: 'transformer',
   route: 'tool/octal-converter',

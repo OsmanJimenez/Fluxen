@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const MOCK_JSON_DEFINITION: ToolDefinition = {
   "id": "mock-json",
-  "name": "Mock JSON Generator",
-  "shortDescription": "Mock JSON Generator Synthetic JSON records from a schema",
-  "description": "Mock JSON Generator Synthetic JSON records from a schema",
+  "name": "Datos de prueba JSON Generador",
+  "shortDescription": "Datos de prueba JSON Generador: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
+  "description": "Datos de prueba JSON Generador: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   "category": "developer",
   "icon": "fx-dev",
   "archetype": "text-transform",
@@ -46,8 +46,8 @@ export const MOCK_JSON_DEFINITION: ToolDefinition = {
 
 export const MOCK_JSON_MANIFEST: FeatureManifest = {
   id: 'mock-json',
-  title: "Mock JSON Generator",
-  shortDescription: "Mock JSON Generator Synthetic JSON records from a schema",
+  title: "Datos de prueba JSON Generador",
+  shortDescription: "Datos de prueba JSON Generador: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   category: 'developer',
   experienceKind: 'transformer',
   route: 'tool/mock-json',

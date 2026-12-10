@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const CSV_CLEANER_DEFINITION: ToolDefinition = {
   "id": "csv-cleaner",
-  "name": "CSV Cleaner",
-  "shortDescription": "Trim, dedupe, rename, split and convert columns",
-  "description": "Trim, dedupe, rename, split and convert columns",
+  "name": "CSV Limpiador",
+  "shortDescription": "CSV Limpiador: convierte, valida y analiza datos estructurados con vista previa y exportación directa.",
+  "description": "CSV Limpiador: convierte, valida y analiza datos estructurados con vista previa y exportación directa.",
   "category": "data",
   "icon": "fx-data",
   "archetype": "text-transform",
@@ -46,8 +46,8 @@ export const CSV_CLEANER_DEFINITION: ToolDefinition = {
 
 export const CSV_CLEANER_MANIFEST: FeatureManifest = {
   id: 'csv-cleaner',
-  title: "CSV Cleaner",
-  shortDescription: "Trim, dedupe, rename, split and convert columns",
+  title: "CSV Limpiador",
+  shortDescription: "CSV Limpiador: convierte, valida y analiza datos estructurados con vista previa y exportación directa.",
   category: 'data',
   experienceKind: 'transformer',
   route: 'tool/csv-cleaner',

@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const PDF_VIEWER_DEFINITION: ToolDefinition = {
   "id": "pdf-viewer",
-  "name": "PDF Viewer",
-  "shortDescription": "PDF PDF Viewer Fast, private PDF reading with zoom and search",
-  "description": "PDF PDF Viewer Fast, private PDF reading with zoom and search",
+  "name": "Visor de PDF",
+  "shortDescription": "Abre, navega, acerca y consulta documentos PDF página por página.",
+  "description": "Abre, navega, acerca y consulta documentos PDF página por página.",
   "category": "pdf",
   "icon": "fx-pdf",
   "archetype": "pdf-session",
@@ -45,8 +45,8 @@ export const PDF_VIEWER_DEFINITION: ToolDefinition = {
 
 export const PDF_VIEWER_MANIFEST: FeatureManifest = {
   id: 'pdf-viewer',
-  title: "PDF Viewer",
-  shortDescription: "PDF PDF Viewer Fast, private PDF reading with zoom and search",
+  title: "Visor de PDF",
+  shortDescription: "Abre, navega, acerca y consulta documentos PDF página por página.",
   category: 'pdf',
   experienceKind: 'viewer',
   route: 'tool/pdf-viewer',

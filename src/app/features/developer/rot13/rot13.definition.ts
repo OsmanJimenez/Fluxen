@@ -4,8 +4,8 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 export const ROT13_DEFINITION: ToolDefinition = {
   "id": "rot13",
   "name": "ROT13",
-  "shortDescription": "Text ROT13 The classic letter-rotation cipher",
-  "description": "Text ROT13 The classic letter-rotation cipher",
+  "shortDescription": "ROT13: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
+  "description": "ROT13: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   "category": "developer",
   "icon": "fx-dev",
   "archetype": "text-transform",
@@ -46,7 +46,7 @@ export const ROT13_DEFINITION: ToolDefinition = {
 export const ROT13_MANIFEST: FeatureManifest = {
   id: 'rot13',
   title: "ROT13",
-  shortDescription: "Text ROT13 The classic letter-rotation cipher",
+  shortDescription: "ROT13: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   category: 'developer',
   experienceKind: 'transformer',
   route: 'tool/rot13',

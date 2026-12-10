@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const QR_GENERATOR_DEFINITION: ToolDefinition = {
   "id": "qr-generator",
-  "name": "QR Code Generator",
-  "shortDescription": "QR Code Generator 100% local en tu navegador sin subir datos a servidores.",
-  "description": "QR Code Generator 100% local en tu navegador sin subir datos a servidores.",
+  "name": "Generador de códigos QR",
+  "shortDescription": "Crea códigos QR vectoriales SVG con corrección de errores y color propio.",
+  "description": "Crea códigos QR vectoriales SVG con corrección de errores y color propio.",
   "category": "utilities",
   "icon": "fx-calculator",
   "archetype": "generator",
@@ -45,8 +45,8 @@ export const QR_GENERATOR_DEFINITION: ToolDefinition = {
 
 export const QR_GENERATOR_MANIFEST: FeatureManifest = {
   id: 'qr-generator',
-  title: "QR Code Generator",
-  shortDescription: "QR Code Generator 100% local en tu navegador sin subir datos a servidores.",
+  title: "Generador de códigos QR",
+  shortDescription: "Crea códigos QR vectoriales SVG con corrección de errores y color propio.",
   category: 'utilities',
   experienceKind: 'generator',
   route: 'tool/qr-generator',

@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const QUOTE_GENERATOR_DEFINITION: ToolDefinition = {
   "id": "quote-generator",
-  "name": "Quote / Estimate Generator",
-  "shortDescription": "Quote / Estimate Generator 100% local en tu navegador sin subir datos a servidores.",
-  "description": "Quote / Estimate Generator 100% local en tu navegador sin subir datos a servidores.",
+  "name": "Cotización / Presupuesto Generador",
+  "shortDescription": "Cotización / Presupuesto Generador: genera documentos comerciales y métricas de negocio con vista previa y exportación directa.",
+  "description": "Cotización / Presupuesto Generador: genera documentos comerciales y métricas de negocio con vista previa y exportación directa.",
   "category": "business",
   "icon": "fx-business",
   "archetype": "business-doc",
@@ -45,8 +45,8 @@ export const QUOTE_GENERATOR_DEFINITION: ToolDefinition = {
 
 export const QUOTE_GENERATOR_MANIFEST: FeatureManifest = {
   id: 'quote-generator',
-  title: "Quote / Estimate Generator",
-  shortDescription: "Quote / Estimate Generator 100% local en tu navegador sin subir datos a servidores.",
+  title: "Cotización / Presupuesto Generador",
+  shortDescription: "Cotización / Presupuesto Generador: genera documentos comerciales y métricas de negocio con vista previa y exportación directa.",
   category: 'business',
   experienceKind: 'generator',
   route: 'tool/quote-generator',

@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const PDF_REORDER_DEFINITION: ToolDefinition = {
   "id": "pdf-reorder",
-  "name": "Reorder Pages",
-  "shortDescription": "PDF Reorder Pages Drag pages into a new order",
-  "description": "PDF Reorder Pages Drag pages into a new order",
+  "name": "Reordenar páginas PDF",
+  "shortDescription": "Cambia el orden de las páginas de un documento PDF.",
+  "description": "Cambia el orden de las páginas de un documento PDF.",
   "category": "pdf",
   "icon": "fx-pdf",
   "archetype": "file-workspace",
@@ -45,8 +45,8 @@ export const PDF_REORDER_DEFINITION: ToolDefinition = {
 
 export const PDF_REORDER_MANIFEST: FeatureManifest = {
   id: 'pdf-reorder',
-  title: "Reorder Pages",
-  shortDescription: "PDF Reorder Pages Drag pages into a new order",
+  title: "Reordenar páginas PDF",
+  shortDescription: "Cambia el orden de las páginas de un documento PDF.",
   category: 'pdf',
   experienceKind: 'transformer',
   route: 'tool/pdf-reorder',

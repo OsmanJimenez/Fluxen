@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const MODULO_CALCULATOR_DEFINITION: ToolDefinition = {
   "id": "modulo-calculator",
-  "name": "Modulo Calculator",
-  "shortDescription": "Modulo Calculator Modulo vs. remainder, and the integer quotient",
-  "description": "Modulo Calculator Modulo vs. remainder, and the integer quotient",
+  "name": "Módulo Calculadora",
+  "shortDescription": "Módulo Calculadora: calcula, convierte o genera resultados al instante con vista previa y exportación directa.",
+  "description": "Módulo Calculadora: calcula, convierte o genera resultados al instante con vista previa y exportación directa.",
   "category": "utilities",
   "icon": "fx-calculator",
   "archetype": "calculator",
@@ -45,8 +45,8 @@ export const MODULO_CALCULATOR_DEFINITION: ToolDefinition = {
 
 export const MODULO_CALCULATOR_MANIFEST: FeatureManifest = {
   id: 'modulo-calculator',
-  title: "Modulo Calculator",
-  shortDescription: "Modulo Calculator Modulo vs. remainder, and the integer quotient",
+  title: "Módulo Calculadora",
+  shortDescription: "Módulo Calculadora: calcula, convierte o genera resultados al instante con vista previa y exportación directa.",
   category: 'utilities',
   experienceKind: 'calculator',
   route: 'tool/modulo-calculator',

@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const BMI_CALCULATOR_DEFINITION: ToolDefinition = {
   "id": "bmi-calculator",
-  "name": "BMI Calculator",
-  "shortDescription": "BMI Calculator Body mass index and the healthy weight range for your height",
-  "description": "BMI Calculator Body mass index and the healthy weight range for your height",
+  "name": "Calculadora de IMC",
+  "shortDescription": "Calcula el Índice de Masa Corporal y el rango de peso saludable.",
+  "description": "Calcula el Índice de Masa Corporal y el rango de peso saludable.",
   "category": "utilities",
   "icon": "fx-calculator",
   "archetype": "calculator",
@@ -45,8 +45,8 @@ export const BMI_CALCULATOR_DEFINITION: ToolDefinition = {
 
 export const BMI_CALCULATOR_MANIFEST: FeatureManifest = {
   id: 'bmi-calculator',
-  title: "BMI Calculator",
-  shortDescription: "BMI Calculator Body mass index and the healthy weight range for your height",
+  title: "Calculadora de IMC",
+  shortDescription: "Calcula el Índice de Masa Corporal y el rango de peso saludable.",
   category: 'utilities',
   experienceKind: 'calculator',
   route: 'tool/bmi-calculator',

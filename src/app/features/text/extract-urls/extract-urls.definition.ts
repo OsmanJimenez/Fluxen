@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const EXTRACT_URLS_DEFINITION: ToolDefinition = {
   "id": "extract-urls",
-  "name": "Extract URLs",
-  "shortDescription": "Text Extract URLs Pull every link out of text",
-  "description": "Text Extract URLs Pull every link out of text",
+  "name": "Extraer URLs",
+  "shortDescription": "Extraer URLs: analiza, limpia y transforma texto con vista previa y exportación directa.",
+  "description": "Extraer URLs: analiza, limpia y transforma texto con vista previa y exportación directa.",
   "category": "text",
   "icon": "fx-text",
   "archetype": "text-transform",
@@ -46,8 +46,8 @@ export const EXTRACT_URLS_DEFINITION: ToolDefinition = {
 
 export const EXTRACT_URLS_MANIFEST: FeatureManifest = {
   id: 'extract-urls',
-  title: "Extract URLs",
-  shortDescription: "Text Extract URLs Pull every link out of text",
+  title: "Extraer URLs",
+  shortDescription: "Extraer URLs: analiza, limpia y transforma texto con vista previa y exportación directa.",
   category: 'text',
   experienceKind: 'transformer',
   route: 'tool/extract-urls',

@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const DTMF_GENERATOR_DEFINITION: ToolDefinition = {
   "id": "dtmf-generator",
-  "name": "DTMF Tone Generator",
-  "shortDescription": "DTMF Tone Generator Telephone keypad tones for any number",
-  "description": "DTMF Tone Generator Telephone keypad tones for any number",
+  "name": "DTMF Tone Generador",
+  "shortDescription": "DTMF Tone Generador: edita, recorta y convierte archivos de video con vista previa y exportación directa.",
+  "description": "DTMF Tone Generador: edita, recorta y convierte archivos de video con vista previa y exportación directa.",
   "category": "video",
   "icon": "fx-video",
   "archetype": "audio-synth",
@@ -45,8 +45,8 @@ export const DTMF_GENERATOR_DEFINITION: ToolDefinition = {
 
 export const DTMF_GENERATOR_MANIFEST: FeatureManifest = {
   id: 'dtmf-generator',
-  title: "DTMF Tone Generator",
-  shortDescription: "DTMF Tone Generator Telephone keypad tones for any number",
+  title: "DTMF Tone Generador",
+  shortDescription: "DTMF Tone Generador: edita, recorta y convierte archivos de video con vista previa y exportación directa.",
   category: 'video',
   experienceKind: 'generator',
   route: 'tool/dtmf-generator',

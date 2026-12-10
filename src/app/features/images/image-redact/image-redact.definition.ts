@@ -4,8 +4,8 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 export const IMAGE_REDACT_DEFINITION: ToolDefinition = {
   "id": "image-redact",
   "name": "Blur & Redact",
-  "shortDescription": "Image Blur & Redact Hide faces, names and numbers before sharing",
-  "description": "Image Blur & Redact Hide faces, names and numbers before sharing",
+  "shortDescription": "Blur & Redact: procesa y transforma imágenes con vista previa y exportación directa.",
+  "description": "Blur & Redact: procesa y transforma imágenes con vista previa y exportación directa.",
   "category": "images",
   "icon": "fx-image",
   "archetype": "file-workspace",
@@ -59,7 +59,7 @@ export const IMAGE_REDACT_DEFINITION: ToolDefinition = {
 export const IMAGE_REDACT_MANIFEST: FeatureManifest = {
   id: 'image-redact',
   title: "Blur & Redact",
-  shortDescription: "Image Blur & Redact Hide faces, names and numbers before sharing",
+  shortDescription: "Blur & Redact: procesa y transforma imágenes con vista previa y exportación directa.",
   category: 'images',
   experienceKind: 'transformer',
   route: 'tool/image-redact',

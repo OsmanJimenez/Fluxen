@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const FETCH_GENERATOR_DEFINITION: ToolDefinition = {
   "id": "fetch-generator",
-  "name": "fetch() Code Generator",
-  "shortDescription": "fetch() Code Generator JavaScript fetch code for any request",
-  "description": "fetch() Code Generator JavaScript fetch code for any request",
+  "name": "fetch() Code Generador",
+  "shortDescription": "fetch() Code Generador: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
+  "description": "fetch() Code Generador: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   "category": "developer",
   "icon": "fx-dev",
   "archetype": "text-transform",
@@ -46,8 +46,8 @@ export const FETCH_GENERATOR_DEFINITION: ToolDefinition = {
 
 export const FETCH_GENERATOR_MANIFEST: FeatureManifest = {
   id: 'fetch-generator',
-  title: "fetch() Code Generator",
-  shortDescription: "fetch() Code Generator JavaScript fetch code for any request",
+  title: "fetch() Code Generador",
+  shortDescription: "fetch() Code Generador: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   category: 'developer',
   experienceKind: 'transformer',
   route: 'tool/fetch-generator',

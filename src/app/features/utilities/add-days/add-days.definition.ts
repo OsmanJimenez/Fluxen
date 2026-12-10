@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const ADD_DAYS_DEFINITION: ToolDefinition = {
   "id": "add-days",
-  "name": "Add / Subtract Days",
-  "shortDescription": "Add / Subtract Days The date N days before or after another",
-  "description": "Add / Subtract Days The date N days before or after another",
+  "name": "Añadir / Subtract Días",
+  "shortDescription": "Añadir / Subtract Días: calcula, convierte o genera resultados al instante con vista previa y exportación directa.",
+  "description": "Añadir / Subtract Días: calcula, convierte o genera resultados al instante con vista previa y exportación directa.",
   "category": "utilities",
   "icon": "fx-calculator",
   "archetype": "calculator",
@@ -45,8 +45,8 @@ export const ADD_DAYS_DEFINITION: ToolDefinition = {
 
 export const ADD_DAYS_MANIFEST: FeatureManifest = {
   id: 'add-days',
-  title: "Add / Subtract Days",
-  shortDescription: "Add / Subtract Days The date N days before or after another",
+  title: "Añadir / Subtract Días",
+  shortDescription: "Añadir / Subtract Días: calcula, convierte o genera resultados al instante con vista previa y exportación directa.",
   category: 'utilities',
   experienceKind: 'calculator',
   route: 'tool/add-days',

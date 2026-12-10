@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const REVENUE_CALCULATOR_DEFINITION: ToolDefinition = {
   "id": "revenue-calculator",
-  "name": "Revenue Calculator",
-  "shortDescription": "Revenue Calculator Revenue now and projected with monthly growth",
-  "description": "Revenue Calculator Revenue now and projected with monthly growth",
+  "name": "Revenue Calculadora",
+  "shortDescription": "Revenue Calculadora: genera documentos comerciales y métricas de negocio con vista previa y exportación directa.",
+  "description": "Revenue Calculadora: genera documentos comerciales y métricas de negocio con vista previa y exportación directa.",
   "category": "business",
   "icon": "fx-business",
   "archetype": "calculator",
@@ -45,8 +45,8 @@ export const REVENUE_CALCULATOR_DEFINITION: ToolDefinition = {
 
 export const REVENUE_CALCULATOR_MANIFEST: FeatureManifest = {
   id: 'revenue-calculator',
-  title: "Revenue Calculator",
-  shortDescription: "Revenue Calculator Revenue now and projected with monthly growth",
+  title: "Revenue Calculadora",
+  shortDescription: "Revenue Calculadora: genera documentos comerciales y métricas de negocio con vista previa y exportación directa.",
   category: 'business',
   experienceKind: 'calculator',
   route: 'tool/revenue-calculator',

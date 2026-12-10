@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const FACTORIAL_CALCULATOR_DEFINITION: ToolDefinition = {
   "id": "factorial-calculator",
-  "name": "Factorial Calculator",
-  "shortDescription": "Factorial Calculator Exact n! for large numbers",
-  "description": "Factorial Calculator Exact n! for large numbers",
+  "name": "Factorial Calculadora",
+  "shortDescription": "Factorial Calculadora: calcula, convierte o genera resultados al instante con vista previa y exportación directa.",
+  "description": "Factorial Calculadora: calcula, convierte o genera resultados al instante con vista previa y exportación directa.",
   "category": "utilities",
   "icon": "fx-calculator",
   "archetype": "calculator",
@@ -45,8 +45,8 @@ export const FACTORIAL_CALCULATOR_DEFINITION: ToolDefinition = {
 
 export const FACTORIAL_CALCULATOR_MANIFEST: FeatureManifest = {
   id: 'factorial-calculator',
-  title: "Factorial Calculator",
-  shortDescription: "Factorial Calculator Exact n! for large numbers",
+  title: "Factorial Calculadora",
+  shortDescription: "Factorial Calculadora: calcula, convierte o genera resultados al instante con vista previa y exportación directa.",
   category: 'utilities',
   experienceKind: 'calculator',
   route: 'tool/factorial-calculator',

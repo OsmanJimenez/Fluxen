@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const LINE_BREAK_FORMATTER_DEFINITION: ToolDefinition = {
   "id": "line-break-formatter",
-  "name": "Line Break Formatter",
-  "shortDescription": "Line Break Formatter Keep blank lines in Instagram and LinkedIn posts",
-  "description": "Line Break Formatter Keep blank lines in Instagram and LinkedIn posts",
+  "name": "Línea Break Formateador",
+  "shortDescription": "Línea Break Formateador: prepara gráficos y contenidos para redes sociales con vista previa y exportación directa.",
+  "description": "Línea Break Formateador: prepara gráficos y contenidos para redes sociales con vista previa y exportación directa.",
   "category": "social",
   "icon": "fx-social",
   "archetype": "text-transform",
@@ -47,8 +47,8 @@ export const LINE_BREAK_FORMATTER_DEFINITION: ToolDefinition = {
 
 export const LINE_BREAK_FORMATTER_MANIFEST: FeatureManifest = {
   id: 'line-break-formatter',
-  title: "Line Break Formatter",
-  shortDescription: "Line Break Formatter Keep blank lines in Instagram and LinkedIn posts",
+  title: "Línea Break Formateador",
+  shortDescription: "Línea Break Formateador: prepara gráficos y contenidos para redes sociales con vista previa y exportación directa.",
   category: 'social',
   experienceKind: 'transformer',
   route: 'tool/line-break-formatter',

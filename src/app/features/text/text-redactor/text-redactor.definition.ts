@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const TEXT_REDACTOR_DEFINITION: ToolDefinition = {
   "id": "text-redactor",
-  "name": "Text Redactor",
-  "shortDescription": "Text Text Redactor Black out emails, phone numbers, cards and names",
-  "description": "Text Text Redactor Black out emails, phone numbers, cards and names",
+  "name": "Texto Censurador",
+  "shortDescription": "Texto Censurador: analiza, limpia y transforma texto con vista previa y exportación directa.",
+  "description": "Texto Censurador: analiza, limpia y transforma texto con vista previa y exportación directa.",
   "category": "text",
   "icon": "fx-text",
   "archetype": "text-transform",
@@ -46,8 +46,8 @@ export const TEXT_REDACTOR_DEFINITION: ToolDefinition = {
 
 export const TEXT_REDACTOR_MANIFEST: FeatureManifest = {
   id: 'text-redactor',
-  title: "Text Redactor",
-  shortDescription: "Text Text Redactor Black out emails, phone numbers, cards and names",
+  title: "Texto Censurador",
+  shortDescription: "Texto Censurador: analiza, limpia y transforma texto con vista previa y exportación directa.",
   category: 'text',
   experienceKind: 'transformer',
   route: 'tool/text-redactor',

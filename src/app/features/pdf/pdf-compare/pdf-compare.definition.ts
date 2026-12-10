@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const PDF_COMPARE_DEFINITION: ToolDefinition = {
   "id": "pdf-compare",
-  "name": "Compare PDFs",
-  "shortDescription": "PDF Compare PDFs Side-by-side, overlay, blink and difference views with per-page change scores",
-  "description": "PDF Compare PDFs Side-by-side, overlay, blink and difference views with per-page change scores",
+  "name": "Comparar PDF",
+  "shortDescription": "Contrasta dos documentos PDF detectando diferencias por página.",
+  "description": "Contrasta dos documentos PDF detectando diferencias por página.",
   "category": "pdf",
   "icon": "fx-pdf",
   "archetype": "file-workspace",
@@ -45,8 +45,8 @@ export const PDF_COMPARE_DEFINITION: ToolDefinition = {
 
 export const PDF_COMPARE_MANIFEST: FeatureManifest = {
   id: 'pdf-compare',
-  title: "Compare PDFs",
-  shortDescription: "PDF Compare PDFs Side-by-side, overlay, blink and difference views with per-page change scores",
+  title: "Comparar PDF",
+  shortDescription: "Contrasta dos documentos PDF detectando diferencias por página.",
   category: 'pdf',
   experienceKind: 'transformer',
   route: 'tool/pdf-compare',

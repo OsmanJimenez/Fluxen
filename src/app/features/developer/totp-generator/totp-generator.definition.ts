@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const TOTP_GENERATOR_DEFINITION: ToolDefinition = {
   "id": "totp-generator",
-  "name": "2FA Code Generator (TOTP)",
-  "shortDescription": "2FA Code Generator (TOTP) Live authenticator codes from a secret or otpauth:// link, plus setup QR codes",
-  "description": "2FA Code Generator (TOTP) Live authenticator codes from a secret or otpauth:// link, plus setup QR codes",
+  "name": "Generador 2FA (TOTP)",
+  "shortDescription": "Calcula códigos temporales de 6 dígitos a partir de secretos Base32 u otpauth.",
+  "description": "Calcula códigos temporales de 6 dígitos a partir de secretos Base32 u otpauth.",
   "category": "developer",
   "icon": "fx-dev",
   "archetype": "generator",
@@ -45,8 +45,8 @@ export const TOTP_GENERATOR_DEFINITION: ToolDefinition = {
 
 export const TOTP_GENERATOR_MANIFEST: FeatureManifest = {
   id: 'totp-generator',
-  title: "2FA Code Generator (TOTP)",
-  shortDescription: "2FA Code Generator (TOTP) Live authenticator codes from a secret or otpauth:// link, plus setup QR codes",
+  title: "Generador 2FA (TOTP)",
+  shortDescription: "Calcula códigos temporales de 6 dígitos a partir de secretos Base32 u otpauth.",
   category: 'developer',
   experienceKind: 'generator',
   route: 'tool/totp-generator',

@@ -4,8 +4,8 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 export const INSTAGRAM_STORY_IMAGE_DEFINITION: ToolDefinition = {
   "id": "instagram-story-image",
   "name": "Instagram Story (1080×1920)",
-  "shortDescription": "Image Instagram Story (1080×1920) Stories and Reels covers with safe areas",
-  "description": "Image Instagram Story (1080×1920) Stories and Reels covers with safe areas",
+  "shortDescription": "Instagram Story (1080×1920): prepara gráficos y contenidos para redes sociales con vista previa y exportación directa.",
+  "description": "Instagram Story (1080×1920): prepara gráficos y contenidos para redes sociales con vista previa y exportación directa.",
   "category": "social",
   "icon": "fx-social",
   "archetype": "generator",
@@ -47,7 +47,7 @@ export const INSTAGRAM_STORY_IMAGE_DEFINITION: ToolDefinition = {
 export const INSTAGRAM_STORY_IMAGE_MANIFEST: FeatureManifest = {
   id: 'instagram-story-image',
   title: "Instagram Story (1080×1920)",
-  shortDescription: "Image Instagram Story (1080×1920) Stories and Reels covers with safe areas",
+  shortDescription: "Instagram Story (1080×1920): prepara gráficos y contenidos para redes sociales con vista previa y exportación directa.",
   category: 'social',
   experienceKind: 'generator',
   route: 'tool/instagram-story-image',

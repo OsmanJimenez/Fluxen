@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const IMAGE_PALETTE_DEFINITION: ToolDefinition = {
   "id": "image-palette",
-  "name": "Palette from Image",
-  "shortDescription": "Image Palette from Image Turn a photo into a CSS-ready palette",
-  "description": "Image Palette from Image Turn a photo into a CSS-ready palette",
+  "name": "Paleta from Imagen",
+  "shortDescription": "Paleta from Imagen: procesa y transforma imágenes con vista previa y exportación directa.",
+  "description": "Paleta from Imagen: procesa y transforma imágenes con vista previa y exportación directa.",
   "category": "images",
   "icon": "fx-image",
   "archetype": "file-workspace",
@@ -47,8 +47,8 @@ export const IMAGE_PALETTE_DEFINITION: ToolDefinition = {
 
 export const IMAGE_PALETTE_MANIFEST: FeatureManifest = {
   id: 'image-palette',
-  title: "Palette from Image",
-  shortDescription: "Image Palette from Image Turn a photo into a CSS-ready palette",
+  title: "Paleta from Imagen",
+  shortDescription: "Paleta from Imagen: procesa y transforma imágenes con vista previa y exportación directa.",
   category: 'images',
   experienceKind: 'transformer',
   route: 'tool/image-palette',

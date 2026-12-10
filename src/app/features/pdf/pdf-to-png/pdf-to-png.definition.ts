@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const PDF_TO_PNG_DEFINITION: ToolDefinition = {
   "id": "pdf-to-png",
-  "name": "PDF to PNG",
-  "shortDescription": "PDF PDF to PNG Render pages as lossless PNG images",
-  "description": "PDF PDF to PNG Render pages as lossless PNG images",
+  "name": "PDF a PNG",
+  "shortDescription": "Renderiza páginas de un PDF en formato PNG sin pérdida.",
+  "description": "Renderiza páginas de un PDF en formato PNG sin pérdida.",
   "category": "pdf",
   "icon": "fx-pdf",
   "archetype": "file-workspace",
@@ -57,8 +57,8 @@ export const PDF_TO_PNG_DEFINITION: ToolDefinition = {
 
 export const PDF_TO_PNG_MANIFEST: FeatureManifest = {
   id: 'pdf-to-png',
-  title: "PDF to PNG",
-  shortDescription: "PDF PDF to PNG Render pages as lossless PNG images",
+  title: "PDF a PNG",
+  shortDescription: "Renderiza páginas de un PDF en formato PNG sin pérdida.",
   category: 'pdf',
   experienceKind: 'transformer',
   route: 'tool/pdf-to-png',

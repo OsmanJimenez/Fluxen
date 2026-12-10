@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const GRADIENT_GENERATOR_DEFINITION: ToolDefinition = {
   "id": "gradient-generator",
-  "name": "Gradient Generator",
-  "shortDescription": "Gradient Generator 100% local en tu navegador sin subir datos a servidores.",
-  "description": "Gradient Generator 100% local en tu navegador sin subir datos a servidores.",
+  "name": "Gradiente Generador",
+  "shortDescription": "Gradiente Generador: crea y ajusta estilos visuales, color y css con vista previa y exportación directa.",
+  "description": "Gradiente Generador: crea y ajusta estilos visuales, color y css con vista previa y exportación directa.",
   "category": "design",
   "icon": "fx-design",
   "archetype": "generator",
@@ -45,8 +45,8 @@ export const GRADIENT_GENERATOR_DEFINITION: ToolDefinition = {
 
 export const GRADIENT_GENERATOR_MANIFEST: FeatureManifest = {
   id: 'gradient-generator',
-  title: "Gradient Generator",
-  shortDescription: "Gradient Generator 100% local en tu navegador sin subir datos a servidores.",
+  title: "Gradiente Generador",
+  shortDescription: "Gradiente Generador: crea y ajusta estilos visuales, color y css con vista previa y exportación directa.",
   category: 'design',
   experienceKind: 'generator',
   route: 'tool/gradient-generator',

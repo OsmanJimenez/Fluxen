@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const CAGR_CALCULATOR_DEFINITION: ToolDefinition = {
   "id": "cagr-calculator",
-  "name": "CAGR Calculator",
-  "shortDescription": "CAGR Calculator Compound annual growth rate between two values",
-  "description": "CAGR Calculator Compound annual growth rate between two values",
+  "name": "CAGR Calculadora",
+  "shortDescription": "CAGR Calculadora: calcula, convierte o genera resultados al instante con vista previa y exportación directa.",
+  "description": "CAGR Calculadora: calcula, convierte o genera resultados al instante con vista previa y exportación directa.",
   "category": "utilities",
   "icon": "fx-calculator",
   "archetype": "calculator",
@@ -45,8 +45,8 @@ export const CAGR_CALCULATOR_DEFINITION: ToolDefinition = {
 
 export const CAGR_CALCULATOR_MANIFEST: FeatureManifest = {
   id: 'cagr-calculator',
-  title: "CAGR Calculator",
-  shortDescription: "CAGR Calculator Compound annual growth rate between two values",
+  title: "CAGR Calculadora",
+  shortDescription: "CAGR Calculadora: calcula, convierte o genera resultados al instante con vista previa y exportación directa.",
   category: 'utilities',
   experienceKind: 'calculator',
   route: 'tool/cagr-calculator',

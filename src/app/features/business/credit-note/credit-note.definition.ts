@@ -4,8 +4,8 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 export const CREDIT_NOTE_DEFINITION: ToolDefinition = {
   "id": "credit-note",
   "name": "Credit Note",
-  "shortDescription": "Credit Note Credit notes for refunds and invoice corrections",
-  "description": "Credit Note Credit notes for refunds and invoice corrections",
+  "shortDescription": "Credit Note: genera documentos comerciales y métricas de negocio con vista previa y exportación directa.",
+  "description": "Credit Note: genera documentos comerciales y métricas de negocio con vista previa y exportación directa.",
   "category": "business",
   "icon": "fx-business",
   "archetype": "business-doc",
@@ -46,7 +46,7 @@ export const CREDIT_NOTE_DEFINITION: ToolDefinition = {
 export const CREDIT_NOTE_MANIFEST: FeatureManifest = {
   id: 'credit-note',
   title: "Credit Note",
-  shortDescription: "Credit Note Credit notes for refunds and invoice corrections",
+  shortDescription: "Credit Note: genera documentos comerciales y métricas de negocio con vista previa y exportación directa.",
   category: 'business',
   experienceKind: 'generator',
   route: 'tool/credit-note',

@@ -4,8 +4,8 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 export const PDF_COLOR_SPACE_DEFINITION: ToolDefinition = {
   "id": "pdf-color-space",
   "name": "PDF Color Space Inspector",
-  "shortDescription": "PDF PDF Color Space Inspector Image color spaces (RGB, CMYK, gray) and annotation types",
-  "description": "PDF PDF Color Space Inspector Image color spaces (RGB, CMYK, gray) and annotation types",
+  "shortDescription": "PDF Color Space Inspector: gestiona y transforma documentos pdf con vista previa y exportación directa.",
+  "description": "PDF Color Space Inspector: gestiona y transforma documentos pdf con vista previa y exportación directa.",
   "category": "pdf",
   "icon": "fx-pdf",
   "archetype": "file-workspace",
@@ -47,7 +47,7 @@ export const PDF_COLOR_SPACE_DEFINITION: ToolDefinition = {
 export const PDF_COLOR_SPACE_MANIFEST: FeatureManifest = {
   id: 'pdf-color-space',
   title: "PDF Color Space Inspector",
-  shortDescription: "PDF PDF Color Space Inspector Image color spaces (RGB, CMYK, gray) and annotation types",
+  shortDescription: "PDF Color Space Inspector: gestiona y transforma documentos pdf con vista previa y exportación directa.",
   category: 'pdf',
   experienceKind: 'transformer',
   route: 'tool/pdf-color-space',

@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const POMODORO_TIMER_DEFINITION: ToolDefinition = {
   "id": "pomodoro-timer",
-  "name": "Pomodoro Timer",
-  "shortDescription": "Pomodoro Timer Focus and break rounds (25/5/15) with sound",
-  "description": "Pomodoro Timer Focus and break rounds (25/5/15) with sound",
+  "name": "Temporizador Pomodoro",
+  "shortDescription": "Alterna bloques de enfoque y descanso (25/5/15 min) con seguimiento.",
+  "description": "Alterna bloques de enfoque y descanso (25/5/15 min) con seguimiento.",
   "category": "utilities",
   "icon": "fx-calculator",
   "archetype": "audio-synth",
@@ -45,8 +45,8 @@ export const POMODORO_TIMER_DEFINITION: ToolDefinition = {
 
 export const POMODORO_TIMER_MANIFEST: FeatureManifest = {
   id: 'pomodoro-timer',
-  title: "Pomodoro Timer",
-  shortDescription: "Pomodoro Timer Focus and break rounds (25/5/15) with sound",
+  title: "Temporizador Pomodoro",
+  shortDescription: "Alterna bloques de enfoque y descanso (25/5/15 min) con seguimiento.",
   category: 'utilities',
   experienceKind: 'generator',
   route: 'tool/pomodoro-timer',

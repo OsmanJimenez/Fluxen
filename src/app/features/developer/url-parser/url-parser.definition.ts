@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const URL_PARSER_DEFINITION: ToolDefinition = {
   "id": "url-parser",
-  "name": "URL Parser",
-  "shortDescription": "Text URL Parser Break a URL into protocol, host, path, query and fragment",
-  "description": "Text URL Parser Break a URL into protocol, host, path, query and fragment",
+  "name": "URL Analizador",
+  "shortDescription": "URL Analizador: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
+  "description": "URL Analizador: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   "category": "developer",
   "icon": "fx-dev",
   "archetype": "text-transform",
@@ -46,8 +46,8 @@ export const URL_PARSER_DEFINITION: ToolDefinition = {
 
 export const URL_PARSER_MANIFEST: FeatureManifest = {
   id: 'url-parser',
-  title: "URL Parser",
-  shortDescription: "Text URL Parser Break a URL into protocol, host, path, query and fragment",
+  title: "URL Analizador",
+  shortDescription: "URL Analizador: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   category: 'developer',
   experienceKind: 'transformer',
   route: 'tool/url-parser',

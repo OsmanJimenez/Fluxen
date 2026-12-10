@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const LATEX_EDITOR_DEFINITION: ToolDefinition = {
   "id": "latex-editor",
-  "name": "LaTeX Editor",
-  "shortDescription": "LaTeX Editor Write LaTeX and compile real PDFs in your browser with TeX Live",
-  "description": "LaTeX Editor Write LaTeX and compile real PDFs in your browser with TeX Live",
+  "name": "Editor LaTeX",
+  "shortDescription": "Edita fórmulas y documentos LaTeX con vista previa en vivo.",
+  "description": "Edita fórmulas y documentos LaTeX con vista previa en vivo.",
   "category": "pdf",
   "icon": "fx-pdf",
   "archetype": "text-transform",
@@ -46,8 +46,8 @@ export const LATEX_EDITOR_DEFINITION: ToolDefinition = {
 
 export const LATEX_EDITOR_MANIFEST: FeatureManifest = {
   id: 'latex-editor',
-  title: "LaTeX Editor",
-  shortDescription: "LaTeX Editor Write LaTeX and compile real PDFs in your browser with TeX Live",
+  title: "Editor LaTeX",
+  shortDescription: "Edita fórmulas y documentos LaTeX con vista previa en vivo.",
   category: 'pdf',
   experienceKind: 'transformer',
   route: 'tool/latex-editor',

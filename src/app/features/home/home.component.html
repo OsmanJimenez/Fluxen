@@ -1,0 +1,320 @@
+<div class="fx-home">
+  <!-- 1. Hero funcional y buscador protagonista -->
+  <section class="fx-hero" aria-labelledby="fx-hero-title">
+    <div class="fx-hero__head">
+      <div class="fx-hero__copy">
+        <h1 id="fx-hero-title">¿Qué quieres hacer hoy?</h1>
+        <p class="fx-hero__sub">
+          Crea, convierte, edita, analiza y protege archivos, código, datos y contenido directamente en tu dispositivo.
+        </p>
+      </div>
+      <div class="fx-hero__trust">
+        <atr-badge tone="success" appearance="soft" size="small">100 % en tu navegador</atr-badge>
+        <atr-badge tone="neutral" appearance="outlined" size="small">{{ totalAvailable() }} herramientas</atr-badge>
+      </div>
+    </div>
+
+    <div class="fx-hero__search-block">
+      <form class="fx-searchbar" (ngSubmit)="submitSearch()" role="search" aria-label="Buscar herramientas de Fluxen">
+        <atr-icon name="fx-search" class="fx-searchbar__icon" />
+        <label for="fx-home-search" class="fx-sr-only">Buscar una herramienta, formato o tarea</label>
+        <input
+          id="fx-home-search"
+          name="q"
+          type="search"
+          autocomplete="off"
+          [ngModel]="searchQuery()"
+          (ngModelChange)="searchQuery.set($event)"
+          placeholder="Buscar una herramienta o tarea (ej. quitar fondo, unir PDF, PNG a JPG, formatear JSON, código QR)..."
+        />
+        @if (searchQuery().trim()) {
+          <button type="button" atrButton appearance="text" size="small" (click)="searchQuery.set('')">
+            Limpiar
+          </button>
+        } @else {
+          <kbd atrKbd size="small" class="fx-searchbar__kbd">Ctrl+K</kbd>
+        }
+        <button type="submit" atrButton appearance="filled" size="small">Buscar</button>
+      </form>
+
+      <div class="fx-suggestions" aria-label="Búsquedas frecuentes">
+        <span class="fx-suggestions__label">Prueba:</span>
+        @for (s of quickSuggestions; track s) {
+          <button type="button" class="fx-suggestion-chip" (click)="applySuggestion(s)">{{ s }}</button>
+        }
+      </div>
+
+      <!-- Resultados instantáneos en vivo -->
+      @if (searchQuery().trim()) {
+        <div class="fx-live-results" role="region" aria-live="polite" aria-label="Resultados de búsqueda">
+          @if (matchingShortcuts().length > 0) {
+            <div class="fx-live-shortcuts">
+              <span class="fx-section-kicker">Atajos directos</span>
+              <div class="fx-live-shortcuts__list">
+                @for (sc of matchingShortcuts(); track sc.id) {
+                  <button type="button" atrButton appearance="outlined" size="small" (click)="openShortcut(sc)">
+                    {{ sc.label }}
+                  </button>
+                }
+              </div>
+            </div>
+          }
+
+          @if (quickSearchMatches().length === 0) {
+            <div class="fx-live-empty">
+              <p>No encontramos herramientas exactas para «{{ searchQuery() }}».</p>
+              <a routerLink="/catalog" atrButton appearance="outlined" size="small">Explorar catálogo completo</a>
+            </div>
+          } @else {
+            <div class="fx-live-results__grid">
+              @for (tool of quickSearchMatches(); track tool.id) {
+                <fx-tool-item [tool]="tool" mode="list" />
+              }
+            </div>
+            @if (totalSearchMatches() > quickSearchMatches().length) {
+              <div class="fx-live-results__foot">
+                <a [routerLink]="['/catalog']" [queryParams]="{ q: searchQuery().trim() }" atrButton appearance="tonal" size="small">
+                  Ver los {{ totalSearchMatches() }} resultados en el catálogo
+                </a>
+              </div>
+            }
+          }
+        </div>
+      }
+    </div>
+
+    <!-- Inicio rápido con archivos (compacto y expandible) -->
+    <div class="fx-file-starter">
+      <div class="fx-file-starter__bar">
+        <div class="fx-file-starter__info">
+          <atr-icon name="fx-archive" />
+          <span>¿Ya tienes un archivo listo? Detéctalo y te mostramos únicamente operaciones compatibles.</span>
+        </div>
+        <button
+          type="button"
+          atrButton
+          appearance="outlined"
+          size="small"
+          (click)="showFileDrop.set(!showFileDrop())"
+        >
+          {{ showFileDrop() || detectedFiles().length > 0 ? 'Ocultar cargador' : 'Empezar con archivos' }}
+        </button>
+      </div>
+
+      @if (showFileDrop() || detectedFiles().length > 0) {
+        <div class="fx-file-starter__body">
+          <fx-file-picker
+            [files]="droppedFiles()"
+            [multiple]="true"
+            [showList]="false"
+            emptyTitle="Arrastra o selecciona tus archivos"
+            filledTitle="Archivos detectados"
+            hint="Detectamos el formato real por firma binaria sin subir nada."
+            buttonLabel="Seleccionar archivos"
+            addMoreLabel="Añadir más"
+            (filesChange)="onQuickFilesSelected($event)"
+          />
+
+          @if (detectedFiles().length > 0) {
+            <div class="fx-detected">
+              <div class="fx-detected__top">
+                <div class="fx-detected__files">
+                  @for (info of detectedFiles(); track info.file.name + info.sizeBytes) {
+                    <atr-badge [tone]="info.extensionMismatch ? 'warning' : 'info'" appearance="soft" size="small">
+                      {{ info.file.name }} · {{ info.detectedFormatId.toUpperCase() }} ({{ formatSize(info.sizeBytes) }})
+                    </atr-badge>
+                  }
+                </div>
+                <button type="button" atrButton appearance="text" size="small" (click)="clearQuickFiles()">
+                  Limpiar
+                </button>
+              </div>
+
+              @if (hasMismatch()) {
+                <p class="fx-detected__warn" role="status">
+                  Detectamos una discrepancia entre la extensión y la firma binaria real. Mostramos herramientas para el formato real.
+                </p>
+              }
+
+              <div class="fx-detected__actions">
+                @for (tool of topCompatibleTools(); track tool.id) {
+                  <button type="button" class="fx-compat-btn" (click)="openToolWithFiles(tool)">
+                    <atr-icon [name]="tool.icon" />
+                    <span>{{ tool.name }}</span>
+                  </button>
+                }
+                @if (compatibleTools().length > topCompatibleTools().length) {
+                  <a
+                    routerLink="/catalog"
+                    [queryParams]="{ q: detectedFiles()[0].detectedFormatId }"
+                    atrButton
+                    appearance="text"
+                    size="small"
+                  >
+                    Explorar las {{ compatibleTools().length }} compatibles →
+                  </a>
+                }
+              </div>
+            </div>
+          }
+        </div>
+      }
+    </div>
+  </section>
+
+  <!-- 2. Inicio por intención -->
+  <section class="fx-section" aria-labelledby="fx-intents-title">
+    <div class="fx-section__head">
+      <div>
+        <h2 id="fx-intents-title">Comienza por una acción</h2>
+        <p class="fx-section__desc">Accede según lo que necesitas lograr, sin memorizar categorías.</p>
+      </div>
+      <a routerLink="/catalog" atrButton appearance="text" size="small">Ver catálogo completo →</a>
+    </div>
+
+    <div class="fx-intents-grid">
+      @for (intent of intents; track intent.id) {
+        <a
+          class="fx-intent-card"
+          [routerLink]="['/catalog']"
+          [queryParams]="{ intent: intent.id }"
+        >
+          <span class="fx-intent-card__icon" aria-hidden="true">
+            <atr-icon [name]="intent.icon" />
+          </span>
+          <div class="fx-intent-card__body">
+            <strong>{{ intent.label }}</strong>
+            <span>{{ intent.description }}</span>
+          </div>
+          <span class="fx-intent-card__count">{{ getIntentCount(intent.id) }}</span>
+        </a>
+      }
+    </div>
+  </section>
+
+  <!-- 3. Espacio personal (Favoritos / Recientes / Frecuentes) o Selección editorial en primera visita -->
+  <section class="fx-section" aria-labelledby="fx-personal-title">
+    @if (hasPersonalTools()) {
+      <div class="fx-section__head">
+        <div>
+          <h2 id="fx-personal-title">Tu espacio de trabajo</h2>
+          <p class="fx-section__desc">Guardado únicamente en este dispositivo. Cero telemetría.</p>
+        </div>
+        @if (favoriteTools().length > 6) {
+          <a [routerLink]="['/catalog']" [queryParams]="{ sort: 'favorites' }" atrButton appearance="text" size="small">
+            Ver tus {{ favoriteTools().length }} favoritas →
+          </a>
+        }
+      </div>
+
+      @if (favoriteTools().length > 0) {
+        <div class="fx-personal-group">
+          <h3 class="fx-section-kicker">Favoritas</h3>
+          <div class="fx-cards-grid">
+            @for (tool of favoriteTools().slice(0, 6); track tool.id) {
+              <fx-tool-item [tool]="tool" mode="grid" />
+            }
+          </div>
+        </div>
+      }
+
+      @if (recentTools().length > 0) {
+        <div class="fx-personal-group">
+          <h3 class="fx-section-kicker">Usadas recientemente</h3>
+          <div class="fx-recent-strip">
+            @for (tool of recentTools().slice(0, 8); track tool.id) {
+              <a
+                class="fx-recent-pill"
+                [routerLink]="['/tool', tool.id]"
+                (click)="preferences.recordRecent(tool.id)"
+              >
+                <atr-icon [name]="tool.icon" />
+                <span>{{ tool.name }}</span>
+              </a>
+            }
+          </div>
+        </div>
+      }
+
+      @if (frequentTools().length > 0) {
+        <div class="fx-personal-group">
+          <h3 class="fx-section-kicker">Más usadas en este dispositivo</h3>
+          <div class="fx-recent-strip">
+            @for (tool of frequentTools(); track tool.id) {
+              <a
+                class="fx-recent-pill"
+                [routerLink]="['/tool', tool.id]"
+                (click)="preferences.recordRecent(tool.id)"
+              >
+                <atr-icon [name]="tool.icon" />
+                <span>{{ tool.name }}</span>
+              </a>
+            }
+          </div>
+        </div>
+      }
+    } @else {
+      <div class="fx-section__head">
+        <div>
+          <h2 id="fx-personal-title">Selección editorial para empezar</h2>
+          <p class="fx-section__desc">
+            Herramientas representativas de distintas áreas. Marca tus favoritas con ★ para fijarlas aquí.
+          </p>
+        </div>
+        <a routerLink="/catalog" atrButton appearance="text" size="small">Explorar todas →</a>
+      </div>
+
+      <div class="fx-cards-grid">
+        @for (tool of editorialPicks(); track tool.id) {
+          <fx-tool-item [tool]="tool" mode="grid" />
+        }
+      </div>
+    }
+  </section>
+
+  <!-- 4. Exploración por categorías agrupadas conceptualmente -->
+  <section class="fx-section" aria-labelledby="fx-categories-title">
+    <div class="fx-section__head">
+      <div>
+        <h2 id="fx-categories-title">Explora por áreas</h2>
+        <p class="fx-section__desc">14 categorías especializadas agrupadas por disciplina.</p>
+      </div>
+      <a routerLink="/catalog" atrButton appearance="outlined" size="small">
+        Abrir catálogo ({{ totalAvailable() }})
+      </a>
+    </div>
+
+    <div class="fx-groups-stack">
+      @for (group of categoryGroups; track group.id) {
+        <div class="fx-cat-group">
+          <div class="fx-cat-group__head">
+            <h3>{{ group.label }}</h3>
+            <span>{{ group.description }}</span>
+          </div>
+
+          <div class="fx-cat-grid">
+            @for (catId of group.categories; track catId) {
+              @if (getCategoryMeta(catId); as cat) {
+                <a
+                  class="fx-cat-card"
+                  [routerLink]="['/catalog']"
+                  [queryParams]="{ category: cat.id }"
+                  [style.--cat-accent]="cat.color"
+                >
+                  <div class="fx-cat-card__top">
+                    <span class="fx-cat-card__icon" aria-hidden="true">
+                      <atr-icon [name]="cat.icon" />
+                    </span>
+                    <span class="fx-cat-card__count">{{ getCategoryCount(cat.id) }}</span>
+                  </div>
+                  <strong class="fx-cat-card__title">{{ cat.label }}</strong>
+                  <p class="fx-cat-card__desc">{{ cat.description }}</p>
+                </a>
+              }
+            }
+          </div>
+        </div>
+      }
+    </div>
+  </section>
+</div>

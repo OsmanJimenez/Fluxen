@@ -4,8 +4,8 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 export const PDF_TO_IMAGES_DEFINITION: ToolDefinition = {
   "id": "pdf-to-images",
   "name": "PDF a imágenes",
-  "shortDescription": "Selecciona páginas de un PDF y renderízalas a PNG, JPG o WebP.",
-  "description": "Previsualiza tu documento, elige qué páginas exportar y ajusta escala y calidad con PDF.js local.",
+  "shortDescription": "Exporta páginas seleccionadas de un PDF como imágenes PNG, JPG o WebP.",
+  "description": "Exporta páginas seleccionadas de un PDF como imágenes PNG, JPG o WebP.",
   "category": "pdf",
   "icon": "fx-pdf",
   "inputFormats": [
@@ -89,7 +89,7 @@ export const PDF_TO_IMAGES_DEFINITION: ToolDefinition = {
 export const PDF_TO_IMAGES_MANIFEST: FeatureManifest = {
   id: 'pdf-to-images',
   title: "PDF a imágenes",
-  shortDescription: "Selecciona páginas de un PDF y renderízalas a PNG, JPG o WebP.",
+  shortDescription: "Exporta páginas seleccionadas de un PDF como imágenes PNG, JPG o WebP.",
   category: 'pdf',
   experienceKind: 'transformer',
   route: 'tool/pdf-to-images',

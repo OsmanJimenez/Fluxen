@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const VIDEO_CROP_DEFINITION: ToolDefinition = {
   "id": "video-crop",
-  "name": "Crop Video",
-  "shortDescription": "Video Crop Video Crop to 1:1, 9:16, 4:5 or 16:9",
-  "description": "Video Crop Video Crop to 1:1, 9:16, 4:5 or 16:9",
+  "name": "Recortar Video",
+  "shortDescription": "Recortar Video: edita, recorta y convierte archivos de video con vista previa y exportación directa.",
+  "description": "Recortar Video: edita, recorta y convierte archivos de video con vista previa y exportación directa.",
   "category": "video",
   "icon": "fx-video",
   "archetype": "file-workspace",
@@ -45,8 +45,8 @@ export const VIDEO_CROP_DEFINITION: ToolDefinition = {
 
 export const VIDEO_CROP_MANIFEST: FeatureManifest = {
   id: 'video-crop',
-  title: "Crop Video",
-  shortDescription: "Video Crop Video Crop to 1:1, 9:16, 4:5 or 16:9",
+  title: "Recortar Video",
+  shortDescription: "Recortar Video: edita, recorta y convierte archivos de video con vista previa y exportación directa.",
   category: 'video',
   experienceKind: 'transformer',
   route: 'tool/video-crop',

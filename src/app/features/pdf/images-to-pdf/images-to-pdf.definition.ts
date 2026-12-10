@@ -4,8 +4,8 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 export const IMAGES_TO_PDF_DEFINITION: ToolDefinition = {
   "id": "images-to-pdf",
   "name": "Imágenes a PDF",
-  "shortDescription": "Reordena imágenes y conviértelas en un PDF con tamaño, orientación y márgenes configurables.",
-  "description": "Agrupa imágenes PNG, JPG o WebP en un documento PDF multipágina con vista previa del resultado.",
+  "shortDescription": "Combina una o varias imágenes en un documento PDF multipágina.",
+  "description": "Combina una o varias imágenes en un documento PDF multipágina.",
   "category": "pdf",
   "icon": "fx-pdf",
   "inputFormats": [
@@ -96,7 +96,7 @@ export const IMAGES_TO_PDF_DEFINITION: ToolDefinition = {
 export const IMAGES_TO_PDF_MANIFEST: FeatureManifest = {
   id: 'images-to-pdf',
   title: "Imágenes a PDF",
-  shortDescription: "Reordena imágenes y conviértelas en un PDF con tamaño, orientación y márgenes configurables.",
+  shortDescription: "Combina una o varias imágenes en un documento PDF multipágina.",
   category: 'pdf',
   experienceKind: 'transformer',
   route: 'tool/images-to-pdf',

@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const WORD_TO_PDF_DEFINITION: ToolDefinition = {
   "id": "word-to-pdf",
-  "name": "Word (DOCX) a PDF",
-  "shortDescription": "Reconstrucción estructural local de documentos DOCX a PDF con vista previa inmediata.",
-  "description": "Extrae párrafos y texto estructurado de archivos .docx para generar un PDF paginado localmente.",
+  "name": "Word a PDF",
+  "shortDescription": "Convierte documentos DOCX a PDF preservando texto, títulos y tablas.",
+  "description": "Convierte documentos DOCX a PDF preservando texto, títulos y tablas.",
   "category": "office",
   "icon": "fx-office",
   "inputFormats": [
@@ -44,6 +44,7 @@ export const WORD_TO_PDF_DEFINITION: ToolDefinition = {
     }
   ],
   "keywords": [
+    "word (docx) a pdf",
     "word",
     "docx",
     "pdf",
@@ -55,8 +56,8 @@ export const WORD_TO_PDF_DEFINITION: ToolDefinition = {
 
 export const WORD_TO_PDF_MANIFEST: FeatureManifest = {
   id: 'word-to-pdf',
-  title: "Word (DOCX) a PDF",
-  shortDescription: "Reconstrucción estructural local de documentos DOCX a PDF con vista previa inmediata.",
+  title: "Word a PDF",
+  shortDescription: "Convierte documentos DOCX a PDF preservando texto, títulos y tablas.",
   category: 'office',
   experienceKind: 'transformer',
   route: 'tool/word-to-pdf',

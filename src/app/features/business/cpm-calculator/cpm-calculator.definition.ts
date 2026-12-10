@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const CPM_CALCULATOR_DEFINITION: ToolDefinition = {
   "id": "cpm-calculator",
-  "name": "CPM Calculator",
-  "shortDescription": "CPM Calculator Cost per thousand impressions",
-  "description": "CPM Calculator Cost per thousand impressions",
+  "name": "CPM Calculadora",
+  "shortDescription": "CPM Calculadora: genera documentos comerciales y métricas de negocio con vista previa y exportación directa.",
+  "description": "CPM Calculadora: genera documentos comerciales y métricas de negocio con vista previa y exportación directa.",
   "category": "business",
   "icon": "fx-business",
   "archetype": "calculator",
@@ -45,8 +45,8 @@ export const CPM_CALCULATOR_DEFINITION: ToolDefinition = {
 
 export const CPM_CALCULATOR_MANIFEST: FeatureManifest = {
   id: 'cpm-calculator',
-  title: "CPM Calculator",
-  shortDescription: "CPM Calculator Cost per thousand impressions",
+  title: "CPM Calculadora",
+  shortDescription: "CPM Calculadora: genera documentos comerciales y métricas de negocio con vista previa y exportación directa.",
   category: 'business',
   experienceKind: 'calculator',
   route: 'tool/cpm-calculator',

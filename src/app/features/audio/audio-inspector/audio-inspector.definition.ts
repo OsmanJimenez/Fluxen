@@ -4,8 +4,8 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 export const AUDIO_INSPECTOR_DEFINITION: ToolDefinition = {
   "id": "audio-inspector",
   "name": "Audio Inspector",
-  "shortDescription": "Audio Inspector 100% local en tu navegador sin subir datos a servidores.",
-  "description": "Audio Inspector 100% local en tu navegador sin subir datos a servidores.",
+  "shortDescription": "Audio Inspector: edita, analiza y sintetiza pistas de audio con vista previa y exportación directa.",
+  "description": "Audio Inspector: edita, analiza y sintetiza pistas de audio con vista previa y exportación directa.",
   "category": "audio",
   "icon": "fx-audio",
   "archetype": "file-workspace",
@@ -46,7 +46,7 @@ export const AUDIO_INSPECTOR_DEFINITION: ToolDefinition = {
 export const AUDIO_INSPECTOR_MANIFEST: FeatureManifest = {
   id: 'audio-inspector',
   title: "Audio Inspector",
-  shortDescription: "Audio Inspector 100% local en tu navegador sin subir datos a servidores.",
+  shortDescription: "Audio Inspector: edita, analiza y sintetiza pistas de audio con vista previa y exportación directa.",
   category: 'audio',
   experienceKind: 'transformer',
   route: 'tool/audio-inspector',

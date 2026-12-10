@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const RELATIVE_TIME_DEFINITION: ToolDefinition = {
   "id": "relative-time",
-  "name": "Relative Time",
-  "shortDescription": "Relative Time “3 days ago” or “in 2 hours” for any date",
-  "description": "Relative Time “3 days ago” or “in 2 hours” for any date",
+  "name": "Relative Tiempo",
+  "shortDescription": "Relative Tiempo: calcula, convierte o genera resultados al instante con vista previa y exportación directa.",
+  "description": "Relative Tiempo: calcula, convierte o genera resultados al instante con vista previa y exportación directa.",
   "category": "utilities",
   "icon": "fx-calculator",
   "archetype": "calculator",
@@ -45,8 +45,8 @@ export const RELATIVE_TIME_DEFINITION: ToolDefinition = {
 
 export const RELATIVE_TIME_MANIFEST: FeatureManifest = {
   id: 'relative-time',
-  title: "Relative Time",
-  shortDescription: "Relative Time “3 days ago” or “in 2 hours” for any date",
+  title: "Relative Tiempo",
+  shortDescription: "Relative Tiempo: calcula, convierte o genera resultados al instante con vista previa y exportación directa.",
   category: 'utilities',
   experienceKind: 'calculator',
   route: 'tool/relative-time',

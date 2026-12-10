@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const PDF_PROTECT_DEFINITION: ToolDefinition = {
   "id": "pdf-protect",
-  "name": "Protect PDF",
-  "shortDescription": "PDF Protect PDF Encrypt a PDF with a password (AES-256)",
-  "description": "PDF Protect PDF Encrypt a PDF with a password (AES-256)",
+  "name": "Proteger PDF con contraseña",
+  "shortDescription": "Cifrado PDF con contraseña (requiere motor nativo externo; estado documentado).",
+  "description": "Cifrado PDF con contraseña (requiere motor nativo externo; estado documentado).",
   "category": "pdf",
   "icon": "fx-pdf",
   "archetype": "file-workspace",
@@ -45,8 +45,8 @@ export const PDF_PROTECT_DEFINITION: ToolDefinition = {
 
 export const PDF_PROTECT_MANIFEST: FeatureManifest = {
   id: 'pdf-protect',
-  title: "Protect PDF",
-  shortDescription: "PDF Protect PDF Encrypt a PDF with a password (AES-256)",
+  title: "Proteger PDF con contraseña",
+  shortDescription: "Cifrado PDF con contraseña (requiere motor nativo externo; estado documentado).",
   category: 'pdf',
   experienceKind: 'transformer',
   route: 'tool/pdf-protect',

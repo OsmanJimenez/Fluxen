@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const TIMEZONE_CONVERTER_DEFINITION: ToolDefinition = {
   "id": "timezone-converter",
-  "name": "Time Zone Converter",
-  "shortDescription": "Time Zone Converter Compare a moment across time zones",
-  "description": "Time Zone Converter Compare a moment across time zones",
+  "name": "Tiempo Zone Conversor",
+  "shortDescription": "Tiempo Zone Conversor: calcula, convierte o genera resultados al instante con vista previa y exportación directa.",
+  "description": "Tiempo Zone Conversor: calcula, convierte o genera resultados al instante con vista previa y exportación directa.",
   "category": "utilities",
   "icon": "fx-calculator",
   "archetype": "calculator",
@@ -45,8 +45,8 @@ export const TIMEZONE_CONVERTER_DEFINITION: ToolDefinition = {
 
 export const TIMEZONE_CONVERTER_MANIFEST: FeatureManifest = {
   id: 'timezone-converter',
-  title: "Time Zone Converter",
-  shortDescription: "Time Zone Converter Compare a moment across time zones",
+  title: "Tiempo Zone Conversor",
+  shortDescription: "Tiempo Zone Conversor: calcula, convierte o genera resultados al instante con vista previa y exportación directa.",
   category: 'utilities',
   experienceKind: 'calculator',
   route: 'tool/timezone-converter',

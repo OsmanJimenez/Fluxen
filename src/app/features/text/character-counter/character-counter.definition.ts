@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const CHARACTER_COUNTER_DEFINITION: ToolDefinition = {
   "id": "character-counter",
-  "name": "Character Counter",
-  "shortDescription": "Text Character Counter Characters with and without spaces, bytes",
-  "description": "Text Character Counter Characters with and without spaces, bytes",
+  "name": "Caracteres Contador",
+  "shortDescription": "Caracteres Contador: analiza, limpia y transforma texto con vista previa y exportación directa.",
+  "description": "Caracteres Contador: analiza, limpia y transforma texto con vista previa y exportación directa.",
   "category": "text",
   "icon": "fx-text",
   "archetype": "text-transform",
@@ -46,8 +46,8 @@ export const CHARACTER_COUNTER_DEFINITION: ToolDefinition = {
 
 export const CHARACTER_COUNTER_MANIFEST: FeatureManifest = {
   id: 'character-counter',
-  title: "Character Counter",
-  shortDescription: "Text Character Counter Characters with and without spaces, bytes",
+  title: "Caracteres Contador",
+  shortDescription: "Caracteres Contador: analiza, limpia y transforma texto con vista previa y exportación directa.",
   category: 'text',
   experienceKind: 'transformer',
   route: 'tool/character-counter',

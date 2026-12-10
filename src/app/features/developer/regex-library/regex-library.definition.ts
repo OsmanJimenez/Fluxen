@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const REGEX_LIBRARY_DEFINITION: ToolDefinition = {
   "id": "regex-library",
-  "name": "Regex Patterns",
-  "shortDescription": "Regex Patterns Ready-made patterns for emails, URLs, dates and more",
-  "description": "Regex Patterns Ready-made patterns for emails, URLs, dates and more",
+  "name": "Regex Patrones",
+  "shortDescription": "Regex Patrones: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
+  "description": "Regex Patrones: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   "category": "developer",
   "icon": "fx-dev",
   "archetype": "text-transform",
@@ -46,8 +46,8 @@ export const REGEX_LIBRARY_DEFINITION: ToolDefinition = {
 
 export const REGEX_LIBRARY_MANIFEST: FeatureManifest = {
   id: 'regex-library',
-  title: "Regex Patterns",
-  shortDescription: "Regex Patterns Ready-made patterns for emails, URLs, dates and more",
+  title: "Regex Patrones",
+  shortDescription: "Regex Patrones: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   category: 'developer',
   experienceKind: 'transformer',
   route: 'tool/regex-library',

@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const PHOTO_TO_SKETCH_DEFINITION: ToolDefinition = {
   "id": "photo-to-sketch",
-  "name": "Photo to Pencil Sketch",
-  "shortDescription": "Image Photo to Pencil Sketch Turn a photo into a pencil drawing",
-  "description": "Image Photo to Pencil Sketch Turn a photo into a pencil drawing",
+  "name": "Foto a Pencil Sketch",
+  "shortDescription": "Foto a Pencil Sketch: procesa y transforma imágenes con vista previa y exportación directa.",
+  "description": "Foto a Pencil Sketch: procesa y transforma imágenes con vista previa y exportación directa.",
   "category": "images",
   "icon": "fx-image",
   "archetype": "file-workspace",
@@ -48,8 +48,8 @@ export const PHOTO_TO_SKETCH_DEFINITION: ToolDefinition = {
 
 export const PHOTO_TO_SKETCH_MANIFEST: FeatureManifest = {
   id: 'photo-to-sketch',
-  title: "Photo to Pencil Sketch",
-  shortDescription: "Image Photo to Pencil Sketch Turn a photo into a pencil drawing",
+  title: "Foto a Pencil Sketch",
+  shortDescription: "Foto a Pencil Sketch: procesa y transforma imágenes con vista previa y exportación directa.",
   category: 'images',
   experienceKind: 'transformer',
   route: 'tool/photo-to-sketch',

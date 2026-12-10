@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const SALARY_CALCULATOR_DEFINITION: ToolDefinition = {
   "id": "salary-calculator",
-  "name": "Hourly ↔ Annual Salary",
-  "shortDescription": "Hourly ↔ Annual Salary Convert between hourly, weekly, monthly and yearly pay",
-  "description": "Hourly ↔ Annual Salary Convert between hourly, weekly, monthly and yearly pay",
+  "name": "Hourly ↔ Annual Salario",
+  "shortDescription": "Hourly ↔ Annual Salario: calcula, convierte o genera resultados al instante con vista previa y exportación directa.",
+  "description": "Hourly ↔ Annual Salario: calcula, convierte o genera resultados al instante con vista previa y exportación directa.",
   "category": "utilities",
   "icon": "fx-calculator",
   "archetype": "calculator",
@@ -45,8 +45,8 @@ export const SALARY_CALCULATOR_DEFINITION: ToolDefinition = {
 
 export const SALARY_CALCULATOR_MANIFEST: FeatureManifest = {
   id: 'salary-calculator',
-  title: "Hourly ↔ Annual Salary",
-  shortDescription: "Hourly ↔ Annual Salary Convert between hourly, weekly, monthly and yearly pay",
+  title: "Hourly ↔ Annual Salario",
+  shortDescription: "Hourly ↔ Annual Salario: calcula, convierte o genera resultados al instante con vista previa y exportación directa.",
   category: 'utilities',
   experienceKind: 'calculator',
   route: 'tool/salary-calculator',

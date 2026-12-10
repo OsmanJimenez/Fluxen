@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const JWT_GENERATOR_DEFINITION: ToolDefinition = {
   "id": "jwt-generator",
-  "name": "JWT Generator / Signer",
-  "shortDescription": "JWT Generator / Signer Sign JWTs with HS256, RS256, PS256, ES256 or EdDSA",
-  "description": "JWT Generator / Signer Sign JWTs with HS256, RS256, PS256, ES256 or EdDSA",
+  "name": "Generador y firmador JWT",
+  "shortDescription": "Crea y firma tokens JWT con HMAC-SHA256 usando Web Crypto.",
+  "description": "Crea y firma tokens JWT con HMAC-SHA256 usando Web Crypto.",
   "category": "developer",
   "icon": "fx-dev",
   "archetype": "generator",
@@ -45,8 +45,8 @@ export const JWT_GENERATOR_DEFINITION: ToolDefinition = {
 
 export const JWT_GENERATOR_MANIFEST: FeatureManifest = {
   id: 'jwt-generator',
-  title: "JWT Generator / Signer",
-  shortDescription: "JWT Generator / Signer Sign JWTs with HS256, RS256, PS256, ES256 or EdDSA",
+  title: "Generador y firmador JWT",
+  shortDescription: "Crea y firma tokens JWT con HMAC-SHA256 usando Web Crypto.",
   category: 'developer',
   experienceKind: 'generator',
   route: 'tool/jwt-generator',

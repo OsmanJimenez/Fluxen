@@ -4,8 +4,8 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 export const UNIX_TIMESTAMP_DEFINITION: ToolDefinition = {
   "id": "unix-timestamp",
   "name": "Unix Timestamp",
-  "shortDescription": "Unix Timestamp Current epoch time and conversions",
-  "description": "Unix Timestamp Current epoch time and conversions",
+  "shortDescription": "Unix Timestamp: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
+  "description": "Unix Timestamp: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   "category": "developer",
   "icon": "fx-dev",
   "archetype": "text-transform",
@@ -47,7 +47,7 @@ export const UNIX_TIMESTAMP_DEFINITION: ToolDefinition = {
 export const UNIX_TIMESTAMP_MANIFEST: FeatureManifest = {
   id: 'unix-timestamp',
   title: "Unix Timestamp",
-  shortDescription: "Unix Timestamp Current epoch time and conversions",
+  shortDescription: "Unix Timestamp: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   category: 'developer',
   experienceKind: 'transformer',
   route: 'tool/unix-timestamp',

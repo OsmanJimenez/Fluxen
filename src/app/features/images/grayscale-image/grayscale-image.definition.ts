@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const GRAYSCALE_IMAGE_DEFINITION: ToolDefinition = {
   "id": "grayscale-image",
-  "name": "Grayscale Image",
-  "shortDescription": "Image Grayscale Image Convert a photo to black and white",
-  "description": "Image Grayscale Image Convert a photo to black and white",
+  "name": "Grayscale Imagen",
+  "shortDescription": "Grayscale Imagen: procesa y transforma imágenes con vista previa y exportación directa.",
+  "description": "Grayscale Imagen: procesa y transforma imágenes con vista previa y exportación directa.",
   "category": "images",
   "icon": "fx-image",
   "archetype": "file-workspace",
@@ -47,8 +47,8 @@ export const GRAYSCALE_IMAGE_DEFINITION: ToolDefinition = {
 
 export const GRAYSCALE_IMAGE_MANIFEST: FeatureManifest = {
   id: 'grayscale-image',
-  title: "Grayscale Image",
-  shortDescription: "Image Grayscale Image Convert a photo to black and white",
+  title: "Grayscale Imagen",
+  shortDescription: "Grayscale Imagen: procesa y transforma imágenes con vista previa y exportación directa.",
   category: 'images',
   experienceKind: 'transformer',
   route: 'tool/grayscale-image',

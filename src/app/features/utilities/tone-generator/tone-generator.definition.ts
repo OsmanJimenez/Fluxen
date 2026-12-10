@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const TONE_GENERATOR_DEFINITION: ToolDefinition = {
   "id": "tone-generator",
-  "name": "Tone Generator",
-  "shortDescription": "Tone Generator Sine, square, saw and triangle tones at any frequency",
-  "description": "Tone Generator Sine, square, saw and triangle tones at any frequency",
+  "name": "Generador de tonos",
+  "shortDescription": "Sintetiza ondas senoidales, cuadradas, sierra y triangulares a cualquier frecuencia.",
+  "description": "Sintetiza ondas senoidales, cuadradas, sierra y triangulares a cualquier frecuencia.",
   "category": "utilities",
   "icon": "fx-calculator",
   "archetype": "audio-synth",
@@ -45,8 +45,8 @@ export const TONE_GENERATOR_DEFINITION: ToolDefinition = {
 
 export const TONE_GENERATOR_MANIFEST: FeatureManifest = {
   id: 'tone-generator',
-  title: "Tone Generator",
-  shortDescription: "Tone Generator Sine, square, saw and triangle tones at any frequency",
+  title: "Generador de tonos",
+  shortDescription: "Sintetiza ondas senoidales, cuadradas, sierra y triangulares a cualquier frecuencia.",
   category: 'utilities',
   experienceKind: 'generator',
   route: 'tool/tone-generator',

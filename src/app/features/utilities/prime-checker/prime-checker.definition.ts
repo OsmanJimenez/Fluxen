@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const PRIME_CHECKER_DEFINITION: ToolDefinition = {
   "id": "prime-checker",
-  "name": "Prime Number Checker",
-  "shortDescription": "Prime Number Checker Is it prime? Prime factorization and the next prime",
-  "description": "Prime Number Checker Is it prime? Prime factorization and the next prime",
+  "name": "Números primos Número Verificador",
+  "shortDescription": "Números primos Número Verificador: calcula, convierte o genera resultados al instante con vista previa y exportación directa.",
+  "description": "Números primos Número Verificador: calcula, convierte o genera resultados al instante con vista previa y exportación directa.",
   "category": "utilities",
   "icon": "fx-calculator",
   "archetype": "calculator",
@@ -45,8 +45,8 @@ export const PRIME_CHECKER_DEFINITION: ToolDefinition = {
 
 export const PRIME_CHECKER_MANIFEST: FeatureManifest = {
   id: 'prime-checker',
-  title: "Prime Number Checker",
-  shortDescription: "Prime Number Checker Is it prime? Prime factorization and the next prime",
+  title: "Números primos Número Verificador",
+  shortDescription: "Números primos Número Verificador: calcula, convierte o genera resultados al instante con vista previa y exportación directa.",
   category: 'utilities',
   experienceKind: 'calculator',
   route: 'tool/prime-checker',

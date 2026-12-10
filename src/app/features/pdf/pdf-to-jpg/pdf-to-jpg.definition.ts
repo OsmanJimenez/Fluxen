@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const PDF_TO_JPG_DEFINITION: ToolDefinition = {
   "id": "pdf-to-jpg",
-  "name": "PDF to JPG",
-  "shortDescription": "PDF PDF to JPG Render pages as JPEG images",
-  "description": "PDF PDF to JPG Render pages as JPEG images",
+  "name": "PDF a JPG",
+  "shortDescription": "Convierte páginas de un PDF a imágenes JPEG con calidad ajustable.",
+  "description": "Convierte páginas de un PDF a imágenes JPEG con calidad ajustable.",
   "category": "pdf",
   "icon": "fx-pdf",
   "archetype": "file-workspace",
@@ -87,8 +87,8 @@ export const PDF_TO_JPG_DEFINITION: ToolDefinition = {
 
 export const PDF_TO_JPG_MANIFEST: FeatureManifest = {
   id: 'pdf-to-jpg',
-  title: "PDF to JPG",
-  shortDescription: "PDF PDF to JPG Render pages as JPEG images",
+  title: "PDF a JPG",
+  shortDescription: "Convierte páginas de un PDF a imágenes JPEG con calidad ajustable.",
   category: 'pdf',
   experienceKind: 'transformer',
   route: 'tool/pdf-to-jpg',

@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const IMAGE_TRANSFORM_DEFINITION: ToolDefinition = {
   "id": "image-transform",
-  "name": "Rotate, Flip & Crop (Batch)",
-  "shortDescription": "Image Rotate, Flip & Crop (Batch) Rotate, flip, crop to a ratio and frame, one image or hundreds",
-  "description": "Image Rotate, Flip & Crop (Batch) Rotate, flip, crop to a ratio and frame, one image or hundreds",
+  "name": "Rotar, Voltear & Recortar (Batch)",
+  "shortDescription": "Rotar, Voltear & Recortar (Batch): procesa y transforma imágenes con vista previa y exportación directa.",
+  "description": "Rotar, Voltear & Recortar (Batch): procesa y transforma imágenes con vista previa y exportación directa.",
   "category": "images",
   "icon": "fx-image",
   "archetype": "file-workspace",
@@ -47,8 +47,8 @@ export const IMAGE_TRANSFORM_DEFINITION: ToolDefinition = {
 
 export const IMAGE_TRANSFORM_MANIFEST: FeatureManifest = {
   id: 'image-transform',
-  title: "Rotate, Flip & Crop (Batch)",
-  shortDescription: "Image Rotate, Flip & Crop (Batch) Rotate, flip, crop to a ratio and frame, one image or hundreds",
+  title: "Rotar, Voltear & Recortar (Batch)",
+  shortDescription: "Rotar, Voltear & Recortar (Batch): procesa y transforma imágenes con vista previa y exportación directa.",
   category: 'images',
   experienceKind: 'transformer',
   route: 'tool/image-transform',

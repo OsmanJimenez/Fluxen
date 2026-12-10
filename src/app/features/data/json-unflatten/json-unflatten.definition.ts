@@ -4,8 +4,8 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 export const JSON_UNFLATTEN_DEFINITION: ToolDefinition = {
   "id": "json-unflatten",
   "name": "JSON Unflatten",
-  "shortDescription": "JSON JSON Unflatten Dot-path keys back to nested JSON",
-  "description": "JSON JSON Unflatten Dot-path keys back to nested JSON",
+  "shortDescription": "JSON Unflatten: convierte, valida y analiza datos estructurados con vista previa y exportación directa.",
+  "description": "JSON Unflatten: convierte, valida y analiza datos estructurados con vista previa y exportación directa.",
   "category": "data",
   "icon": "fx-data",
   "archetype": "text-transform",
@@ -47,7 +47,7 @@ export const JSON_UNFLATTEN_DEFINITION: ToolDefinition = {
 export const JSON_UNFLATTEN_MANIFEST: FeatureManifest = {
   id: 'json-unflatten',
   title: "JSON Unflatten",
-  shortDescription: "JSON JSON Unflatten Dot-path keys back to nested JSON",
+  shortDescription: "JSON Unflatten: convierte, valida y analiza datos estructurados con vista previa y exportación directa.",
   category: 'data',
   experienceKind: 'transformer',
   route: 'tool/json-unflatten',

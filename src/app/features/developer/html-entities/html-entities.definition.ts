@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const HTML_ENTITIES_DEFINITION: ToolDefinition = {
   "id": "html-entities",
-  "name": "HTML Encoder",
-  "shortDescription": "Text · HTML HTML Encoder Escape text as HTML entities",
-  "description": "Text · HTML HTML Encoder Escape text as HTML entities",
+  "name": "HTML Codificador",
+  "shortDescription": "HTML Codificador: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
+  "description": "HTML Codificador: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   "category": "developer",
   "icon": "fx-dev",
   "archetype": "text-transform",
@@ -46,8 +46,8 @@ export const HTML_ENTITIES_DEFINITION: ToolDefinition = {
 
 export const HTML_ENTITIES_MANIFEST: FeatureManifest = {
   id: 'html-entities',
-  title: "HTML Encoder",
-  shortDescription: "Text · HTML HTML Encoder Escape text as HTML entities",
+  title: "HTML Codificador",
+  shortDescription: "HTML Codificador: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   category: 'developer',
   experienceKind: 'transformer',
   route: 'tool/html-entities',

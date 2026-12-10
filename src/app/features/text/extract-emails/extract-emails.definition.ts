@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const EXTRACT_EMAILS_DEFINITION: ToolDefinition = {
   "id": "extract-emails",
-  "name": "Extract Emails",
-  "shortDescription": "Text Extract Emails Find every email address",
-  "description": "Text Extract Emails Find every email address",
+  "name": "Extraer Emails",
+  "shortDescription": "Extraer Emails: analiza, limpia y transforma texto con vista previa y exportación directa.",
+  "description": "Extraer Emails: analiza, limpia y transforma texto con vista previa y exportación directa.",
   "category": "text",
   "icon": "fx-text",
   "archetype": "text-transform",
@@ -46,8 +46,8 @@ export const EXTRACT_EMAILS_DEFINITION: ToolDefinition = {
 
 export const EXTRACT_EMAILS_MANIFEST: FeatureManifest = {
   id: 'extract-emails',
-  title: "Extract Emails",
-  shortDescription: "Text Extract Emails Find every email address",
+  title: "Extraer Emails",
+  shortDescription: "Extraer Emails: analiza, limpia y transforma texto con vista previa y exportación directa.",
   category: 'text',
   experienceKind: 'transformer',
   route: 'tool/extract-emails',

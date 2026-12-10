@@ -4,8 +4,8 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 export const PASCAL_CASE_DEFINITION: ToolDefinition = {
   "id": "pascal-case",
   "name": "PascalCase",
-  "shortDescription": "Text PascalCase Convert text to PascalCase",
-  "description": "Text PascalCase Convert text to PascalCase",
+  "shortDescription": "PascalCase: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
+  "description": "PascalCase: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   "category": "developer",
   "icon": "fx-dev",
   "archetype": "text-transform",
@@ -47,7 +47,7 @@ export const PASCAL_CASE_DEFINITION: ToolDefinition = {
 export const PASCAL_CASE_MANIFEST: FeatureManifest = {
   id: 'pascal-case',
   title: "PascalCase",
-  shortDescription: "Text PascalCase Convert text to PascalCase",
+  shortDescription: "PascalCase: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   category: 'developer',
   experienceKind: 'transformer',
   route: 'tool/pascal-case',

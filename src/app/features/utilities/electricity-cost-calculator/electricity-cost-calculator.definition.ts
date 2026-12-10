@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const ELECTRICITY_COST_CALCULATOR_DEFINITION: ToolDefinition = {
   "id": "electricity-cost-calculator",
-  "name": "Electricity Cost Calculator",
-  "shortDescription": "Electricity Cost Calculator Running cost of a device per day, month and year",
-  "description": "Electricity Cost Calculator Running cost of a device per day, month and year",
+  "name": "Costo eléctrico Calculadora",
+  "shortDescription": "Costo eléctrico Calculadora: calcula, convierte o genera resultados al instante con vista previa y exportación directa.",
+  "description": "Costo eléctrico Calculadora: calcula, convierte o genera resultados al instante con vista previa y exportación directa.",
   "category": "utilities",
   "icon": "fx-calculator",
   "archetype": "calculator",
@@ -46,8 +46,8 @@ export const ELECTRICITY_COST_CALCULATOR_DEFINITION: ToolDefinition = {
 
 export const ELECTRICITY_COST_CALCULATOR_MANIFEST: FeatureManifest = {
   id: 'electricity-cost-calculator',
-  title: "Electricity Cost Calculator",
-  shortDescription: "Electricity Cost Calculator Running cost of a device per day, month and year",
+  title: "Costo eléctrico Calculadora",
+  shortDescription: "Costo eléctrico Calculadora: calcula, convierte o genera resultados al instante con vista previa y exportación directa.",
   category: 'utilities',
   experienceKind: 'calculator',
   route: 'tool/electricity-cost-calculator',

@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const APP_ICON_GENERATOR_DEFINITION: ToolDefinition = {
   "id": "app-icon-generator",
-  "name": "App Icon Generator",
-  "shortDescription": "Image · SVG App Icon Generator Every iOS and Android launcher icon size from one image",
-  "description": "Image · SVG App Icon Generator Every iOS and Android launcher icon size from one image",
+  "name": "App Icon Generador",
+  "shortDescription": "App Icon Generador: procesa y transforma imágenes con vista previa y exportación directa.",
+  "description": "App Icon Generador: procesa y transforma imágenes con vista previa y exportación directa.",
   "category": "images",
   "icon": "fx-image",
   "archetype": "file-workspace",
@@ -48,8 +48,8 @@ export const APP_ICON_GENERATOR_DEFINITION: ToolDefinition = {
 
 export const APP_ICON_GENERATOR_MANIFEST: FeatureManifest = {
   id: 'app-icon-generator',
-  title: "App Icon Generator",
-  shortDescription: "Image · SVG App Icon Generator Every iOS and Android launcher icon size from one image",
+  title: "App Icon Generador",
+  shortDescription: "App Icon Generador: procesa y transforma imágenes con vista previa y exportación directa.",
   category: 'images',
   experienceKind: 'transformer',
   route: 'tool/app-icon-generator',

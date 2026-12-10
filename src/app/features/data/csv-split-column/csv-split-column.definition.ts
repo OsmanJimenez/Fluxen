@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const CSV_SPLIT_COLUMN_DEFINITION: ToolDefinition = {
   "id": "csv-split-column",
-  "name": "Column Splitter",
-  "shortDescription": "CSV Column Splitter Split one column into several by a delimiter",
-  "description": "CSV Column Splitter Split one column into several by a delimiter",
+  "name": "Column Divisor",
+  "shortDescription": "Column Divisor: convierte, valida y analiza datos estructurados con vista previa y exportación directa.",
+  "description": "Column Divisor: convierte, valida y analiza datos estructurados con vista previa y exportación directa.",
   "category": "data",
   "icon": "fx-data",
   "archetype": "text-transform",
@@ -47,8 +47,8 @@ export const CSV_SPLIT_COLUMN_DEFINITION: ToolDefinition = {
 
 export const CSV_SPLIT_COLUMN_MANIFEST: FeatureManifest = {
   id: 'csv-split-column',
-  title: "Column Splitter",
-  shortDescription: "CSV Column Splitter Split one column into several by a delimiter",
+  title: "Column Divisor",
+  shortDescription: "Column Divisor: convierte, valida y analiza datos estructurados con vista previa y exportación directa.",
   category: 'data',
   experienceKind: 'transformer',
   route: 'tool/csv-split-column',

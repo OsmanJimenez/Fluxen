@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const SOCIAL_CHARACTER_COUNTER_DEFINITION: ToolDefinition = {
   "id": "social-character-counter",
-  "name": "Social Character Counter",
-  "shortDescription": "Social Character Counter 100% local en tu navegador sin subir datos a servidores.",
-  "description": "Social Character Counter 100% local en tu navegador sin subir datos a servidores.",
+  "name": "Social Caracteres Contador",
+  "shortDescription": "Social Caracteres Contador: prepara gráficos y contenidos para redes sociales con vista previa y exportación directa.",
+  "description": "Social Caracteres Contador: prepara gráficos y contenidos para redes sociales con vista previa y exportación directa.",
   "category": "social",
   "icon": "fx-social",
   "archetype": "text-transform",
@@ -47,8 +47,8 @@ export const SOCIAL_CHARACTER_COUNTER_DEFINITION: ToolDefinition = {
 
 export const SOCIAL_CHARACTER_COUNTER_MANIFEST: FeatureManifest = {
   id: 'social-character-counter',
-  title: "Social Character Counter",
-  shortDescription: "Social Character Counter 100% local en tu navegador sin subir datos a servidores.",
+  title: "Social Caracteres Contador",
+  shortDescription: "Social Caracteres Contador: prepara gráficos y contenidos para redes sociales con vista previa y exportación directa.",
   category: 'social',
   experienceKind: 'transformer',
   route: 'tool/social-character-counter',

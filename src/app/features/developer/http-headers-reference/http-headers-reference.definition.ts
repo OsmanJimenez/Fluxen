@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const HTTP_HEADERS_REFERENCE_DEFINITION: ToolDefinition = {
   "id": "http-headers-reference",
-  "name": "HTTP Headers Reference",
-  "shortDescription": "HTTP Headers Reference What every common request and response header does",
-  "description": "HTTP Headers Reference What every common request and response header does",
+  "name": "HTTP Cabeceras Referencia",
+  "shortDescription": "HTTP Cabeceras Referencia: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
+  "description": "HTTP Cabeceras Referencia: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   "category": "developer",
   "icon": "fx-dev",
   "archetype": "text-transform",
@@ -47,8 +47,8 @@ export const HTTP_HEADERS_REFERENCE_DEFINITION: ToolDefinition = {
 
 export const HTTP_HEADERS_REFERENCE_MANIFEST: FeatureManifest = {
   id: 'http-headers-reference',
-  title: "HTTP Headers Reference",
-  shortDescription: "HTTP Headers Reference What every common request and response header does",
+  title: "HTTP Cabeceras Referencia",
+  shortDescription: "HTTP Cabeceras Referencia: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   category: 'developer',
   experienceKind: 'transformer',
   route: 'tool/http-headers-reference',

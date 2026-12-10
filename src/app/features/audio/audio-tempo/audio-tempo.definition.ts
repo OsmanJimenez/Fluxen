@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const AUDIO_TEMPO_DEFINITION: ToolDefinition = {
   "id": "audio-tempo",
-  "name": "Change Tempo (Keep Pitch)",
-  "shortDescription": "Audio · Video Change Tempo (Keep Pitch) Faster or slower audio without the chipmunk effect",
-  "description": "Audio · Video Change Tempo (Keep Pitch) Faster or slower audio without the chipmunk effect",
+  "name": "Change Tempo (Keep Tono)",
+  "shortDescription": "Change Tempo (Keep Tono): edita, analiza y sintetiza pistas de audio con vista previa y exportación directa.",
+  "description": "Change Tempo (Keep Tono): edita, analiza y sintetiza pistas de audio con vista previa y exportación directa.",
   "category": "audio",
   "icon": "fx-audio",
   "archetype": "file-workspace",
@@ -45,8 +45,8 @@ export const AUDIO_TEMPO_DEFINITION: ToolDefinition = {
 
 export const AUDIO_TEMPO_MANIFEST: FeatureManifest = {
   id: 'audio-tempo',
-  title: "Change Tempo (Keep Pitch)",
-  shortDescription: "Audio · Video Change Tempo (Keep Pitch) Faster or slower audio without the chipmunk effect",
+  title: "Change Tempo (Keep Tono)",
+  shortDescription: "Change Tempo (Keep Tono): edita, analiza y sintetiza pistas de audio con vista previa y exportación directa.",
   category: 'audio',
   experienceKind: 'transformer',
   route: 'tool/audio-tempo',

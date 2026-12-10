@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const IMAGE_SPLIT_DEFINITION: ToolDefinition = {
   "id": "image-split",
-  "name": "Image Splitter",
-  "shortDescription": "Image Image Splitter Cut an image into a grid of tiles",
-  "description": "Image Image Splitter Cut an image into a grid of tiles",
+  "name": "Imagen Divisor",
+  "shortDescription": "Imagen Divisor: procesa y transforma imágenes con vista previa y exportación directa.",
+  "description": "Imagen Divisor: procesa y transforma imágenes con vista previa y exportación directa.",
   "category": "images",
   "icon": "fx-image",
   "archetype": "file-workspace",
@@ -64,8 +64,8 @@ export const IMAGE_SPLIT_DEFINITION: ToolDefinition = {
 
 export const IMAGE_SPLIT_MANIFEST: FeatureManifest = {
   id: 'image-split',
-  title: "Image Splitter",
-  shortDescription: "Image Image Splitter Cut an image into a grid of tiles",
+  title: "Imagen Divisor",
+  shortDescription: "Imagen Divisor: procesa y transforma imágenes con vista previa y exportación directa.",
   category: 'images',
   experienceKind: 'transformer',
   route: 'tool/image-split',

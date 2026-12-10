@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const PDF_EXTRACT_ODD_EVEN_DEFINITION: ToolDefinition = {
   "id": "pdf-extract-odd-even",
-  "name": "Extract Odd or Even Pages",
-  "shortDescription": "PDF Extract Odd or Even Pages Split out odd or even pages (e.g. for duplex scans)",
-  "description": "PDF Extract Odd or Even Pages Split out odd or even pages (e.g. for duplex scans)",
+  "name": "Extraer páginas pares/impares",
+  "shortDescription": "Separa automáticamente las páginas pares o impares de un PDF.",
+  "description": "Separa automáticamente las páginas pares o impares de un PDF.",
   "category": "pdf",
   "icon": "fx-pdf",
   "archetype": "file-workspace",
@@ -64,8 +64,8 @@ export const PDF_EXTRACT_ODD_EVEN_DEFINITION: ToolDefinition = {
 
 export const PDF_EXTRACT_ODD_EVEN_MANIFEST: FeatureManifest = {
   id: 'pdf-extract-odd-even',
-  title: "Extract Odd or Even Pages",
-  shortDescription: "PDF Extract Odd or Even Pages Split out odd or even pages (e.g. for duplex scans)",
+  title: "Extraer páginas pares/impares",
+  shortDescription: "Separa automáticamente las páginas pares o impares de un PDF.",
   category: 'pdf',
   experienceKind: 'transformer',
   route: 'tool/pdf-extract-odd-even',

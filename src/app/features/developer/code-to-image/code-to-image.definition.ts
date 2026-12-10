@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const CODE_TO_IMAGE_DEFINITION: ToolDefinition = {
   "id": "code-to-image",
-  "name": "Code to Image",
-  "shortDescription": "Text Code to Image Beautiful highlighted code screenshots for slides and posts",
-  "description": "Text Code to Image Beautiful highlighted code screenshots for slides and posts",
+  "name": "Code a Imagen",
+  "shortDescription": "Code a Imagen: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
+  "description": "Code a Imagen: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   "category": "developer",
   "icon": "fx-dev",
   "archetype": "generator",
@@ -46,8 +46,8 @@ export const CODE_TO_IMAGE_DEFINITION: ToolDefinition = {
 
 export const CODE_TO_IMAGE_MANIFEST: FeatureManifest = {
   id: 'code-to-image',
-  title: "Code to Image",
-  shortDescription: "Text Code to Image Beautiful highlighted code screenshots for slides and posts",
+  title: "Code a Imagen",
+  shortDescription: "Code a Imagen: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   category: 'developer',
   experienceKind: 'generator',
   route: 'tool/code-to-image',

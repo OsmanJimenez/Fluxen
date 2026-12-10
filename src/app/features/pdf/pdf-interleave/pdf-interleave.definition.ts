@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const PDF_INTERLEAVE_DEFINITION: ToolDefinition = {
   "id": "pdf-interleave",
-  "name": "Merge Front & Back Scans",
-  "shortDescription": "PDF Merge Front & Back Scans Interleave two PDFs: front 1, back 1, front 2…",
-  "description": "PDF Merge Front & Back Scans Interleave two PDFs: front 1, back 1, front 2…",
+  "name": "Intercalar PDF",
+  "shortDescription": "Combina dos PDF alternando sus páginas (ideal para escaneos a doble cara).",
+  "description": "Combina dos PDF alternando sus páginas (ideal para escaneos a doble cara).",
   "category": "pdf",
   "icon": "fx-pdf",
   "archetype": "file-workspace",
@@ -45,8 +45,8 @@ export const PDF_INTERLEAVE_DEFINITION: ToolDefinition = {
 
 export const PDF_INTERLEAVE_MANIFEST: FeatureManifest = {
   id: 'pdf-interleave',
-  title: "Merge Front & Back Scans",
-  shortDescription: "PDF Merge Front & Back Scans Interleave two PDFs: front 1, back 1, front 2…",
+  title: "Intercalar PDF",
+  shortDescription: "Combina dos PDF alternando sus páginas (ideal para escaneos a doble cara).",
   category: 'pdf',
   experienceKind: 'transformer',
   route: 'tool/pdf-interleave',

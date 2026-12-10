@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const PASSPHRASE_GENERATOR_DEFINITION: ToolDefinition = {
   "id": "passphrase-generator",
-  "name": "Passphrase Generator",
-  "shortDescription": "Passphrase Generator Memorable multi-word passphrases",
-  "description": "Passphrase Generator Memorable multi-word passphrases",
+  "name": "Generador de frases clave",
+  "shortDescription": "Genera frases de paso memorables basadas en listas de palabras CSPRNG.",
+  "description": "Genera frases de paso memorables basadas en listas de palabras CSPRNG.",
   "category": "security",
   "icon": "fx-security",
   "archetype": "generator",
@@ -45,8 +45,8 @@ export const PASSPHRASE_GENERATOR_DEFINITION: ToolDefinition = {
 
 export const PASSPHRASE_GENERATOR_MANIFEST: FeatureManifest = {
   id: 'passphrase-generator',
-  title: "Passphrase Generator",
-  shortDescription: "Passphrase Generator Memorable multi-word passphrases",
+  title: "Generador de frases clave",
+  shortDescription: "Genera frases de paso memorables basadas en listas de palabras CSPRNG.",
   category: 'security',
   experienceKind: 'generator',
   route: 'tool/passphrase-generator',

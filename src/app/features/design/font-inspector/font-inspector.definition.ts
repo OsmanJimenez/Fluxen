@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const FONT_INSPECTOR_DEFINITION: ToolDefinition = {
   "id": "font-inspector",
-  "name": "Font Preview",
-  "shortDescription": "Font Font Preview Preview local font files and type specimens",
-  "description": "Font Font Preview Preview local font files and type specimens",
+  "name": "Font Vista previa",
+  "shortDescription": "Font Vista previa: crea y ajusta estilos visuales, color y css con vista previa y exportación directa.",
+  "description": "Font Vista previa: crea y ajusta estilos visuales, color y css con vista previa y exportación directa.",
   "category": "design",
   "icon": "fx-design",
   "archetype": "generator",
@@ -45,8 +45,8 @@ export const FONT_INSPECTOR_DEFINITION: ToolDefinition = {
 
 export const FONT_INSPECTOR_MANIFEST: FeatureManifest = {
   id: 'font-inspector',
-  title: "Font Preview",
-  shortDescription: "Font Font Preview Preview local font files and type specimens",
+  title: "Font Vista previa",
+  shortDescription: "Font Vista previa: crea y ajusta estilos visuales, color y css con vista previa y exportación directa.",
   category: 'design',
   experienceKind: 'generator',
   route: 'tool/font-inspector',

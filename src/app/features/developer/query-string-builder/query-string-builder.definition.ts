@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const QUERY_STRING_BUILDER_DEFINITION: ToolDefinition = {
   "id": "query-string-builder",
-  "name": "Query String Builder",
-  "shortDescription": "Query String Builder Build properly encoded ?key=value strings",
-  "description": "Query String Builder Build properly encoded ?key=value strings",
+  "name": "Parámetros URL Constructor",
+  "shortDescription": "Parámetros URL Constructor: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
+  "description": "Parámetros URL Constructor: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   "category": "developer",
   "icon": "fx-dev",
   "archetype": "text-transform",
@@ -47,8 +47,8 @@ export const QUERY_STRING_BUILDER_DEFINITION: ToolDefinition = {
 
 export const QUERY_STRING_BUILDER_MANIFEST: FeatureManifest = {
   id: 'query-string-builder',
-  title: "Query String Builder",
-  shortDescription: "Query String Builder Build properly encoded ?key=value strings",
+  title: "Parámetros URL Constructor",
+  shortDescription: "Parámetros URL Constructor: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   category: 'developer',
   experienceKind: 'transformer',
   route: 'tool/query-string-builder',

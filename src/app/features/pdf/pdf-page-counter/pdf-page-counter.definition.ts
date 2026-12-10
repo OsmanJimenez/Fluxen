@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const PDF_PAGE_COUNTER_DEFINITION: ToolDefinition = {
   "id": "pdf-page-counter",
-  "name": "PDF Page Counter",
-  "shortDescription": "PDF PDF Page Counter How many pages: plus paper sizes and orientation",
-  "description": "PDF PDF Page Counter How many pages: plus paper sizes and orientation",
+  "name": "PDF Page Contador",
+  "shortDescription": "PDF Page Contador: gestiona y transforma documentos pdf con vista previa y exportación directa.",
+  "description": "PDF Page Contador: gestiona y transforma documentos pdf con vista previa y exportación directa.",
   "category": "pdf",
   "icon": "fx-pdf",
   "archetype": "file-workspace",
@@ -46,8 +46,8 @@ export const PDF_PAGE_COUNTER_DEFINITION: ToolDefinition = {
 
 export const PDF_PAGE_COUNTER_MANIFEST: FeatureManifest = {
   id: 'pdf-page-counter',
-  title: "PDF Page Counter",
-  shortDescription: "PDF PDF Page Counter How many pages: plus paper sizes and orientation",
+  title: "PDF Page Contador",
+  shortDescription: "PDF Page Contador: gestiona y transforma documentos pdf con vista previa y exportación directa.",
   category: 'pdf',
   experienceKind: 'transformer',
   route: 'tool/pdf-page-counter',

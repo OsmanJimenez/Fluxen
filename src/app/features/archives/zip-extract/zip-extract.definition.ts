@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const ZIP_EXTRACT_DEFINITION: ToolDefinition = {
   "id": "zip-extract",
-  "name": "Explorar y extraer ZIP",
-  "shortDescription": "Inspecciona el contenido de un ZIP, selecciona archivos concretos y continúa procesándolos.",
-  "description": "Explora la estructura de un archivo ZIP sin descomprimir todo en memoria, protege contra Zip-Slip y extrae solo lo que necesites.",
+  "name": "Extraer archivo ZIP",
+  "shortDescription": "Inspecciona y descomprime selectivamente el contenido de un ZIP.",
+  "description": "Inspecciona y descomprime selectivamente el contenido de un ZIP.",
   "category": "archives",
   "icon": "fx-archive",
   "inputFormats": [
@@ -33,6 +33,7 @@ export const ZIP_EXTRACT_DEFINITION: ToolDefinition = {
   "availability": "available",
   "parameters": [],
   "keywords": [
+    "explorar y extraer zip",
     "zip",
     "extraer",
     "descomprimir",
@@ -45,8 +46,8 @@ export const ZIP_EXTRACT_DEFINITION: ToolDefinition = {
 
 export const ZIP_EXTRACT_MANIFEST: FeatureManifest = {
   id: 'zip-extract',
-  title: "Explorar y extraer ZIP",
-  shortDescription: "Inspecciona el contenido de un ZIP, selecciona archivos concretos y continúa procesándolos.",
+  title: "Extraer archivo ZIP",
+  shortDescription: "Inspecciona y descomprime selectivamente el contenido de un ZIP.",
   category: 'archives',
   experienceKind: 'transformer',
   route: 'tool/zip-extract',

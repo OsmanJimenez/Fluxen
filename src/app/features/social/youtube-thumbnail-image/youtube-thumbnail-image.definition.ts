@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const YOUTUBE_THUMBNAIL_IMAGE_DEFINITION: ToolDefinition = {
   "id": "youtube-thumbnail-image",
-  "name": "YouTube Thumbnail (1280×720)",
-  "shortDescription": "Image YouTube Thumbnail (1280×720) Bold thumbnails with big readable text",
-  "description": "Image YouTube Thumbnail (1280×720) Bold thumbnails with big readable text",
+  "name": "YouTube Miniatura (1280×720)",
+  "shortDescription": "YouTube Miniatura (1280×720): prepara gráficos y contenidos para redes sociales con vista previa y exportación directa.",
+  "description": "YouTube Miniatura (1280×720): prepara gráficos y contenidos para redes sociales con vista previa y exportación directa.",
   "category": "social",
   "icon": "fx-social",
   "archetype": "generator",
@@ -46,8 +46,8 @@ export const YOUTUBE_THUMBNAIL_IMAGE_DEFINITION: ToolDefinition = {
 
 export const YOUTUBE_THUMBNAIL_IMAGE_MANIFEST: FeatureManifest = {
   id: 'youtube-thumbnail-image',
-  title: "YouTube Thumbnail (1280×720)",
-  shortDescription: "Image YouTube Thumbnail (1280×720) Bold thumbnails with big readable text",
+  title: "YouTube Miniatura (1280×720)",
+  shortDescription: "YouTube Miniatura (1280×720): prepara gráficos y contenidos para redes sociales con vista previa y exportación directa.",
   category: 'social',
   experienceKind: 'generator',
   route: 'tool/youtube-thumbnail-image',

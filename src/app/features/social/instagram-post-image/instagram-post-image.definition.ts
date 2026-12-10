@@ -4,8 +4,8 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 export const INSTAGRAM_POST_IMAGE_DEFINITION: ToolDefinition = {
   "id": "instagram-post-image",
   "name": "Instagram Post (1080×1080)",
-  "shortDescription": "Image Instagram Post (1080×1080) Square posts",
-  "description": "Image Instagram Post (1080×1080) Square posts",
+  "shortDescription": "Instagram Post (1080×1080): prepara gráficos y contenidos para redes sociales con vista previa y exportación directa.",
+  "description": "Instagram Post (1080×1080): prepara gráficos y contenidos para redes sociales con vista previa y exportación directa.",
   "category": "social",
   "icon": "fx-social",
   "archetype": "generator",
@@ -47,7 +47,7 @@ export const INSTAGRAM_POST_IMAGE_DEFINITION: ToolDefinition = {
 export const INSTAGRAM_POST_IMAGE_MANIFEST: FeatureManifest = {
   id: 'instagram-post-image',
   title: "Instagram Post (1080×1080)",
-  shortDescription: "Image Instagram Post (1080×1080) Square posts",
+  shortDescription: "Instagram Post (1080×1080): prepara gráficos y contenidos para redes sociales con vista previa y exportación directa.",
   category: 'social',
   experienceKind: 'generator',
   route: 'tool/instagram-post-image',

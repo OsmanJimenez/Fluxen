@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const DUPLICATE_FILES_DEFINITION: ToolDefinition = {
   "id": "duplicate-files",
-  "name": "Duplicate File Finder",
-  "shortDescription": "Duplicate File Finder Find identical files by content hash",
-  "description": "Duplicate File Finder Find identical files by content hash",
+  "name": "Buscador de archivos duplicados",
+  "shortDescription": "Identifica archivos idénticos comparando sus huellas SHA-256.",
+  "description": "Identifica archivos idénticos comparando sus huellas SHA-256.",
   "category": "utilities",
   "icon": "fx-calculator",
   "archetype": "file-workspace",
@@ -45,8 +45,8 @@ export const DUPLICATE_FILES_DEFINITION: ToolDefinition = {
 
 export const DUPLICATE_FILES_MANIFEST: FeatureManifest = {
   id: 'duplicate-files',
-  title: "Duplicate File Finder",
-  shortDescription: "Duplicate File Finder Find identical files by content hash",
+  title: "Buscador de archivos duplicados",
+  shortDescription: "Identifica archivos idénticos comparando sus huellas SHA-256.",
   category: 'utilities',
   experienceKind: 'transformer',
   route: 'tool/duplicate-files',

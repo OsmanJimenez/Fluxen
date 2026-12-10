@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const QUERY_STRING_PARSER_DEFINITION: ToolDefinition = {
   "id": "query-string-parser",
-  "name": "Query String Parser",
-  "shortDescription": "Query String Parser See every parameter in a URL, decoded",
-  "description": "Query String Parser See every parameter in a URL, decoded",
+  "name": "Parámetros URL Analizador",
+  "shortDescription": "Parámetros URL Analizador: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
+  "description": "Parámetros URL Analizador: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   "category": "developer",
   "icon": "fx-dev",
   "archetype": "text-transform",
@@ -47,8 +47,8 @@ export const QUERY_STRING_PARSER_DEFINITION: ToolDefinition = {
 
 export const QUERY_STRING_PARSER_MANIFEST: FeatureManifest = {
   id: 'query-string-parser',
-  title: "Query String Parser",
-  shortDescription: "Query String Parser See every parameter in a URL, decoded",
+  title: "Parámetros URL Analizador",
+  shortDescription: "Parámetros URL Analizador: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   category: 'developer',
   experienceKind: 'transformer',
   route: 'tool/query-string-parser',

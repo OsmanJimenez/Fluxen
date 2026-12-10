@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const URL_CLEANER_DEFINITION: ToolDefinition = {
   "id": "url-cleaner",
-  "name": "URL Cleaner",
-  "shortDescription": "URL Cleaner 100% local en tu navegador sin subir datos a servidores.",
-  "description": "URL Cleaner 100% local en tu navegador sin subir datos a servidores.",
+  "name": "URL Limpiador",
+  "shortDescription": "URL Limpiador: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
+  "description": "URL Limpiador: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   "category": "developer",
   "icon": "fx-dev",
   "archetype": "text-transform",
@@ -46,8 +46,8 @@ export const URL_CLEANER_DEFINITION: ToolDefinition = {
 
 export const URL_CLEANER_MANIFEST: FeatureManifest = {
   id: 'url-cleaner',
-  title: "URL Cleaner",
-  shortDescription: "URL Cleaner 100% local en tu navegador sin subir datos a servidores.",
+  title: "URL Limpiador",
+  shortDescription: "URL Limpiador: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   category: 'developer',
   experienceKind: 'transformer',
   route: 'tool/url-cleaner',

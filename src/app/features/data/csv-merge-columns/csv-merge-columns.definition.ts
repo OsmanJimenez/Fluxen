@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const CSV_MERGE_COLUMNS_DEFINITION: ToolDefinition = {
   "id": "csv-merge-columns",
-  "name": "Column Merger",
-  "shortDescription": "CSV Column Merger Join columns into one with a separator",
-  "description": "CSV Column Merger Join columns into one with a separator",
+  "name": "Column Fusión",
+  "shortDescription": "Column Fusión: convierte, valida y analiza datos estructurados con vista previa y exportación directa.",
+  "description": "Column Fusión: convierte, valida y analiza datos estructurados con vista previa y exportación directa.",
   "category": "data",
   "icon": "fx-data",
   "archetype": "text-transform",
@@ -47,8 +47,8 @@ export const CSV_MERGE_COLUMNS_DEFINITION: ToolDefinition = {
 
 export const CSV_MERGE_COLUMNS_MANIFEST: FeatureManifest = {
   id: 'csv-merge-columns',
-  title: "Column Merger",
-  shortDescription: "CSV Column Merger Join columns into one with a separator",
+  title: "Column Fusión",
+  shortDescription: "Column Fusión: convierte, valida y analiza datos estructurados con vista previa y exportación directa.",
   category: 'data',
   experienceKind: 'transformer',
   route: 'tool/csv-merge-columns',

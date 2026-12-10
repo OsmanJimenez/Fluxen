@@ -4,8 +4,8 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 export const TYPE_SCALE_DEFINITION: ToolDefinition = {
   "id": "type-scale",
   "name": "Type Scale",
-  "shortDescription": "Type Scale Modular typographic scale as CSS",
-  "description": "Type Scale Modular typographic scale as CSS",
+  "shortDescription": "Type Scale: crea y ajusta estilos visuales, color y css con vista previa y exportación directa.",
+  "description": "Type Scale: crea y ajusta estilos visuales, color y css con vista previa y exportación directa.",
   "category": "design",
   "icon": "fx-design",
   "archetype": "generator",
@@ -46,7 +46,7 @@ export const TYPE_SCALE_DEFINITION: ToolDefinition = {
 export const TYPE_SCALE_MANIFEST: FeatureManifest = {
   id: 'type-scale',
   title: "Type Scale",
-  shortDescription: "Type Scale Modular typographic scale as CSS",
+  shortDescription: "Type Scale: crea y ajusta estilos visuales, color y css con vista previa y exportación directa.",
   category: 'design',
   experienceKind: 'generator',
   route: 'tool/type-scale',

@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const GIF_FRAMES_DEFINITION: ToolDefinition = {
   "id": "gif-frames",
-  "name": "GIF Frame Extractor",
-  "shortDescription": "Image GIF Frame Extractor Split an animated GIF into individual frames",
-  "description": "Image GIF Frame Extractor Split an animated GIF into individual frames",
+  "name": "GIF Fotograma Extractor",
+  "shortDescription": "GIF Fotograma Extractor: procesa y transforma imágenes con vista previa y exportación directa.",
+  "description": "GIF Fotograma Extractor: procesa y transforma imágenes con vista previa y exportación directa.",
   "category": "images",
   "icon": "fx-image",
   "archetype": "file-workspace",
@@ -47,8 +47,8 @@ export const GIF_FRAMES_DEFINITION: ToolDefinition = {
 
 export const GIF_FRAMES_MANIFEST: FeatureManifest = {
   id: 'gif-frames',
-  title: "GIF Frame Extractor",
-  shortDescription: "Image GIF Frame Extractor Split an animated GIF into individual frames",
+  title: "GIF Fotograma Extractor",
+  shortDescription: "GIF Fotograma Extractor: procesa y transforma imágenes con vista previa y exportación directa.",
   category: 'images',
   experienceKind: 'transformer',
   route: 'tool/gif-frames',

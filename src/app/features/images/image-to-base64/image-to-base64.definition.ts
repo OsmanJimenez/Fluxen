@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const IMAGE_TO_BASE64_DEFINITION: ToolDefinition = {
   "id": "image-to-base64",
-  "name": "Image to Base64",
-  "shortDescription": "Image Image to Base64 Encode an image as a Base64 data URI for HTML or CSS",
-  "description": "Image Image to Base64 Encode an image as a Base64 data URI for HTML or CSS",
+  "name": "Imagen a Base64",
+  "shortDescription": "Imagen a Base64: procesa y transforma imágenes con vista previa y exportación directa.",
+  "description": "Imagen a Base64: procesa y transforma imágenes con vista previa y exportación directa.",
   "category": "images",
   "icon": "fx-image",
   "archetype": "file-workspace",
@@ -48,8 +48,8 @@ export const IMAGE_TO_BASE64_DEFINITION: ToolDefinition = {
 
 export const IMAGE_TO_BASE64_MANIFEST: FeatureManifest = {
   id: 'image-to-base64',
-  title: "Image to Base64",
-  shortDescription: "Image Image to Base64 Encode an image as a Base64 data URI for HTML or CSS",
+  title: "Imagen a Base64",
+  shortDescription: "Imagen a Base64: procesa y transforma imágenes con vista previa y exportación directa.",
   category: 'images',
   experienceKind: 'transformer',
   route: 'tool/image-to-base64',

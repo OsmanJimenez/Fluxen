@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const IP_CONVERTER_DEFINITION: ToolDefinition = {
   "id": "ip-converter",
-  "name": "IP Address Converter",
-  "shortDescription": "IP Address Converter IPv4 as integer, hex, binary and IPv4-mapped IPv6",
-  "description": "IP Address Converter IPv4 as integer, hex, binary and IPv4-mapped IPv6",
+  "name": "IP Address Conversor",
+  "shortDescription": "IP Address Conversor: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
+  "description": "IP Address Conversor: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   "category": "developer",
   "icon": "fx-dev",
   "archetype": "calculator",
@@ -45,8 +45,8 @@ export const IP_CONVERTER_DEFINITION: ToolDefinition = {
 
 export const IP_CONVERTER_MANIFEST: FeatureManifest = {
   id: 'ip-converter',
-  title: "IP Address Converter",
-  shortDescription: "IP Address Converter IPv4 as integer, hex, binary and IPv4-mapped IPv6",
+  title: "IP Address Conversor",
+  shortDescription: "IP Address Conversor: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   category: 'developer',
   experienceKind: 'calculator',
   route: 'tool/ip-converter',

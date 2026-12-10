@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const RSA_KEY_GENERATOR_DEFINITION: ToolDefinition = {
   "id": "rsa-key-generator",
-  "name": "RSA Key Generator",
-  "shortDescription": "RSA Key Generator 2048–4096-bit RSA keys in PEM (SPKI / PKCS#8)",
-  "description": "RSA Key Generator 2048–4096-bit RSA keys in PEM (SPKI / PKCS#8)",
+  "name": "RSA Key Generador",
+  "shortDescription": "RSA Key Generador: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
+  "description": "RSA Key Generador: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   "category": "developer",
   "icon": "fx-dev",
   "archetype": "generator",
@@ -46,8 +46,8 @@ export const RSA_KEY_GENERATOR_DEFINITION: ToolDefinition = {
 
 export const RSA_KEY_GENERATOR_MANIFEST: FeatureManifest = {
   id: 'rsa-key-generator',
-  title: "RSA Key Generator",
-  shortDescription: "RSA Key Generator 2048–4096-bit RSA keys in PEM (SPKI / PKCS#8)",
+  title: "RSA Key Generador",
+  shortDescription: "RSA Key Generador: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   category: 'developer',
   experienceKind: 'generator',
   route: 'tool/rsa-key-generator',

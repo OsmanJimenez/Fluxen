@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const SENTENCE_COUNTER_DEFINITION: ToolDefinition = {
   "id": "sentence-counter",
-  "name": "Sentence Counter",
-  "shortDescription": "Text Sentence Counter Sentences, average length and readability",
-  "description": "Text Sentence Counter Sentences, average length and readability",
+  "name": "Oraciones Contador",
+  "shortDescription": "Oraciones Contador: analiza, limpia y transforma texto con vista previa y exportación directa.",
+  "description": "Oraciones Contador: analiza, limpia y transforma texto con vista previa y exportación directa.",
   "category": "text",
   "icon": "fx-text",
   "archetype": "text-transform",
@@ -46,8 +46,8 @@ export const SENTENCE_COUNTER_DEFINITION: ToolDefinition = {
 
 export const SENTENCE_COUNTER_MANIFEST: FeatureManifest = {
   id: 'sentence-counter',
-  title: "Sentence Counter",
-  shortDescription: "Text Sentence Counter Sentences, average length and readability",
+  title: "Oraciones Contador",
+  shortDescription: "Oraciones Contador: analiza, limpia y transforma texto con vista previa y exportación directa.",
   category: 'text',
   experienceKind: 'transformer',
   route: 'tool/sentence-counter',

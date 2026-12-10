@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const IMAGE_PIXELATE_DEFINITION: ToolDefinition = {
   "id": "image-pixelate",
-  "name": "Pixelate",
-  "shortDescription": "Image Pixelate Pixelate selected areas of an image",
-  "description": "Image Pixelate Pixelate selected areas of an image",
+  "name": "Pixelar imagen",
+  "shortDescription": "Aplica efecto mosaico con tamaño de bloque configurable.",
+  "description": "Aplica efecto mosaico con tamaño de bloque configurable.",
   "category": "images",
   "icon": "fx-image",
   "archetype": "file-workspace",
@@ -58,8 +58,8 @@ export const IMAGE_PIXELATE_DEFINITION: ToolDefinition = {
 
 export const IMAGE_PIXELATE_MANIFEST: FeatureManifest = {
   id: 'image-pixelate',
-  title: "Pixelate",
-  shortDescription: "Image Pixelate Pixelate selected areas of an image",
+  title: "Pixelar imagen",
+  shortDescription: "Aplica efecto mosaico con tamaño de bloque configurable.",
   category: 'images',
   experienceKind: 'transformer',
   route: 'tool/image-pixelate',

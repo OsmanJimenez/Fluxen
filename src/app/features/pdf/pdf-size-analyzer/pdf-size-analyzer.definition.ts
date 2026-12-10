@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const PDF_SIZE_ANALYZER_DEFINITION: ToolDefinition = {
   "id": "pdf-size-analyzer",
-  "name": "PDF Size Analyzer",
-  "shortDescription": "PDF PDF Size Analyzer See what makes a PDF large: images, fonts, pages",
-  "description": "PDF PDF Size Analyzer See what makes a PDF large: images, fonts, pages",
+  "name": "PDF Tamaño Analizador",
+  "shortDescription": "PDF Tamaño Analizador: gestiona y transforma documentos pdf con vista previa y exportación directa.",
+  "description": "PDF Tamaño Analizador: gestiona y transforma documentos pdf con vista previa y exportación directa.",
   "category": "pdf",
   "icon": "fx-pdf",
   "archetype": "file-workspace",
@@ -46,8 +46,8 @@ export const PDF_SIZE_ANALYZER_DEFINITION: ToolDefinition = {
 
 export const PDF_SIZE_ANALYZER_MANIFEST: FeatureManifest = {
   id: 'pdf-size-analyzer',
-  title: "PDF Size Analyzer",
-  shortDescription: "PDF PDF Size Analyzer See what makes a PDF large: images, fonts, pages",
+  title: "PDF Tamaño Analizador",
+  shortDescription: "PDF Tamaño Analizador: gestiona y transforma documentos pdf con vista previa y exportación directa.",
   category: 'pdf',
   experienceKind: 'transformer',
   route: 'tool/pdf-size-analyzer',

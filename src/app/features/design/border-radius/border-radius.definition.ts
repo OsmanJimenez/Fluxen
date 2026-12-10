@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const BORDER_RADIUS_DEFINITION: ToolDefinition = {
   "id": "border-radius",
-  "name": "Border Radius",
-  "shortDescription": "Border Radius Per-corner border-radius CSS",
-  "description": "Border Radius Per-corner border-radius CSS",
+  "name": "Borde Radio",
+  "shortDescription": "Borde Radio: crea y ajusta estilos visuales, color y css con vista previa y exportación directa.",
+  "description": "Borde Radio: crea y ajusta estilos visuales, color y css con vista previa y exportación directa.",
   "category": "design",
   "icon": "fx-design",
   "archetype": "generator",
@@ -45,8 +45,8 @@ export const BORDER_RADIUS_DEFINITION: ToolDefinition = {
 
 export const BORDER_RADIUS_MANIFEST: FeatureManifest = {
   id: 'border-radius',
-  title: "Border Radius",
-  shortDescription: "Border Radius Per-corner border-radius CSS",
+  title: "Borde Radio",
+  shortDescription: "Borde Radio: crea y ajusta estilos visuales, color y css con vista previa y exportación directa.",
   category: 'design',
   experienceKind: 'generator',
   route: 'tool/border-radius',

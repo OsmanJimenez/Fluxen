@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const WEBCAM_RECORDER_DEFINITION: ToolDefinition = {
   "id": "webcam-recorder",
-  "name": "Webcam Recorder",
-  "shortDescription": "Webcam Recorder Record video from your camera and microphone",
-  "description": "Webcam Recorder Record video from your camera and microphone",
+  "name": "Cámara web Grabador",
+  "shortDescription": "Cámara web Grabador: edita, recorta y convierte archivos de video con vista previa y exportación directa.",
+  "description": "Cámara web Grabador: edita, recorta y convierte archivos de video con vista previa y exportación directa.",
   "category": "video",
   "icon": "fx-video",
   "archetype": "recorder",
@@ -45,8 +45,8 @@ export const WEBCAM_RECORDER_DEFINITION: ToolDefinition = {
 
 export const WEBCAM_RECORDER_MANIFEST: FeatureManifest = {
   id: 'webcam-recorder',
-  title: "Webcam Recorder",
-  shortDescription: "Webcam Recorder Record video from your camera and microphone",
+  title: "Cámara web Grabador",
+  shortDescription: "Cámara web Grabador: edita, recorta y convierte archivos de video con vista previa y exportación directa.",
   category: 'video',
   experienceKind: 'capturer',
   route: 'tool/webcam-recorder',

@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const IMAGE_WATERMARK_DEFINITION: ToolDefinition = {
   "id": "image-watermark",
-  "name": "Image Watermark",
-  "shortDescription": "Image Image Watermark Stamp text across one or many images",
-  "description": "Image Image Watermark Stamp text across one or many images",
+  "name": "Marca de agua en imagen",
+  "shortDescription": "Añade texto o logotipo con posición, tamaño y opacidad controlados.",
+  "description": "Añade texto o logotipo con posición, tamaño y opacidad controlados.",
   "category": "images",
   "icon": "fx-image",
   "archetype": "file-workspace",
@@ -64,8 +64,8 @@ export const IMAGE_WATERMARK_DEFINITION: ToolDefinition = {
 
 export const IMAGE_WATERMARK_MANIFEST: FeatureManifest = {
   id: 'image-watermark',
-  title: "Image Watermark",
-  shortDescription: "Image Image Watermark Stamp text across one or many images",
+  title: "Marca de agua en imagen",
+  shortDescription: "Añade texto o logotipo con posición, tamaño y opacidad controlados.",
   category: 'images',
   experienceKind: 'transformer',
   route: 'tool/image-watermark',

@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const PASSWORD_GENERATOR_DEFINITION: ToolDefinition = {
   "id": "password-generator",
-  "name": "Password Generator",
-  "shortDescription": "Password Generator 100% local en tu navegador sin subir datos a servidores.",
-  "description": "Password Generator 100% local en tu navegador sin subir datos a servidores.",
+  "name": "Generador de contraseñas",
+  "shortDescription": "Crea contraseñas seguras con entropía criptográfica configurable.",
+  "description": "Crea contraseñas seguras con entropía criptográfica configurable.",
   "category": "security",
   "icon": "fx-security",
   "archetype": "generator",
@@ -45,8 +45,8 @@ export const PASSWORD_GENERATOR_DEFINITION: ToolDefinition = {
 
 export const PASSWORD_GENERATOR_MANIFEST: FeatureManifest = {
   id: 'password-generator',
-  title: "Password Generator",
-  shortDescription: "Password Generator 100% local en tu navegador sin subir datos a servidores.",
+  title: "Generador de contraseñas",
+  shortDescription: "Crea contraseñas seguras con entropía criptográfica configurable.",
   category: 'security',
   experienceKind: 'generator',
   route: 'tool/password-generator',

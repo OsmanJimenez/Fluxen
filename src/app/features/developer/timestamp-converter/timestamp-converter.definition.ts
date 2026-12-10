@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const TIMESTAMP_CONVERTER_DEFINITION: ToolDefinition = {
   "id": "timestamp-converter",
-  "name": "Timestamp Converter",
-  "shortDescription": "Timestamp Converter 100% local en tu navegador sin subir datos a servidores.",
-  "description": "Timestamp Converter 100% local en tu navegador sin subir datos a servidores.",
+  "name": "Timestamp Conversor",
+  "shortDescription": "Timestamp Conversor: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
+  "description": "Timestamp Conversor: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   "category": "developer",
   "icon": "fx-dev",
   "archetype": "text-transform",
@@ -46,8 +46,8 @@ export const TIMESTAMP_CONVERTER_DEFINITION: ToolDefinition = {
 
 export const TIMESTAMP_CONVERTER_MANIFEST: FeatureManifest = {
   id: 'timestamp-converter',
-  title: "Timestamp Converter",
-  shortDescription: "Timestamp Converter 100% local en tu navegador sin subir datos a servidores.",
+  title: "Timestamp Conversor",
+  shortDescription: "Timestamp Conversor: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   category: 'developer',
   experienceKind: 'transformer',
   route: 'tool/timestamp-converter',

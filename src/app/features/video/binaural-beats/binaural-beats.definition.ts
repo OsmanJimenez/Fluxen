@@ -4,8 +4,8 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 export const BINAURAL_BEATS_DEFINITION: ToolDefinition = {
   "id": "binaural-beats",
   "name": "Binaural Beats",
-  "shortDescription": "Binaural Beats Slightly different tones in each ear (headphones)",
-  "description": "Binaural Beats Slightly different tones in each ear (headphones)",
+  "shortDescription": "Binaural Beats: edita, recorta y convierte archivos de video con vista previa y exportación directa.",
+  "description": "Binaural Beats: edita, recorta y convierte archivos de video con vista previa y exportación directa.",
   "category": "video",
   "icon": "fx-video",
   "archetype": "audio-synth",
@@ -46,7 +46,7 @@ export const BINAURAL_BEATS_DEFINITION: ToolDefinition = {
 export const BINAURAL_BEATS_MANIFEST: FeatureManifest = {
   id: 'binaural-beats',
   title: "Binaural Beats",
-  shortDescription: "Binaural Beats Slightly different tones in each ear (headphones)",
+  shortDescription: "Binaural Beats: edita, recorta y convierte archivos de video con vista previa y exportación directa.",
   category: 'video',
   experienceKind: 'generator',
   route: 'tool/binaural-beats',

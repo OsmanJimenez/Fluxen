@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const SMART_QUOTES_DEFINITION: ToolDefinition = {
   "id": "smart-quotes",
-  "name": "Smart Quotes to Straight",
-  "shortDescription": "Text Smart Quotes to Straight Replace curly quotes and apostrophes with straight ones",
-  "description": "Text Smart Quotes to Straight Replace curly quotes and apostrophes with straight ones",
+  "name": "Comillas tipográficas a Straight",
+  "shortDescription": "Comillas tipográficas a Straight: analiza, limpia y transforma texto con vista previa y exportación directa.",
+  "description": "Comillas tipográficas a Straight: analiza, limpia y transforma texto con vista previa y exportación directa.",
   "category": "text",
   "icon": "fx-text",
   "archetype": "text-transform",
@@ -46,8 +46,8 @@ export const SMART_QUOTES_DEFINITION: ToolDefinition = {
 
 export const SMART_QUOTES_MANIFEST: FeatureManifest = {
   id: 'smart-quotes',
-  title: "Smart Quotes to Straight",
-  shortDescription: "Text Smart Quotes to Straight Replace curly quotes and apostrophes with straight ones",
+  title: "Comillas tipográficas a Straight",
+  shortDescription: "Comillas tipográficas a Straight: analiza, limpia y transforma texto con vista previa y exportación directa.",
   category: 'text',
   experienceKind: 'transformer',
   route: 'tool/smart-quotes',

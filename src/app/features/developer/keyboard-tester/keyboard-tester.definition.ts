@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const KEYBOARD_TESTER_DEFINITION: ToolDefinition = {
   "id": "keyboard-tester",
-  "name": "Keyboard Inspector",
-  "shortDescription": "Keyboard Inspector See key, code and modifiers for any keypress, plus app shortcuts",
-  "description": "Keyboard Inspector See key, code and modifiers for any keypress, plus app shortcuts",
+  "name": "Teclado Inspector",
+  "shortDescription": "Teclado Inspector: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
+  "description": "Teclado Inspector: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   "category": "developer",
   "icon": "fx-dev",
   "archetype": "text-transform",
@@ -46,8 +46,8 @@ export const KEYBOARD_TESTER_DEFINITION: ToolDefinition = {
 
 export const KEYBOARD_TESTER_MANIFEST: FeatureManifest = {
   id: 'keyboard-tester',
-  title: "Keyboard Inspector",
-  shortDescription: "Keyboard Inspector See key, code and modifiers for any keypress, plus app shortcuts",
+  title: "Teclado Inspector",
+  shortDescription: "Teclado Inspector: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   category: 'developer',
   experienceKind: 'transformer',
   route: 'tool/keyboard-tester',

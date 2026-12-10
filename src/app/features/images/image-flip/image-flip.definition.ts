@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const IMAGE_FLIP_DEFINITION: ToolDefinition = {
   "id": "image-flip",
-  "name": "Image Flipper",
-  "shortDescription": "Image Image Flipper Mirror an image horizontally or vertically",
-  "description": "Image Image Flipper Mirror an image horizontally or vertically",
+  "name": "Voltear imagen",
+  "shortDescription": "Invierte una imagen horizontal o verticalmente como espejo.",
+  "description": "Invierte una imagen horizontal o verticalmente como espejo.",
   "category": "images",
   "icon": "fx-image",
   "archetype": "file-workspace",
@@ -64,8 +64,8 @@ export const IMAGE_FLIP_DEFINITION: ToolDefinition = {
 
 export const IMAGE_FLIP_MANIFEST: FeatureManifest = {
   id: 'image-flip',
-  title: "Image Flipper",
-  shortDescription: "Image Image Flipper Mirror an image horizontally or vertically",
+  title: "Voltear imagen",
+  shortDescription: "Invierte una imagen horizontal o verticalmente como espejo.",
   category: 'images',
   experienceKind: 'transformer',
   route: 'tool/image-flip',

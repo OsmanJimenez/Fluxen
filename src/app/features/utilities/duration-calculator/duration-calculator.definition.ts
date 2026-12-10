@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const DURATION_CALCULATOR_DEFINITION: ToolDefinition = {
   "id": "duration-calculator",
-  "name": "Duration Calculator",
-  "shortDescription": "Duration Calculator Add durations like 1h 30m + 2:20:00, convert to ISO 8601",
-  "description": "Duration Calculator Add durations like 1h 30m + 2:20:00, convert to ISO 8601",
+  "name": "Duration Calculadora",
+  "shortDescription": "Duration Calculadora: calcula, convierte o genera resultados al instante con vista previa y exportación directa.",
+  "description": "Duration Calculadora: calcula, convierte o genera resultados al instante con vista previa y exportación directa.",
   "category": "utilities",
   "icon": "fx-calculator",
   "archetype": "calculator",
@@ -45,8 +45,8 @@ export const DURATION_CALCULATOR_DEFINITION: ToolDefinition = {
 
 export const DURATION_CALCULATOR_MANIFEST: FeatureManifest = {
   id: 'duration-calculator',
-  title: "Duration Calculator",
-  shortDescription: "Duration Calculator Add durations like 1h 30m + 2:20:00, convert to ISO 8601",
+  title: "Duration Calculadora",
+  shortDescription: "Duration Calculadora: calcula, convierte o genera resultados al instante con vista previa y exportación directa.",
   category: 'utilities',
   experienceKind: 'calculator',
   route: 'tool/duration-calculator',

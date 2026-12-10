@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const GOLDEN_RATIO_DEFINITION: ToolDefinition = {
   "id": "golden-ratio",
-  "name": "Golden Ratio Calculator",
-  "shortDescription": "Golden Ratio Calculator Split a size by φ and build a golden type scale",
-  "description": "Golden Ratio Calculator Split a size by φ and build a golden type scale",
+  "name": "Golden Razones Calculadora",
+  "shortDescription": "Golden Razones Calculadora: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
+  "description": "Golden Razones Calculadora: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   "category": "developer",
   "icon": "fx-dev",
   "archetype": "calculator",
@@ -45,8 +45,8 @@ export const GOLDEN_RATIO_DEFINITION: ToolDefinition = {
 
 export const GOLDEN_RATIO_MANIFEST: FeatureManifest = {
   id: 'golden-ratio',
-  title: "Golden Ratio Calculator",
-  shortDescription: "Golden Ratio Calculator Split a size by φ and build a golden type scale",
+  title: "Golden Razones Calculadora",
+  shortDescription: "Golden Razones Calculadora: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   category: 'developer',
   experienceKind: 'calculator',
   route: 'tool/golden-ratio',

@@ -4,8 +4,8 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 export const REGEX_ESCAPE_DEFINITION: ToolDefinition = {
   "id": "regex-escape",
   "name": "Regex Escape",
-  "shortDescription": "Regex Escape Escape special characters so text matches literally",
-  "description": "Regex Escape Escape special characters so text matches literally",
+  "shortDescription": "Regex Escape: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
+  "description": "Regex Escape: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   "category": "developer",
   "icon": "fx-dev",
   "archetype": "text-transform",
@@ -47,7 +47,7 @@ export const REGEX_ESCAPE_DEFINITION: ToolDefinition = {
 export const REGEX_ESCAPE_MANIFEST: FeatureManifest = {
   id: 'regex-escape',
   title: "Regex Escape",
-  shortDescription: "Regex Escape Escape special characters so text matches literally",
+  shortDescription: "Regex Escape: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   category: 'developer',
   experienceKind: 'transformer',
   route: 'tool/regex-escape',

@@ -4,8 +4,8 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 export const SVG_INSPECTOR_DEFINITION: ToolDefinition = {
   "id": "svg-inspector",
   "name": "SVG Inspector",
-  "shortDescription": "SVG SVG Inspector viewBox, dimensions, elements and safety report",
-  "description": "SVG SVG Inspector viewBox, dimensions, elements and safety report",
+  "shortDescription": "SVG Inspector: crea y ajusta estilos visuales, color y css con vista previa y exportación directa.",
+  "description": "SVG Inspector: crea y ajusta estilos visuales, color y css con vista previa y exportación directa.",
   "category": "design",
   "icon": "fx-design",
   "archetype": "generator",
@@ -46,7 +46,7 @@ export const SVG_INSPECTOR_DEFINITION: ToolDefinition = {
 export const SVG_INSPECTOR_MANIFEST: FeatureManifest = {
   id: 'svg-inspector',
   title: "SVG Inspector",
-  shortDescription: "SVG SVG Inspector viewBox, dimensions, elements and safety report",
+  shortDescription: "SVG Inspector: crea y ajusta estilos visuales, color y css con vista previa y exportación directa.",
   category: 'design',
   experienceKind: 'generator',
   route: 'tool/svg-inspector',

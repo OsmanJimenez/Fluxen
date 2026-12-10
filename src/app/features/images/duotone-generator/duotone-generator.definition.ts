@@ -4,8 +4,8 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 export const DUOTONE_GENERATOR_DEFINITION: ToolDefinition = {
   "id": "duotone-generator",
   "name": "Duotone Effect",
-  "shortDescription": "Map shadows and highlights to two colors",
-  "description": "Map shadows and highlights to two colors",
+  "shortDescription": "Duotone Effect: procesa y transforma imágenes con vista previa y exportación directa.",
+  "description": "Duotone Effect: procesa y transforma imágenes con vista previa y exportación directa.",
   "category": "images",
   "icon": "fx-image",
   "archetype": "file-workspace",
@@ -48,7 +48,7 @@ export const DUOTONE_GENERATOR_DEFINITION: ToolDefinition = {
 export const DUOTONE_GENERATOR_MANIFEST: FeatureManifest = {
   id: 'duotone-generator',
   title: "Duotone Effect",
-  shortDescription: "Map shadows and highlights to two colors",
+  shortDescription: "Duotone Effect: procesa y transforma imágenes con vista previa y exportación directa.",
   category: 'images',
   experienceKind: 'transformer',
   route: 'tool/duotone-generator',

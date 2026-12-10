@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const PDF_ANNOTATE_DEFINITION: ToolDefinition = {
   "id": "pdf-annotate",
-  "name": "PDF Annotator",
-  "shortDescription": "PDF PDF Annotator Highlight, underline, draw and comment",
-  "description": "PDF PDF Annotator Highlight, underline, draw and comment",
+  "name": "Anotar PDF",
+  "shortDescription": "Inserta notas y resaltados directamente en las páginas del PDF.",
+  "description": "Inserta notas y resaltados directamente en las páginas del PDF.",
   "category": "pdf",
   "icon": "fx-pdf",
   "archetype": "file-workspace",
@@ -45,8 +45,8 @@ export const PDF_ANNOTATE_DEFINITION: ToolDefinition = {
 
 export const PDF_ANNOTATE_MANIFEST: FeatureManifest = {
   id: 'pdf-annotate',
-  title: "PDF Annotator",
-  shortDescription: "PDF PDF Annotator Highlight, underline, draw and comment",
+  title: "Anotar PDF",
+  shortDescription: "Inserta notas y resaltados directamente en las páginas del PDF.",
   category: 'pdf',
   experienceKind: 'transformer',
   route: 'tool/pdf-annotate',

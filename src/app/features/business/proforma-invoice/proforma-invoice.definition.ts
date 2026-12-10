@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const PROFORMA_INVOICE_DEFINITION: ToolDefinition = {
   "id": "proforma-invoice",
-  "name": "Proforma Invoice",
-  "shortDescription": "Proforma Invoice A preliminary invoice for quotes and customs",
-  "description": "Proforma Invoice A preliminary invoice for quotes and customs",
+  "name": "Proforma Factura",
+  "shortDescription": "Proforma Factura: genera documentos comerciales y métricas de negocio con vista previa y exportación directa.",
+  "description": "Proforma Factura: genera documentos comerciales y métricas de negocio con vista previa y exportación directa.",
   "category": "business",
   "icon": "fx-business",
   "archetype": "business-doc",
@@ -45,8 +45,8 @@ export const PROFORMA_INVOICE_DEFINITION: ToolDefinition = {
 
 export const PROFORMA_INVOICE_MANIFEST: FeatureManifest = {
   id: 'proforma-invoice',
-  title: "Proforma Invoice",
-  shortDescription: "Proforma Invoice A preliminary invoice for quotes and customs",
+  title: "Proforma Factura",
+  shortDescription: "Proforma Factura: genera documentos comerciales y métricas de negocio con vista previa y exportación directa.",
   category: 'business',
   experienceKind: 'generator',
   route: 'tool/proforma-invoice',

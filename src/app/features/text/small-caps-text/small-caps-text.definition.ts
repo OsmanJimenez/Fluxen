@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const SMALL_CAPS_TEXT_DEFINITION: ToolDefinition = {
   "id": "small-caps-text",
-  "name": "Small Caps Text",
-  "shortDescription": "Small Caps Text sᴍᴀʟʟ ᴄᴀᴘs Unicode text",
-  "description": "Small Caps Text sᴍᴀʟʟ ᴄᴀᴘs Unicode text",
+  "name": "Versalitas Texto",
+  "shortDescription": "Versalitas Texto: analiza, limpia y transforma texto con vista previa y exportación directa.",
+  "description": "Versalitas Texto: analiza, limpia y transforma texto con vista previa y exportación directa.",
   "category": "text",
   "icon": "fx-text",
   "archetype": "text-transform",
@@ -47,8 +47,8 @@ export const SMALL_CAPS_TEXT_DEFINITION: ToolDefinition = {
 
 export const SMALL_CAPS_TEXT_MANIFEST: FeatureManifest = {
   id: 'small-caps-text',
-  title: "Small Caps Text",
-  shortDescription: "Small Caps Text sᴍᴀʟʟ ᴄᴀᴘs Unicode text",
+  title: "Versalitas Texto",
+  shortDescription: "Versalitas Texto: analiza, limpia y transforma texto con vista previa y exportación directa.",
   category: 'text',
   experienceKind: 'transformer',
   route: 'tool/small-caps-text',

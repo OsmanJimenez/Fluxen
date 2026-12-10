@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const PROPORTION_CALCULATOR_DEFINITION: ToolDefinition = {
   "id": "proportion-calculator",
-  "name": "Proportion Calculator",
-  "shortDescription": "Proportion Calculator Solve a : b = c : x and simplify ratios",
-  "description": "Proportion Calculator Solve a : b = c : x and simplify ratios",
+  "name": "Proporciones Calculadora",
+  "shortDescription": "Proporciones Calculadora: calcula, convierte o genera resultados al instante con vista previa y exportación directa.",
+  "description": "Proporciones Calculadora: calcula, convierte o genera resultados al instante con vista previa y exportación directa.",
   "category": "utilities",
   "icon": "fx-calculator",
   "archetype": "calculator",
@@ -45,8 +45,8 @@ export const PROPORTION_CALCULATOR_DEFINITION: ToolDefinition = {
 
 export const PROPORTION_CALCULATOR_MANIFEST: FeatureManifest = {
   id: 'proportion-calculator',
-  title: "Proportion Calculator",
-  shortDescription: "Proportion Calculator Solve a : b = c : x and simplify ratios",
+  title: "Proporciones Calculadora",
+  shortDescription: "Proporciones Calculadora: calcula, convierte o genera resultados al instante con vista previa y exportación directa.",
   category: 'utilities',
   experienceKind: 'calculator',
   route: 'tool/proportion-calculator',

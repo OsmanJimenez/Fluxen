@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const BINARY_CONVERTER_DEFINITION: ToolDefinition = {
   "id": "binary-converter",
-  "name": "Text ⇄ Binary",
-  "shortDescription": "Text Text ⇄ Binary Text to 8-bit binary and back",
-  "description": "Text Text ⇄ Binary Text to 8-bit binary and back",
+  "name": "Texto ⇄ Binary",
+  "shortDescription": "Texto ⇄ Binary: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
+  "description": "Texto ⇄ Binary: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   "category": "developer",
   "icon": "fx-dev",
   "archetype": "text-transform",
@@ -46,8 +46,8 @@ export const BINARY_CONVERTER_DEFINITION: ToolDefinition = {
 
 export const BINARY_CONVERTER_MANIFEST: FeatureManifest = {
   id: 'binary-converter',
-  title: "Text ⇄ Binary",
-  shortDescription: "Text Text ⇄ Binary Text to 8-bit binary and back",
+  title: "Texto ⇄ Binary",
+  shortDescription: "Texto ⇄ Binary: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   category: 'developer',
   experienceKind: 'transformer',
   route: 'tool/binary-converter',

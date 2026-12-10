@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const LENGTH_CONVERTER_DEFINITION: ToolDefinition = {
   "id": "length-converter",
-  "name": "Length Converter",
-  "shortDescription": "Length Converter Convert length units instantly",
-  "description": "Length Converter Convert length units instantly",
+  "name": "Longitud Conversor",
+  "shortDescription": "Longitud Conversor: calcula, convierte o genera resultados al instante con vista previa y exportación directa.",
+  "description": "Longitud Conversor: calcula, convierte o genera resultados al instante con vista previa y exportación directa.",
   "category": "utilities",
   "icon": "fx-calculator",
   "archetype": "calculator",
@@ -45,8 +45,8 @@ export const LENGTH_CONVERTER_DEFINITION: ToolDefinition = {
 
 export const LENGTH_CONVERTER_MANIFEST: FeatureManifest = {
   id: 'length-converter',
-  title: "Length Converter",
-  shortDescription: "Length Converter Convert length units instantly",
+  title: "Longitud Conversor",
+  shortDescription: "Longitud Conversor: calcula, convierte o genera resultados al instante con vista previa y exportación directa.",
   category: 'utilities',
   experienceKind: 'calculator',
   route: 'tool/length-converter',

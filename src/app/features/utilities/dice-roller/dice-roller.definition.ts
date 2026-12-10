@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const DICE_ROLLER_DEFINITION: ToolDefinition = {
   "id": "dice-roller",
-  "name": "Dice Roller & Coin Flip",
-  "shortDescription": "Dice Roller & Coin Flip Roll any dice (d4–d100) or flip a coin",
-  "description": "Dice Roller & Coin Flip Roll any dice (d4–d100) or flip a coin",
+  "name": "Dados Lanzador & Coin Voltear",
+  "shortDescription": "Dados Lanzador & Coin Voltear: calcula, convierte o genera resultados al instante con vista previa y exportación directa.",
+  "description": "Dados Lanzador & Coin Voltear: calcula, convierte o genera resultados al instante con vista previa y exportación directa.",
   "category": "utilities",
   "icon": "fx-calculator",
   "archetype": "calculator",
@@ -45,8 +45,8 @@ export const DICE_ROLLER_DEFINITION: ToolDefinition = {
 
 export const DICE_ROLLER_MANIFEST: FeatureManifest = {
   id: 'dice-roller',
-  title: "Dice Roller & Coin Flip",
-  shortDescription: "Dice Roller & Coin Flip Roll any dice (d4–d100) or flip a coin",
+  title: "Dados Lanzador & Coin Voltear",
+  shortDescription: "Dados Lanzador & Coin Voltear: calcula, convierte o genera resultados al instante con vista previa y exportación directa.",
   category: 'utilities',
   experienceKind: 'calculator',
   route: 'tool/dice-roller',

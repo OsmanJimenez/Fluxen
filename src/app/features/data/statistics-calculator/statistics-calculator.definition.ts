@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const STATISTICS_CALCULATOR_DEFINITION: ToolDefinition = {
   "id": "statistics-calculator",
-  "name": "Statistics Calculator",
-  "shortDescription": "Text Statistics Calculator Mean, median, mode, standard deviation, percentiles and outliers",
-  "description": "Text Statistics Calculator Mean, median, mode, standard deviation, percentiles and outliers",
+  "name": "Statistics Calculadora",
+  "shortDescription": "Statistics Calculadora: convierte, valida y analiza datos estructurados con vista previa y exportación directa.",
+  "description": "Statistics Calculadora: convierte, valida y analiza datos estructurados con vista previa y exportación directa.",
   "category": "data",
   "icon": "fx-data",
   "archetype": "calculator",
@@ -45,8 +45,8 @@ export const STATISTICS_CALCULATOR_DEFINITION: ToolDefinition = {
 
 export const STATISTICS_CALCULATOR_MANIFEST: FeatureManifest = {
   id: 'statistics-calculator',
-  title: "Statistics Calculator",
-  shortDescription: "Text Statistics Calculator Mean, median, mode, standard deviation, percentiles and outliers",
+  title: "Statistics Calculadora",
+  shortDescription: "Statistics Calculadora: convierte, valida y analiza datos estructurados con vista previa y exportación directa.",
   category: 'data',
   experienceKind: 'calculator',
   route: 'tool/statistics-calculator',

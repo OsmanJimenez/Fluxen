@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const REMOVE_SILENCE_DEFINITION: ToolDefinition = {
   "id": "remove-silence",
-  "name": "Remove Silence",
-  "shortDescription": "Audio · Video Remove Silence Cut long pauses and trim silent starts and ends",
-  "description": "Audio · Video Remove Silence Cut long pauses and trim silent starts and ends",
+  "name": "Eliminar Silencio",
+  "shortDescription": "Eliminar Silencio: edita, analiza y sintetiza pistas de audio con vista previa y exportación directa.",
+  "description": "Eliminar Silencio: edita, analiza y sintetiza pistas de audio con vista previa y exportación directa.",
   "category": "audio",
   "icon": "fx-audio",
   "archetype": "file-workspace",
@@ -45,8 +45,8 @@ export const REMOVE_SILENCE_DEFINITION: ToolDefinition = {
 
 export const REMOVE_SILENCE_MANIFEST: FeatureManifest = {
   id: 'remove-silence',
-  title: "Remove Silence",
-  shortDescription: "Audio · Video Remove Silence Cut long pauses and trim silent starts and ends",
+  title: "Eliminar Silencio",
+  shortDescription: "Eliminar Silencio: edita, analiza y sintetiza pistas de audio con vista previa y exportación directa.",
   category: 'audio',
   experienceKind: 'transformer',
   route: 'tool/remove-silence',

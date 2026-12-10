@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const PDF_COMPRESS_DEFINITION: ToolDefinition = {
   "id": "pdf-compress",
-  "name": "Compress PDF",
-  "shortDescription": "Compress PDF 100% local en tu navegador sin subir datos a servidores.",
-  "description": "Compress PDF 100% local en tu navegador sin subir datos a servidores.",
+  "name": "Comprimir PDF",
+  "shortDescription": "Reduce el tamaño de un documento PDF optimizando su estructura.",
+  "description": "Reduce el tamaño de un documento PDF optimizando su estructura.",
   "category": "pdf",
   "icon": "fx-pdf",
   "archetype": "file-workspace",
@@ -45,8 +45,8 @@ export const PDF_COMPRESS_DEFINITION: ToolDefinition = {
 
 export const PDF_COMPRESS_MANIFEST: FeatureManifest = {
   id: 'pdf-compress',
-  title: "Compress PDF",
-  shortDescription: "Compress PDF 100% local en tu navegador sin subir datos a servidores.",
+  title: "Comprimir PDF",
+  shortDescription: "Reduce el tamaño de un documento PDF optimizando su estructura.",
   category: 'pdf',
   experienceKind: 'transformer',
   route: 'tool/pdf-compress',

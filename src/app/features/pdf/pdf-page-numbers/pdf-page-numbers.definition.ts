@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const PDF_PAGE_NUMBERS_DEFINITION: ToolDefinition = {
   "id": "pdf-page-numbers",
-  "name": "Add Page Numbers",
-  "shortDescription": "PDF Add Page Numbers Number pages with your choice of format and position",
-  "description": "PDF Add Page Numbers Number pages with your choice of format and position",
+  "name": "Numerar páginas PDF",
+  "shortDescription": "Inserta numeración personalizable en cabecera o pie de página.",
+  "description": "Inserta numeración personalizable en cabecera o pie de página.",
   "category": "pdf",
   "icon": "fx-pdf",
   "archetype": "file-workspace",
@@ -46,8 +46,8 @@ export const PDF_PAGE_NUMBERS_DEFINITION: ToolDefinition = {
 
 export const PDF_PAGE_NUMBERS_MANIFEST: FeatureManifest = {
   id: 'pdf-page-numbers',
-  title: "Add Page Numbers",
-  shortDescription: "PDF Add Page Numbers Number pages with your choice of format and position",
+  title: "Numerar páginas PDF",
+  shortDescription: "Inserta numeración personalizable en cabecera o pie de página.",
   category: 'pdf',
   experienceKind: 'transformer',
   route: 'tool/pdf-page-numbers',

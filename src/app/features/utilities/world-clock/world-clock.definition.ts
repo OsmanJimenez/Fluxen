@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const WORLD_CLOCK_DEFINITION: ToolDefinition = {
   "id": "world-clock",
-  "name": "World Clock",
-  "shortDescription": "World Clock Current time across cities and time zones",
-  "description": "World Clock Current time across cities and time zones",
+  "name": "Reloj mundial",
+  "shortDescription": "Consulta la hora actual en las principales ciudades y zonas horarias.",
+  "description": "Consulta la hora actual en las principales ciudades y zonas horarias.",
   "category": "utilities",
   "icon": "fx-calculator",
   "archetype": "calculator",
@@ -45,8 +45,8 @@ export const WORLD_CLOCK_DEFINITION: ToolDefinition = {
 
 export const WORLD_CLOCK_MANIFEST: FeatureManifest = {
   id: 'world-clock',
-  title: "World Clock",
-  shortDescription: "World Clock Current time across cities and time zones",
+  title: "Reloj mundial",
+  shortDescription: "Consulta la hora actual en las principales ciudades y zonas horarias.",
   category: 'utilities',
   experienceKind: 'calculator',
   route: 'tool/world-clock',

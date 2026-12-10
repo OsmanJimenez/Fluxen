@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const VOLUME_CONVERTER_DEFINITION: ToolDefinition = {
   "id": "volume-converter",
-  "name": "Volume Converter",
-  "shortDescription": "Volume Converter Convert volume units instantly",
-  "description": "Volume Converter Convert volume units instantly",
+  "name": "Volumen Conversor",
+  "shortDescription": "Volumen Conversor: calcula, convierte o genera resultados al instante con vista previa y exportación directa.",
+  "description": "Volumen Conversor: calcula, convierte o genera resultados al instante con vista previa y exportación directa.",
   "category": "utilities",
   "icon": "fx-calculator",
   "archetype": "calculator",
@@ -45,8 +45,8 @@ export const VOLUME_CONVERTER_DEFINITION: ToolDefinition = {
 
 export const VOLUME_CONVERTER_MANIFEST: FeatureManifest = {
   id: 'volume-converter',
-  title: "Volume Converter",
-  shortDescription: "Volume Converter Convert volume units instantly",
+  title: "Volumen Conversor",
+  shortDescription: "Volumen Conversor: calcula, convierte o genera resultados al instante con vista previa y exportación directa.",
   category: 'utilities',
   experienceKind: 'calculator',
   route: 'tool/volume-converter',

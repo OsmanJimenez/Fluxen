@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const MACOS_WINDOW_FRAME_DEFINITION: ToolDefinition = {
   "id": "macos-window-frame",
-  "name": "macOS Window Frame",
-  "shortDescription": "Image macOS Window Frame Screenshot in a macOS window with traffic lights",
-  "description": "Image macOS Window Frame Screenshot in a macOS window with traffic lights",
+  "name": "macOS Window Fotograma",
+  "shortDescription": "macOS Window Fotograma: procesa y transforma imágenes con vista previa y exportación directa.",
+  "description": "macOS Window Fotograma: procesa y transforma imágenes con vista previa y exportación directa.",
   "category": "images",
   "icon": "fx-image",
   "archetype": "file-workspace",
@@ -48,8 +48,8 @@ export const MACOS_WINDOW_FRAME_DEFINITION: ToolDefinition = {
 
 export const MACOS_WINDOW_FRAME_MANIFEST: FeatureManifest = {
   id: 'macos-window-frame',
-  title: "macOS Window Frame",
-  shortDescription: "Image macOS Window Frame Screenshot in a macOS window with traffic lights",
+  title: "macOS Window Fotograma",
+  shortDescription: "macOS Window Fotograma: procesa y transforma imágenes con vista previa y exportación directa.",
   category: 'images',
   experienceKind: 'transformer',
   route: 'tool/macos-window-frame',

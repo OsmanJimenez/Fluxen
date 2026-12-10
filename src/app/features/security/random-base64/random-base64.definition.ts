@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const RANDOM_BASE64_DEFINITION: ToolDefinition = {
   "id": "random-base64",
-  "name": "Random Base64 / Key Generator",
-  "shortDescription": "Random Base64 / Key Generator Secure random bytes as hex, Base64 and Base64URL",
-  "description": "Random Base64 / Key Generator Secure random bytes as hex, Base64 and Base64URL",
+  "name": "Aleatorio Base64 / Key Generador",
+  "shortDescription": "Aleatorio Base64 / Key Generador: protege datos y verifica integridad criptográfica con vista previa y exportación directa.",
+  "description": "Aleatorio Base64 / Key Generador: protege datos y verifica integridad criptográfica con vista previa y exportación directa.",
   "category": "security",
   "icon": "fx-security",
   "archetype": "generator",
@@ -45,8 +45,8 @@ export const RANDOM_BASE64_DEFINITION: ToolDefinition = {
 
 export const RANDOM_BASE64_MANIFEST: FeatureManifest = {
   id: 'random-base64',
-  title: "Random Base64 / Key Generator",
-  shortDescription: "Random Base64 / Key Generator Secure random bytes as hex, Base64 and Base64URL",
+  title: "Aleatorio Base64 / Key Generador",
+  shortDescription: "Aleatorio Base64 / Key Generador: protege datos y verifica integridad criptográfica con vista previa y exportación directa.",
   category: 'security',
   experienceKind: 'generator',
   route: 'tool/random-base64',

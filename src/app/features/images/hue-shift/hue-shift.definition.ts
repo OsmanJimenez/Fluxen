@@ -4,8 +4,8 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 export const HUE_SHIFT_DEFINITION: ToolDefinition = {
   "id": "hue-shift",
   "name": "Hue Shift",
-  "shortDescription": "Image Hue Shift Rotate every color around the color wheel",
-  "description": "Image Hue Shift Rotate every color around the color wheel",
+  "shortDescription": "Hue Shift: procesa y transforma imágenes con vista previa y exportación directa.",
+  "description": "Hue Shift: procesa y transforma imágenes con vista previa y exportación directa.",
   "category": "images",
   "icon": "fx-image",
   "archetype": "file-workspace",
@@ -59,7 +59,7 @@ export const HUE_SHIFT_DEFINITION: ToolDefinition = {
 export const HUE_SHIFT_MANIFEST: FeatureManifest = {
   id: 'hue-shift',
   title: "Hue Shift",
-  shortDescription: "Image Hue Shift Rotate every color around the color wheel",
+  shortDescription: "Hue Shift: procesa y transforma imágenes con vista previa y exportación directa.",
   category: 'images',
   experienceKind: 'transformer',
   route: 'tool/hue-shift',

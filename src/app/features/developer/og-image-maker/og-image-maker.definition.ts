@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const OG_IMAGE_MAKER_DEFINITION: ToolDefinition = {
   "id": "og-image-maker",
-  "name": "Open Graph Image (1200×630)",
-  "shortDescription": "Image Open Graph Image (1200×630) Link-preview images for websites and blogs",
-  "description": "Image Open Graph Image (1200×630) Link-preview images for websites and blogs",
+  "name": "Open Graph Imagen (1200×630)",
+  "shortDescription": "Open Graph Imagen (1200×630): herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
+  "description": "Open Graph Imagen (1200×630): herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   "category": "developer",
   "icon": "fx-dev",
   "archetype": "generator",
@@ -46,8 +46,8 @@ export const OG_IMAGE_MAKER_DEFINITION: ToolDefinition = {
 
 export const OG_IMAGE_MAKER_MANIFEST: FeatureManifest = {
   id: 'og-image-maker',
-  title: "Open Graph Image (1200×630)",
-  shortDescription: "Image Open Graph Image (1200×630) Link-preview images for websites and blogs",
+  title: "Open Graph Imagen (1200×630)",
+  shortDescription: "Open Graph Imagen (1200×630): herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   category: 'developer',
   experienceKind: 'generator',
   route: 'tool/og-image-maker',

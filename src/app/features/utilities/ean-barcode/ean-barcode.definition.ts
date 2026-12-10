@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const EAN_BARCODE_DEFINITION: ToolDefinition = {
   "id": "ean-barcode",
-  "name": "EAN-13 Barcode",
-  "shortDescription": "EAN-13 Barcode Retail product barcodes with automatic check digit",
-  "description": "EAN-13 Barcode Retail product barcodes with automatic check digit",
+  "name": "Código de barras EAN-13",
+  "shortDescription": "Genera códigos EAN-13 comerciales con dígito verificador automático.",
+  "description": "Genera códigos EAN-13 comerciales con dígito verificador automático.",
   "category": "utilities",
   "icon": "fx-calculator",
   "archetype": "generator",
@@ -45,8 +45,8 @@ export const EAN_BARCODE_DEFINITION: ToolDefinition = {
 
 export const EAN_BARCODE_MANIFEST: FeatureManifest = {
   id: 'ean-barcode',
-  title: "EAN-13 Barcode",
-  shortDescription: "EAN-13 Barcode Retail product barcodes with automatic check digit",
+  title: "Código de barras EAN-13",
+  shortDescription: "Genera códigos EAN-13 comerciales con dígito verificador automático.",
   category: 'utilities',
   experienceKind: 'generator',
   route: 'tool/ean-barcode',

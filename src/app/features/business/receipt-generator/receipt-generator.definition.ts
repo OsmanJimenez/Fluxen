@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const RECEIPT_GENERATOR_DEFINITION: ToolDefinition = {
   "id": "receipt-generator",
-  "name": "Receipt Generator",
-  "shortDescription": "Receipt Generator 100% local en tu navegador sin subir datos a servidores.",
-  "description": "Receipt Generator 100% local en tu navegador sin subir datos a servidores.",
+  "name": "Recibo Generador",
+  "shortDescription": "Recibo Generador: genera documentos comerciales y métricas de negocio con vista previa y exportación directa.",
+  "description": "Recibo Generador: genera documentos comerciales y métricas de negocio con vista previa y exportación directa.",
   "category": "business",
   "icon": "fx-business",
   "archetype": "business-doc",
@@ -45,8 +45,8 @@ export const RECEIPT_GENERATOR_DEFINITION: ToolDefinition = {
 
 export const RECEIPT_GENERATOR_MANIFEST: FeatureManifest = {
   id: 'receipt-generator',
-  title: "Receipt Generator",
-  shortDescription: "Receipt Generator 100% local en tu navegador sin subir datos a servidores.",
+  title: "Recibo Generador",
+  shortDescription: "Recibo Generador: genera documentos comerciales y métricas de negocio con vista previa y exportación directa.",
   category: 'business',
   experienceKind: 'generator',
   route: 'tool/receipt-generator',

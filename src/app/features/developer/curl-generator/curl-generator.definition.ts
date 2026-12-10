@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const CURL_GENERATOR_DEFINITION: ToolDefinition = {
   "id": "curl-generator",
-  "name": "cURL Generator",
-  "shortDescription": "cURL Generator Build a cURL command from a request form",
-  "description": "cURL Generator Build a cURL command from a request form",
+  "name": "cURL Generador",
+  "shortDescription": "cURL Generador: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
+  "description": "cURL Generador: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   "category": "developer",
   "icon": "fx-dev",
   "archetype": "text-transform",
@@ -46,8 +46,8 @@ export const CURL_GENERATOR_DEFINITION: ToolDefinition = {
 
 export const CURL_GENERATOR_MANIFEST: FeatureManifest = {
   id: 'curl-generator',
-  title: "cURL Generator",
-  shortDescription: "cURL Generator Build a cURL command from a request form",
+  title: "cURL Generador",
+  shortDescription: "cURL Generador: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   category: 'developer',
   experienceKind: 'transformer',
   route: 'tool/curl-generator',

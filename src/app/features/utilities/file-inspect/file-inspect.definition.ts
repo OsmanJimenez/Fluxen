@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const FILE_INSPECT_DEFINITION: ToolDefinition = {
   "id": "file-inspect",
-  "name": "Inspección de archivos",
-  "shortDescription": "Detecta el formato real por firma binaria, MIME, cabecera hex y discrepancias.",
-  "description": "Analiza archivos localmente mediante magic bytes para detectar extensiones engañosas e inspeccionar metadatos.",
+  "name": "Inspector de archivos",
+  "shortDescription": "Detecta el formato real por firma binaria, MIME y cabecera hexadecimal.",
+  "description": "Detecta el formato real por firma binaria, MIME y cabecera hexadecimal.",
   "category": "utilities",
   "icon": "fx-utility",
   "inputFormats": [
@@ -33,6 +33,7 @@ export const FILE_INSPECT_DEFINITION: ToolDefinition = {
   "featured": true,
   "parameters": [],
   "keywords": [
+    "inspección de archivos",
     "inspeccionar",
     "magic bytes",
     "formato",
@@ -45,8 +46,8 @@ export const FILE_INSPECT_DEFINITION: ToolDefinition = {
 
 export const FILE_INSPECT_MANIFEST: FeatureManifest = {
   id: 'file-inspect',
-  title: "Inspección de archivos",
-  shortDescription: "Detecta el formato real por firma binaria, MIME, cabecera hex y discrepancias.",
+  title: "Inspector de archivos",
+  shortDescription: "Detecta el formato real por firma binaria, MIME y cabecera hexadecimal.",
   category: 'utilities',
   experienceKind: 'inspector',
   route: 'tool/file-inspect',

@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const PDF_DELETE_BLANK_DEFINITION: ToolDefinition = {
   "id": "pdf-delete-blank",
-  "name": "Remove Pages by Range",
-  "shortDescription": "PDF Remove Pages by Range Drop page ranges like 2-4, 9",
-  "description": "PDF Remove Pages by Range Drop page ranges like 2-4, 9",
+  "name": "Eliminar páginas en blanco PDF",
+  "shortDescription": "Detección visual de páginas vacías (requiere rasterizador completo).",
+  "description": "Detección visual de páginas vacías (requiere rasterizador completo).",
   "category": "pdf",
   "icon": "fx-pdf",
   "archetype": "file-workspace",
@@ -46,8 +46,8 @@ export const PDF_DELETE_BLANK_DEFINITION: ToolDefinition = {
 
 export const PDF_DELETE_BLANK_MANIFEST: FeatureManifest = {
   id: 'pdf-delete-blank',
-  title: "Remove Pages by Range",
-  shortDescription: "PDF Remove Pages by Range Drop page ranges like 2-4, 9",
+  title: "Eliminar páginas en blanco PDF",
+  shortDescription: "Detección visual de páginas vacías (requiere rasterizador completo).",
   category: 'pdf',
   experienceKind: 'transformer',
   route: 'tool/pdf-delete-blank',

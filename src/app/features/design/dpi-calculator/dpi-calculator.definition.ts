@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const DPI_CALCULATOR_DEFINITION: ToolDefinition = {
   "id": "dpi-calculator",
-  "name": "DPI & Print Size",
-  "shortDescription": "DPI & Print Size Pixels, inches and DPI for printing",
-  "description": "DPI & Print Size Pixels, inches and DPI for printing",
+  "name": "DPI & Print Tamaño",
+  "shortDescription": "DPI & Print Tamaño: crea y ajusta estilos visuales, color y css con vista previa y exportación directa.",
+  "description": "DPI & Print Tamaño: crea y ajusta estilos visuales, color y css con vista previa y exportación directa.",
   "category": "design",
   "icon": "fx-design",
   "archetype": "calculator",
@@ -45,8 +45,8 @@ export const DPI_CALCULATOR_DEFINITION: ToolDefinition = {
 
 export const DPI_CALCULATOR_MANIFEST: FeatureManifest = {
   id: 'dpi-calculator',
-  title: "DPI & Print Size",
-  shortDescription: "DPI & Print Size Pixels, inches and DPI for printing",
+  title: "DPI & Print Tamaño",
+  shortDescription: "DPI & Print Tamaño: crea y ajusta estilos visuales, color y css con vista previa y exportación directa.",
   category: 'design',
   experienceKind: 'calculator',
   route: 'tool/dpi-calculator',

@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const AUDIO_SPEED_DEFINITION: ToolDefinition = {
   "id": "audio-speed",
-  "name": "Change Audio Speed",
-  "shortDescription": "Audio · Video Change Audio Speed Speed up or slow down audio (pitch follows, like a tape)",
-  "description": "Audio · Video Change Audio Speed Speed up or slow down audio (pitch follows, like a tape)",
+  "name": "Change Audio Velocidad",
+  "shortDescription": "Change Audio Velocidad: edita, analiza y sintetiza pistas de audio con vista previa y exportación directa.",
+  "description": "Change Audio Velocidad: edita, analiza y sintetiza pistas de audio con vista previa y exportación directa.",
   "category": "audio",
   "icon": "fx-audio",
   "archetype": "file-workspace",
@@ -56,8 +56,8 @@ export const AUDIO_SPEED_DEFINITION: ToolDefinition = {
 
 export const AUDIO_SPEED_MANIFEST: FeatureManifest = {
   id: 'audio-speed',
-  title: "Change Audio Speed",
-  shortDescription: "Audio · Video Change Audio Speed Speed up or slow down audio (pitch follows, like a tape)",
+  title: "Change Audio Velocidad",
+  shortDescription: "Change Audio Velocidad: edita, analiza y sintetiza pistas de audio con vista previa y exportación directa.",
   category: 'audio',
   experienceKind: 'transformer',
   route: 'tool/audio-speed',

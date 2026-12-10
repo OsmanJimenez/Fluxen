@@ -1,10 +1,13 @@
 import { Injectable, effect, signal } from '@angular/core';
 
 export type FluxenTheme = 'system' | 'light' | 'dark';
+export type CatalogViewMode = 'grid' | 'list';
 
 const THEME_KEY = 'fluxen.theme';
 const FAVORITES_KEY = 'fluxen.favorites';
 const RECENTS_KEY = 'fluxen.recents';
+const USAGE_KEY = 'fluxen.usage';
+const CATALOG_VIEW_KEY = 'fluxen.catalogView';
 
 export interface StorageSummary {
   readonly usageBytes: number | null;
@@ -18,6 +21,8 @@ export class PreferencesService {
   readonly theme = signal<FluxenTheme>(this.loadTheme());
   readonly favoriteToolIds = signal<readonly string[]>(this.loadStringArray(FAVORITES_KEY));
   readonly recentToolIds = signal<readonly string[]>(this.loadStringArray(RECENTS_KEY));
+  readonly toolUsageCounts = signal<Readonly<Record<string, number>>>(this.loadUsageMap());
+  readonly catalogViewMode = signal<CatalogViewMode>(this.loadCatalogViewMode());
 
   constructor() {
     effect(() => {
@@ -35,6 +40,14 @@ export class PreferencesService {
     effect(() => {
       this.saveRaw(RECENTS_KEY, JSON.stringify(this.recentToolIds()));
     });
+
+    effect(() => {
+      this.saveRaw(USAGE_KEY, JSON.stringify(this.toolUsageCounts()));
+    });
+
+    effect(() => {
+      this.saveRaw(CATALOG_VIEW_KEY, this.catalogViewMode());
+    });
   }
 
   cycleTheme(): void {
@@ -47,12 +60,16 @@ export class PreferencesService {
     this.theme.set(theme);
   }
 
+  setCatalogViewMode(mode: CatalogViewMode): void {
+    this.catalogViewMode.set(mode);
+  }
+
   toggleFavorite(toolId: string): void {
     const current = this.favoriteToolIds();
     if (current.includes(toolId)) {
       this.favoriteToolIds.set(current.filter((id) => id !== toolId));
     } else {
-      this.favoriteToolIds.set([toolId, ...current].slice(0, 12));
+      this.favoriteToolIds.set([toolId, ...current].slice(0, 48));
     }
   }
 
@@ -60,9 +77,27 @@ export class PreferencesService {
     return this.favoriteToolIds().includes(toolId);
   }
 
+  /** Records a meaningful tool activation (opening or running a tool, never passive impressions). */
   recordRecent(toolId: string): void {
     const filtered = this.recentToolIds().filter((id) => id !== toolId);
-    this.recentToolIds.set([toolId, ...filtered].slice(0, 8));
+    this.recentToolIds.set([toolId, ...filtered].slice(0, 12));
+    const current = this.toolUsageCounts();
+    this.toolUsageCounts.set({
+      ...current,
+      [toolId]: (current[toolId] ?? 0) + 1,
+    });
+  }
+
+  getUsageCount(toolId: string): number {
+    return this.toolUsageCounts()[toolId] ?? 0;
+  }
+
+  getFrequentToolIds(limit = 6): readonly string[] {
+    return Object.entries(this.toolUsageCounts())
+      .filter(([, count]) => count >= 2)
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, limit)
+      .map(([id]) => id);
   }
 
   async inspectLocalStorage(): Promise<StorageSummary> {
@@ -118,6 +153,29 @@ export class PreferencesService {
     this.theme.set('system');
     this.favoriteToolIds.set([]);
     this.recentToolIds.set([]);
+    this.toolUsageCounts.set({});
+    this.catalogViewMode.set('grid');
+  }
+
+  private loadCatalogViewMode(): CatalogViewMode {
+    const raw = this.readRaw(CATALOG_VIEW_KEY);
+    return raw === 'list' ? 'list' : 'grid';
+  }
+
+  private loadUsageMap(): Readonly<Record<string, number>> {
+    const raw = this.readRaw(USAGE_KEY);
+    if (!raw) return {};
+    try {
+      const parsed = JSON.parse(raw);
+      if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return {};
+      const clean: Record<string, number> = {};
+      for (const [k, v] of Object.entries(parsed)) {
+        if (typeof v === 'number' && Number.isFinite(v) && v > 0) clean[k] = Math.floor(v);
+      }
+      return clean;
+    } catch {
+      return {};
+    }
   }
 
   private loadTheme(): FluxenTheme {

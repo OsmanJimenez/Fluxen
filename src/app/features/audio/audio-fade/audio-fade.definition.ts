@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const AUDIO_FADE_DEFINITION: ToolDefinition = {
   "id": "audio-fade",
-  "name": "Audio Fade In / Out",
-  "shortDescription": "Audio Audio Fade In / Out Add smooth fades to a clip",
-  "description": "Audio Audio Fade In / Out Add smooth fades to a clip",
+  "name": "Audio Fundido In / Out",
+  "shortDescription": "Audio Fundido In / Out: edita, analiza y sintetiza pistas de audio con vista previa y exportación directa.",
+  "description": "Audio Fundido In / Out: edita, analiza y sintetiza pistas de audio con vista previa y exportación directa.",
   "category": "audio",
   "icon": "fx-audio",
   "archetype": "file-workspace",
@@ -56,8 +56,8 @@ export const AUDIO_FADE_DEFINITION: ToolDefinition = {
 
 export const AUDIO_FADE_MANIFEST: FeatureManifest = {
   id: 'audio-fade',
-  title: "Audio Fade In / Out",
-  shortDescription: "Audio Audio Fade In / Out Add smooth fades to a clip",
+  title: "Audio Fundido In / Out",
+  shortDescription: "Audio Fundido In / Out: edita, analiza y sintetiza pistas de audio con vista previa y exportación directa.",
   category: 'audio',
   experienceKind: 'transformer',
   route: 'tool/audio-fade',

@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const FAVICON_GENERATOR_DEFINITION: ToolDefinition = {
   "id": "favicon-generator",
-  "name": "Favicon Generator",
-  "shortDescription": "Image · SVG Favicon Generator favicon.ico, PNG favicons, Apple touch and PWA icons from a logo or letter",
-  "description": "Image · SVG Favicon Generator favicon.ico, PNG favicons, Apple touch and PWA icons from a logo or letter",
+  "name": "Generador de favicons",
+  "shortDescription": "Crea iconos en múltiples tamaños (16–512 px) listos para web y PWA.",
+  "description": "Crea iconos en múltiples tamaños (16–512 px) listos para web y PWA.",
   "category": "images",
   "icon": "fx-image",
   "archetype": "file-workspace",
@@ -47,8 +47,8 @@ export const FAVICON_GENERATOR_DEFINITION: ToolDefinition = {
 
 export const FAVICON_GENERATOR_MANIFEST: FeatureManifest = {
   id: 'favicon-generator',
-  title: "Favicon Generator",
-  shortDescription: "Image · SVG Favicon Generator favicon.ico, PNG favicons, Apple touch and PWA icons from a logo or letter",
+  title: "Generador de favicons",
+  shortDescription: "Crea iconos en múltiples tamaños (16–512 px) listos para web y PWA.",
   category: 'images',
   experienceKind: 'transformer',
   route: 'tool/favicon-generator',

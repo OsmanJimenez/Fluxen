@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const RATIO_CALCULATOR_DEFINITION: ToolDefinition = {
   "id": "ratio-calculator",
-  "name": "Ratio Calculator",
-  "shortDescription": "Ratio Calculator Simplify ratios and solve a : b = c : x",
-  "description": "Ratio Calculator Simplify ratios and solve a : b = c : x",
+  "name": "Razones Calculadora",
+  "shortDescription": "Razones Calculadora: calcula, convierte o genera resultados al instante con vista previa y exportación directa.",
+  "description": "Razones Calculadora: calcula, convierte o genera resultados al instante con vista previa y exportación directa.",
   "category": "utilities",
   "icon": "fx-calculator",
   "archetype": "calculator",
@@ -45,8 +45,8 @@ export const RATIO_CALCULATOR_DEFINITION: ToolDefinition = {
 
 export const RATIO_CALCULATOR_MANIFEST: FeatureManifest = {
   id: 'ratio-calculator',
-  title: "Ratio Calculator",
-  shortDescription: "Ratio Calculator Simplify ratios and solve a : b = c : x",
+  title: "Razones Calculadora",
+  shortDescription: "Razones Calculadora: calcula, convierte o genera resultados al instante con vista previa y exportación directa.",
   category: 'utilities',
   experienceKind: 'calculator',
   route: 'tool/ratio-calculator',

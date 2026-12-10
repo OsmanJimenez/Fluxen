@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const AUDIO_JOINER_DEFINITION: ToolDefinition = {
   "id": "audio-joiner",
-  "name": "Audio Joiner",
-  "shortDescription": "Audio Audio Joiner Merge several audio files into one, with gaps or crossfades",
-  "description": "Audio Audio Joiner Merge several audio files into one, with gaps or crossfades",
+  "name": "Audio Unión",
+  "shortDescription": "Audio Unión: edita, analiza y sintetiza pistas de audio con vista previa y exportación directa.",
+  "description": "Audio Unión: edita, analiza y sintetiza pistas de audio con vista previa y exportación directa.",
   "category": "audio",
   "icon": "fx-audio",
   "archetype": "file-workspace",
@@ -45,8 +45,8 @@ export const AUDIO_JOINER_DEFINITION: ToolDefinition = {
 
 export const AUDIO_JOINER_MANIFEST: FeatureManifest = {
   id: 'audio-joiner',
-  title: "Audio Joiner",
-  shortDescription: "Audio Audio Joiner Merge several audio files into one, with gaps or crossfades",
+  title: "Audio Unión",
+  shortDescription: "Audio Unión: edita, analiza y sintetiza pistas de audio con vista previa y exportación directa.",
   category: 'audio',
   experienceKind: 'transformer',
   route: 'tool/audio-joiner',

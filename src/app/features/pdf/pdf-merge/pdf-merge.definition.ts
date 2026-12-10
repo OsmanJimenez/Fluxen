@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const PDF_MERGE_DEFINITION: ToolDefinition = {
   "id": "pdf-merge",
-  "name": "Unir y organizar PDF",
-  "shortDescription": "Combina PDFs visualizando miniaturas, reordenando documentos o páginas, rotando y excluyendo.",
-  "description": "Organiza visualmente varios PDF por documentos o por páginas individuales sin rasterizar el contenido original.",
+  "name": "Unir PDF",
+  "shortDescription": "Combina varios documentos PDF en un único archivo ordenado.",
+  "description": "Combina varios documentos PDF en un único archivo ordenado.",
   "category": "pdf",
   "icon": "fx-pdf",
   "inputFormats": [
@@ -41,6 +41,7 @@ export const PDF_MERGE_DEFINITION: ToolDefinition = {
     }
   ],
   "keywords": [
+    "unir y organizar pdf",
     "unir",
     "combinar",
     "organizar",
@@ -53,8 +54,8 @@ export const PDF_MERGE_DEFINITION: ToolDefinition = {
 
 export const PDF_MERGE_MANIFEST: FeatureManifest = {
   id: 'pdf-merge',
-  title: "Unir y organizar PDF",
-  shortDescription: "Combina PDFs visualizando miniaturas, reordenando documentos o páginas, rotando y excluyendo.",
+  title: "Unir PDF",
+  shortDescription: "Combina varios documentos PDF en un único archivo ordenado.",
   category: 'pdf',
   experienceKind: 'transformer',
   route: 'tool/pdf-merge',

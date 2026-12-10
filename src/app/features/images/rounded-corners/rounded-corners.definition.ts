@@ -4,8 +4,8 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 export const ROUNDED_CORNERS_DEFINITION: ToolDefinition = {
   "id": "rounded-corners",
   "name": "Rounded Corners",
-  "shortDescription": "Image Rounded Corners Round the corners of any image (transparent PNG)",
-  "description": "Image Rounded Corners Round the corners of any image (transparent PNG)",
+  "shortDescription": "Rounded Corners: procesa y transforma imágenes con vista previa y exportación directa.",
+  "description": "Rounded Corners: procesa y transforma imágenes con vista previa y exportación directa.",
   "category": "images",
   "icon": "fx-image",
   "archetype": "file-workspace",
@@ -59,7 +59,7 @@ export const ROUNDED_CORNERS_DEFINITION: ToolDefinition = {
 export const ROUNDED_CORNERS_MANIFEST: FeatureManifest = {
   id: 'rounded-corners',
   title: "Rounded Corners",
-  shortDescription: "Image Rounded Corners Round the corners of any image (transparent PNG)",
+  shortDescription: "Rounded Corners: procesa y transforma imágenes con vista previa y exportación directa.",
   category: 'images',
   experienceKind: 'transformer',
   route: 'tool/rounded-corners',

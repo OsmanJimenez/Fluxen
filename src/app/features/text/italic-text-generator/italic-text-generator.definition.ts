@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const ITALIC_TEXT_GENERATOR_DEFINITION: ToolDefinition = {
   "id": "italic-text-generator",
-  "name": "Italic Text Generator",
-  "shortDescription": "Italic Text Generator 𝘐𝘵𝘢𝘭𝘪𝘤 Unicode text that pastes anywhere",
-  "description": "Italic Text Generator 𝘐𝘵𝘢𝘭𝘪𝘤 Unicode text that pastes anywhere",
+  "name": "Cursiva Texto Generador",
+  "shortDescription": "Cursiva Texto Generador: analiza, limpia y transforma texto con vista previa y exportación directa.",
+  "description": "Cursiva Texto Generador: analiza, limpia y transforma texto con vista previa y exportación directa.",
   "category": "text",
   "icon": "fx-text",
   "archetype": "text-transform",
@@ -47,8 +47,8 @@ export const ITALIC_TEXT_GENERATOR_DEFINITION: ToolDefinition = {
 
 export const ITALIC_TEXT_GENERATOR_MANIFEST: FeatureManifest = {
   id: 'italic-text-generator',
-  title: "Italic Text Generator",
-  shortDescription: "Italic Text Generator 𝘐𝘵𝘢𝘭𝘪𝘤 Unicode text that pastes anywhere",
+  title: "Cursiva Texto Generador",
+  shortDescription: "Cursiva Texto Generador: analiza, limpia y transforma texto con vista previa y exportación directa.",
   category: 'text',
   experienceKind: 'transformer',
   route: 'tool/italic-text-generator',

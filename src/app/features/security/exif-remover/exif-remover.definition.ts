@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const EXIF_REMOVER_DEFINITION: ToolDefinition = {
   "id": "exif-remover",
-  "name": "EXIF Remover",
-  "shortDescription": "Image EXIF Remover Remove location and camera data from photos",
-  "description": "Image EXIF Remover Remove location and camera data from photos",
+  "name": "Eliminar metadatos EXIF",
+  "shortDescription": "Borra cámara, GPS y datos ocultos de tus fotografías antes de compartirlas.",
+  "description": "Borra cámara, GPS y datos ocultos de tus fotografías antes de compartirlas.",
   "category": "security",
   "icon": "fx-security",
   "archetype": "file-workspace",
@@ -45,8 +45,8 @@ export const EXIF_REMOVER_DEFINITION: ToolDefinition = {
 
 export const EXIF_REMOVER_MANIFEST: FeatureManifest = {
   id: 'exif-remover',
-  title: "EXIF Remover",
-  shortDescription: "Image EXIF Remover Remove location and camera data from photos",
+  title: "Eliminar metadatos EXIF",
+  shortDescription: "Borra cámara, GPS y datos ocultos de tus fotografías antes de compartirlas.",
   category: 'security',
   experienceKind: 'transformer',
   route: 'tool/exif-remover',

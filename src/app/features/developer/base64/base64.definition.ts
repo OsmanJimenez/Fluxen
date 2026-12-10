@@ -4,8 +4,8 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 export const BASE64_DEFINITION: ToolDefinition = {
   "id": "base64",
   "name": "Base64",
-  "shortDescription": "Base64 100% local en tu navegador sin subir datos a servidores.",
-  "description": "Base64 100% local en tu navegador sin subir datos a servidores.",
+  "shortDescription": "Base64: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
+  "description": "Base64: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   "category": "developer",
   "icon": "fx-dev",
   "archetype": "text-transform",
@@ -46,7 +46,7 @@ export const BASE64_DEFINITION: ToolDefinition = {
 export const BASE64_MANIFEST: FeatureManifest = {
   id: 'base64',
   title: "Base64",
-  shortDescription: "Base64 100% local en tu navegador sin subir datos a servidores.",
+  shortDescription: "Base64: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   category: 'developer',
   experienceKind: 'transformer',
   route: 'tool/base64',

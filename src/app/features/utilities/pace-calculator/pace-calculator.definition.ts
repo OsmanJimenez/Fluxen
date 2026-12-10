@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const PACE_CALCULATOR_DEFINITION: ToolDefinition = {
   "id": "pace-calculator",
-  "name": "Running Pace Calculator",
-  "shortDescription": "Running Pace Calculator Pace, speed and race-time predictions",
-  "description": "Running Pace Calculator Pace, speed and race-time predictions",
+  "name": "Ritmo de carrera Calculadora",
+  "shortDescription": "Ritmo de carrera Calculadora: calcula, convierte o genera resultados al instante con vista previa y exportación directa.",
+  "description": "Ritmo de carrera Calculadora: calcula, convierte o genera resultados al instante con vista previa y exportación directa.",
   "category": "utilities",
   "icon": "fx-calculator",
   "archetype": "calculator",
@@ -45,8 +45,8 @@ export const PACE_CALCULATOR_DEFINITION: ToolDefinition = {
 
 export const PACE_CALCULATOR_MANIFEST: FeatureManifest = {
   id: 'pace-calculator',
-  title: "Running Pace Calculator",
-  shortDescription: "Running Pace Calculator Pace, speed and race-time predictions",
+  title: "Ritmo de carrera Calculadora",
+  shortDescription: "Ritmo de carrera Calculadora: calcula, convierte o genera resultados al instante con vista previa y exportación directa.",
   category: 'utilities',
   experienceKind: 'calculator',
   route: 'tool/pace-calculator',

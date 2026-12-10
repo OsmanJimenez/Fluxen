@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const SCIENTIFIC_CALCULATOR_PRO_DEFINITION: ToolDefinition = {
   "id": "scientific-calculator-pro",
-  "name": "Scientific Calculator Pro",
-  "shortDescription": "Scientific Calculator Pro 100% local en tu navegador sin subir datos a servidores.",
-  "description": "Scientific Calculator Pro 100% local en tu navegador sin subir datos a servidores.",
+  "name": "Calculadora científica Pro",
+  "shortDescription": "Evaluador científico avanzado con variables, modo DEG/RAD e historial.",
+  "description": "Evaluador científico avanzado con variables, modo DEG/RAD e historial.",
   "category": "utilities",
   "icon": "fx-calculator",
   "archetype": "calculator",
@@ -46,8 +46,8 @@ export const SCIENTIFIC_CALCULATOR_PRO_DEFINITION: ToolDefinition = {
 
 export const SCIENTIFIC_CALCULATOR_PRO_MANIFEST: FeatureManifest = {
   id: 'scientific-calculator-pro',
-  title: "Scientific Calculator Pro",
-  shortDescription: "Scientific Calculator Pro 100% local en tu navegador sin subir datos a servidores.",
+  title: "Calculadora científica Pro",
+  shortDescription: "Evaluador científico avanzado con variables, modo DEG/RAD e historial.",
   category: 'utilities',
   experienceKind: 'calculator',
   route: 'tool/scientific-calculator-pro',

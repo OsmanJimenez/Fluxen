@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const SPLIT_BILL_DEFINITION: ToolDefinition = {
   "id": "split-bill",
-  "name": "Split Bill Calculator",
-  "shortDescription": "Split Bill Calculator Split a bill and tip between people",
-  "description": "Split Bill Calculator Split a bill and tip between people",
+  "name": "Dividir cuenta Calculadora",
+  "shortDescription": "Dividir cuenta Calculadora: calcula, convierte o genera resultados al instante con vista previa y exportación directa.",
+  "description": "Dividir cuenta Calculadora: calcula, convierte o genera resultados al instante con vista previa y exportación directa.",
   "category": "utilities",
   "icon": "fx-calculator",
   "archetype": "calculator",
@@ -45,8 +45,8 @@ export const SPLIT_BILL_DEFINITION: ToolDefinition = {
 
 export const SPLIT_BILL_MANIFEST: FeatureManifest = {
   id: 'split-bill',
-  title: "Split Bill Calculator",
-  shortDescription: "Split Bill Calculator Split a bill and tip between people",
+  title: "Dividir cuenta Calculadora",
+  shortDescription: "Dividir cuenta Calculadora: calcula, convierte o genera resultados al instante con vista previa y exportación directa.",
   category: 'utilities',
   experienceKind: 'calculator',
   route: 'tool/split-bill',

@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const TRIM_WHITESPACE_DEFINITION: ToolDefinition = {
   "id": "trim-whitespace",
-  "name": "Trim Whitespace",
-  "shortDescription": "Text Trim Whitespace Remove spaces at the start and end of every line",
-  "description": "Text Trim Whitespace Remove spaces at the start and end of every line",
+  "name": "Recortar Espacios en blanco",
+  "shortDescription": "Recortar Espacios en blanco: analiza, limpia y transforma texto con vista previa y exportación directa.",
+  "description": "Recortar Espacios en blanco: analiza, limpia y transforma texto con vista previa y exportación directa.",
   "category": "text",
   "icon": "fx-text",
   "archetype": "text-transform",
@@ -46,8 +46,8 @@ export const TRIM_WHITESPACE_DEFINITION: ToolDefinition = {
 
 export const TRIM_WHITESPACE_MANIFEST: FeatureManifest = {
   id: 'trim-whitespace',
-  title: "Trim Whitespace",
-  shortDescription: "Text Trim Whitespace Remove spaces at the start and end of every line",
+  title: "Recortar Espacios en blanco",
+  shortDescription: "Recortar Espacios en blanco: analiza, limpia y transforma texto con vista previa y exportación directa.",
   category: 'text',
   experienceKind: 'transformer',
   route: 'tool/trim-whitespace',

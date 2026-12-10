@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const RESPONSIVE_FONT_CALCULATOR_DEFINITION: ToolDefinition = {
   "id": "responsive-font-calculator",
-  "name": "Responsive Font Calculator",
-  "shortDescription": "Responsive Font Calculator Font size that scales with the viewport, as clamp()",
-  "description": "Responsive Font Calculator Font size that scales with the viewport, as clamp()",
+  "name": "Responsive Font Calculadora",
+  "shortDescription": "Responsive Font Calculadora: crea y ajusta estilos visuales, color y css con vista previa y exportación directa.",
+  "description": "Responsive Font Calculadora: crea y ajusta estilos visuales, color y css con vista previa y exportación directa.",
   "category": "design",
   "icon": "fx-design",
   "archetype": "calculator",
@@ -46,8 +46,8 @@ export const RESPONSIVE_FONT_CALCULATOR_DEFINITION: ToolDefinition = {
 
 export const RESPONSIVE_FONT_CALCULATOR_MANIFEST: FeatureManifest = {
   id: 'responsive-font-calculator',
-  title: "Responsive Font Calculator",
-  shortDescription: "Responsive Font Calculator Font size that scales with the viewport, as clamp()",
+  title: "Responsive Font Calculadora",
+  shortDescription: "Responsive Font Calculadora: crea y ajusta estilos visuales, color y css con vista previa y exportación directa.",
   category: 'design',
   experienceKind: 'calculator',
   route: 'tool/responsive-font-calculator',

@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const CALORIE_CALCULATOR_DEFINITION: ToolDefinition = {
   "id": "calorie-calculator",
-  "name": "Calorie Calculator (TDEE)",
-  "shortDescription": "Calorie Calculator (TDEE) Daily calories to maintain, lose or gain weight",
-  "description": "Calorie Calculator (TDEE) Daily calories to maintain, lose or gain weight",
+  "name": "Calculadora de calorías (TDEE)",
+  "shortDescription": "Calcula metabolismo basal y calorías diarias para mantener, bajar o subir peso.",
+  "description": "Calcula metabolismo basal y calorías diarias para mantener, bajar o subir peso.",
   "category": "utilities",
   "icon": "fx-calculator",
   "archetype": "calculator",
@@ -45,8 +45,8 @@ export const CALORIE_CALCULATOR_DEFINITION: ToolDefinition = {
 
 export const CALORIE_CALCULATOR_MANIFEST: FeatureManifest = {
   id: 'calorie-calculator',
-  title: "Calorie Calculator (TDEE)",
-  shortDescription: "Calorie Calculator (TDEE) Daily calories to maintain, lose or gain weight",
+  title: "Calculadora de calorías (TDEE)",
+  shortDescription: "Calcula metabolismo basal y calorías diarias para mantener, bajar o subir peso.",
   category: 'utilities',
   experienceKind: 'calculator',
   route: 'tool/calorie-calculator',

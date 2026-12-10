@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const REVERSE_AUDIO_DEFINITION: ToolDefinition = {
   "id": "reverse-audio",
-  "name": "Reverse Audio",
-  "shortDescription": "Audio · Video Reverse Audio Play a recording backwards",
-  "description": "Audio · Video Reverse Audio Play a recording backwards",
+  "name": "Invertir Audio",
+  "shortDescription": "Invertir Audio: edita, analiza y sintetiza pistas de audio con vista previa y exportación directa.",
+  "description": "Invertir Audio: edita, analiza y sintetiza pistas de audio con vista previa y exportación directa.",
   "category": "audio",
   "icon": "fx-audio",
   "archetype": "file-workspace",
@@ -45,8 +45,8 @@ export const REVERSE_AUDIO_DEFINITION: ToolDefinition = {
 
 export const REVERSE_AUDIO_MANIFEST: FeatureManifest = {
   id: 'reverse-audio',
-  title: "Reverse Audio",
-  shortDescription: "Audio · Video Reverse Audio Play a recording backwards",
+  title: "Invertir Audio",
+  shortDescription: "Invertir Audio: edita, analiza y sintetiza pistas de audio con vista previa y exportación directa.",
   category: 'audio',
   experienceKind: 'transformer',
   route: 'tool/reverse-audio',

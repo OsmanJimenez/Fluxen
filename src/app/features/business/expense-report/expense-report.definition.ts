@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const EXPENSE_REPORT_DEFINITION: ToolDefinition = {
   "id": "expense-report",
-  "name": "Expense Report",
-  "shortDescription": "Expense Report Itemized expenses for reimbursement",
-  "description": "Expense Report Itemized expenses for reimbursement",
+  "name": "Reporte de gastos",
+  "shortDescription": "Reporte de gastos: genera documentos comerciales y métricas de negocio con vista previa y exportación directa.",
+  "description": "Reporte de gastos: genera documentos comerciales y métricas de negocio con vista previa y exportación directa.",
   "category": "business",
   "icon": "fx-business",
   "archetype": "business-doc",
@@ -45,8 +45,8 @@ export const EXPENSE_REPORT_DEFINITION: ToolDefinition = {
 
 export const EXPENSE_REPORT_MANIFEST: FeatureManifest = {
   id: 'expense-report',
-  title: "Expense Report",
-  shortDescription: "Expense Report Itemized expenses for reimbursement",
+  title: "Reporte de gastos",
+  shortDescription: "Reporte de gastos: genera documentos comerciales y métricas de negocio con vista previa y exportación directa.",
   category: 'business',
   experienceKind: 'generator',
   route: 'tool/expense-report',

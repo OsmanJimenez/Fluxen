@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const REMOVE_METADATA_DEFINITION: ToolDefinition = {
   "id": "remove-metadata",
-  "name": "Remove Metadata",
-  "shortDescription": "Remove Metadata 100% local en tu navegador sin subir datos a servidores.",
-  "description": "Remove Metadata 100% local en tu navegador sin subir datos a servidores.",
+  "name": "Eliminar Metadata",
+  "shortDescription": "Eliminar Metadata: procesa y transforma imágenes con vista previa y exportación directa.",
+  "description": "Eliminar Metadata: procesa y transforma imágenes con vista previa y exportación directa.",
   "category": "images",
   "icon": "fx-image",
   "archetype": "file-workspace",
@@ -47,8 +47,8 @@ export const REMOVE_METADATA_DEFINITION: ToolDefinition = {
 
 export const REMOVE_METADATA_MANIFEST: FeatureManifest = {
   id: 'remove-metadata',
-  title: "Remove Metadata",
-  shortDescription: "Remove Metadata 100% local en tu navegador sin subir datos a servidores.",
+  title: "Eliminar Metadata",
+  shortDescription: "Eliminar Metadata: procesa y transforma imágenes con vista previa y exportación directa.",
   category: 'images',
   experienceKind: 'transformer',
   route: 'tool/remove-metadata',

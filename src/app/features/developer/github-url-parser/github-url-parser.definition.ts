@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const GITHUB_URL_PARSER_DEFINITION: ToolDefinition = {
   "id": "github-url-parser",
-  "name": "GitHub URL Parser",
-  "shortDescription": "GitHub URL Parser Owner, repo, branch and path, plus raw, clone and ZIP links",
-  "description": "GitHub URL Parser Owner, repo, branch and path, plus raw, clone and ZIP links",
+  "name": "GitHub URL Analizador",
+  "shortDescription": "GitHub URL Analizador: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
+  "description": "GitHub URL Analizador: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   "category": "developer",
   "icon": "fx-dev",
   "archetype": "text-transform",
@@ -47,8 +47,8 @@ export const GITHUB_URL_PARSER_DEFINITION: ToolDefinition = {
 
 export const GITHUB_URL_PARSER_MANIFEST: FeatureManifest = {
   id: 'github-url-parser',
-  title: "GitHub URL Parser",
-  shortDescription: "GitHub URL Parser Owner, repo, branch and path, plus raw, clone and ZIP links",
+  title: "GitHub URL Analizador",
+  shortDescription: "GitHub URL Analizador: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   category: 'developer',
   experienceKind: 'transformer',
   route: 'tool/github-url-parser',

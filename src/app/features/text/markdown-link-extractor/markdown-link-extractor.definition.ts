@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const MARKDOWN_LINK_EXTRACTOR_DEFINITION: ToolDefinition = {
   "id": "markdown-link-extractor",
-  "name": "Markdown Link Extractor",
-  "shortDescription": "Markdown Markdown Link Extractor Every link, image and reference in a Markdown file",
-  "description": "Markdown Markdown Link Extractor Every link, image and reference in a Markdown file",
+  "name": "Markdown Enlaces Extractor",
+  "shortDescription": "Markdown Enlaces Extractor: analiza, limpia y transforma texto con vista previa y exportación directa.",
+  "description": "Markdown Enlaces Extractor: analiza, limpia y transforma texto con vista previa y exportación directa.",
   "category": "text",
   "icon": "fx-text",
   "archetype": "text-transform",
@@ -47,8 +47,8 @@ export const MARKDOWN_LINK_EXTRACTOR_DEFINITION: ToolDefinition = {
 
 export const MARKDOWN_LINK_EXTRACTOR_MANIFEST: FeatureManifest = {
   id: 'markdown-link-extractor',
-  title: "Markdown Link Extractor",
-  shortDescription: "Markdown Markdown Link Extractor Every link, image and reference in a Markdown file",
+  title: "Markdown Enlaces Extractor",
+  shortDescription: "Markdown Enlaces Extractor: analiza, limpia y transforma texto con vista previa y exportación directa.",
   category: 'text',
   experienceKind: 'transformer',
   route: 'tool/markdown-link-extractor',

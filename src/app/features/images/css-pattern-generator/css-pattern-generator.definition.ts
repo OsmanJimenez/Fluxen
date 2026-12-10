@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const CSS_PATTERN_GENERATOR_DEFINITION: ToolDefinition = {
   "id": "css-pattern-generator",
-  "name": "CSS Pattern Generator",
-  "shortDescription": "CSS Pattern Generator Patterns you can copy as pure CSS backgrounds",
-  "description": "CSS Pattern Generator Patterns you can copy as pure CSS backgrounds",
+  "name": "CSS Patrón Generador",
+  "shortDescription": "CSS Patrón Generador: procesa y transforma imágenes con vista previa y exportación directa.",
+  "description": "CSS Patrón Generador: procesa y transforma imágenes con vista previa y exportación directa.",
   "category": "images",
   "icon": "fx-image",
   "archetype": "generator",
@@ -46,8 +46,8 @@ export const CSS_PATTERN_GENERATOR_DEFINITION: ToolDefinition = {
 
 export const CSS_PATTERN_GENERATOR_MANIFEST: FeatureManifest = {
   id: 'css-pattern-generator',
-  title: "CSS Pattern Generator",
-  shortDescription: "CSS Pattern Generator Patterns you can copy as pure CSS backgrounds",
+  title: "CSS Patrón Generador",
+  shortDescription: "CSS Patrón Generador: procesa y transforma imágenes con vista previa y exportación directa.",
   category: 'images',
   experienceKind: 'generator',
   route: 'tool/css-pattern-generator',

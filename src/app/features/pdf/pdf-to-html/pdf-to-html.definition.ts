@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const PDF_TO_HTML_DEFINITION: ToolDefinition = {
   "id": "pdf-to-html",
-  "name": "PDF to HTML",
-  "shortDescription": "PDF PDF to HTML Convert the text layer into simple semantic HTML",
-  "description": "PDF PDF to HTML Convert the text layer into simple semantic HTML",
+  "name": "PDF a HTML",
+  "shortDescription": "Convierte el contenido textual y estructural de un PDF en HTML limpio.",
+  "description": "Convierte el contenido textual y estructural de un PDF en HTML limpio.",
   "category": "pdf",
   "icon": "fx-pdf",
   "archetype": "file-workspace",
@@ -46,8 +46,8 @@ export const PDF_TO_HTML_DEFINITION: ToolDefinition = {
 
 export const PDF_TO_HTML_MANIFEST: FeatureManifest = {
   id: 'pdf-to-html',
-  title: "PDF to HTML",
-  shortDescription: "PDF PDF to HTML Convert the text layer into simple semantic HTML",
+  title: "PDF a HTML",
+  shortDescription: "Convierte el contenido textual y estructural de un PDF en HTML limpio.",
   category: 'pdf',
   experienceKind: 'transformer',
   route: 'tool/pdf-to-html',

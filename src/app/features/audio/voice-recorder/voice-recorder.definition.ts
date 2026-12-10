@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const VOICE_RECORDER_DEFINITION: ToolDefinition = {
   "id": "voice-recorder",
-  "name": "Voice Recorder",
-  "shortDescription": "Voice Recorder Record audio from your microphone, save as WebM/M4A or WAV",
-  "description": "Voice Recorder Record audio from your microphone, save as WebM/M4A or WAV",
+  "name": "Voz Grabador",
+  "shortDescription": "Voz Grabador: edita, analiza y sintetiza pistas de audio con vista previa y exportación directa.",
+  "description": "Voz Grabador: edita, analiza y sintetiza pistas de audio con vista previa y exportación directa.",
   "category": "audio",
   "icon": "fx-audio",
   "archetype": "recorder",
@@ -45,8 +45,8 @@ export const VOICE_RECORDER_DEFINITION: ToolDefinition = {
 
 export const VOICE_RECORDER_MANIFEST: FeatureManifest = {
   id: 'voice-recorder',
-  title: "Voice Recorder",
-  shortDescription: "Voice Recorder Record audio from your microphone, save as WebM/M4A or WAV",
+  title: "Voz Grabador",
+  shortDescription: "Voz Grabador: edita, analiza y sintetiza pistas de audio con vista previa y exportación directa.",
   category: 'audio',
   experienceKind: 'capturer',
   route: 'tool/voice-recorder',

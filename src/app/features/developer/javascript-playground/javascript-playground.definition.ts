@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const JAVASCRIPT_PLAYGROUND_DEFINITION: ToolDefinition = {
   "id": "javascript-playground",
-  "name": "JavaScript Playground",
-  "shortDescription": "JavaScript Playground Run JavaScript with a console, no network access",
-  "description": "JavaScript Playground Run JavaScript with a console, no network access",
+  "name": "JavaScript Laboratorio",
+  "shortDescription": "JavaScript Laboratorio: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
+  "description": "JavaScript Laboratorio: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   "category": "developer",
   "icon": "fx-dev",
   "archetype": "playground",
@@ -46,8 +46,8 @@ export const JAVASCRIPT_PLAYGROUND_DEFINITION: ToolDefinition = {
 
 export const JAVASCRIPT_PLAYGROUND_MANIFEST: FeatureManifest = {
   id: 'javascript-playground',
-  title: "JavaScript Playground",
-  shortDescription: "JavaScript Playground Run JavaScript with a console, no network access",
+  title: "JavaScript Laboratorio",
+  shortDescription: "JavaScript Laboratorio: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   category: 'developer',
   experienceKind: 'playground',
   route: 'tool/javascript-playground',

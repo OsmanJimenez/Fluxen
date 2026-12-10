@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const REMOVE_DUPLICATE_LINES_DEFINITION: ToolDefinition = {
   "id": "remove-duplicate-lines",
-  "name": "Remove Duplicate Lines",
-  "shortDescription": "Text Remove Duplicate Lines Keep the first of every repeated line",
-  "description": "Text Remove Duplicate Lines Keep the first of every repeated line",
+  "name": "Eliminar Duplicados Líneas",
+  "shortDescription": "Eliminar Duplicados Líneas: analiza, limpia y transforma texto con vista previa y exportación directa.",
+  "description": "Eliminar Duplicados Líneas: analiza, limpia y transforma texto con vista previa y exportación directa.",
   "category": "text",
   "icon": "fx-text",
   "archetype": "text-transform",
@@ -47,8 +47,8 @@ export const REMOVE_DUPLICATE_LINES_DEFINITION: ToolDefinition = {
 
 export const REMOVE_DUPLICATE_LINES_MANIFEST: FeatureManifest = {
   id: 'remove-duplicate-lines',
-  title: "Remove Duplicate Lines",
-  shortDescription: "Text Remove Duplicate Lines Keep the first of every repeated line",
+  title: "Eliminar Duplicados Líneas",
+  shortDescription: "Eliminar Duplicados Líneas: analiza, limpia y transforma texto con vista previa y exportación directa.",
   category: 'text',
   experienceKind: 'transformer',
   route: 'tool/remove-duplicate-lines',

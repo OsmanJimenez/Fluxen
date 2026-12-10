@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const SVG_OPTIMIZER_DEFINITION: ToolDefinition = {
   "id": "svg-optimizer",
-  "name": "SVG Optimizer",
-  "shortDescription": "SVG SVG Optimizer Minify SVG and strip editor metadata",
-  "description": "SVG SVG Optimizer Minify SVG and strip editor metadata",
+  "name": "SVG Optimizador",
+  "shortDescription": "SVG Optimizador: crea y ajusta estilos visuales, color y css con vista previa y exportación directa.",
+  "description": "SVG Optimizador: crea y ajusta estilos visuales, color y css con vista previa y exportación directa.",
   "category": "design",
   "icon": "fx-design",
   "archetype": "generator",
@@ -45,8 +45,8 @@ export const SVG_OPTIMIZER_DEFINITION: ToolDefinition = {
 
 export const SVG_OPTIMIZER_MANIFEST: FeatureManifest = {
   id: 'svg-optimizer',
-  title: "SVG Optimizer",
-  shortDescription: "SVG SVG Optimizer Minify SVG and strip editor metadata",
+  title: "SVG Optimizador",
+  shortDescription: "SVG Optimizador: crea y ajusta estilos visuales, color y css con vista previa y exportación directa.",
   category: 'design',
   experienceKind: 'generator',
   route: 'tool/svg-optimizer',

@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const HTTP_STATUS_DEFINITION: ToolDefinition = {
   "id": "http-status",
-  "name": "HTTP Status Codes",
-  "shortDescription": "HTTP Status Codes Every status code with meaning and usage",
-  "description": "HTTP Status Codes Every status code with meaning and usage",
+  "name": "HTTP Códigos de estado",
+  "shortDescription": "HTTP Códigos de estado: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
+  "description": "HTTP Códigos de estado: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   "category": "developer",
   "icon": "fx-dev",
   "archetype": "text-transform",
@@ -46,8 +46,8 @@ export const HTTP_STATUS_DEFINITION: ToolDefinition = {
 
 export const HTTP_STATUS_MANIFEST: FeatureManifest = {
   id: 'http-status',
-  title: "HTTP Status Codes",
-  shortDescription: "HTTP Status Codes Every status code with meaning and usage",
+  title: "HTTP Códigos de estado",
+  shortDescription: "HTTP Códigos de estado: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   category: 'developer',
   experienceKind: 'transformer',
   route: 'tool/http-status',

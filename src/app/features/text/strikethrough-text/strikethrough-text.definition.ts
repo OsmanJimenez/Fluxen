@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const STRIKETHROUGH_TEXT_DEFINITION: ToolDefinition = {
   "id": "strikethrough-text",
-  "name": "Strikethrough Text",
-  "shortDescription": "Strikethrough Text S̶t̶r̶i̶k̶e̶ through text with combining marks",
-  "description": "Strikethrough Text S̶t̶r̶i̶k̶e̶ through text with combining marks",
+  "name": "Tachado Texto",
+  "shortDescription": "Tachado Texto: analiza, limpia y transforma texto con vista previa y exportación directa.",
+  "description": "Tachado Texto: analiza, limpia y transforma texto con vista previa y exportación directa.",
   "category": "text",
   "icon": "fx-text",
   "archetype": "text-transform",
@@ -46,8 +46,8 @@ export const STRIKETHROUGH_TEXT_DEFINITION: ToolDefinition = {
 
 export const STRIKETHROUGH_TEXT_MANIFEST: FeatureManifest = {
   id: 'strikethrough-text',
-  title: "Strikethrough Text",
-  shortDescription: "Strikethrough Text S̶t̶r̶i̶k̶e̶ through text with combining marks",
+  title: "Tachado Texto",
+  shortDescription: "Tachado Texto: analiza, limpia y transforma texto con vista previa y exportación directa.",
   category: 'text',
   experienceKind: 'transformer',
   route: 'tool/strikethrough-text',

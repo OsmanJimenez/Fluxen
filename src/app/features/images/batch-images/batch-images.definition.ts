@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const BATCH_IMAGES_DEFINITION: ToolDefinition = {
   "id": "batch-images",
-  "name": "Batch Image Processor",
-  "shortDescription": "Image Batch Image Processor Resize, convert and compress many images to a ZIP",
-  "description": "Image Batch Image Processor Resize, convert and compress many images to a ZIP",
+  "name": "Batch Imagen Processor",
+  "shortDescription": "Batch Imagen Processor: procesa y transforma imágenes con vista previa y exportación directa.",
+  "description": "Batch Imagen Processor: procesa y transforma imágenes con vista previa y exportación directa.",
   "category": "images",
   "icon": "fx-image",
   "archetype": "file-workspace",
@@ -47,8 +47,8 @@ export const BATCH_IMAGES_DEFINITION: ToolDefinition = {
 
 export const BATCH_IMAGES_MANIFEST: FeatureManifest = {
   id: 'batch-images',
-  title: "Batch Image Processor",
-  shortDescription: "Image Batch Image Processor Resize, convert and compress many images to a ZIP",
+  title: "Batch Imagen Processor",
+  shortDescription: "Batch Imagen Processor: procesa y transforma imágenes con vista previa y exportación directa.",
   category: 'images',
   experienceKind: 'transformer',
   route: 'tool/batch-images',

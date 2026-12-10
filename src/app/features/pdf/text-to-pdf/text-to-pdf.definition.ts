@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const TEXT_TO_PDF_DEFINITION: ToolDefinition = {
   "id": "text-to-pdf",
-  "name": "Text to PDF",
-  "shortDescription": "Text Text to PDF Turn plain text into a clean, paginated PDF",
-  "description": "Text Text to PDF Turn plain text into a clean, paginated PDF",
+  "name": "Texto a PDF",
+  "shortDescription": "Convierte texto plano en un documento PDF paginado y legible.",
+  "description": "Convierte texto plano en un documento PDF paginado y legible.",
   "category": "pdf",
   "icon": "fx-pdf",
   "archetype": "text-transform",
@@ -47,8 +47,8 @@ export const TEXT_TO_PDF_DEFINITION: ToolDefinition = {
 
 export const TEXT_TO_PDF_MANIFEST: FeatureManifest = {
   id: 'text-to-pdf',
-  title: "Text to PDF",
-  shortDescription: "Text Text to PDF Turn plain text into a clean, paginated PDF",
+  title: "Texto a PDF",
+  shortDescription: "Convierte texto plano en un documento PDF paginado y legible.",
   category: 'pdf',
   experienceKind: 'transformer',
   route: 'tool/text-to-pdf',

@@ -4,8 +4,8 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 export const TITLE_CASE_DEFINITION: ToolDefinition = {
   "id": "title-case",
   "name": "Title Case",
-  "shortDescription": "Text Title Case Convert text to Title Case",
-  "description": "Text Title Case Convert text to Title Case",
+  "shortDescription": "Title Case: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
+  "description": "Title Case: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   "category": "developer",
   "icon": "fx-dev",
   "archetype": "text-transform",
@@ -47,7 +47,7 @@ export const TITLE_CASE_DEFINITION: ToolDefinition = {
 export const TITLE_CASE_MANIFEST: FeatureManifest = {
   id: 'title-case',
   title: "Title Case",
-  shortDescription: "Text Title Case Convert text to Title Case",
+  shortDescription: "Title Case: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   category: 'developer',
   experienceKind: 'transformer',
   route: 'tool/title-case',

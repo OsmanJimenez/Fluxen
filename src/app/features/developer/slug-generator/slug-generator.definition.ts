@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const SLUG_GENERATOR_DEFINITION: ToolDefinition = {
   "id": "slug-generator",
-  "name": "Slug Generator",
-  "shortDescription": "Text Slug Generator Turn titles into clean URL slugs",
-  "description": "Text Slug Generator Turn titles into clean URL slugs",
+  "name": "Slug Generador",
+  "shortDescription": "Slug Generador: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
+  "description": "Slug Generador: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   "category": "developer",
   "icon": "fx-dev",
   "archetype": "text-transform",
@@ -46,8 +46,8 @@ export const SLUG_GENERATOR_DEFINITION: ToolDefinition = {
 
 export const SLUG_GENERATOR_MANIFEST: FeatureManifest = {
   id: 'slug-generator',
-  title: "Slug Generator",
-  shortDescription: "Text Slug Generator Turn titles into clean URL slugs",
+  title: "Slug Generador",
+  shortDescription: "Slug Generador: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   category: 'developer',
   experienceKind: 'transformer',
   route: 'tool/slug-generator',

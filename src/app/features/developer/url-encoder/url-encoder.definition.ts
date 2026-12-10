@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const URL_ENCODER_DEFINITION: ToolDefinition = {
   "id": "url-encoder",
-  "name": "URL Encoder",
-  "shortDescription": "Text URL Encoder Percent-encode text and parse query strings",
-  "description": "Text URL Encoder Percent-encode text and parse query strings",
+  "name": "URL Codificador",
+  "shortDescription": "URL Codificador: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
+  "description": "URL Codificador: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   "category": "developer",
   "icon": "fx-dev",
   "archetype": "text-transform",
@@ -46,8 +46,8 @@ export const URL_ENCODER_DEFINITION: ToolDefinition = {
 
 export const URL_ENCODER_MANIFEST: FeatureManifest = {
   id: 'url-encoder',
-  title: "URL Encoder",
-  shortDescription: "Text URL Encoder Percent-encode text and parse query strings",
+  title: "URL Codificador",
+  shortDescription: "URL Codificador: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   category: 'developer',
   experienceKind: 'transformer',
   route: 'tool/url-encoder',

@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const PDF_MARGINS_DEFINITION: ToolDefinition = {
   "id": "pdf-margins",
-  "name": "Add Margins to PDF",
-  "shortDescription": "Add white space around pages for binding or notes",
-  "description": "Add white space around pages for binding or notes",
+  "name": "Añadir márgenes a PDF",
+  "shortDescription": "Amplía los márgenes blancos alrededor del contenido de un PDF.",
+  "description": "Amplía los márgenes blancos alrededor del contenido de un PDF.",
   "category": "pdf",
   "icon": "fx-pdf",
   "archetype": "file-workspace",
@@ -56,8 +56,8 @@ export const PDF_MARGINS_DEFINITION: ToolDefinition = {
 
 export const PDF_MARGINS_MANIFEST: FeatureManifest = {
   id: 'pdf-margins',
-  title: "Add Margins to PDF",
-  shortDescription: "Add white space around pages for binding or notes",
+  title: "Añadir márgenes a PDF",
+  shortDescription: "Amplía los márgenes blancos alrededor del contenido de un PDF.",
   category: 'pdf',
   experienceKind: 'transformer',
   route: 'tool/pdf-margins',

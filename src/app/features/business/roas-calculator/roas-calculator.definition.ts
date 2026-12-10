@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const ROAS_CALCULATOR_DEFINITION: ToolDefinition = {
   "id": "roas-calculator",
-  "name": "ROAS Calculator",
-  "shortDescription": "ROAS Calculator Return on ad spend",
-  "description": "ROAS Calculator Return on ad spend",
+  "name": "ROAS Calculadora",
+  "shortDescription": "ROAS Calculadora: genera documentos comerciales y métricas de negocio con vista previa y exportación directa.",
+  "description": "ROAS Calculadora: genera documentos comerciales y métricas de negocio con vista previa y exportación directa.",
   "category": "business",
   "icon": "fx-business",
   "archetype": "calculator",
@@ -45,8 +45,8 @@ export const ROAS_CALCULATOR_DEFINITION: ToolDefinition = {
 
 export const ROAS_CALCULATOR_MANIFEST: FeatureManifest = {
   id: 'roas-calculator',
-  title: "ROAS Calculator",
-  shortDescription: "ROAS Calculator Return on ad spend",
+  title: "ROAS Calculadora",
+  shortDescription: "ROAS Calculadora: genera documentos comerciales y métricas de negocio con vista previa y exportación directa.",
   category: 'business',
   experienceKind: 'calculator',
   route: 'tool/roas-calculator',

@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const BILL_GENERATOR_DEFINITION: ToolDefinition = {
   "id": "bill-generator",
-  "name": "Simple Bill Generator",
-  "shortDescription": "Simple Bill Generator A quick bill for a customer",
-  "description": "Simple Bill Generator A quick bill for a customer",
+  "name": "Simple Bill Generador",
+  "shortDescription": "Simple Bill Generador: genera documentos comerciales y métricas de negocio con vista previa y exportación directa.",
+  "description": "Simple Bill Generador: genera documentos comerciales y métricas de negocio con vista previa y exportación directa.",
   "category": "business",
   "icon": "fx-business",
   "archetype": "business-doc",
@@ -45,8 +45,8 @@ export const BILL_GENERATOR_DEFINITION: ToolDefinition = {
 
 export const BILL_GENERATOR_MANIFEST: FeatureManifest = {
   id: 'bill-generator',
-  title: "Simple Bill Generator",
-  shortDescription: "Simple Bill Generator A quick bill for a customer",
+  title: "Simple Bill Generador",
+  shortDescription: "Simple Bill Generador: genera documentos comerciales y métricas de negocio con vista previa y exportación directa.",
   category: 'business',
   experienceKind: 'generator',
   route: 'tool/bill-generator',

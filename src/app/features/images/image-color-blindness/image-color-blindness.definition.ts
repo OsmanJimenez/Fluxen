@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const IMAGE_COLOR_BLINDNESS_DEFINITION: ToolDefinition = {
   "id": "image-color-blindness",
-  "name": "Color Blindness Check (Image)",
-  "shortDescription": "Image Color Blindness Check (Image) Preview a screenshot or chart under four types of color blindness",
-  "description": "Image Color Blindness Check (Image) Preview a screenshot or chart under four types of color blindness",
+  "name": "Color Blindness Check (Imagen)",
+  "shortDescription": "Color Blindness Check (Imagen): procesa y transforma imágenes con vista previa y exportación directa.",
+  "description": "Color Blindness Check (Imagen): procesa y transforma imágenes con vista previa y exportación directa.",
   "category": "images",
   "icon": "fx-image",
   "archetype": "file-workspace",
@@ -48,8 +48,8 @@ export const IMAGE_COLOR_BLINDNESS_DEFINITION: ToolDefinition = {
 
 export const IMAGE_COLOR_BLINDNESS_MANIFEST: FeatureManifest = {
   id: 'image-color-blindness',
-  title: "Color Blindness Check (Image)",
-  shortDescription: "Image Color Blindness Check (Image) Preview a screenshot or chart under four types of color blindness",
+  title: "Color Blindness Check (Imagen)",
+  shortDescription: "Color Blindness Check (Imagen): procesa y transforma imágenes con vista previa y exportación directa.",
   category: 'images',
   experienceKind: 'transformer',
   route: 'tool/image-color-blindness',

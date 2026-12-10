@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const JSON_PATH_DEFINITION: ToolDefinition = {
   "id": "json-path",
-  "name": "JSONPath Tester",
-  "shortDescription": "JSON JSONPath Tester Query JSON with $.store.book[*].title and filters",
-  "description": "JSON JSONPath Tester Query JSON with $.store.book[*].title and filters",
+  "name": "JSONPath Probador",
+  "shortDescription": "JSONPath Probador: convierte, valida y analiza datos estructurados con vista previa y exportación directa.",
+  "description": "JSONPath Probador: convierte, valida y analiza datos estructurados con vista previa y exportación directa.",
   "category": "data",
   "icon": "fx-data",
   "archetype": "text-transform",
@@ -46,8 +46,8 @@ export const JSON_PATH_DEFINITION: ToolDefinition = {
 
 export const JSON_PATH_MANIFEST: FeatureManifest = {
   id: 'json-path',
-  title: "JSONPath Tester",
-  shortDescription: "JSON JSONPath Tester Query JSON with $.store.book[*].title and filters",
+  title: "JSONPath Probador",
+  shortDescription: "JSONPath Probador: convierte, valida y analiza datos estructurados con vista previa y exportación directa.",
   category: 'data',
   experienceKind: 'transformer',
   route: 'tool/json-path',

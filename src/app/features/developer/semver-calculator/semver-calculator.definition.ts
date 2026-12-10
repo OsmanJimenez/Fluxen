@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const SEMVER_CALCULATOR_DEFINITION: ToolDefinition = {
   "id": "semver-calculator",
-  "name": "SemVer Calculator",
-  "shortDescription": "SemVer Calculator Parse, compare and bump versions; check npm ranges",
-  "description": "SemVer Calculator Parse, compare and bump versions; check npm ranges",
+  "name": "SemVer Calculadora",
+  "shortDescription": "SemVer Calculadora: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
+  "description": "SemVer Calculadora: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   "category": "developer",
   "icon": "fx-dev",
   "archetype": "text-transform",
@@ -46,8 +46,8 @@ export const SEMVER_CALCULATOR_DEFINITION: ToolDefinition = {
 
 export const SEMVER_CALCULATOR_MANIFEST: FeatureManifest = {
   id: 'semver-calculator',
-  title: "SemVer Calculator",
-  shortDescription: "SemVer Calculator Parse, compare and bump versions; check npm ranges",
+  title: "SemVer Calculadora",
+  shortDescription: "SemVer Calculadora: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   category: 'developer',
   experienceKind: 'transformer',
   route: 'tool/semver-calculator',

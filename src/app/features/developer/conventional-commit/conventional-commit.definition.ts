@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const CONVENTIONAL_COMMIT_DEFINITION: ToolDefinition = {
   "id": "conventional-commit",
-  "name": "Conventional Commit Builder",
-  "shortDescription": "Conventional Commit Builder Well-formed commit messages with type, scope and breaking changes",
-  "description": "Conventional Commit Builder Well-formed commit messages with type, scope and breaking changes",
+  "name": "Conventional Commit Constructor",
+  "shortDescription": "Conventional Commit Constructor: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
+  "description": "Conventional Commit Constructor: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   "category": "developer",
   "icon": "fx-dev",
   "archetype": "text-transform",
@@ -46,8 +46,8 @@ export const CONVENTIONAL_COMMIT_DEFINITION: ToolDefinition = {
 
 export const CONVENTIONAL_COMMIT_MANIFEST: FeatureManifest = {
   id: 'conventional-commit',
-  title: "Conventional Commit Builder",
-  shortDescription: "Conventional Commit Builder Well-formed commit messages with type, scope and breaking changes",
+  title: "Conventional Commit Constructor",
+  shortDescription: "Conventional Commit Constructor: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   category: 'developer',
   experienceKind: 'transformer',
   route: 'tool/conventional-commit',

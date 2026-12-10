@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const WEEK_NUMBER_DEFINITION: ToolDefinition = {
   "id": "week-number",
-  "name": "Week Number",
-  "shortDescription": "Week Number ISO week number, day of year and week date ranges",
-  "description": "Week Number ISO week number, day of year and week date ranges",
+  "name": "Semana Número",
+  "shortDescription": "Semana Número: calcula, convierte o genera resultados al instante con vista previa y exportación directa.",
+  "description": "Semana Número: calcula, convierte o genera resultados al instante con vista previa y exportación directa.",
   "category": "utilities",
   "icon": "fx-calculator",
   "archetype": "calculator",
@@ -45,8 +45,8 @@ export const WEEK_NUMBER_DEFINITION: ToolDefinition = {
 
 export const WEEK_NUMBER_MANIFEST: FeatureManifest = {
   id: 'week-number',
-  title: "Week Number",
-  shortDescription: "Week Number ISO week number, day of year and week date ranges",
+  title: "Semana Número",
+  shortDescription: "Semana Número: calcula, convierte o genera resultados al instante con vista previa y exportación directa.",
   category: 'utilities',
   experienceKind: 'calculator',
   route: 'tool/week-number',

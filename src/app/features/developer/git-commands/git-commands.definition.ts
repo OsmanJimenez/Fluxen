@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const GIT_COMMANDS_DEFINITION: ToolDefinition = {
   "id": "git-commands",
-  "name": "Git Command Reference",
-  "shortDescription": "Git Command Reference Everyday git commands, with undo recipes",
-  "description": "Git Command Reference Everyday git commands, with undo recipes",
+  "name": "Git Command Referencia",
+  "shortDescription": "Git Command Referencia: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
+  "description": "Git Command Referencia: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   "category": "developer",
   "icon": "fx-dev",
   "archetype": "text-transform",
@@ -46,8 +46,8 @@ export const GIT_COMMANDS_DEFINITION: ToolDefinition = {
 
 export const GIT_COMMANDS_MANIFEST: FeatureManifest = {
   id: 'git-commands',
-  title: "Git Command Reference",
-  shortDescription: "Git Command Reference Everyday git commands, with undo recipes",
+  title: "Git Command Referencia",
+  shortDescription: "Git Command Referencia: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   category: 'developer',
   experienceKind: 'transformer',
   route: 'tool/git-commands',

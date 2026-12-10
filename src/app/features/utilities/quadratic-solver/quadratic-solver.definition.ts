@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const QUADRATIC_SOLVER_DEFINITION: ToolDefinition = {
   "id": "quadratic-solver",
-  "name": "Quadratic Equation Solver",
-  "shortDescription": "Quadratic Equation Solver Real and complex roots of ax² + bx + c",
-  "description": "Quadratic Equation Solver Real and complex roots of ax² + bx + c",
+  "name": "Ecuación cuadrática Equation Solucionador",
+  "shortDescription": "Ecuación cuadrática Equation Solucionador: calcula, convierte o genera resultados al instante con vista previa y exportación directa.",
+  "description": "Ecuación cuadrática Equation Solucionador: calcula, convierte o genera resultados al instante con vista previa y exportación directa.",
   "category": "utilities",
   "icon": "fx-calculator",
   "archetype": "calculator",
@@ -45,8 +45,8 @@ export const QUADRATIC_SOLVER_DEFINITION: ToolDefinition = {
 
 export const QUADRATIC_SOLVER_MANIFEST: FeatureManifest = {
   id: 'quadratic-solver',
-  title: "Quadratic Equation Solver",
-  shortDescription: "Quadratic Equation Solver Real and complex roots of ax² + bx + c",
+  title: "Ecuación cuadrática Equation Solucionador",
+  shortDescription: "Ecuación cuadrática Equation Solucionador: calcula, convierte o genera resultados al instante con vista previa y exportación directa.",
   category: 'utilities',
   experienceKind: 'calculator',
   route: 'tool/quadratic-solver',

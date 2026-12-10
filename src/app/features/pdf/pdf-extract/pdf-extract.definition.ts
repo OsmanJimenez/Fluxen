@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const PDF_EXTRACT_DEFINITION: ToolDefinition = {
   "id": "pdf-extract",
-  "name": "Extract Pages",
-  "shortDescription": "PDF Extract Pages Pick pages and save them as a new PDF",
-  "description": "PDF Extract Pages Pick pages and save them as a new PDF",
+  "name": "Extraer páginas PDF",
+  "shortDescription": "Crea un nuevo PDF conservando únicamente las páginas elegidas.",
+  "description": "Crea un nuevo PDF conservando únicamente las páginas elegidas.",
   "category": "pdf",
   "icon": "fx-pdf",
   "archetype": "file-workspace",
@@ -45,8 +45,8 @@ export const PDF_EXTRACT_DEFINITION: ToolDefinition = {
 
 export const PDF_EXTRACT_MANIFEST: FeatureManifest = {
   id: 'pdf-extract',
-  title: "Extract Pages",
-  shortDescription: "PDF Extract Pages Pick pages and save them as a new PDF",
+  title: "Extraer páginas PDF",
+  shortDescription: "Crea un nuevo PDF conservando únicamente las páginas elegidas.",
   category: 'pdf',
   experienceKind: 'transformer',
   route: 'tool/pdf-extract',

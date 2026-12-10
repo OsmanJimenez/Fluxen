@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const CSV_ANALYZER_DEFINITION: ToolDefinition = {
   "id": "csv-analyzer",
-  "name": "CSV Analyzer",
-  "shortDescription": "CSV CSV Analyzer Column types, statistics, distributions and outliers",
-  "description": "CSV CSV Analyzer Column types, statistics, distributions and outliers",
+  "name": "CSV Analizador",
+  "shortDescription": "CSV Analizador: convierte, valida y analiza datos estructurados con vista previa y exportación directa.",
+  "description": "CSV Analizador: convierte, valida y analiza datos estructurados con vista previa y exportación directa.",
   "category": "data",
   "icon": "fx-data",
   "archetype": "text-transform",
@@ -46,8 +46,8 @@ export const CSV_ANALYZER_DEFINITION: ToolDefinition = {
 
 export const CSV_ANALYZER_MANIFEST: FeatureManifest = {
   id: 'csv-analyzer',
-  title: "CSV Analyzer",
-  shortDescription: "CSV CSV Analyzer Column types, statistics, distributions and outliers",
+  title: "CSV Analizador",
+  shortDescription: "CSV Analizador: convierte, valida y analiza datos estructurados con vista previa y exportación directa.",
   category: 'data',
   experienceKind: 'transformer',
   route: 'tool/csv-analyzer',

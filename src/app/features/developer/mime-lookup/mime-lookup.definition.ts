@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const MIME_LOOKUP_DEFINITION: ToolDefinition = {
   "id": "mime-lookup",
-  "name": "MIME Type Lookup",
-  "shortDescription": "MIME Type Lookup Find the MIME type for an extension, or the reverse",
-  "description": "MIME Type Lookup Find the MIME type for an extension, or the reverse",
+  "name": "MIME Type Consulta",
+  "shortDescription": "MIME Type Consulta: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
+  "description": "MIME Type Consulta: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   "category": "developer",
   "icon": "fx-dev",
   "archetype": "text-transform",
@@ -46,8 +46,8 @@ export const MIME_LOOKUP_DEFINITION: ToolDefinition = {
 
 export const MIME_LOOKUP_MANIFEST: FeatureManifest = {
   id: 'mime-lookup',
-  title: "MIME Type Lookup",
-  shortDescription: "MIME Type Lookup Find the MIME type for an extension, or the reverse",
+  title: "MIME Type Consulta",
+  shortDescription: "MIME Type Consulta: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   category: 'developer',
   experienceKind: 'transformer',
   route: 'tool/mime-lookup',

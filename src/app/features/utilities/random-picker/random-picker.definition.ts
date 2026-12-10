@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const RANDOM_PICKER_DEFINITION: ToolDefinition = {
   "id": "random-picker",
-  "name": "Random Picker",
-  "shortDescription": "Random Picker Pick winners or shuffle a list fairly",
-  "description": "Random Picker Pick winners or shuffle a list fairly",
+  "name": "Aleatorio Selector",
+  "shortDescription": "Aleatorio Selector: calcula, convierte o genera resultados al instante con vista previa y exportación directa.",
+  "description": "Aleatorio Selector: calcula, convierte o genera resultados al instante con vista previa y exportación directa.",
   "category": "utilities",
   "icon": "fx-calculator",
   "archetype": "calculator",
@@ -45,8 +45,8 @@ export const RANDOM_PICKER_DEFINITION: ToolDefinition = {
 
 export const RANDOM_PICKER_MANIFEST: FeatureManifest = {
   id: 'random-picker',
-  title: "Random Picker",
-  shortDescription: "Random Picker Pick winners or shuffle a list fairly",
+  title: "Aleatorio Selector",
+  shortDescription: "Aleatorio Selector: calcula, convierte o genera resultados al instante con vista previa y exportación directa.",
   category: 'utilities',
   experienceKind: 'calculator',
   route: 'tool/random-picker',

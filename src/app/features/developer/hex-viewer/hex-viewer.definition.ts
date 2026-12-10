@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const HEX_VIEWER_DEFINITION: ToolDefinition = {
   "id": "hex-viewer",
-  "name": "Hex Viewer",
-  "shortDescription": "Hex Viewer Raw bytes of any file in hex and ASCII, with search and an inspector",
-  "description": "Hex Viewer Raw bytes of any file in hex and ASCII, with search and an inspector",
+  "name": "Hex Visor",
+  "shortDescription": "Hex Visor: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
+  "description": "Hex Visor: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   "category": "developer",
   "icon": "fx-dev",
   "archetype": "file-workspace",
@@ -45,8 +45,8 @@ export const HEX_VIEWER_DEFINITION: ToolDefinition = {
 
 export const HEX_VIEWER_MANIFEST: FeatureManifest = {
   id: 'hex-viewer',
-  title: "Hex Viewer",
-  shortDescription: "Hex Viewer Raw bytes of any file in hex and ASCII, with search and an inspector",
+  title: "Hex Visor",
+  shortDescription: "Hex Visor: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   category: 'developer',
   experienceKind: 'transformer',
   route: 'tool/hex-viewer',

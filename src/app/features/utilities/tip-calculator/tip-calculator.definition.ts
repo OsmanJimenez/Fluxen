@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const TIP_CALCULATOR_DEFINITION: ToolDefinition = {
   "id": "tip-calculator",
-  "name": "Tip Calculator",
-  "shortDescription": "Tip Calculator Tip and split the bill",
-  "description": "Tip Calculator Tip and split the bill",
+  "name": "Propina Calculadora",
+  "shortDescription": "Propina Calculadora: calcula, convierte o genera resultados al instante con vista previa y exportación directa.",
+  "description": "Propina Calculadora: calcula, convierte o genera resultados al instante con vista previa y exportación directa.",
   "category": "utilities",
   "icon": "fx-calculator",
   "archetype": "calculator",
@@ -45,8 +45,8 @@ export const TIP_CALCULATOR_DEFINITION: ToolDefinition = {
 
 export const TIP_CALCULATOR_MANIFEST: FeatureManifest = {
   id: 'tip-calculator',
-  title: "Tip Calculator",
-  shortDescription: "Tip Calculator Tip and split the bill",
+  title: "Propina Calculadora",
+  shortDescription: "Propina Calculadora: calcula, convierte o genera resultados al instante con vista previa y exportación directa.",
   category: 'utilities',
   experienceKind: 'calculator',
   route: 'tool/tip-calculator',

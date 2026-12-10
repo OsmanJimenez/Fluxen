@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const NUMBER_TO_WORDS_DEFINITION: ToolDefinition = {
   "id": "number-to-words",
-  "name": "Number to Words",
-  "shortDescription": "Number to Words Write any number out in English words",
-  "description": "Number to Words Write any number out in English words",
+  "name": "Número a Palabras",
+  "shortDescription": "Número a Palabras: calcula, convierte o genera resultados al instante con vista previa y exportación directa.",
+  "description": "Número a Palabras: calcula, convierte o genera resultados al instante con vista previa y exportación directa.",
   "category": "utilities",
   "icon": "fx-calculator",
   "archetype": "calculator",
@@ -46,8 +46,8 @@ export const NUMBER_TO_WORDS_DEFINITION: ToolDefinition = {
 
 export const NUMBER_TO_WORDS_MANIFEST: FeatureManifest = {
   id: 'number-to-words',
-  title: "Number to Words",
-  shortDescription: "Number to Words Write any number out in English words",
+  title: "Número a Palabras",
+  shortDescription: "Número a Palabras: calcula, convierte o genera resultados al instante con vista previa y exportación directa.",
   category: 'utilities',
   experienceKind: 'calculator',
   route: 'tool/number-to-words',

@@ -4,8 +4,8 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 export const HASH_SHA256_DEFINITION: ToolDefinition = {
   "id": "hash-sha256",
   "name": "Cálculo SHA-256",
-  "shortDescription": "Calcula huellas criptográficas SHA-256, SHA-512 y SHA-1 y verifica integridad.",
-  "description": "Genera hashes criptográficos mediante Web Crypto API nativa con verificación directa contra un hash esperado.",
+  "shortDescription": "Calcula huellas SHA-256, SHA-512 y SHA-1 y verifica integridad.",
+  "description": "Calcula huellas SHA-256, SHA-512 y SHA-1 y verifica integridad.",
   "category": "utilities",
   "icon": "fx-utility",
   "inputFormats": [
@@ -80,7 +80,7 @@ export const HASH_SHA256_DEFINITION: ToolDefinition = {
 export const HASH_SHA256_MANIFEST: FeatureManifest = {
   id: 'hash-sha256',
   title: "Cálculo SHA-256",
-  shortDescription: "Calcula huellas criptográficas SHA-256, SHA-512 y SHA-1 y verifica integridad.",
+  shortDescription: "Calcula huellas SHA-256, SHA-512 y SHA-1 y verifica integridad.",
   category: 'utilities',
   experienceKind: 'inspector',
   route: 'tool/hash-sha256',

@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const DISCOUNT_CALCULATOR_DEFINITION: ToolDefinition = {
   "id": "discount-calculator",
-  "name": "Discount Calculator",
-  "shortDescription": "Discount Calculator Sale price, savings and stacked discounts",
-  "description": "Discount Calculator Sale price, savings and stacked discounts",
+  "name": "Descuento Calculadora",
+  "shortDescription": "Descuento Calculadora: calcula, convierte o genera resultados al instante con vista previa y exportación directa.",
+  "description": "Descuento Calculadora: calcula, convierte o genera resultados al instante con vista previa y exportación directa.",
   "category": "utilities",
   "icon": "fx-calculator",
   "archetype": "calculator",
@@ -45,8 +45,8 @@ export const DISCOUNT_CALCULATOR_DEFINITION: ToolDefinition = {
 
 export const DISCOUNT_CALCULATOR_MANIFEST: FeatureManifest = {
   id: 'discount-calculator',
-  title: "Discount Calculator",
-  shortDescription: "Discount Calculator Sale price, savings and stacked discounts",
+  title: "Descuento Calculadora",
+  shortDescription: "Descuento Calculadora: calcula, convierte o genera resultados al instante con vista previa y exportación directa.",
   category: 'utilities',
   experienceKind: 'calculator',
   route: 'tool/discount-calculator',

@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const BATCH_COMPRESS_DEFINITION: ToolDefinition = {
   "id": "batch-compress",
-  "name": "Batch Compressor",
-  "shortDescription": "Image Batch Compressor Compress a whole folder of images",
-  "description": "Image Batch Compressor Compress a whole folder of images",
+  "name": "Batch Compresor",
+  "shortDescription": "Batch Compresor: procesa y transforma imágenes con vista previa y exportación directa.",
+  "description": "Batch Compresor: procesa y transforma imágenes con vista previa y exportación directa.",
   "category": "images",
   "icon": "fx-image",
   "archetype": "file-workspace",
@@ -47,8 +47,8 @@ export const BATCH_COMPRESS_DEFINITION: ToolDefinition = {
 
 export const BATCH_COMPRESS_MANIFEST: FeatureManifest = {
   id: 'batch-compress',
-  title: "Batch Compressor",
-  shortDescription: "Image Batch Compressor Compress a whole folder of images",
+  title: "Batch Compresor",
+  shortDescription: "Batch Compresor: procesa y transforma imágenes con vista previa y exportación directa.",
   category: 'images',
   experienceKind: 'transformer',
   route: 'tool/batch-compress',

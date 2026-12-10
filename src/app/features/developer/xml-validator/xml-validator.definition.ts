@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const XML_VALIDATOR_DEFINITION: ToolDefinition = {
   "id": "xml-validator",
-  "name": "XML Validator",
-  "shortDescription": "XML XML Validator Check that XML is well-formed",
-  "description": "XML XML Validator Check that XML is well-formed",
+  "name": "XML Validador",
+  "shortDescription": "XML Validador: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
+  "description": "XML Validador: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   "category": "developer",
   "icon": "fx-dev",
   "archetype": "text-transform",
@@ -46,8 +46,8 @@ export const XML_VALIDATOR_DEFINITION: ToolDefinition = {
 
 export const XML_VALIDATOR_MANIFEST: FeatureManifest = {
   id: 'xml-validator',
-  title: "XML Validator",
-  shortDescription: "XML XML Validator Check that XML is well-formed",
+  title: "XML Validador",
+  shortDescription: "XML Validador: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   category: 'developer',
   experienceKind: 'transformer',
   route: 'tool/xml-validator',

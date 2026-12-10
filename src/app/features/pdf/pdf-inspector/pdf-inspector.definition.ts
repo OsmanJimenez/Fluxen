@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const PDF_INSPECTOR_DEFINITION: ToolDefinition = {
   "id": "pdf-inspector",
-  "name": "PDF Metadata",
-  "shortDescription": "PDF PDF Metadata View and edit title, author and document info",
-  "description": "PDF PDF Metadata View and edit title, author and document info",
+  "name": "Inspector de PDF",
+  "shortDescription": "Analiza versión, dimensiones, páginas, fuentes y estructura interna.",
+  "description": "Analiza versión, dimensiones, páginas, fuentes y estructura interna.",
   "category": "pdf",
   "icon": "fx-pdf",
   "archetype": "file-workspace",
@@ -45,8 +45,8 @@ export const PDF_INSPECTOR_DEFINITION: ToolDefinition = {
 
 export const PDF_INSPECTOR_MANIFEST: FeatureManifest = {
   id: 'pdf-inspector',
-  title: "PDF Metadata",
-  shortDescription: "PDF PDF Metadata View and edit title, author and document info",
+  title: "Inspector de PDF",
+  shortDescription: "Analiza versión, dimensiones, páginas, fuentes y estructura interna.",
   category: 'pdf',
   experienceKind: 'transformer',
   route: 'tool/pdf-inspector',

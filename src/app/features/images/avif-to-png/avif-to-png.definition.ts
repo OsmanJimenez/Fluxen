@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const AVIF_TO_PNG_DEFINITION: ToolDefinition = {
   "id": "avif-to-png",
-  "name": "AVIF to PNG",
-  "shortDescription": "Image AVIF to PNG Convert AVIF images to PNG, one or many",
-  "description": "Image AVIF to PNG Convert AVIF images to PNG, one or many",
+  "name": "AVIF a PNG",
+  "shortDescription": "AVIF a PNG: procesa y transforma imágenes con vista previa y exportación directa.",
+  "description": "AVIF a PNG: procesa y transforma imágenes con vista previa y exportación directa.",
   "category": "images",
   "icon": "fx-image",
   "archetype": "file-workspace",
@@ -48,8 +48,8 @@ export const AVIF_TO_PNG_DEFINITION: ToolDefinition = {
 
 export const AVIF_TO_PNG_MANIFEST: FeatureManifest = {
   id: 'avif-to-png',
-  title: "AVIF to PNG",
-  shortDescription: "Image AVIF to PNG Convert AVIF images to PNG, one or many",
+  title: "AVIF a PNG",
+  shortDescription: "AVIF a PNG: procesa y transforma imágenes con vista previa y exportación directa.",
   category: 'images',
   experienceKind: 'transformer',
   route: 'tool/avif-to-png',

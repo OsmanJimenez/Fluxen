@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const IMAGE_TO_ASCII_DEFINITION: ToolDefinition = {
   "id": "image-to-ascii",
-  "name": "Image to ASCII Art",
-  "shortDescription": "Image Image to ASCII Art Text art from an image, plain, Unicode blocks or coloured HTML",
-  "description": "Image Image to ASCII Art Text art from an image, plain, Unicode blocks or coloured HTML",
+  "name": "Imagen a ASCII Art",
+  "shortDescription": "Imagen a ASCII Art: procesa y transforma imágenes con vista previa y exportación directa.",
+  "description": "Imagen a ASCII Art: procesa y transforma imágenes con vista previa y exportación directa.",
   "category": "images",
   "icon": "fx-image",
   "archetype": "file-workspace",
@@ -48,8 +48,8 @@ export const IMAGE_TO_ASCII_DEFINITION: ToolDefinition = {
 
 export const IMAGE_TO_ASCII_MANIFEST: FeatureManifest = {
   id: 'image-to-ascii',
-  title: "Image to ASCII Art",
-  shortDescription: "Image Image to ASCII Art Text art from an image, plain, Unicode blocks or coloured HTML",
+  title: "Imagen a ASCII Art",
+  shortDescription: "Imagen a ASCII Art: procesa y transforma imágenes con vista previa y exportación directa.",
   category: 'images',
   experienceKind: 'transformer',
   route: 'tool/image-to-ascii',

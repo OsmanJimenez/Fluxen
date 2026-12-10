@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const CSV_VALIDATOR_DEFINITION: ToolDefinition = {
   "id": "csv-validator",
-  "name": "CSV Validator",
-  "shortDescription": "CSV CSV Validator Find ragged rows, duplicate headers and parse errors",
-  "description": "CSV CSV Validator Find ragged rows, duplicate headers and parse errors",
+  "name": "CSV Validador",
+  "shortDescription": "CSV Validador: convierte, valida y analiza datos estructurados con vista previa y exportación directa.",
+  "description": "CSV Validador: convierte, valida y analiza datos estructurados con vista previa y exportación directa.",
   "category": "data",
   "icon": "fx-data",
   "archetype": "text-transform",
@@ -46,8 +46,8 @@ export const CSV_VALIDATOR_DEFINITION: ToolDefinition = {
 
 export const CSV_VALIDATOR_MANIFEST: FeatureManifest = {
   id: 'csv-validator',
-  title: "CSV Validator",
-  shortDescription: "CSV CSV Validator Find ragged rows, duplicate headers and parse errors",
+  title: "CSV Validador",
+  shortDescription: "CSV Validador: convierte, valida y analiza datos estructurados con vista previa y exportación directa.",
   category: 'data',
   experienceKind: 'transformer',
   route: 'tool/csv-validator',

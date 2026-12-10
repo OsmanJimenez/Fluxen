@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const FIND_REPLACE_DEFINITION: ToolDefinition = {
   "id": "find-replace",
-  "name": "Find & Replace",
-  "shortDescription": "Text Find & Replace Replace text with plain or regex search",
-  "description": "Text Find & Replace Replace text with plain or regex search",
+  "name": "Buscar y reemplazar",
+  "shortDescription": "Buscar y reemplazar: analiza, limpia y transforma texto con vista previa y exportación directa.",
+  "description": "Buscar y reemplazar: analiza, limpia y transforma texto con vista previa y exportación directa.",
   "category": "text",
   "icon": "fx-text",
   "archetype": "text-transform",
@@ -46,8 +46,8 @@ export const FIND_REPLACE_DEFINITION: ToolDefinition = {
 
 export const FIND_REPLACE_MANIFEST: FeatureManifest = {
   id: 'find-replace',
-  title: "Find & Replace",
-  shortDescription: "Text Find & Replace Replace text with plain or regex search",
+  title: "Buscar y reemplazar",
+  shortDescription: "Buscar y reemplazar: analiza, limpia y transforma texto con vista previa y exportación directa.",
   category: 'text',
   experienceKind: 'transformer',
   route: 'tool/find-replace',

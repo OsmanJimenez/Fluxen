@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const PDF_WORD_COUNTER_DEFINITION: ToolDefinition = {
   "id": "pdf-word-counter",
-  "name": "PDF Word Counter",
-  "shortDescription": "PDF PDF Word Counter Words, characters, reading time and per-page counts",
-  "description": "PDF PDF Word Counter Words, characters, reading time and per-page counts",
+  "name": "Contador de palabras PDF",
+  "shortDescription": "Cuenta palabras, caracteres y estadísticas por página de un PDF.",
+  "description": "Cuenta palabras, caracteres y estadísticas por página de un PDF.",
   "category": "pdf",
   "icon": "fx-pdf",
   "archetype": "file-workspace",
@@ -46,8 +46,8 @@ export const PDF_WORD_COUNTER_DEFINITION: ToolDefinition = {
 
 export const PDF_WORD_COUNTER_MANIFEST: FeatureManifest = {
   id: 'pdf-word-counter',
-  title: "PDF Word Counter",
-  shortDescription: "PDF PDF Word Counter Words, characters, reading time and per-page counts",
+  title: "Contador de palabras PDF",
+  shortDescription: "Cuenta palabras, caracteres y estadísticas por página de un PDF.",
   category: 'pdf',
   experienceKind: 'inspector',
   route: 'tool/pdf-word-counter',

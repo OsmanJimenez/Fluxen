@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const PROFILE_PICTURE_MAKER_DEFINITION: ToolDefinition = {
   "id": "profile-picture-maker",
-  "name": "Profile Picture Maker",
-  "shortDescription": "Image Profile Picture Maker Square or round avatars from any photo",
-  "description": "Image Profile Picture Maker Square or round avatars from any photo",
+  "name": "Profile Picture Creador",
+  "shortDescription": "Profile Picture Creador: prepara gráficos y contenidos para redes sociales con vista previa y exportación directa.",
+  "description": "Profile Picture Creador: prepara gráficos y contenidos para redes sociales con vista previa y exportación directa.",
   "category": "social",
   "icon": "fx-social",
   "archetype": "generator",
@@ -46,8 +46,8 @@ export const PROFILE_PICTURE_MAKER_DEFINITION: ToolDefinition = {
 
 export const PROFILE_PICTURE_MAKER_MANIFEST: FeatureManifest = {
   id: 'profile-picture-maker',
-  title: "Profile Picture Maker",
-  shortDescription: "Image Profile Picture Maker Square or round avatars from any photo",
+  title: "Profile Picture Creador",
+  shortDescription: "Profile Picture Creador: prepara gráficos y contenidos para redes sociales con vista previa y exportación directa.",
   category: 'social',
   experienceKind: 'generator',
   route: 'tool/profile-picture-maker',

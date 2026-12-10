@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const INVOICE_GENERATOR_DEFINITION: ToolDefinition = {
   "id": "invoice-generator",
-  "name": "Invoice Generator",
-  "shortDescription": "Invoice Generator 100% local en tu navegador sin subir datos a servidores.",
-  "description": "Invoice Generator 100% local en tu navegador sin subir datos a servidores.",
+  "name": "Factura Generador",
+  "shortDescription": "Factura Generador: genera documentos comerciales y métricas de negocio con vista previa y exportación directa.",
+  "description": "Factura Generador: genera documentos comerciales y métricas de negocio con vista previa y exportación directa.",
   "category": "business",
   "icon": "fx-business",
   "archetype": "business-doc",
@@ -45,8 +45,8 @@ export const INVOICE_GENERATOR_DEFINITION: ToolDefinition = {
 
 export const INVOICE_GENERATOR_MANIFEST: FeatureManifest = {
   id: 'invoice-generator',
-  title: "Invoice Generator",
-  shortDescription: "Invoice Generator 100% local en tu navegador sin subir datos a servidores.",
+  title: "Factura Generador",
+  shortDescription: "Factura Generador: genera documentos comerciales y métricas de negocio con vista previa y exportación directa.",
   category: 'business',
   experienceKind: 'generator',
   route: 'tool/invoice-generator',

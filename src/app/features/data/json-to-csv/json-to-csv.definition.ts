@@ -4,8 +4,8 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 export const JSON_TO_CSV_DEFINITION: ToolDefinition = {
   "id": "json-to-csv",
   "name": "JSON a CSV",
-  "shortDescription": "Valida sintaxis JSON, previsualiza su estructura y exporta a CSV.",
-  "description": "Inspecciona archivos JSON formateados y exporta colecciones de objetos a formato tabular CSV.",
+  "shortDescription": "JSON a CSV: convierte, valida y analiza datos estructurados con vista previa y exportación directa.",
+  "description": "JSON a CSV: convierte, valida y analiza datos estructurados con vista previa y exportación directa.",
   "category": "data",
   "icon": "fx-data",
   "inputFormats": [
@@ -66,7 +66,7 @@ export const JSON_TO_CSV_DEFINITION: ToolDefinition = {
 export const JSON_TO_CSV_MANIFEST: FeatureManifest = {
   id: 'json-to-csv',
   title: "JSON a CSV",
-  shortDescription: "Valida sintaxis JSON, previsualiza su estructura y exporta a CSV.",
+  shortDescription: "JSON a CSV: convierte, valida y analiza datos estructurados con vista previa y exportación directa.",
   category: 'data',
   experienceKind: 'transformer',
   route: 'tool/json-to-csv',

@@ -4,8 +4,8 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 export const BROWSER_MOCKUP_DEFINITION: ToolDefinition = {
   "id": "browser-mockup",
   "name": "Browser Mockup",
-  "shortDescription": "Image Browser Mockup Put a screenshot in a browser window",
-  "description": "Image Browser Mockup Put a screenshot in a browser window",
+  "shortDescription": "Browser Mockup: procesa y transforma imágenes con vista previa y exportación directa.",
+  "description": "Browser Mockup: procesa y transforma imágenes con vista previa y exportación directa.",
   "category": "images",
   "icon": "fx-image",
   "archetype": "file-workspace",
@@ -48,7 +48,7 @@ export const BROWSER_MOCKUP_DEFINITION: ToolDefinition = {
 export const BROWSER_MOCKUP_MANIFEST: FeatureManifest = {
   id: 'browser-mockup',
   title: "Browser Mockup",
-  shortDescription: "Image Browser Mockup Put a screenshot in a browser window",
+  shortDescription: "Browser Mockup: procesa y transforma imágenes con vista previa y exportación directa.",
   category: 'images',
   experienceKind: 'transformer',
   route: 'tool/browser-mockup',

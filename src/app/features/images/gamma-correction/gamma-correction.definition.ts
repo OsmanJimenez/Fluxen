@@ -4,8 +4,8 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 export const GAMMA_CORRECTION_DEFINITION: ToolDefinition = {
   "id": "gamma-correction",
   "name": "Gamma Correction",
-  "shortDescription": "Image Gamma Correction Brighten or darken midtones",
-  "description": "Image Gamma Correction Brighten or darken midtones",
+  "shortDescription": "Gamma Correction: procesa y transforma imágenes con vista previa y exportación directa.",
+  "description": "Gamma Correction: procesa y transforma imágenes con vista previa y exportación directa.",
   "category": "images",
   "icon": "fx-image",
   "archetype": "file-workspace",
@@ -58,7 +58,7 @@ export const GAMMA_CORRECTION_DEFINITION: ToolDefinition = {
 export const GAMMA_CORRECTION_MANIFEST: FeatureManifest = {
   id: 'gamma-correction',
   title: "Gamma Correction",
-  shortDescription: "Image Gamma Correction Brighten or darken midtones",
+  shortDescription: "Gamma Correction: procesa y transforma imágenes con vista previa y exportación directa.",
   category: 'images',
   experienceKind: 'transformer',
   route: 'tool/gamma-correction',

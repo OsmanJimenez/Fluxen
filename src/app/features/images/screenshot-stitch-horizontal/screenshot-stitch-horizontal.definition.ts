@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const SCREENSHOT_STITCH_HORIZONTAL_DEFINITION: ToolDefinition = {
   "id": "screenshot-stitch-horizontal",
-  "name": "Stitch Images (Side by Side)",
-  "shortDescription": "Image Stitch Images (Side by Side) Join images left to right",
-  "description": "Image Stitch Images (Side by Side) Join images left to right",
+  "name": "Stitch Imágenes (Side by Side)",
+  "shortDescription": "Stitch Imágenes (Side by Side): procesa y transforma imágenes con vista previa y exportación directa.",
+  "description": "Stitch Imágenes (Side by Side): procesa y transforma imágenes con vista previa y exportación directa.",
   "category": "images",
   "icon": "fx-image",
   "archetype": "file-workspace",
@@ -48,8 +48,8 @@ export const SCREENSHOT_STITCH_HORIZONTAL_DEFINITION: ToolDefinition = {
 
 export const SCREENSHOT_STITCH_HORIZONTAL_MANIFEST: FeatureManifest = {
   id: 'screenshot-stitch-horizontal',
-  title: "Stitch Images (Side by Side)",
-  shortDescription: "Image Stitch Images (Side by Side) Join images left to right",
+  title: "Stitch Imágenes (Side by Side)",
+  shortDescription: "Stitch Imágenes (Side by Side): procesa y transforma imágenes con vista previa y exportación directa.",
   category: 'images',
   experienceKind: 'transformer',
   route: 'tool/screenshot-stitch-horizontal',

@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const CONTRAST_CHECKER_DEFINITION: ToolDefinition = {
   "id": "contrast-checker",
-  "name": "Contrast Checker",
-  "shortDescription": "Contrast Checker 100% local en tu navegador sin subir datos a servidores.",
-  "description": "Contrast Checker 100% local en tu navegador sin subir datos a servidores.",
+  "name": "Contraste Verificador",
+  "shortDescription": "Contraste Verificador: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
+  "description": "Contraste Verificador: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   "category": "developer",
   "icon": "fx-dev",
   "archetype": "generator",
@@ -45,8 +45,8 @@ export const CONTRAST_CHECKER_DEFINITION: ToolDefinition = {
 
 export const CONTRAST_CHECKER_MANIFEST: FeatureManifest = {
   id: 'contrast-checker',
-  title: "Contrast Checker",
-  shortDescription: "Contrast Checker 100% local en tu navegador sin subir datos a servidores.",
+  title: "Contraste Verificador",
+  shortDescription: "Contraste Verificador: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   category: 'developer',
   experienceKind: 'generator',
   route: 'tool/contrast-checker',

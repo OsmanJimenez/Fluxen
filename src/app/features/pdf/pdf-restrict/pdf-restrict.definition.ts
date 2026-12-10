@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const PDF_RESTRICT_DEFINITION: ToolDefinition = {
   "id": "pdf-restrict",
-  "name": "Restrict PDF Permissions",
-  "shortDescription": "PDF Restrict PDF Permissions Block copying, editing or printing without an open password",
-  "description": "PDF Restrict PDF Permissions Block copying, editing or printing without an open password",
+  "name": "Restringir permisos PDF",
+  "shortDescription": "Restricción de impresión/copia PDF (requiere motor nativo externo).",
+  "description": "Restricción de impresión/copia PDF (requiere motor nativo externo).",
   "category": "pdf",
   "icon": "fx-pdf",
   "archetype": "file-workspace",
@@ -45,8 +45,8 @@ export const PDF_RESTRICT_DEFINITION: ToolDefinition = {
 
 export const PDF_RESTRICT_MANIFEST: FeatureManifest = {
   id: 'pdf-restrict',
-  title: "Restrict PDF Permissions",
-  shortDescription: "PDF Restrict PDF Permissions Block copying, editing or printing without an open password",
+  title: "Restringir permisos PDF",
+  shortDescription: "Restricción de impresión/copia PDF (requiere motor nativo externo).",
   category: 'pdf',
   experienceKind: 'transformer',
   route: 'tool/pdf-restrict',

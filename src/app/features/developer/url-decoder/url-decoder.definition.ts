@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const URL_DECODER_DEFINITION: ToolDefinition = {
   "id": "url-decoder",
-  "name": "URL Decoder",
-  "shortDescription": "Text URL Decoder Decode percent-encoded URLs and parameters",
-  "description": "Text URL Decoder Decode percent-encoded URLs and parameters",
+  "name": "URL Decodificador",
+  "shortDescription": "URL Decodificador: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
+  "description": "URL Decodificador: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   "category": "developer",
   "icon": "fx-dev",
   "archetype": "text-transform",
@@ -46,8 +46,8 @@ export const URL_DECODER_DEFINITION: ToolDefinition = {
 
 export const URL_DECODER_MANIFEST: FeatureManifest = {
   id: 'url-decoder',
-  title: "URL Decoder",
-  shortDescription: "Text URL Decoder Decode percent-encoded URLs and parameters",
+  title: "URL Decodificador",
+  shortDescription: "URL Decodificador: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   category: 'developer',
   experienceKind: 'transformer',
   route: 'tool/url-decoder',

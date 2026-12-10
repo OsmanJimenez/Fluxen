@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const CHMOD_CALCULATOR_DEFINITION: ToolDefinition = {
   "id": "chmod-calculator",
-  "name": "chmod Calculator",
-  "shortDescription": "chmod Calculator Unix permissions: checkboxes, octal, symbolic and umask",
-  "description": "chmod Calculator Unix permissions: checkboxes, octal, symbolic and umask",
+  "name": "Calculadora chmod",
+  "shortDescription": "Calcula permisos Unix en formato octal, simbólico y umask.",
+  "description": "Calcula permisos Unix en formato octal, simbólico y umask.",
   "category": "developer",
   "icon": "fx-dev",
   "archetype": "calculator",
@@ -45,8 +45,8 @@ export const CHMOD_CALCULATOR_DEFINITION: ToolDefinition = {
 
 export const CHMOD_CALCULATOR_MANIFEST: FeatureManifest = {
   id: 'chmod-calculator',
-  title: "chmod Calculator",
-  shortDescription: "chmod Calculator Unix permissions: checkboxes, octal, symbolic and umask",
+  title: "Calculadora chmod",
+  shortDescription: "Calcula permisos Unix en formato octal, simbólico y umask.",
   category: 'developer',
   experienceKind: 'calculator',
   route: 'tool/chmod-calculator',

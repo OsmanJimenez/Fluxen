@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const DUPLICATE_WORD_FINDER_DEFINITION: ToolDefinition = {
   "id": "duplicate-word-finder",
-  "name": "Duplicate Word Finder",
-  "shortDescription": "Text Duplicate Word Finder Overused words and accidental doubles like “the the”",
-  "description": "Text Duplicate Word Finder Overused words and accidental doubles like “the the”",
+  "name": "Duplicados Palabra Buscador",
+  "shortDescription": "Duplicados Palabra Buscador: analiza, limpia y transforma texto con vista previa y exportación directa.",
+  "description": "Duplicados Palabra Buscador: analiza, limpia y transforma texto con vista previa y exportación directa.",
   "category": "text",
   "icon": "fx-text",
   "archetype": "text-transform",
@@ -47,8 +47,8 @@ export const DUPLICATE_WORD_FINDER_DEFINITION: ToolDefinition = {
 
 export const DUPLICATE_WORD_FINDER_MANIFEST: FeatureManifest = {
   id: 'duplicate-word-finder',
-  title: "Duplicate Word Finder",
-  shortDescription: "Text Duplicate Word Finder Overused words and accidental doubles like “the the”",
+  title: "Duplicados Palabra Buscador",
+  shortDescription: "Duplicados Palabra Buscador: analiza, limpia y transforma texto con vista previa y exportación directa.",
   category: 'text',
   experienceKind: 'transformer',
   route: 'tool/duplicate-word-finder',

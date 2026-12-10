@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const REGEX_TESTER_DEFINITION: ToolDefinition = {
   "id": "regex-tester",
-  "name": "Regex Tester",
-  "shortDescription": "Regex Tester 100% local en tu navegador sin subir datos a servidores.",
-  "description": "Regex Tester 100% local en tu navegador sin subir datos a servidores.",
+  "name": "Probador de Regex",
+  "shortDescription": "Valida expresiones regulares en vivo mostrando coincidencias y grupos.",
+  "description": "Valida expresiones regulares en vivo mostrando coincidencias y grupos.",
   "category": "developer",
   "icon": "fx-dev",
   "archetype": "text-transform",
@@ -46,8 +46,8 @@ export const REGEX_TESTER_DEFINITION: ToolDefinition = {
 
 export const REGEX_TESTER_MANIFEST: FeatureManifest = {
   id: 'regex-tester',
-  title: "Regex Tester",
-  shortDescription: "Regex Tester 100% local en tu navegador sin subir datos a servidores.",
+  title: "Probador de Regex",
+  shortDescription: "Valida expresiones regulares en vivo mostrando coincidencias y grupos.",
   category: 'developer',
   experienceKind: 'transformer',
   route: 'tool/regex-tester',

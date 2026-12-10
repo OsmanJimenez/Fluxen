@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const BLUR_IMAGE_DEFINITION: ToolDefinition = {
   "id": "blur-image",
-  "name": "Blur Image",
-  "shortDescription": "Image Blur Image Blur a whole image (for backgrounds)",
-  "description": "Image Blur Image Blur a whole image (for backgrounds)",
+  "name": "Blur Imagen",
+  "shortDescription": "Blur Imagen: procesa y transforma imágenes con vista previa y exportación directa.",
+  "description": "Blur Imagen: procesa y transforma imágenes con vista previa y exportación directa.",
   "category": "images",
   "icon": "fx-image",
   "archetype": "file-workspace",
@@ -57,8 +57,8 @@ export const BLUR_IMAGE_DEFINITION: ToolDefinition = {
 
 export const BLUR_IMAGE_MANIFEST: FeatureManifest = {
   id: 'blur-image',
-  title: "Blur Image",
-  shortDescription: "Image Blur Image Blur a whole image (for backgrounds)",
+  title: "Blur Imagen",
+  shortDescription: "Blur Imagen: procesa y transforma imágenes con vista previa y exportación directa.",
   category: 'images',
   experienceKind: 'transformer',
   route: 'tool/blur-image',

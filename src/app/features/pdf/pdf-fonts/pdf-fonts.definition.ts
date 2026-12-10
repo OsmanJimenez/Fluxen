@@ -4,8 +4,8 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 export const PDF_FONTS_DEFINITION: ToolDefinition = {
   "id": "pdf-fonts",
   "name": "PDF Font Inspector",
-  "shortDescription": "PDF PDF Font Inspector Which fonts are used, embedded or substituted",
-  "description": "PDF PDF Font Inspector Which fonts are used, embedded or substituted",
+  "shortDescription": "PDF Font Inspector: gestiona y transforma documentos pdf con vista previa y exportación directa.",
+  "description": "PDF Font Inspector: gestiona y transforma documentos pdf con vista previa y exportación directa.",
   "category": "pdf",
   "icon": "fx-pdf",
   "archetype": "file-workspace",
@@ -46,7 +46,7 @@ export const PDF_FONTS_DEFINITION: ToolDefinition = {
 export const PDF_FONTS_MANIFEST: FeatureManifest = {
   id: 'pdf-fonts',
   title: "PDF Font Inspector",
-  shortDescription: "PDF PDF Font Inspector Which fonts are used, embedded or substituted",
+  shortDescription: "PDF Font Inspector: gestiona y transforma documentos pdf con vista previa y exportación directa.",
   category: 'pdf',
   experienceKind: 'transformer',
   route: 'tool/pdf-fonts',

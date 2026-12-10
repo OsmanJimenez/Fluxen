@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const BATCH_RENAME_DEFINITION: ToolDefinition = {
   "id": "batch-rename",
-  "name": "Batch Rename",
-  "shortDescription": "Batch Rename Rename many files with patterns, then download as ZIP",
-  "description": "Batch Rename Rename many files with patterns, then download as ZIP",
+  "name": "Renombrado masivo",
+  "shortDescription": "Renombra lotes de archivos con patrones y numeración en un ZIP.",
+  "description": "Renombra lotes de archivos con patrones y numeración en un ZIP.",
   "category": "utilities",
   "icon": "fx-calculator",
   "archetype": "file-workspace",
@@ -52,8 +52,8 @@ export const BATCH_RENAME_DEFINITION: ToolDefinition = {
 
 export const BATCH_RENAME_MANIFEST: FeatureManifest = {
   id: 'batch-rename',
-  title: "Batch Rename",
-  shortDescription: "Batch Rename Rename many files with patterns, then download as ZIP",
+  title: "Renombrado masivo",
+  shortDescription: "Renombra lotes de archivos con patrones y numeración en un ZIP.",
   category: 'utilities',
   experienceKind: 'transformer',
   route: 'tool/batch-rename',

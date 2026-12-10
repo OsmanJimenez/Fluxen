@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const PDF_REMOVE_METADATA_DEFINITION: ToolDefinition = {
   "id": "pdf-remove-metadata",
-  "name": "Remove PDF Metadata",
-  "shortDescription": "PDF Remove PDF Metadata Strip author, software and XMP metadata",
-  "description": "PDF Remove PDF Metadata Strip author, software and XMP metadata",
+  "name": "Eliminar PDF Metadata",
+  "shortDescription": "Eliminar PDF Metadata: gestiona y transforma documentos pdf con vista previa y exportación directa.",
+  "description": "Eliminar PDF Metadata: gestiona y transforma documentos pdf con vista previa y exportación directa.",
   "category": "pdf",
   "icon": "fx-pdf",
   "archetype": "file-workspace",
@@ -46,8 +46,8 @@ export const PDF_REMOVE_METADATA_DEFINITION: ToolDefinition = {
 
 export const PDF_REMOVE_METADATA_MANIFEST: FeatureManifest = {
   id: 'pdf-remove-metadata',
-  title: "Remove PDF Metadata",
-  shortDescription: "PDF Remove PDF Metadata Strip author, software and XMP metadata",
+  title: "Eliminar PDF Metadata",
+  shortDescription: "Eliminar PDF Metadata: gestiona y transforma documentos pdf con vista previa y exportación directa.",
   category: 'pdf',
   experienceKind: 'transformer',
   route: 'tool/pdf-remove-metadata',

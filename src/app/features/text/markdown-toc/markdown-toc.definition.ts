@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const MARKDOWN_TOC_DEFINITION: ToolDefinition = {
   "id": "markdown-toc",
-  "name": "Markdown TOC Generator",
-  "shortDescription": "Markdown Markdown TOC Generator Table of contents with GitHub-style anchors",
-  "description": "Markdown Markdown TOC Generator Table of contents with GitHub-style anchors",
+  "name": "Markdown TOC Generador",
+  "shortDescription": "Markdown TOC Generador: analiza, limpia y transforma texto con vista previa y exportación directa.",
+  "description": "Markdown TOC Generador: analiza, limpia y transforma texto con vista previa y exportación directa.",
   "category": "text",
   "icon": "fx-text",
   "archetype": "text-transform",
@@ -46,8 +46,8 @@ export const MARKDOWN_TOC_DEFINITION: ToolDefinition = {
 
 export const MARKDOWN_TOC_MANIFEST: FeatureManifest = {
   id: 'markdown-toc',
-  title: "Markdown TOC Generator",
-  shortDescription: "Markdown Markdown TOC Generator Table of contents with GitHub-style anchors",
+  title: "Markdown TOC Generador",
+  shortDescription: "Markdown TOC Generador: analiza, limpia y transforma texto con vista previa y exportación directa.",
   category: 'text',
   experienceKind: 'transformer',
   route: 'tool/markdown-toc',

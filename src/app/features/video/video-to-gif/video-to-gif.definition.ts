@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const VIDEO_TO_GIF_DEFINITION: ToolDefinition = {
   "id": "video-to-gif",
-  "name": "Video to GIF",
-  "shortDescription": "Video Video to GIF Turn a short clip into an animated GIF",
-  "description": "Video Video to GIF Turn a short clip into an animated GIF",
+  "name": "Video a GIF",
+  "shortDescription": "Video a GIF: edita, recorta y convierte archivos de video con vista previa y exportación directa.",
+  "description": "Video a GIF: edita, recorta y convierte archivos de video con vista previa y exportación directa.",
   "category": "video",
   "icon": "fx-video",
   "archetype": "file-workspace",
@@ -46,8 +46,8 @@ export const VIDEO_TO_GIF_DEFINITION: ToolDefinition = {
 
 export const VIDEO_TO_GIF_MANIFEST: FeatureManifest = {
   id: 'video-to-gif',
-  title: "Video to GIF",
-  shortDescription: "Video Video to GIF Turn a short clip into an animated GIF",
+  title: "Video a GIF",
+  shortDescription: "Video a GIF: edita, recorta y convierte archivos de video con vista previa y exportación directa.",
   category: 'video',
   experienceKind: 'transformer',
   route: 'tool/video-to-gif',

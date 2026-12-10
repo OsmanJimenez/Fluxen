@@ -4,8 +4,8 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 export const YAML_JSON_DEFINITION: ToolDefinition = {
   "id": "yaml-json",
   "name": "YAML ⇄ JSON",
-  "shortDescription": "YAML · JSON YAML ⇄ JSON Convert between YAML and JSON both ways",
-  "description": "YAML · JSON YAML ⇄ JSON Convert between YAML and JSON both ways",
+  "shortDescription": "YAML ⇄ JSON: convierte, valida y analiza datos estructurados con vista previa y exportación directa.",
+  "description": "YAML ⇄ JSON: convierte, valida y analiza datos estructurados con vista previa y exportación directa.",
   "category": "data",
   "icon": "fx-data",
   "archetype": "text-transform",
@@ -47,7 +47,7 @@ export const YAML_JSON_DEFINITION: ToolDefinition = {
 export const YAML_JSON_MANIFEST: FeatureManifest = {
   id: 'yaml-json',
   title: "YAML ⇄ JSON",
-  shortDescription: "YAML · JSON YAML ⇄ JSON Convert between YAML and JSON both ways",
+  shortDescription: "YAML ⇄ JSON: convierte, valida y analiza datos estructurados con vista previa y exportación directa.",
   category: 'data',
   experienceKind: 'transformer',
   route: 'tool/yaml-json',

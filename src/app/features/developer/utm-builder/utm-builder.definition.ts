@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const UTM_BUILDER_DEFINITION: ToolDefinition = {
   "id": "utm-builder",
-  "name": "UTM Link Builder",
-  "shortDescription": "UTM Link Builder Campaign URLs with utm_source, medium and campaign",
-  "description": "UTM Link Builder Campaign URLs with utm_source, medium and campaign",
+  "name": "UTM Enlaces Constructor",
+  "shortDescription": "UTM Enlaces Constructor: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
+  "description": "UTM Enlaces Constructor: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   "category": "developer",
   "icon": "fx-dev",
   "archetype": "text-transform",
@@ -46,8 +46,8 @@ export const UTM_BUILDER_DEFINITION: ToolDefinition = {
 
 export const UTM_BUILDER_MANIFEST: FeatureManifest = {
   id: 'utm-builder',
-  title: "UTM Link Builder",
-  shortDescription: "UTM Link Builder Campaign URLs with utm_source, medium and campaign",
+  title: "UTM Enlaces Constructor",
+  shortDescription: "UTM Enlaces Constructor: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   category: 'developer',
   experienceKind: 'transformer',
   route: 'tool/utm-builder',

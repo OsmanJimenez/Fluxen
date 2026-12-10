@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const WEIGHTED_AVERAGE_DEFINITION: ToolDefinition = {
   "id": "weighted-average",
-  "name": "Weighted Average",
-  "shortDescription": "Weighted Average Average where each value has a weight",
-  "description": "Weighted Average Average where each value has a weight",
+  "name": "Ponderado Promedio",
+  "shortDescription": "Ponderado Promedio: calcula, convierte o genera resultados al instante con vista previa y exportación directa.",
+  "description": "Ponderado Promedio: calcula, convierte o genera resultados al instante con vista previa y exportación directa.",
   "category": "utilities",
   "icon": "fx-calculator",
   "archetype": "calculator",
@@ -45,8 +45,8 @@ export const WEIGHTED_AVERAGE_DEFINITION: ToolDefinition = {
 
 export const WEIGHTED_AVERAGE_MANIFEST: FeatureManifest = {
   id: 'weighted-average',
-  title: "Weighted Average",
-  shortDescription: "Weighted Average Average where each value has a weight",
+  title: "Ponderado Promedio",
+  shortDescription: "Ponderado Promedio: calcula, convierte o genera resultados al instante con vista previa y exportación directa.",
   category: 'utilities',
   experienceKind: 'calculator',
   route: 'tool/weighted-average',

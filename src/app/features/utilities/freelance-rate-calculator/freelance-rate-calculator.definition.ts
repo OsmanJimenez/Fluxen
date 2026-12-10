@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const FREELANCE_RATE_CALCULATOR_DEFINITION: ToolDefinition = {
   "id": "freelance-rate-calculator",
-  "name": "Freelance Rate Calculator",
-  "shortDescription": "Freelance Rate Calculator Hourly and day rate from your income goal, costs and tax",
-  "description": "Freelance Rate Calculator Hourly and day rate from your income goal, costs and tax",
+  "name": "Tarifa freelance Calculadora",
+  "shortDescription": "Tarifa freelance Calculadora: calcula, convierte o genera resultados al instante con vista previa y exportación directa.",
+  "description": "Tarifa freelance Calculadora: calcula, convierte o genera resultados al instante con vista previa y exportación directa.",
   "category": "utilities",
   "icon": "fx-calculator",
   "archetype": "calculator",
@@ -46,8 +46,8 @@ export const FREELANCE_RATE_CALCULATOR_DEFINITION: ToolDefinition = {
 
 export const FREELANCE_RATE_CALCULATOR_MANIFEST: FeatureManifest = {
   id: 'freelance-rate-calculator',
-  title: "Freelance Rate Calculator",
-  shortDescription: "Freelance Rate Calculator Hourly and day rate from your income goal, costs and tax",
+  title: "Tarifa freelance Calculadora",
+  shortDescription: "Tarifa freelance Calculadora: calcula, convierte o genera resultados al instante con vista previa y exportación directa.",
   category: 'utilities',
   experienceKind: 'calculator',
   route: 'tool/freelance-rate-calculator',

@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const WEIGHT_CONVERTER_DEFINITION: ToolDefinition = {
   "id": "weight-converter",
-  "name": "Weight Converter",
-  "shortDescription": "Weight Converter Convert weight units instantly",
-  "description": "Weight Converter Convert weight units instantly",
+  "name": "Peso Conversor",
+  "shortDescription": "Peso Conversor: calcula, convierte o genera resultados al instante con vista previa y exportación directa.",
+  "description": "Peso Conversor: calcula, convierte o genera resultados al instante con vista previa y exportación directa.",
   "category": "utilities",
   "icon": "fx-calculator",
   "archetype": "calculator",
@@ -45,8 +45,8 @@ export const WEIGHT_CONVERTER_DEFINITION: ToolDefinition = {
 
 export const WEIGHT_CONVERTER_MANIFEST: FeatureManifest = {
   id: 'weight-converter',
-  title: "Weight Converter",
-  shortDescription: "Weight Converter Convert weight units instantly",
+  title: "Peso Conversor",
+  shortDescription: "Peso Conversor: calcula, convierte o genera resultados al instante con vista previa y exportación directa.",
   category: 'utilities',
   experienceKind: 'calculator',
   route: 'tool/weight-converter',

@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const EXTRACT_NUMBERS_DEFINITION: ToolDefinition = {
   "id": "extract-numbers",
-  "name": "Extract Numbers",
-  "shortDescription": "Pull every number out of text",
-  "description": "Pull every number out of text",
+  "name": "Extraer Números",
+  "shortDescription": "Extraer Números: analiza, limpia y transforma texto con vista previa y exportación directa.",
+  "description": "Extraer Números: analiza, limpia y transforma texto con vista previa y exportación directa.",
   "category": "text",
   "icon": "fx-text",
   "archetype": "text-transform",
@@ -46,8 +46,8 @@ export const EXTRACT_NUMBERS_DEFINITION: ToolDefinition = {
 
 export const EXTRACT_NUMBERS_MANIFEST: FeatureManifest = {
   id: 'extract-numbers',
-  title: "Extract Numbers",
-  shortDescription: "Pull every number out of text",
+  title: "Extraer Números",
+  shortDescription: "Extraer Números: analiza, limpia y transforma texto con vista previa y exportación directa.",
   category: 'text',
   experienceKind: 'transformer',
   route: 'tool/extract-numbers',

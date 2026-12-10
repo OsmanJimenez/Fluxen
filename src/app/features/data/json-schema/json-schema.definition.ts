@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const JSON_SCHEMA_DEFINITION: ToolDefinition = {
   "id": "json-schema",
-  "name": "JSON Schema Generator",
-  "shortDescription": "JSON JSON Schema Generator Infer a JSON Schema from sample data",
-  "description": "JSON JSON Schema Generator Infer a JSON Schema from sample data",
+  "name": "JSON Schema Generador",
+  "shortDescription": "JSON Schema Generador: convierte, valida y analiza datos estructurados con vista previa y exportación directa.",
+  "description": "JSON Schema Generador: convierte, valida y analiza datos estructurados con vista previa y exportación directa.",
   "category": "data",
   "icon": "fx-data",
   "archetype": "text-transform",
@@ -46,8 +46,8 @@ export const JSON_SCHEMA_DEFINITION: ToolDefinition = {
 
 export const JSON_SCHEMA_MANIFEST: FeatureManifest = {
   id: 'json-schema',
-  title: "JSON Schema Generator",
-  shortDescription: "JSON JSON Schema Generator Infer a JSON Schema from sample data",
+  title: "JSON Schema Generador",
+  shortDescription: "JSON Schema Generador: convierte, valida y analiza datos estructurados con vista previa y exportación directa.",
   category: 'data',
   experienceKind: 'transformer',
   route: 'tool/json-schema',

@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const PALETTE_GENERATOR_DEFINITION: ToolDefinition = {
   "id": "palette-generator",
-  "name": "Palette Generator",
-  "shortDescription": "Palette Generator Harmonies, shades, tints and full scales",
-  "description": "Palette Generator Harmonies, shades, tints and full scales",
+  "name": "Paleta Generador",
+  "shortDescription": "Paleta Generador: crea y ajusta estilos visuales, color y css con vista previa y exportación directa.",
+  "description": "Paleta Generador: crea y ajusta estilos visuales, color y css con vista previa y exportación directa.",
   "category": "design",
   "icon": "fx-design",
   "archetype": "generator",
@@ -45,8 +45,8 @@ export const PALETTE_GENERATOR_DEFINITION: ToolDefinition = {
 
 export const PALETTE_GENERATOR_MANIFEST: FeatureManifest = {
   id: 'palette-generator',
-  title: "Palette Generator",
-  shortDescription: "Palette Generator Harmonies, shades, tints and full scales",
+  title: "Paleta Generador",
+  shortDescription: "Paleta Generador: crea y ajusta estilos visuales, color y css con vista previa y exportación directa.",
   category: 'design',
   experienceKind: 'generator',
   route: 'tool/palette-generator',

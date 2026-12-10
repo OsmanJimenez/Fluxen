@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const AMOUNT_IN_WORDS_DEFINITION: ToolDefinition = {
   "id": "amount-in-words",
-  "name": "Amount in Words (Cheque Writer)",
-  "shortDescription": "Amount in Words (Cheque Writer) Money amounts written out for cheques and invoices",
-  "description": "Amount in Words (Cheque Writer) Money amounts written out for cheques and invoices",
+  "name": "Amount in Palabras (Cheque Writer)",
+  "shortDescription": "Amount in Palabras (Cheque Writer): calcula, convierte o genera resultados al instante con vista previa y exportación directa.",
+  "description": "Amount in Palabras (Cheque Writer): calcula, convierte o genera resultados al instante con vista previa y exportación directa.",
   "category": "utilities",
   "icon": "fx-calculator",
   "archetype": "calculator",
@@ -46,8 +46,8 @@ export const AMOUNT_IN_WORDS_DEFINITION: ToolDefinition = {
 
 export const AMOUNT_IN_WORDS_MANIFEST: FeatureManifest = {
   id: 'amount-in-words',
-  title: "Amount in Words (Cheque Writer)",
-  shortDescription: "Amount in Words (Cheque Writer) Money amounts written out for cheques and invoices",
+  title: "Amount in Palabras (Cheque Writer)",
+  shortDescription: "Amount in Palabras (Cheque Writer): calcula, convierte o genera resultados al instante con vista previa y exportación directa.",
   category: 'utilities',
   experienceKind: 'calculator',
   route: 'tool/amount-in-words',

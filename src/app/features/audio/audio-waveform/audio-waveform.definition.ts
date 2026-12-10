@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const AUDIO_WAVEFORM_DEFINITION: ToolDefinition = {
   "id": "audio-waveform",
-  "name": "Waveform Viewer",
-  "shortDescription": "Audio Waveform Viewer Render a waveform image for any audio file",
-  "description": "Audio Waveform Viewer Render a waveform image for any audio file",
+  "name": "Forma de onda Visor",
+  "shortDescription": "Forma de onda Visor: edita, analiza y sintetiza pistas de audio con vista previa y exportación directa.",
+  "description": "Forma de onda Visor: edita, analiza y sintetiza pistas de audio con vista previa y exportación directa.",
   "category": "audio",
   "icon": "fx-audio",
   "archetype": "file-workspace",
@@ -45,8 +45,8 @@ export const AUDIO_WAVEFORM_DEFINITION: ToolDefinition = {
 
 export const AUDIO_WAVEFORM_MANIFEST: FeatureManifest = {
   id: 'audio-waveform',
-  title: "Waveform Viewer",
-  shortDescription: "Audio Waveform Viewer Render a waveform image for any audio file",
+  title: "Forma de onda Visor",
+  shortDescription: "Forma de onda Visor: edita, analiza y sintetiza pistas de audio con vista previa y exportación directa.",
   category: 'audio',
   experienceKind: 'transformer',
   route: 'tool/audio-waveform',

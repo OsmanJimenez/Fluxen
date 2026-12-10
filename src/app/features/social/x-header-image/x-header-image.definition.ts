@@ -4,8 +4,8 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 export const X_HEADER_IMAGE_DEFINITION: ToolDefinition = {
   "id": "x-header-image",
   "name": "X / Twitter Header (1500×500)",
-  "shortDescription": "Image X / Twitter Header (1500×500) Profile header with avatar overlap guide",
-  "description": "Image X / Twitter Header (1500×500) Profile header with avatar overlap guide",
+  "shortDescription": "X / Twitter Header (1500×500): prepara gráficos y contenidos para redes sociales con vista previa y exportación directa.",
+  "description": "X / Twitter Header (1500×500): prepara gráficos y contenidos para redes sociales con vista previa y exportación directa.",
   "category": "social",
   "icon": "fx-social",
   "archetype": "generator",
@@ -47,7 +47,7 @@ export const X_HEADER_IMAGE_DEFINITION: ToolDefinition = {
 export const X_HEADER_IMAGE_MANIFEST: FeatureManifest = {
   id: 'x-header-image',
   title: "X / Twitter Header (1500×500)",
-  shortDescription: "Image X / Twitter Header (1500×500) Profile header with avatar overlap guide",
+  shortDescription: "X / Twitter Header (1500×500): prepara gráficos y contenidos para redes sociales con vista previa y exportación directa.",
   category: 'social',
   experienceKind: 'generator',
   route: 'tool/x-header-image',

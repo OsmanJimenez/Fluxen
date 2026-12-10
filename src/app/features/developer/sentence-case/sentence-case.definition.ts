@@ -4,8 +4,8 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 export const SENTENCE_CASE_DEFINITION: ToolDefinition = {
   "id": "sentence-case",
   "name": "Sentence case",
-  "shortDescription": "Text Sentence case Convert text to Sentence case",
-  "description": "Text Sentence case Convert text to Sentence case",
+  "shortDescription": "Sentence case: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
+  "description": "Sentence case: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   "category": "developer",
   "icon": "fx-dev",
   "archetype": "text-transform",
@@ -47,7 +47,7 @@ export const SENTENCE_CASE_DEFINITION: ToolDefinition = {
 export const SENTENCE_CASE_MANIFEST: FeatureManifest = {
   id: 'sentence-case',
   title: "Sentence case",
-  shortDescription: "Text Sentence case Convert text to Sentence case",
+  shortDescription: "Sentence case: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   category: 'developer',
   experienceKind: 'transformer',
   route: 'tool/sentence-case',

@@ -4,8 +4,8 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 export const PATH_CASE_DEFINITION: ToolDefinition = {
   "id": "path-case",
   "name": "path/case",
-  "shortDescription": "Text path/case Convert text to path/case",
-  "description": "Text path/case Convert text to path/case",
+  "shortDescription": "path/case: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
+  "description": "path/case: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   "category": "developer",
   "icon": "fx-dev",
   "archetype": "text-transform",
@@ -47,7 +47,7 @@ export const PATH_CASE_DEFINITION: ToolDefinition = {
 export const PATH_CASE_MANIFEST: FeatureManifest = {
   id: 'path-case',
   title: "path/case",
-  shortDescription: "Text path/case Convert text to path/case",
+  shortDescription: "path/case: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   category: 'developer',
   experienceKind: 'transformer',
   route: 'tool/path-case',

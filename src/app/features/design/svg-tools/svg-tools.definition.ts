@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const SVG_TOOLS_DEFINITION: ToolDefinition = {
   "id": "svg-tools",
-  "name": "SVG Viewer",
-  "shortDescription": "SVG Viewer 100% local en tu navegador sin subir datos a servidores.",
-  "description": "SVG Viewer 100% local en tu navegador sin subir datos a servidores.",
+  "name": "SVG Visor",
+  "shortDescription": "SVG Visor: crea y ajusta estilos visuales, color y css con vista previa y exportación directa.",
+  "description": "SVG Visor: crea y ajusta estilos visuales, color y css con vista previa y exportación directa.",
   "category": "design",
   "icon": "fx-design",
   "archetype": "generator",
@@ -45,8 +45,8 @@ export const SVG_TOOLS_DEFINITION: ToolDefinition = {
 
 export const SVG_TOOLS_MANIFEST: FeatureManifest = {
   id: 'svg-tools',
-  title: "SVG Viewer",
-  shortDescription: "SVG Viewer 100% local en tu navegador sin subir datos a servidores.",
+  title: "SVG Visor",
+  shortDescription: "SVG Visor: crea y ajusta estilos visuales, color y css con vista previa y exportación directa.",
   category: 'design',
   experienceKind: 'generator',
   route: 'tool/svg-tools',

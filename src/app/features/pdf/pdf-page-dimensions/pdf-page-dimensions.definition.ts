@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const PDF_PAGE_DIMENSIONS_DEFINITION: ToolDefinition = {
   "id": "pdf-page-dimensions",
-  "name": "PDF Page Size & Orientation",
-  "shortDescription": "PDF PDF Page Size & Orientation Exact size, paper name, rotation and boxes for every page",
-  "description": "PDF PDF Page Size & Orientation Exact size, paper name, rotation and boxes for every page",
+  "name": "PDF Page Tamaño & Orientation",
+  "shortDescription": "PDF Page Tamaño & Orientation: gestiona y transforma documentos pdf con vista previa y exportación directa.",
+  "description": "PDF Page Tamaño & Orientation: gestiona y transforma documentos pdf con vista previa y exportación directa.",
   "category": "pdf",
   "icon": "fx-pdf",
   "archetype": "file-workspace",
@@ -46,8 +46,8 @@ export const PDF_PAGE_DIMENSIONS_DEFINITION: ToolDefinition = {
 
 export const PDF_PAGE_DIMENSIONS_MANIFEST: FeatureManifest = {
   id: 'pdf-page-dimensions',
-  title: "PDF Page Size & Orientation",
-  shortDescription: "PDF PDF Page Size & Orientation Exact size, paper name, rotation and boxes for every page",
+  title: "PDF Page Tamaño & Orientation",
+  shortDescription: "PDF Page Tamaño & Orientation: gestiona y transforma documentos pdf con vista previa y exportación directa.",
   category: 'pdf',
   experienceKind: 'transformer',
   route: 'tool/pdf-page-dimensions',

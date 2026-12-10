@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const PDF_ROTATE_DEFINITION: ToolDefinition = {
   "id": "pdf-rotate",
-  "name": "Rotar páginas PDF",
-  "shortDescription": "Previsualiza y rota páginas individuales o todo el documento antes de exportar.",
-  "description": "Aplica rotación en sentido horario por página individual en la vista previa o en bloque para varios documentos.",
+  "name": "Rotar PDF",
+  "shortDescription": "Gira páginas seleccionadas 90°, 180° o 270° de forma permanente.",
+  "description": "Gira páginas seleccionadas 90°, 180° o 270° de forma permanente.",
   "category": "pdf",
   "icon": "fx-pdf",
   "inputFormats": [
@@ -60,6 +60,7 @@ export const PDF_ROTATE_DEFINITION: ToolDefinition = {
     }
   ],
   "keywords": [
+    "rotar páginas pdf",
     "rotar",
     "girar",
     "orientacion",
@@ -70,8 +71,8 @@ export const PDF_ROTATE_DEFINITION: ToolDefinition = {
 
 export const PDF_ROTATE_MANIFEST: FeatureManifest = {
   id: 'pdf-rotate',
-  title: "Rotar páginas PDF",
-  shortDescription: "Previsualiza y rota páginas individuales o todo el documento antes de exportar.",
+  title: "Rotar PDF",
+  shortDescription: "Gira páginas seleccionadas 90°, 180° o 270° de forma permanente.",
   category: 'pdf',
   experienceKind: 'transformer',
   route: 'tool/pdf-rotate',

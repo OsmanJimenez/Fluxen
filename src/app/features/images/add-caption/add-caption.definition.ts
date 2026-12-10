@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const ADD_CAPTION_DEFINITION: ToolDefinition = {
   "id": "add-caption",
-  "name": "Add Caption to Image",
-  "shortDescription": "Image Add Caption to Image A clean caption bar above or below an image",
-  "description": "Image Add Caption to Image A clean caption bar above or below an image",
+  "name": "Añadir Caption a Imagen",
+  "shortDescription": "Añadir Caption a Imagen: procesa y transforma imágenes con vista previa y exportación directa.",
+  "description": "Añadir Caption a Imagen: procesa y transforma imágenes con vista previa y exportación directa.",
   "category": "images",
   "icon": "fx-image",
   "archetype": "file-workspace",
@@ -47,8 +47,8 @@ export const ADD_CAPTION_DEFINITION: ToolDefinition = {
 
 export const ADD_CAPTION_MANIFEST: FeatureManifest = {
   id: 'add-caption',
-  title: "Add Caption to Image",
-  shortDescription: "Image Add Caption to Image A clean caption bar above or below an image",
+  title: "Añadir Caption a Imagen",
+  shortDescription: "Añadir Caption a Imagen: procesa y transforma imágenes con vista previa y exportación directa.",
   category: 'images',
   experienceKind: 'transformer',
   route: 'tool/add-caption',

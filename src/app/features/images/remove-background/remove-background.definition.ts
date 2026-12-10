@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const REMOVE_BACKGROUND_DEFINITION: ToolDefinition = {
   "id": "remove-background",
-  "name": "Remove Solid Background",
-  "shortDescription": "Image Remove Solid Background Make plain or white backgrounds transparent, logos, products, signatures",
-  "description": "Image Remove Solid Background Make plain or white backgrounds transparent, logos, products, signatures",
+  "name": "Quitar fondo de imagen",
+  "shortDescription": "Elimina fondos sólidos generando transparencia PNG precisa.",
+  "description": "Elimina fondos sólidos generando transparencia PNG precisa.",
   "category": "images",
   "icon": "fx-image",
   "archetype": "file-workspace",
@@ -57,8 +57,8 @@ export const REMOVE_BACKGROUND_DEFINITION: ToolDefinition = {
 
 export const REMOVE_BACKGROUND_MANIFEST: FeatureManifest = {
   id: 'remove-background',
-  title: "Remove Solid Background",
-  shortDescription: "Image Remove Solid Background Make plain or white backgrounds transparent, logos, products, signatures",
+  title: "Quitar fondo de imagen",
+  shortDescription: "Elimina fondos sólidos generando transparencia PNG precisa.",
   category: 'images',
   experienceKind: 'transformer',
   route: 'tool/remove-background',

@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const EXTRACT_PHONE_NUMBERS_DEFINITION: ToolDefinition = {
   "id": "extract-phone-numbers",
-  "name": "Extract Phone Numbers",
-  "shortDescription": "Text Extract Phone Numbers Find phone numbers in text",
-  "description": "Text Extract Phone Numbers Find phone numbers in text",
+  "name": "Extraer Phone Números",
+  "shortDescription": "Extraer Phone Números: analiza, limpia y transforma texto con vista previa y exportación directa.",
+  "description": "Extraer Phone Números: analiza, limpia y transforma texto con vista previa y exportación directa.",
   "category": "text",
   "icon": "fx-text",
   "archetype": "text-transform",
@@ -47,8 +47,8 @@ export const EXTRACT_PHONE_NUMBERS_DEFINITION: ToolDefinition = {
 
 export const EXTRACT_PHONE_NUMBERS_MANIFEST: FeatureManifest = {
   id: 'extract-phone-numbers',
-  title: "Extract Phone Numbers",
-  shortDescription: "Text Extract Phone Numbers Find phone numbers in text",
+  title: "Extraer Phone Números",
+  shortDescription: "Extraer Phone Números: analiza, limpia y transforma texto con vista previa y exportación directa.",
   category: 'text',
   experienceKind: 'transformer',
   route: 'tool/extract-phone-numbers',

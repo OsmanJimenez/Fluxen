@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const CLAMP_GENERATOR_DEFINITION: ToolDefinition = {
   "id": "clamp-generator",
-  "name": "CSS clamp() Generator",
-  "shortDescription": "CSS clamp() Generator Fluid font sizes and spacing between two viewport widths",
-  "description": "CSS clamp() Generator Fluid font sizes and spacing between two viewport widths",
+  "name": "CSS clamp() Generador",
+  "shortDescription": "CSS clamp() Generador: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
+  "description": "CSS clamp() Generador: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   "category": "developer",
   "icon": "fx-dev",
   "archetype": "generator",
@@ -45,8 +45,8 @@ export const CLAMP_GENERATOR_DEFINITION: ToolDefinition = {
 
 export const CLAMP_GENERATOR_MANIFEST: FeatureManifest = {
   id: 'clamp-generator',
-  title: "CSS clamp() Generator",
-  shortDescription: "CSS clamp() Generator Fluid font sizes and spacing between two viewport widths",
+  title: "CSS clamp() Generador",
+  shortDescription: "CSS clamp() Generador: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   category: 'developer',
   experienceKind: 'generator',
   route: 'tool/clamp-generator',

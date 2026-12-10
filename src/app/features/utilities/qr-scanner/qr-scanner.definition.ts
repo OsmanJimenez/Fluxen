@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const QR_SCANNER_DEFINITION: ToolDefinition = {
   "id": "qr-scanner",
-  "name": "QR Code Scanner",
-  "shortDescription": "Image QR Code Scanner Read QR codes from images, screenshots or your camera",
-  "description": "Image QR Code Scanner Read QR codes from images, screenshots or your camera",
+  "name": "Escáner de códigos QR",
+  "shortDescription": "Lee códigos QR desde imágenes o capturas usando la API del navegador.",
+  "description": "Lee códigos QR desde imágenes o capturas usando la API del navegador.",
   "category": "utilities",
   "icon": "fx-calculator",
   "archetype": "recorder",
@@ -45,8 +45,8 @@ export const QR_SCANNER_DEFINITION: ToolDefinition = {
 
 export const QR_SCANNER_MANIFEST: FeatureManifest = {
   id: 'qr-scanner',
-  title: "QR Code Scanner",
-  shortDescription: "Image QR Code Scanner Read QR codes from images, screenshots or your camera",
+  title: "Escáner de códigos QR",
+  shortDescription: "Lee códigos QR desde imágenes o capturas usando la API del navegador.",
   category: 'utilities',
   experienceKind: 'capturer',
   route: 'tool/qr-scanner',

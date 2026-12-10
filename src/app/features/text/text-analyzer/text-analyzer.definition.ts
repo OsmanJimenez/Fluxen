@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const TEXT_ANALYZER_DEFINITION: ToolDefinition = {
   "id": "text-analyzer",
-  "name": "Text Analyzer",
-  "shortDescription": "Text · Markdown Text Analyzer Words, sentences, paragraphs, reading time",
-  "description": "Text · Markdown Text Analyzer Words, sentences, paragraphs, reading time",
+  "name": "Texto Analizador",
+  "shortDescription": "Texto Analizador: analiza, limpia y transforma texto con vista previa y exportación directa.",
+  "description": "Texto Analizador: analiza, limpia y transforma texto con vista previa y exportación directa.",
   "category": "text",
   "icon": "fx-text",
   "archetype": "text-transform",
@@ -46,8 +46,8 @@ export const TEXT_ANALYZER_DEFINITION: ToolDefinition = {
 
 export const TEXT_ANALYZER_MANIFEST: FeatureManifest = {
   id: 'text-analyzer',
-  title: "Text Analyzer",
-  shortDescription: "Text · Markdown Text Analyzer Words, sentences, paragraphs, reading time",
+  title: "Texto Analizador",
+  shortDescription: "Texto Analizador: analiza, limpia y transforma texto con vista previa y exportación directa.",
   category: 'text',
   experienceKind: 'transformer',
   route: 'tool/text-analyzer',

@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const EXTRACT_HASHTAGS_DEFINITION: ToolDefinition = {
   "id": "extract-hashtags",
-  "name": "Extract Hashtags",
-  "shortDescription": "Collect #hashtags from posts",
-  "description": "Collect #hashtags from posts",
+  "name": "Extraer Hashtags",
+  "shortDescription": "Extraer Hashtags: analiza, limpia y transforma texto con vista previa y exportación directa.",
+  "description": "Extraer Hashtags: analiza, limpia y transforma texto con vista previa y exportación directa.",
   "category": "text",
   "icon": "fx-text",
   "archetype": "text-transform",
@@ -46,8 +46,8 @@ export const EXTRACT_HASHTAGS_DEFINITION: ToolDefinition = {
 
 export const EXTRACT_HASHTAGS_MANIFEST: FeatureManifest = {
   id: 'extract-hashtags',
-  title: "Extract Hashtags",
-  shortDescription: "Collect #hashtags from posts",
+  title: "Extraer Hashtags",
+  shortDescription: "Extraer Hashtags: analiza, limpia y transforma texto con vista previa y exportación directa.",
   category: 'text',
   experienceKind: 'transformer',
   route: 'tool/extract-hashtags',

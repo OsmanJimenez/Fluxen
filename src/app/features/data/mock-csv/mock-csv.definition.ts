@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const MOCK_CSV_DEFINITION: ToolDefinition = {
   "id": "mock-csv",
-  "name": "Mock CSV Generator",
-  "shortDescription": "Mock CSV Generator Synthetic CSV datasets from a schema",
-  "description": "Mock CSV Generator Synthetic CSV datasets from a schema",
+  "name": "Datos de prueba CSV Generador",
+  "shortDescription": "Datos de prueba CSV Generador: convierte, valida y analiza datos estructurados con vista previa y exportación directa.",
+  "description": "Datos de prueba CSV Generador: convierte, valida y analiza datos estructurados con vista previa y exportación directa.",
   "category": "data",
   "icon": "fx-data",
   "archetype": "generator",
@@ -45,8 +45,8 @@ export const MOCK_CSV_DEFINITION: ToolDefinition = {
 
 export const MOCK_CSV_MANIFEST: FeatureManifest = {
   id: 'mock-csv',
-  title: "Mock CSV Generator",
-  shortDescription: "Mock CSV Generator Synthetic CSV datasets from a schema",
+  title: "Datos de prueba CSV Generador",
+  shortDescription: "Datos de prueba CSV Generador: convierte, valida y analiza datos estructurados con vista previa y exportación directa.",
   category: 'data',
   experienceKind: 'generator',
   route: 'tool/mock-csv',

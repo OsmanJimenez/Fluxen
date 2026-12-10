@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const VIDEO_EXTRACT_AUDIO_DEFINITION: ToolDefinition = {
   "id": "video-extract-audio",
-  "name": "Extraer audio de video",
+  "name": "Extraer Audio de Video",
   "shortDescription": "Separa y reproduce la pista de audio de cualquier video compatible.",
-  "description": "Extrae audio a WAV, M4A u OGG localmente y continúa convirtiéndolo sin descargar.",
+  "description": "Separa y reproduce la pista de audio de cualquier video compatible.",
   "category": "audio",
   "icon": "fx-audio",
   "inputFormats": [
@@ -71,7 +71,7 @@ export const VIDEO_EXTRACT_AUDIO_DEFINITION: ToolDefinition = {
 
 export const VIDEO_EXTRACT_AUDIO_MANIFEST: FeatureManifest = {
   id: 'video-extract-audio',
-  title: "Extraer audio de video",
+  title: "Extraer Audio de Video",
   shortDescription: "Separa y reproduce la pista de audio de cualquier video compatible.",
   category: 'audio',
   experienceKind: 'transformer',

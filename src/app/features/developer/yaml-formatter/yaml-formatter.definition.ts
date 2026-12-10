@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const YAML_FORMATTER_DEFINITION: ToolDefinition = {
   "id": "yaml-formatter",
-  "name": "YAML Formatter",
-  "shortDescription": "YAML YAML Formatter Validate and format YAML, convert to JSON",
-  "description": "YAML YAML Formatter Validate and format YAML, convert to JSON",
+  "name": "YAML Formateador",
+  "shortDescription": "YAML Formateador: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
+  "description": "YAML Formateador: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   "category": "developer",
   "icon": "fx-dev",
   "archetype": "text-transform",
@@ -46,8 +46,8 @@ export const YAML_FORMATTER_DEFINITION: ToolDefinition = {
 
 export const YAML_FORMATTER_MANIFEST: FeatureManifest = {
   id: 'yaml-formatter',
-  title: "YAML Formatter",
-  shortDescription: "YAML YAML Formatter Validate and format YAML, convert to JSON",
+  title: "YAML Formateador",
+  shortDescription: "YAML Formateador: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   category: 'developer',
   experienceKind: 'transformer',
   route: 'tool/yaml-formatter',

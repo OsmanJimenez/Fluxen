@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const MARKDOWN_FORMATTER_DEFINITION: ToolDefinition = {
   "id": "markdown-formatter",
-  "name": "Markdown Formatter",
-  "shortDescription": "Markdown Markdown Formatter Consistent headings, bullets and spacing",
-  "description": "Markdown Markdown Formatter Consistent headings, bullets and spacing",
+  "name": "Markdown Formateador",
+  "shortDescription": "Markdown Formateador: analiza, limpia y transforma texto con vista previa y exportación directa.",
+  "description": "Markdown Formateador: analiza, limpia y transforma texto con vista previa y exportación directa.",
   "category": "text",
   "icon": "fx-text",
   "archetype": "text-transform",
@@ -46,8 +46,8 @@ export const MARKDOWN_FORMATTER_DEFINITION: ToolDefinition = {
 
 export const MARKDOWN_FORMATTER_MANIFEST: FeatureManifest = {
   id: 'markdown-formatter',
-  title: "Markdown Formatter",
-  shortDescription: "Markdown Markdown Formatter Consistent headings, bullets and spacing",
+  title: "Markdown Formateador",
+  shortDescription: "Markdown Formateador: analiza, limpia y transforma texto con vista previa y exportación directa.",
   category: 'text',
   experienceKind: 'transformer',
   route: 'tool/markdown-formatter',

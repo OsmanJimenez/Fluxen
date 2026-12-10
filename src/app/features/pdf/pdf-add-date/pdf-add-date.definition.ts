@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const PDF_ADD_DATE_DEFINITION: ToolDefinition = {
   "id": "pdf-add-date",
-  "name": "Add Date to PDF",
-  "shortDescription": "PDF Add Date to PDF Stamp today’s (or any) date on every page",
-  "description": "PDF Add Date to PDF Stamp today’s (or any) date on every page",
+  "name": "Añadir fecha a PDF",
+  "shortDescription": "Estampa la fecha actual o personalizada sobre las páginas del PDF.",
+  "description": "Estampa la fecha actual o personalizada sobre las páginas del PDF.",
   "category": "pdf",
   "icon": "fx-pdf",
   "archetype": "file-workspace",
@@ -46,8 +46,8 @@ export const PDF_ADD_DATE_DEFINITION: ToolDefinition = {
 
 export const PDF_ADD_DATE_MANIFEST: FeatureManifest = {
   id: 'pdf-add-date',
-  title: "Add Date to PDF",
-  shortDescription: "PDF Add Date to PDF Stamp today’s (or any) date on every page",
+  title: "Añadir fecha a PDF",
+  shortDescription: "Estampa la fecha actual o personalizada sobre las páginas del PDF.",
   category: 'pdf',
   experienceKind: 'transformer',
   route: 'tool/pdf-add-date',

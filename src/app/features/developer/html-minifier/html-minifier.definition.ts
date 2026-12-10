@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const HTML_MINIFIER_DEFINITION: ToolDefinition = {
   "id": "html-minifier",
-  "name": "HTML Minifier",
-  "shortDescription": "HTML HTML Minifier Remove whitespace and comments from HTML",
-  "description": "HTML HTML Minifier Remove whitespace and comments from HTML",
+  "name": "HTML Minificador",
+  "shortDescription": "HTML Minificador: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
+  "description": "HTML Minificador: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   "category": "developer",
   "icon": "fx-dev",
   "archetype": "text-transform",
@@ -46,8 +46,8 @@ export const HTML_MINIFIER_DEFINITION: ToolDefinition = {
 
 export const HTML_MINIFIER_MANIFEST: FeatureManifest = {
   id: 'html-minifier',
-  title: "HTML Minifier",
-  shortDescription: "HTML HTML Minifier Remove whitespace and comments from HTML",
+  title: "HTML Minificador",
+  shortDescription: "HTML Minificador: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   category: 'developer',
   experienceKind: 'transformer',
   route: 'tool/html-minifier',

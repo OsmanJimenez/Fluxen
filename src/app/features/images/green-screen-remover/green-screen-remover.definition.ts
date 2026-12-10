@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const GREEN_SCREEN_REMOVER_DEFINITION: ToolDefinition = {
   "id": "green-screen-remover",
-  "name": "Green Screen Remover",
-  "shortDescription": "Image Green Screen Remover Chroma-key green or blue backgrounds with spill suppression",
-  "description": "Image Green Screen Remover Chroma-key green or blue backgrounds with spill suppression",
+  "name": "Green Pantalla Eliminador",
+  "shortDescription": "Green Pantalla Eliminador: procesa y transforma imágenes con vista previa y exportación directa.",
+  "description": "Green Pantalla Eliminador: procesa y transforma imágenes con vista previa y exportación directa.",
   "category": "images",
   "icon": "fx-image",
   "archetype": "file-workspace",
@@ -58,8 +58,8 @@ export const GREEN_SCREEN_REMOVER_DEFINITION: ToolDefinition = {
 
 export const GREEN_SCREEN_REMOVER_MANIFEST: FeatureManifest = {
   id: 'green-screen-remover',
-  title: "Green Screen Remover",
-  shortDescription: "Image Green Screen Remover Chroma-key green or blue backgrounds with spill suppression",
+  title: "Green Pantalla Eliminador",
+  shortDescription: "Green Pantalla Eliminador: procesa y transforma imágenes con vista previa y exportación directa.",
   category: 'images',
   experienceKind: 'transformer',
   route: 'tool/green-screen-remover',

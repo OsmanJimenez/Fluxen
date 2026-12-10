@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const HTML_DECODE_DEFINITION: ToolDefinition = {
   "id": "html-decode",
-  "name": "HTML Decoder",
-  "shortDescription": "Text · HTML HTML Decoder Turn &amp; and &#x27; back into characters",
-  "description": "Text · HTML HTML Decoder Turn &amp; and &#x27; back into characters",
+  "name": "HTML Decodificador",
+  "shortDescription": "HTML Decodificador: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
+  "description": "HTML Decodificador: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   "category": "developer",
   "icon": "fx-dev",
   "archetype": "text-transform",
@@ -46,8 +46,8 @@ export const HTML_DECODE_DEFINITION: ToolDefinition = {
 
 export const HTML_DECODE_MANIFEST: FeatureManifest = {
   id: 'html-decode',
-  title: "HTML Decoder",
-  shortDescription: "Text · HTML HTML Decoder Turn &amp; and &#x27; back into characters",
+  title: "HTML Decodificador",
+  shortDescription: "HTML Decodificador: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   category: 'developer',
   experienceKind: 'transformer',
   route: 'tool/html-decode',

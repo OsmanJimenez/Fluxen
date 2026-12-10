@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const PDF_REVERSE_DEFINITION: ToolDefinition = {
   "id": "pdf-reverse",
-  "name": "Reverse Pages",
-  "shortDescription": "PDF Reverse Pages Flip the page order",
-  "description": "PDF Reverse Pages Flip the page order",
+  "name": "Invertir orden PDF",
+  "shortDescription": "Invierte la secuencia completa de páginas de un PDF.",
+  "description": "Invierte la secuencia completa de páginas de un PDF.",
   "category": "pdf",
   "icon": "fx-pdf",
   "archetype": "file-workspace",
@@ -45,8 +45,8 @@ export const PDF_REVERSE_DEFINITION: ToolDefinition = {
 
 export const PDF_REVERSE_MANIFEST: FeatureManifest = {
   id: 'pdf-reverse',
-  title: "Reverse Pages",
-  shortDescription: "PDF Reverse Pages Flip the page order",
+  title: "Invertir orden PDF",
+  shortDescription: "Invierte la secuencia completa de páginas de un PDF.",
   category: 'pdf',
   experienceKind: 'transformer',
   route: 'tool/pdf-reverse',

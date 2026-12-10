@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const UNICODE_INSPECTOR_DEFINITION: ToolDefinition = {
   "id": "unicode-inspector",
-  "name": "Unicode Character Inspector",
-  "shortDescription": "Text Unicode Character Inspector Code point, UTF-8/16 bytes and type of every character",
-  "description": "Text Unicode Character Inspector Code point, UTF-8/16 bytes and type of every character",
+  "name": "Unicode Caracteres Inspector",
+  "shortDescription": "Unicode Caracteres Inspector: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
+  "description": "Unicode Caracteres Inspector: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   "category": "developer",
   "icon": "fx-dev",
   "archetype": "text-transform",
@@ -46,8 +46,8 @@ export const UNICODE_INSPECTOR_DEFINITION: ToolDefinition = {
 
 export const UNICODE_INSPECTOR_MANIFEST: FeatureManifest = {
   id: 'unicode-inspector',
-  title: "Unicode Character Inspector",
-  shortDescription: "Text Unicode Character Inspector Code point, UTF-8/16 bytes and type of every character",
+  title: "Unicode Caracteres Inspector",
+  shortDescription: "Unicode Caracteres Inspector: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   category: 'developer',
   experienceKind: 'transformer',
   route: 'tool/unicode-inspector',

@@ -5,7 +5,7 @@ export const XLSX_TO_CSV_DEFINITION: ToolDefinition = {
   "id": "xlsx-to-csv",
   "name": "XLSX a CSV",
   "shortDescription": "Explora hojas de Excel (.xlsx), selecciona una hoja y exporta a CSV o continúa a JSON.",
-  "description": "Previsualiza las hojas y filas de un libro Excel localmente y exporta la hoja seleccionada o todas a CSV.",
+  "description": "Explora hojas de Excel (.xlsx), selecciona una hoja y exporta a CSV o continúa a JSON.",
   "category": "data",
   "icon": "fx-data",
   "inputFormats": [

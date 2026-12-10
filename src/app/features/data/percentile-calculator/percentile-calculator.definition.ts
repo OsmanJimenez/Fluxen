@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const PERCENTILE_CALCULATOR_DEFINITION: ToolDefinition = {
   "id": "percentile-calculator",
-  "name": "Percentile Calculator",
-  "shortDescription": "Percentile Calculator Quartiles, IQR and P10–P99",
-  "description": "Percentile Calculator Quartiles, IQR and P10–P99",
+  "name": "Percentile Calculadora",
+  "shortDescription": "Percentile Calculadora: convierte, valida y analiza datos estructurados con vista previa y exportación directa.",
+  "description": "Percentile Calculadora: convierte, valida y analiza datos estructurados con vista previa y exportación directa.",
   "category": "data",
   "icon": "fx-data",
   "archetype": "calculator",
@@ -45,8 +45,8 @@ export const PERCENTILE_CALCULATOR_DEFINITION: ToolDefinition = {
 
 export const PERCENTILE_CALCULATOR_MANIFEST: FeatureManifest = {
   id: 'percentile-calculator',
-  title: "Percentile Calculator",
-  shortDescription: "Percentile Calculator Quartiles, IQR and P10–P99",
+  title: "Percentile Calculadora",
+  shortDescription: "Percentile Calculadora: convierte, valida y analiza datos estructurados con vista previa y exportación directa.",
   category: 'data',
   experienceKind: 'calculator',
   route: 'tool/percentile-calculator',

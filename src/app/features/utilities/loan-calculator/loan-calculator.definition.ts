@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const LOAN_CALCULATOR_DEFINITION: ToolDefinition = {
   "id": "loan-calculator",
-  "name": "Loan Calculator",
-  "shortDescription": "Loan Calculator Monthly payment, total interest and amortization",
-  "description": "Loan Calculator Monthly payment, total interest and amortization",
+  "name": "Calculadora de préstamos",
+  "shortDescription": "Calcula cuota mensual, intereses totales y tabla de amortización anual.",
+  "description": "Calcula cuota mensual, intereses totales y tabla de amortización anual.",
   "category": "utilities",
   "icon": "fx-calculator",
   "archetype": "calculator",
@@ -45,8 +45,8 @@ export const LOAN_CALCULATOR_DEFINITION: ToolDefinition = {
 
 export const LOAN_CALCULATOR_MANIFEST: FeatureManifest = {
   id: 'loan-calculator',
-  title: "Loan Calculator",
-  shortDescription: "Loan Calculator Monthly payment, total interest and amortization",
+  title: "Calculadora de préstamos",
+  shortDescription: "Calcula cuota mensual, intereses totales y tabla de amortización anual.",
   category: 'utilities',
   experienceKind: 'calculator',
   route: 'tool/loan-calculator',

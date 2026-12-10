@@ -4,8 +4,8 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 export const SCREENSHOT_STUDIO_DEFINITION: ToolDefinition = {
   "id": "screenshot-studio",
   "name": "Screenshot Studio",
-  "shortDescription": "Screenshot Studio 100% local en tu navegador sin subir datos a servidores.",
-  "description": "Screenshot Studio 100% local en tu navegador sin subir datos a servidores.",
+  "shortDescription": "Screenshot Studio: procesa y transforma imágenes con vista previa y exportación directa.",
+  "description": "Screenshot Studio: procesa y transforma imágenes con vista previa y exportación directa.",
   "category": "images",
   "icon": "fx-image",
   "archetype": "file-workspace",
@@ -48,7 +48,7 @@ export const SCREENSHOT_STUDIO_DEFINITION: ToolDefinition = {
 export const SCREENSHOT_STUDIO_MANIFEST: FeatureManifest = {
   id: 'screenshot-studio',
   title: "Screenshot Studio",
-  shortDescription: "Screenshot Studio 100% local en tu navegador sin subir datos a servidores.",
+  shortDescription: "Screenshot Studio: procesa y transforma imágenes con vista previa y exportación directa.",
   category: 'images',
   experienceKind: 'transformer',
   route: 'tool/screenshot-studio',

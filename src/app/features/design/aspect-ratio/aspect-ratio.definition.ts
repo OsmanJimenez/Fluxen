@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const ASPECT_RATIO_DEFINITION: ToolDefinition = {
   "id": "aspect-ratio",
-  "name": "Aspect Ratio Calculator",
-  "shortDescription": "Aspect Ratio Calculator Calculate and scale dimensions by ratio",
-  "description": "Aspect Ratio Calculator Calculate and scale dimensions by ratio",
+  "name": "Aspect Razones Calculadora",
+  "shortDescription": "Aspect Razones Calculadora: crea y ajusta estilos visuales, color y css con vista previa y exportación directa.",
+  "description": "Aspect Razones Calculadora: crea y ajusta estilos visuales, color y css con vista previa y exportación directa.",
   "category": "design",
   "icon": "fx-design",
   "archetype": "calculator",
@@ -45,8 +45,8 @@ export const ASPECT_RATIO_DEFINITION: ToolDefinition = {
 
 export const ASPECT_RATIO_MANIFEST: FeatureManifest = {
   id: 'aspect-ratio',
-  title: "Aspect Ratio Calculator",
-  shortDescription: "Aspect Ratio Calculator Calculate and scale dimensions by ratio",
+  title: "Aspect Razones Calculadora",
+  shortDescription: "Aspect Razones Calculadora: crea y ajusta estilos visuales, color y css con vista previa y exportación directa.",
   category: 'design',
   experienceKind: 'calculator',
   route: 'tool/aspect-ratio',

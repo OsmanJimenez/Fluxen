@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const SQL_MINIFIER_DEFINITION: ToolDefinition = {
   "id": "sql-minifier",
-  "name": "SQL Minifier",
-  "shortDescription": "SQL SQL Minifier Collapse SQL onto a single line",
-  "description": "SQL SQL Minifier Collapse SQL onto a single line",
+  "name": "SQL Minificador",
+  "shortDescription": "SQL Minificador: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
+  "description": "SQL Minificador: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   "category": "developer",
   "icon": "fx-dev",
   "archetype": "text-transform",
@@ -46,8 +46,8 @@ export const SQL_MINIFIER_DEFINITION: ToolDefinition = {
 
 export const SQL_MINIFIER_MANIFEST: FeatureManifest = {
   id: 'sql-minifier',
-  title: "SQL Minifier",
-  shortDescription: "SQL SQL Minifier Collapse SQL onto a single line",
+  title: "SQL Minificador",
+  shortDescription: "SQL Minificador: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   category: 'developer',
   experienceKind: 'transformer',
   route: 'tool/sql-minifier',

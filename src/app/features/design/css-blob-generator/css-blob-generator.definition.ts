@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const CSS_BLOB_GENERATOR_DEFINITION: ToolDefinition = {
   "id": "css-blob-generator",
-  "name": "CSS Blob Generator",
-  "shortDescription": "CSS Blob Generator Organic blob shapes with pure border-radius",
-  "description": "CSS Blob Generator Organic blob shapes with pure border-radius",
+  "name": "CSS Blob Generador",
+  "shortDescription": "CSS Blob Generador: crea y ajusta estilos visuales, color y css con vista previa y exportación directa.",
+  "description": "CSS Blob Generador: crea y ajusta estilos visuales, color y css con vista previa y exportación directa.",
   "category": "design",
   "icon": "fx-design",
   "archetype": "generator",
@@ -46,8 +46,8 @@ export const CSS_BLOB_GENERATOR_DEFINITION: ToolDefinition = {
 
 export const CSS_BLOB_GENERATOR_MANIFEST: FeatureManifest = {
   id: 'css-blob-generator',
-  title: "CSS Blob Generator",
-  shortDescription: "CSS Blob Generator Organic blob shapes with pure border-radius",
+  title: "CSS Blob Generador",
+  shortDescription: "CSS Blob Generador: crea y ajusta estilos visuales, color y css con vista previa y exportación directa.",
   category: 'design',
   experienceKind: 'generator',
   route: 'tool/css-blob-generator',

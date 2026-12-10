@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const CSV_TO_SQL_DEFINITION: ToolDefinition = {
   "id": "csv-to-sql",
-  "name": "CSV to SQL INSERT",
-  "shortDescription": "CSV CSV to SQL INSERT INSERT statements (and CREATE TABLE) from CSV",
-  "description": "CSV CSV to SQL INSERT INSERT statements (and CREATE TABLE) from CSV",
+  "name": "CSV a SQL INSERT",
+  "shortDescription": "CSV a SQL INSERT: convierte, valida y analiza datos estructurados con vista previa y exportación directa.",
+  "description": "CSV a SQL INSERT: convierte, valida y analiza datos estructurados con vista previa y exportación directa.",
   "category": "data",
   "icon": "fx-data",
   "archetype": "text-transform",
@@ -47,8 +47,8 @@ export const CSV_TO_SQL_DEFINITION: ToolDefinition = {
 
 export const CSV_TO_SQL_MANIFEST: FeatureManifest = {
   id: 'csv-to-sql',
-  title: "CSV to SQL INSERT",
-  shortDescription: "CSV CSV to SQL INSERT INSERT statements (and CREATE TABLE) from CSV",
+  title: "CSV a SQL INSERT",
+  shortDescription: "CSV a SQL INSERT: convierte, valida y analiza datos estructurados con vista previa y exportación directa.",
   category: 'data',
   experienceKind: 'transformer',
   route: 'tool/csv-to-sql',

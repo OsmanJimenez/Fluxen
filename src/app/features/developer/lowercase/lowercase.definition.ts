@@ -4,8 +4,8 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 export const LOWERCASE_DEFINITION: ToolDefinition = {
   "id": "lowercase",
   "name": "lowercase",
-  "shortDescription": "Text lowercase Convert text to lowercase",
-  "description": "Text lowercase Convert text to lowercase",
+  "shortDescription": "lowercase: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
+  "description": "lowercase: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   "category": "developer",
   "icon": "fx-dev",
   "archetype": "text-transform",
@@ -46,7 +46,7 @@ export const LOWERCASE_DEFINITION: ToolDefinition = {
 export const LOWERCASE_MANIFEST: FeatureManifest = {
   id: 'lowercase',
   title: "lowercase",
-  shortDescription: "Text lowercase Convert text to lowercase",
+  shortDescription: "lowercase: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   category: 'developer',
   experienceKind: 'transformer',
   route: 'tool/lowercase',

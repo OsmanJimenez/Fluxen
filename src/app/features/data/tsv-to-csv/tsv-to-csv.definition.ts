@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const TSV_TO_CSV_DEFINITION: ToolDefinition = {
   "id": "tsv-to-csv",
-  "name": "TSV to CSV",
-  "shortDescription": "CSV · Text TSV to CSV Tab-separated to comma-separated, with correct quoting",
-  "description": "CSV · Text TSV to CSV Tab-separated to comma-separated, with correct quoting",
+  "name": "TSV a CSV",
+  "shortDescription": "TSV a CSV: convierte, valida y analiza datos estructurados con vista previa y exportación directa.",
+  "description": "TSV a CSV: convierte, valida y analiza datos estructurados con vista previa y exportación directa.",
   "category": "data",
   "icon": "fx-data",
   "archetype": "text-transform",
@@ -47,8 +47,8 @@ export const TSV_TO_CSV_DEFINITION: ToolDefinition = {
 
 export const TSV_TO_CSV_MANIFEST: FeatureManifest = {
   id: 'tsv-to-csv',
-  title: "TSV to CSV",
-  shortDescription: "CSV · Text TSV to CSV Tab-separated to comma-separated, with correct quoting",
+  title: "TSV a CSV",
+  shortDescription: "TSV a CSV: convierte, valida y analiza datos estructurados con vista previa y exportación directa.",
   category: 'data',
   experienceKind: 'transformer',
   route: 'tool/tsv-to-csv',

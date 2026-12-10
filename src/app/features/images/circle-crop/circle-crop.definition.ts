@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const CIRCLE_CROP_DEFINITION: ToolDefinition = {
   "id": "circle-crop",
-  "name": "Circle Crop",
-  "shortDescription": "Crop to a circle, for avatars and profile photos",
-  "description": "Crop to a circle, for avatars and profile photos",
+  "name": "Circle Recortar",
+  "shortDescription": "Circle Recortar: procesa y transforma imágenes con vista previa y exportación directa.",
+  "description": "Circle Recortar: procesa y transforma imágenes con vista previa y exportación directa.",
   "category": "images",
   "icon": "fx-image",
   "archetype": "file-workspace",
@@ -47,8 +47,8 @@ export const CIRCLE_CROP_DEFINITION: ToolDefinition = {
 
 export const CIRCLE_CROP_MANIFEST: FeatureManifest = {
   id: 'circle-crop',
-  title: "Circle Crop",
-  shortDescription: "Crop to a circle, for avatars and profile photos",
+  title: "Circle Recortar",
+  shortDescription: "Circle Recortar: procesa y transforma imágenes con vista previa y exportación directa.",
   category: 'images',
   experienceKind: 'transformer',
   route: 'tool/circle-crop',

@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const PDF_TO_WEBP_DEFINITION: ToolDefinition = {
   "id": "pdf-to-webp",
-  "name": "PDF to WebP",
-  "shortDescription": "PDF PDF to WebP Render pages as WebP images (where the browser supports it)",
-  "description": "PDF PDF to WebP Render pages as WebP images (where the browser supports it)",
+  "name": "PDF a WebP",
+  "shortDescription": "Exporta páginas de un PDF en formato WebP ligero.",
+  "description": "Exporta páginas de un PDF en formato WebP ligero.",
   "category": "pdf",
   "icon": "fx-pdf",
   "archetype": "file-workspace",
@@ -67,8 +67,8 @@ export const PDF_TO_WEBP_DEFINITION: ToolDefinition = {
 
 export const PDF_TO_WEBP_MANIFEST: FeatureManifest = {
   id: 'pdf-to-webp',
-  title: "PDF to WebP",
-  shortDescription: "PDF PDF to WebP Render pages as WebP images (where the browser supports it)",
+  title: "PDF a WebP",
+  shortDescription: "Exporta páginas de un PDF en formato WebP ligero.",
   category: 'pdf',
   experienceKind: 'transformer',
   route: 'tool/pdf-to-webp',

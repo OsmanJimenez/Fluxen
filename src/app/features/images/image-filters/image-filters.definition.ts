@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const IMAGE_FILTERS_DEFINITION: ToolDefinition = {
   "id": "image-filters",
-  "name": "Image Filters",
-  "shortDescription": "Image Image Filters Apply film looks like Noir, Warm and Matte",
-  "description": "Image Image Filters Apply film looks like Noir, Warm and Matte",
+  "name": "Imagen Filters",
+  "shortDescription": "Imagen Filters: procesa y transforma imágenes con vista previa y exportación directa.",
+  "description": "Imagen Filters: procesa y transforma imágenes con vista previa y exportación directa.",
   "category": "images",
   "icon": "fx-image",
   "archetype": "file-workspace",
@@ -47,8 +47,8 @@ export const IMAGE_FILTERS_DEFINITION: ToolDefinition = {
 
 export const IMAGE_FILTERS_MANIFEST: FeatureManifest = {
   id: 'image-filters',
-  title: "Image Filters",
-  shortDescription: "Image Image Filters Apply film looks like Noir, Warm and Matte",
+  title: "Imagen Filters",
+  shortDescription: "Imagen Filters: procesa y transforma imágenes con vista previa y exportación directa.",
   category: 'images',
   experienceKind: 'transformer',
   route: 'tool/image-filters',

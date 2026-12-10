@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const BUBBLE_TEXT_DEFINITION: ToolDefinition = {
   "id": "bubble-text",
-  "name": "Bubble Text",
-  "shortDescription": "Bubble Text Ⓒⓘⓡⓒⓛⓔⓓ and squared letters",
-  "description": "Bubble Text Ⓒⓘⓡⓒⓛⓔⓓ and squared letters",
+  "name": "Burbuja Texto",
+  "shortDescription": "Burbuja Texto: analiza, limpia y transforma texto con vista previa y exportación directa.",
+  "description": "Burbuja Texto: analiza, limpia y transforma texto con vista previa y exportación directa.",
   "category": "text",
   "icon": "fx-text",
   "archetype": "text-transform",
@@ -46,8 +46,8 @@ export const BUBBLE_TEXT_DEFINITION: ToolDefinition = {
 
 export const BUBBLE_TEXT_MANIFEST: FeatureManifest = {
   id: 'bubble-text',
-  title: "Bubble Text",
-  shortDescription: "Bubble Text Ⓒⓘⓡⓒⓛⓔⓓ and squared letters",
+  title: "Burbuja Texto",
+  shortDescription: "Burbuja Texto: analiza, limpia y transforma texto con vista previa y exportación directa.",
   category: 'text',
   experienceKind: 'transformer',
   route: 'tool/bubble-text',

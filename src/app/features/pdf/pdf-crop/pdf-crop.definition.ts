@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const PDF_CROP_DEFINITION: ToolDefinition = {
   "id": "pdf-crop",
-  "name": "Crop PDF",
-  "shortDescription": "PDF Crop PDF Trim page margins, with automatic white-space detection",
-  "description": "PDF Crop PDF Trim page margins, with automatic white-space detection",
+  "name": "Recortar PDF",
+  "shortDescription": "Recortar PDF: gestiona y transforma documentos pdf con vista previa y exportación directa.",
+  "description": "Recortar PDF: gestiona y transforma documentos pdf con vista previa y exportación directa.",
   "category": "pdf",
   "icon": "fx-pdf",
   "archetype": "file-workspace",
@@ -56,8 +56,8 @@ export const PDF_CROP_DEFINITION: ToolDefinition = {
 
 export const PDF_CROP_MANIFEST: FeatureManifest = {
   id: 'pdf-crop',
-  title: "Crop PDF",
-  shortDescription: "PDF Crop PDF Trim page margins, with automatic white-space detection",
+  title: "Recortar PDF",
+  shortDescription: "Recortar PDF: gestiona y transforma documentos pdf con vista previa y exportación directa.",
   category: 'pdf',
   experienceKind: 'transformer',
   route: 'tool/pdf-crop',

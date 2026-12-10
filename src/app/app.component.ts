@@ -28,99 +28,108 @@ import { PreferencesService } from './core/storage/preferences.service';
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <div class="fx-shell">
-      <header class="fx-topbar">
-        <div class="fx-topbar__inner">
-          <a routerLink="/" class="fx-brand" aria-label="Fluxen Inicio">
-            <span class="fx-brand__mark" aria-hidden="true">F</span>
-            <span class="fx-brand__text">
-              <strong>Fluxen</strong>
-              <small>Transform. Optimize. Create.</small>
-            </span>
-          </a>
+    <div class="fx-shell" [class.fx-shell--embedded]="isOrbitEmbedded">
+      @if (!isOrbitEmbedded) {
+        <header class="fx-topbar">
+          <div class="fx-topbar__inner">
+            <a routerLink="/" class="fx-brand" aria-label="Fluxen Inicio">
+              <span class="fx-brand__mark" aria-hidden="true">F</span>
+              <span class="fx-brand__text">
+                <strong>Fluxen</strong>
+                <small>Suite digital local</small>
+              </span>
+            </a>
 
-          <nav class="fx-nav" aria-label="Navegación principal">
-            <a routerLink="/" routerLinkActive="is-active" [routerLinkActiveOptions]="{ exact: true }">
-              Herramientas
-            </a>
-            <a routerLink="/pipelines" routerLinkActive="is-active">
-              Flujos
-            </a>
-            <a routerLink="/storage" routerLinkActive="is-active">
-              Almacenamiento
-            </a>
-            @if (devMode) {
-              <a routerLink="/playground" routerLinkActive="is-active">
-                Playground
+            <nav class="fx-nav" aria-label="Navegación principal">
+              <a routerLink="/" routerLinkActive="is-active" [routerLinkActiveOptions]="{ exact: true }">
+                Inicio
               </a>
-            }
-          </nav>
+              <a routerLink="/catalog" routerLinkActive="is-active">
+                Catálogo
+              </a>
+              <a routerLink="/pipelines" routerLinkActive="is-active">
+                Flujos
+              </a>
+              <a routerLink="/storage" routerLinkActive="is-active">
+                Almacenamiento
+              </a>
+              @if (devMode) {
+                <a routerLink="/playground" routerLinkActive="is-active">
+                  Playground
+                </a>
+              }
+            </nav>
 
-          <div class="fx-topbar__actions">
-            <button
-              type="button"
-              atrButton
-              appearance="outlined"
-              size="small"
-              aria-label="Abrir paleta de comandos (Ctrl+K)"
-              (click)="paletteOpened.set(true)"
-            >
-              <atr-icon name="fx-search" />
-              <span class="fx-cmd-label">Buscar</span>
-              <kbd atrKbd size="small">Ctrl+K</kbd>
-            </button>
+            <div class="fx-topbar__actions">
+              <button
+                type="button"
+                atrButton
+                appearance="outlined"
+                size="small"
+                aria-label="Abrir paleta de comandos (Ctrl+K)"
+                (click)="paletteOpened.set(true)"
+              >
+                <atr-icon name="fx-search" />
+                <span class="fx-cmd-label">Buscar</span>
+                <kbd atrKbd size="small">Ctrl+K</kbd>
+              </button>
 
-            <atr-badge
-              [tone]="capabilities.online() ? 'success' : 'warning'"
-              appearance="soft"
-              size="small"
-            >
-              {{ capabilities.online() ? '100 % Local' : 'Sin conexión' }}
-            </atr-badge>
+              <atr-badge
+                [tone]="capabilities.online() ? 'success' : 'warning'"
+                appearance="soft"
+                size="small"
+                class="fx-local-badge"
+              >
+                {{ capabilities.online() ? '100 % Local' : 'Sin conexión' }}
+              </atr-badge>
 
-            <button
-              type="button"
-              atrIconButton
-              [atrTooltip]="themeTooltip()"
-              tooltipId="fx-theme-toggle-tip"
-              [attr.aria-label]="themeTooltip()"
-              (click)="preferences.cycleTheme()"
-            >
-              <atr-icon [name]="preferences.theme() === 'dark' ? 'fx-moon' : 'fx-sun'" />
-            </button>
+              <button
+                type="button"
+                atrIconButton
+                [atrTooltip]="themeTooltip()"
+                tooltipId="fx-theme-toggle-tip"
+                [attr.aria-label]="themeTooltip()"
+                (click)="preferences.cycleTheme()"
+              >
+                <atr-icon [name]="preferences.theme() === 'dark' ? 'fx-moon' : 'fx-sun'" />
+              </button>
+            </div>
           </div>
-        </div>
-      </header>
+        </header>
+      }
 
       <main class="fx-main">
         <router-outlet />
       </main>
 
-      <footer class="fx-footer">
-        <div class="fx-footer__inner">
-          <span>
-            <strong>Fluxen</strong> · Procesamiento 100 % en tu navegador · Cero envíos a servidores · Sin cuentas ni telemetría.
-          </span>
-          <span class="fx-footer__meta">
+      @if (!isOrbitEmbedded) {
+        <footer class="fx-footer">
+          <div class="fx-footer__inner">
             <span>
-              © {{ currentYear }} Fluxen · Desarrollado por
-              <a
-                class="fx-footer__link"
-                href="https://osmanjimenez.dev"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Osman Jimenez
-              </a>
+              <strong>Fluxen</strong> · Procesamiento 100 % en tu navegador · Cero envíos a servidores · Sin cuentas ni telemetría.
             </span>
-            <span class="fx-mono">v1.0.0</span>
-          </span>
-        </div>
-      </footer>
+            <span class="fx-footer__meta">
+              <span>
+                © {{ currentYear }} Fluxen · Desarrollado por
+                <a
+                  class="fx-footer__link"
+                  href="https://osmanjimenez.dev"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Osman Jimenez
+                </a>
+              </span>
+              <span class="fx-mono">v1.0.0</span>
+            </span>
+          </div>
+        </footer>
+      }
 
       <atr-command-palette
         label="Buscar entre {{ registry.getAvailableTools().length }} herramientas de Fluxen"
         [commands]="paletteCommands()"
+        [recentCommands]="recentPaletteCommands()"
         [(opened)]="paletteOpened"
         [shortcut]="{ key: 'k', modifier: 'either' }"
         (invoked)="onCommandInvoked($event)"
@@ -284,18 +293,45 @@ export class AppComponent {
   readonly devMode = isDevMode();
   readonly currentYear = new Date().getFullYear();
   readonly paletteOpened = signal(false);
+  readonly isOrbitEmbedded =
+    typeof window !== 'undefined' &&
+    new URLSearchParams(window.location.search).get('embed') === 'orbit';
 
-  readonly paletteCommands = computed<readonly AtralumeCommand<string>[]>(() =>
-    this.registry.getAvailableTools().map((t) => ({
+  readonly paletteCommands = computed<readonly AtralumeCommand<string>[]>(() => {
+    const navCommands: AtralumeCommand<string>[] = [
+      { id: 'nav-home', label: 'Ir a Inicio', value: '/', group: 'Navegación', keywords: ['home', 'inicio'] },
+      { id: 'nav-catalog', label: 'Explorar catálogo completo', value: '/catalog', group: 'Navegación', keywords: ['catalogo', 'todas', 'herramientas'] },
+      { id: 'nav-pipelines', label: 'Abrir flujos combinables', value: '/pipelines', group: 'Navegación', keywords: ['pipelines', 'flujos'] },
+      { id: 'nav-storage', label: 'Almacenamiento y modo offline', value: '/storage', group: 'Navegación', keywords: ['storage', 'cache', 'offline'] },
+    ];
+    const toolCommands: AtralumeCommand<string>[] = this.registry.getAvailableTools().map((t) => ({
       id: t.id,
       label: t.name,
       value: `/tool/${t.id}`,
       group: this.registry.getCategoryMeta(t.category)?.label ?? t.category,
-      keywords: [...t.keywords, t.shortDescription],
-    }))
+      keywords: [...t.keywords, t.shortDescription, t.id.replace(/-/g, ' ')],
+    }));
+    return [...navCommands, ...toolCommands];
+  });
+
+  readonly recentPaletteCommands = computed<readonly AtralumeCommand<string>[]>(() =>
+    this.preferences
+      .recentToolIds()
+      .slice(0, 6)
+      .map((id) => this.registry.getTool(id))
+      .filter((t): t is NonNullable<typeof t> => Boolean(t && t.availability === 'available'))
+      .map((t) => ({
+        id: `recent-${t.id}`,
+        label: t.name,
+        value: `/tool/${t.id}`,
+        group: 'Recientes',
+      })),
   );
 
   onCommandInvoked(cmd: AtralumeCommand<string>): void {
+    if (cmd.value.startsWith('/tool/')) {
+      this.preferences.recordRecent(cmd.value.slice('/tool/'.length));
+    }
     void this.router.navigateByUrl(cmd.value);
   }
 

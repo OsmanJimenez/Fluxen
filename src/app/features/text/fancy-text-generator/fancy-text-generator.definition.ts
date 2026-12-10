@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const FANCY_TEXT_GENERATOR_DEFINITION: ToolDefinition = {
   "id": "fancy-text-generator",
-  "name": "Fancy Text Generator",
-  "shortDescription": "Text Fancy Text Generator 30 Unicode styles: bold, script, bubbles, upside-down, that paste anywhere",
-  "description": "Text Fancy Text Generator 30 Unicode styles: bold, script, bubbles, upside-down, that paste anywhere",
+  "name": "Decorativo Texto Generador",
+  "shortDescription": "Decorativo Texto Generador: analiza, limpia y transforma texto con vista previa y exportación directa.",
+  "description": "Decorativo Texto Generador: analiza, limpia y transforma texto con vista previa y exportación directa.",
   "category": "text",
   "icon": "fx-text",
   "archetype": "text-transform",
@@ -47,8 +47,8 @@ export const FANCY_TEXT_GENERATOR_DEFINITION: ToolDefinition = {
 
 export const FANCY_TEXT_GENERATOR_MANIFEST: FeatureManifest = {
   id: 'fancy-text-generator',
-  title: "Fancy Text Generator",
-  shortDescription: "Text Fancy Text Generator 30 Unicode styles: bold, script, bubbles, upside-down, that paste anywhere",
+  title: "Decorativo Texto Generador",
+  shortDescription: "Decorativo Texto Generador: analiza, limpia y transforma texto con vista previa y exportación directa.",
   category: 'text',
   experienceKind: 'transformer',
   route: 'tool/fancy-text-generator',

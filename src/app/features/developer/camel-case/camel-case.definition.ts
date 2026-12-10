@@ -4,8 +4,8 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 export const CAMEL_CASE_DEFINITION: ToolDefinition = {
   "id": "camel-case",
   "name": "camelCase",
-  "shortDescription": "Text camelCase Convert text to camelCase",
-  "description": "Text camelCase Convert text to camelCase",
+  "shortDescription": "camelCase: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
+  "description": "camelCase: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   "category": "developer",
   "icon": "fx-dev",
   "archetype": "text-transform",
@@ -47,7 +47,7 @@ export const CAMEL_CASE_DEFINITION: ToolDefinition = {
 export const CAMEL_CASE_MANIFEST: FeatureManifest = {
   id: 'camel-case',
   title: "camelCase",
-  shortDescription: "Text camelCase Convert text to camelCase",
+  shortDescription: "camelCase: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   category: 'developer',
   experienceKind: 'transformer',
   route: 'tool/camel-case',

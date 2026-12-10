@@ -4,8 +4,8 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 export const MARKDOWN_DIFF_DEFINITION: ToolDefinition = {
   "id": "markdown-diff",
   "name": "Markdown Diff",
-  "shortDescription": "Markdown · Text Markdown Diff Compare two Markdown documents line by line",
-  "description": "Markdown · Text Markdown Diff Compare two Markdown documents line by line",
+  "shortDescription": "Markdown Diff: analiza, limpia y transforma texto con vista previa y exportación directa.",
+  "description": "Markdown Diff: analiza, limpia y transforma texto con vista previa y exportación directa.",
   "category": "text",
   "icon": "fx-text",
   "archetype": "text-transform",
@@ -47,7 +47,7 @@ export const MARKDOWN_DIFF_DEFINITION: ToolDefinition = {
 export const MARKDOWN_DIFF_MANIFEST: FeatureManifest = {
   id: 'markdown-diff',
   title: "Markdown Diff",
-  shortDescription: "Markdown · Text Markdown Diff Compare two Markdown documents line by line",
+  shortDescription: "Markdown Diff: analiza, limpia y transforma texto con vista previa y exportación directa.",
   category: 'text',
   experienceKind: 'transformer',
   route: 'tool/markdown-diff',

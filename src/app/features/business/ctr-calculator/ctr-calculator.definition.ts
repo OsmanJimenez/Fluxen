@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const CTR_CALCULATOR_DEFINITION: ToolDefinition = {
   "id": "ctr-calculator",
-  "name": "CTR Calculator",
-  "shortDescription": "CTR Calculator Click-through rate from impressions and clicks",
-  "description": "CTR Calculator Click-through rate from impressions and clicks",
+  "name": "CTR Calculadora",
+  "shortDescription": "CTR Calculadora: genera documentos comerciales y métricas de negocio con vista previa y exportación directa.",
+  "description": "CTR Calculadora: genera documentos comerciales y métricas de negocio con vista previa y exportación directa.",
   "category": "business",
   "icon": "fx-business",
   "archetype": "calculator",
@@ -45,8 +45,8 @@ export const CTR_CALCULATOR_DEFINITION: ToolDefinition = {
 
 export const CTR_CALCULATOR_MANIFEST: FeatureManifest = {
   id: 'ctr-calculator',
-  title: "CTR Calculator",
-  shortDescription: "CTR Calculator Click-through rate from impressions and clicks",
+  title: "CTR Calculadora",
+  shortDescription: "CTR Calculadora: genera documentos comerciales y métricas de negocio con vista previa y exportación directa.",
   category: 'business',
   experienceKind: 'calculator',
   route: 'tool/ctr-calculator',

@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const GRID_CALCULATOR_DEFINITION: ToolDefinition = {
   "id": "grid-calculator",
-  "name": "8px Grid Calculator",
-  "shortDescription": "8px Grid Calculator Snap sizes to an 8-point (or any) grid",
-  "description": "8px Grid Calculator Snap sizes to an 8-point (or any) grid",
+  "name": "8px Rejilla Calculadora",
+  "shortDescription": "8px Rejilla Calculadora: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
+  "description": "8px Rejilla Calculadora: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   "category": "developer",
   "icon": "fx-dev",
   "archetype": "calculator",
@@ -45,8 +45,8 @@ export const GRID_CALCULATOR_DEFINITION: ToolDefinition = {
 
 export const GRID_CALCULATOR_MANIFEST: FeatureManifest = {
   id: 'grid-calculator',
-  title: "8px Grid Calculator",
-  shortDescription: "8px Grid Calculator Snap sizes to an 8-point (or any) grid",
+  title: "8px Rejilla Calculadora",
+  shortDescription: "8px Rejilla Calculadora: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   category: 'developer',
   experienceKind: 'calculator',
   route: 'tool/grid-calculator',

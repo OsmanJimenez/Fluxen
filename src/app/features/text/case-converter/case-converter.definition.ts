@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const CASE_CONVERTER_DEFINITION: ToolDefinition = {
   "id": "case-converter",
-  "name": "Case Converter",
-  "shortDescription": "Case Converter 100% local en tu navegador sin subir datos a servidores.",
-  "description": "Case Converter 100% local en tu navegador sin subir datos a servidores.",
+  "name": "Conversor de mayúsculas",
+  "shortDescription": "Transforma texto entre mayúsculas, minúsculas, título y formatos de código.",
+  "description": "Transforma texto entre mayúsculas, minúsculas, título y formatos de código.",
   "category": "text",
   "icon": "fx-text",
   "archetype": "text-transform",
@@ -46,8 +46,8 @@ export const CASE_CONVERTER_DEFINITION: ToolDefinition = {
 
 export const CASE_CONVERTER_MANIFEST: FeatureManifest = {
   id: 'case-converter',
-  title: "Case Converter",
-  shortDescription: "Case Converter 100% local en tu navegador sin subir datos a servidores.",
+  title: "Conversor de mayúsculas",
+  shortDescription: "Transforma texto entre mayúsculas, minúsculas, título y formatos de código.",
   category: 'text',
   experienceKind: 'transformer',
   route: 'tool/case-converter',

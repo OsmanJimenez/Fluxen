@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const KEY_PAIR_GENERATOR_DEFINITION: ToolDefinition = {
   "id": "key-pair-generator",
-  "name": "Key Pair Generator",
-  "shortDescription": "Key Pair Generator Ed25519, RSA and ECDSA keys as OpenSSH, PEM and JWK",
-  "description": "Key Pair Generator Ed25519, RSA and ECDSA keys as OpenSSH, PEM and JWK",
+  "name": "Par de claves Generador",
+  "shortDescription": "Par de claves Generador: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
+  "description": "Par de claves Generador: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   "category": "developer",
   "icon": "fx-dev",
   "archetype": "generator",
@@ -46,8 +46,8 @@ export const KEY_PAIR_GENERATOR_DEFINITION: ToolDefinition = {
 
 export const KEY_PAIR_GENERATOR_MANIFEST: FeatureManifest = {
   id: 'key-pair-generator',
-  title: "Key Pair Generator",
-  shortDescription: "Key Pair Generator Ed25519, RSA and ECDSA keys as OpenSSH, PEM and JWK",
+  title: "Par de claves Generador",
+  shortDescription: "Par de claves Generador: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   category: 'developer',
   experienceKind: 'generator',
   route: 'tool/key-pair-generator',

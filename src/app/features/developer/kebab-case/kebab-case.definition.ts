@@ -4,8 +4,8 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 export const KEBAB_CASE_DEFINITION: ToolDefinition = {
   "id": "kebab-case",
   "name": "kebab-case",
-  "shortDescription": "Text kebab-case Convert text to kebab-case",
-  "description": "Text kebab-case Convert text to kebab-case",
+  "shortDescription": "kebab-case: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
+  "description": "kebab-case: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   "category": "developer",
   "icon": "fx-dev",
   "archetype": "text-transform",
@@ -47,7 +47,7 @@ export const KEBAB_CASE_DEFINITION: ToolDefinition = {
 export const KEBAB_CASE_MANIFEST: FeatureManifest = {
   id: 'kebab-case',
   title: "kebab-case",
-  shortDescription: "Text kebab-case Convert text to kebab-case",
+  shortDescription: "kebab-case: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   category: 'developer',
   experienceKind: 'transformer',
   route: 'tool/kebab-case',

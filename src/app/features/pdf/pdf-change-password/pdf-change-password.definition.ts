@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const PDF_CHANGE_PASSWORD_DEFINITION: ToolDefinition = {
   "id": "pdf-change-password",
-  "name": "Change PDF Password",
-  "shortDescription": "PDF Change PDF Password Replace the password or permissions of a protected PDF",
-  "description": "PDF Change PDF Password Replace the password or permissions of a protected PDF",
+  "name": "Cambiar contraseña PDF",
+  "shortDescription": "Cambio de clave PDF (requiere motor nativo externo; estado documentado).",
+  "description": "Cambio de clave PDF (requiere motor nativo externo; estado documentado).",
   "category": "pdf",
   "icon": "fx-pdf",
   "archetype": "file-workspace",
@@ -46,8 +46,8 @@ export const PDF_CHANGE_PASSWORD_DEFINITION: ToolDefinition = {
 
 export const PDF_CHANGE_PASSWORD_MANIFEST: FeatureManifest = {
   id: 'pdf-change-password',
-  title: "Change PDF Password",
-  shortDescription: "PDF Change PDF Password Replace the password or permissions of a protected PDF",
+  title: "Cambiar contraseña PDF",
+  shortDescription: "Cambio de clave PDF (requiere motor nativo externo; estado documentado).",
   category: 'pdf',
   experienceKind: 'transformer',
   route: 'tool/pdf-change-password',

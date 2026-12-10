@@ -228,4 +228,69 @@ export const FLUXEN_ICONS: readonly AtralumeIconDefinition[] = [
       'M18 18h3v3h-3z',
     ],
   },
+  {
+    name: 'fx-crop',
+    category: 'actions',
+    paths: ['M6 2v14a2 2 0 0 0 2 2h14', 'M18 22V8a2 2 0 0 0-2-2H2'],
+  },
+  {
+    name: 'fx-rotate',
+    category: 'actions',
+    paths: ['M21 12a9 9 0 1 1-3-6.7L21 8', 'M21 3v5h-5'],
+  },
+  {
+    name: 'fx-compress',
+    category: 'actions',
+    paths: ['M4 14h6v6', 'M20 10h-6V4', 'M14 10l7-7', 'M3 21l7-7'],
+  },
+  {
+    name: 'fx-convert',
+    category: 'actions',
+    paths: ['M17 1l4 4-4 4', 'M3 11V9a4 4 0 0 1 4-4h14', 'M7 23l-4-4 4-4', 'M21 13v2a4 4 0 0 1-4 4H3'],
+  },
+  {
+    name: 'fx-lock',
+    category: 'security',
+    paths: ['M5 11h14v10H5z', 'M7 11V7a5 5 0 0 1 10 0v4'],
+  },
+  {
+    name: 'fx-diff',
+    category: 'actions',
+    paths: ['M12 3v18', 'M4 8h4', 'M6 6v4', 'M16 16h4'],
+  },
+  {
+    name: 'fx-analyze',
+    category: 'actions',
+    paths: ['M3 3v18h18', 'M7 14l4-4 4 3 5-6'],
+  },
+  {
+    name: 'fx-sparkles',
+    category: 'actions',
+    paths: ['M12 3l1.8 4.8L19 9.5l-5.2 1.7L12 16l-1.8-4.8L5 9.5l5.2-1.7L12 3z', 'M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16z'],
+  },
+  {
+    name: 'fx-edit',
+    category: 'actions',
+    paths: ['M12 20h9', 'M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z'],
+  },
+  {
+    name: 'fx-organize',
+    category: 'actions',
+    paths: ['M3 6h7v5H3z', 'M14 6h7v5h-7z', 'M3 14h7v5H3z', 'M14 14h7v5h-7z'],
+  },
+  {
+    name: 'fx-grid',
+    category: 'navigation',
+    paths: ['M3 3h7v7H3z', 'M14 3h7v7h-7z', 'M3 14h7v7H3z', 'M14 14h7v7h-7z'],
+  },
+  {
+    name: 'fx-list',
+    category: 'navigation',
+    paths: ['M8 6h13', 'M8 12h13', 'M8 18h13', 'M3 6h.01', 'M3 12h.01', 'M3 18h.01'],
+  },
+  {
+    name: 'fx-chevron-right',
+    category: 'navigation',
+    paths: ['M9 18l6-6-6-6'],
+  },
 ];

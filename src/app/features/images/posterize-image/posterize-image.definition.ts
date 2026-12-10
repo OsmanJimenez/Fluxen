@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const POSTERIZE_IMAGE_DEFINITION: ToolDefinition = {
   "id": "posterize-image",
-  "name": "Posterize Image",
-  "shortDescription": "Image Posterize Image Reduce to a few color levels",
-  "description": "Image Posterize Image Reduce to a few color levels",
+  "name": "Posterize Imagen",
+  "shortDescription": "Posterize Imagen: procesa y transforma imágenes con vista previa y exportación directa.",
+  "description": "Posterize Imagen: procesa y transforma imágenes con vista previa y exportación directa.",
   "category": "images",
   "icon": "fx-image",
   "archetype": "file-workspace",
@@ -57,8 +57,8 @@ export const POSTERIZE_IMAGE_DEFINITION: ToolDefinition = {
 
 export const POSTERIZE_IMAGE_MANIFEST: FeatureManifest = {
   id: 'posterize-image',
-  title: "Posterize Image",
-  shortDescription: "Image Posterize Image Reduce to a few color levels",
+  title: "Posterize Imagen",
+  shortDescription: "Posterize Imagen: procesa y transforma imágenes con vista previa y exportación directa.",
   category: 'images',
   experienceKind: 'transformer',
   route: 'tool/posterize-image',

@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const VIDEO_RESIZE_DEFINITION: ToolDefinition = {
   "id": "video-resize",
-  "name": "Resize Video",
-  "shortDescription": "Video Resize Video Scale a video down to any size",
-  "description": "Video Resize Video Scale a video down to any size",
+  "name": "Redimensionar Video",
+  "shortDescription": "Redimensionar Video: edita, recorta y convierte archivos de video con vista previa y exportación directa.",
+  "description": "Redimensionar Video: edita, recorta y convierte archivos de video con vista previa y exportación directa.",
   "category": "video",
   "icon": "fx-video",
   "archetype": "file-workspace",
@@ -45,8 +45,8 @@ export const VIDEO_RESIZE_DEFINITION: ToolDefinition = {
 
 export const VIDEO_RESIZE_MANIFEST: FeatureManifest = {
   id: 'video-resize',
-  title: "Resize Video",
-  shortDescription: "Video Resize Video Scale a video down to any size",
+  title: "Redimensionar Video",
+  shortDescription: "Redimensionar Video: edita, recorta y convierte archivos de video con vista previa y exportación directa.",
   category: 'video',
   experienceKind: 'transformer',
   route: 'tool/video-resize',

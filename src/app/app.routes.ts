@@ -7,7 +7,13 @@ export const routes: Routes = [
     path: '',
     loadComponent: () =>
       import('./features/home/home.component').then((m) => m.HomeComponent),
-    title: 'Fluxen — Suite universal local de archivos',
+    title: 'Fluxen — Centro de productividad digital local',
+  },
+  {
+    path: 'catalog',
+    loadComponent: () =>
+      import('./features/catalog/catalog.component').then((m) => m.CatalogComponent),
+    title: 'Catálogo de herramientas — Fluxen',
   },
   ...buildFeatureRoutes(),
   {

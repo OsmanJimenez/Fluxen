@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const MORSE_CODE_DEFINITION: ToolDefinition = {
   "id": "morse-code",
-  "name": "Morse Code Translator",
-  "shortDescription": "Text Morse Code Translator Text ⇄ Morse code",
-  "description": "Text Morse Code Translator Text ⇄ Morse code",
+  "name": "Morse Code Traductor",
+  "shortDescription": "Morse Code Traductor: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
+  "description": "Morse Code Traductor: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   "category": "developer",
   "icon": "fx-dev",
   "archetype": "text-transform",
@@ -46,8 +46,8 @@ export const MORSE_CODE_DEFINITION: ToolDefinition = {
 
 export const MORSE_CODE_MANIFEST: FeatureManifest = {
   id: 'morse-code',
-  title: "Morse Code Translator",
-  shortDescription: "Text Morse Code Translator Text ⇄ Morse code",
+  title: "Morse Code Traductor",
+  shortDescription: "Morse Code Traductor: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   category: 'developer',
   experienceKind: 'transformer',
   route: 'tool/morse-code',

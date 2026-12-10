@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const PDF_VERSION_DEFINITION: ToolDefinition = {
   "id": "pdf-version",
-  "name": "PDF Version Checker",
-  "shortDescription": "PDF PDF Version Checker PDF version, encryption, tagging and fast web view",
-  "description": "PDF PDF Version Checker PDF version, encryption, tagging and fast web view",
+  "name": "PDF Version Verificador",
+  "shortDescription": "PDF Version Verificador: gestiona y transforma documentos pdf con vista previa y exportación directa.",
+  "description": "PDF Version Verificador: gestiona y transforma documentos pdf con vista previa y exportación directa.",
   "category": "pdf",
   "icon": "fx-pdf",
   "archetype": "file-workspace",
@@ -45,8 +45,8 @@ export const PDF_VERSION_DEFINITION: ToolDefinition = {
 
 export const PDF_VERSION_MANIFEST: FeatureManifest = {
   id: 'pdf-version',
-  title: "PDF Version Checker",
-  shortDescription: "PDF PDF Version Checker PDF version, encryption, tagging and fast web view",
+  title: "PDF Version Verificador",
+  shortDescription: "PDF Version Verificador: gestiona y transforma documentos pdf con vista previa y exportación directa.",
   category: 'pdf',
   experienceKind: 'transformer',
   route: 'tool/pdf-version',

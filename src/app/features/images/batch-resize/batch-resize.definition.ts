@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const BATCH_RESIZE_DEFINITION: ToolDefinition = {
   "id": "batch-resize",
-  "name": "Batch Resize",
-  "shortDescription": "Image Batch Resize Resize dozens of images at once",
-  "description": "Image Batch Resize Resize dozens of images at once",
+  "name": "Batch Redimensionar",
+  "shortDescription": "Batch Redimensionar: procesa y transforma imágenes con vista previa y exportación directa.",
+  "description": "Batch Redimensionar: procesa y transforma imágenes con vista previa y exportación directa.",
   "category": "images",
   "icon": "fx-image",
   "archetype": "file-workspace",
@@ -47,8 +47,8 @@ export const BATCH_RESIZE_DEFINITION: ToolDefinition = {
 
 export const BATCH_RESIZE_MANIFEST: FeatureManifest = {
   id: 'batch-resize',
-  title: "Batch Resize",
-  shortDescription: "Image Batch Resize Resize dozens of images at once",
+  title: "Batch Redimensionar",
+  shortDescription: "Batch Redimensionar: procesa y transforma imágenes con vista previa y exportación directa.",
   category: 'images',
   experienceKind: 'transformer',
   route: 'tool/batch-resize',

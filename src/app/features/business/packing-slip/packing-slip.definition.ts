@@ -4,8 +4,8 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 export const PACKING_SLIP_DEFINITION: ToolDefinition = {
   "id": "packing-slip",
   "name": "Packing Slip",
-  "shortDescription": "Packing Slip Shipment contents without prices",
-  "description": "Packing Slip Shipment contents without prices",
+  "shortDescription": "Packing Slip: genera documentos comerciales y métricas de negocio con vista previa y exportación directa.",
+  "description": "Packing Slip: genera documentos comerciales y métricas de negocio con vista previa y exportación directa.",
   "category": "business",
   "icon": "fx-business",
   "archetype": "business-doc",
@@ -46,7 +46,7 @@ export const PACKING_SLIP_DEFINITION: ToolDefinition = {
 export const PACKING_SLIP_MANIFEST: FeatureManifest = {
   id: 'packing-slip',
   title: "Packing Slip",
-  shortDescription: "Packing Slip Shipment contents without prices",
+  shortDescription: "Packing Slip: genera documentos comerciales y métricas de negocio con vista previa y exportación directa.",
   category: 'business',
   experienceKind: 'generator',
   route: 'tool/packing-slip',

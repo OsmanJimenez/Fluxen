@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const ROI_CALCULATOR_DEFINITION: ToolDefinition = {
   "id": "roi-calculator",
-  "name": "ROI Calculator",
-  "shortDescription": "ROI Calculator Return on investment, with annualized return",
-  "description": "ROI Calculator Return on investment, with annualized return",
+  "name": "ROI Calculadora",
+  "shortDescription": "ROI Calculadora: calcula, convierte o genera resultados al instante con vista previa y exportación directa.",
+  "description": "ROI Calculadora: calcula, convierte o genera resultados al instante con vista previa y exportación directa.",
   "category": "utilities",
   "icon": "fx-calculator",
   "archetype": "calculator",
@@ -45,8 +45,8 @@ export const ROI_CALCULATOR_DEFINITION: ToolDefinition = {
 
 export const ROI_CALCULATOR_MANIFEST: FeatureManifest = {
   id: 'roi-calculator',
-  title: "ROI Calculator",
-  shortDescription: "ROI Calculator Return on investment, with annualized return",
+  title: "ROI Calculadora",
+  shortDescription: "ROI Calculadora: calcula, convierte o genera resultados al instante con vista previa y exportación directa.",
   category: 'utilities',
   experienceKind: 'calculator',
   route: 'tool/roi-calculator',

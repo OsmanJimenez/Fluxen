@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const IMAGE_COMPRESS_DEFINITION: ToolDefinition = {
   "id": "image-compress",
-  "name": "Comprimir imágenes",
-  "shortDescription": "Reduce el peso de imágenes con comparación visual antes y después.",
-  "description": "Optimiza una o varias imágenes ajustando calidad, formato y lado máximo con deslizador visual comparativo.",
+  "name": "Comprimir imagen",
+  "shortDescription": "Reduce el peso de tus imágenes ajustando calidad y formato.",
+  "description": "Reduce el peso de tus imágenes ajustando calidad y formato.",
   "category": "images",
   "icon": "fx-image",
   "inputFormats": [
@@ -77,6 +77,7 @@ export const IMAGE_COMPRESS_DEFINITION: ToolDefinition = {
     }
   ],
   "keywords": [
+    "comprimir imágenes",
     "comprimir",
     "reducir",
     "peso",
@@ -89,8 +90,8 @@ export const IMAGE_COMPRESS_DEFINITION: ToolDefinition = {
 
 export const IMAGE_COMPRESS_MANIFEST: FeatureManifest = {
   id: 'image-compress',
-  title: "Comprimir imágenes",
-  shortDescription: "Reduce el peso de imágenes con comparación visual antes y después.",
+  title: "Comprimir imagen",
+  shortDescription: "Reduce el peso de tus imágenes ajustando calidad y formato.",
   category: 'images',
   experienceKind: 'transformer',
   route: 'tool/image-compress',

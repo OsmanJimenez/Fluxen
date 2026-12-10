@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const VIEWPORT_CALCULATOR_DEFINITION: ToolDefinition = {
   "id": "viewport-calculator",
-  "name": "Viewport Unit Calculator",
-  "shortDescription": "Viewport Unit Calculator vw, vh, vmin and vmax to pixels",
-  "description": "Viewport Unit Calculator vw, vh, vmin and vmax to pixels",
+  "name": "Unidades de viewport Calculadora",
+  "shortDescription": "Unidades de viewport Calculadora: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
+  "description": "Unidades de viewport Calculadora: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   "category": "developer",
   "icon": "fx-dev",
   "archetype": "calculator",
@@ -45,8 +45,8 @@ export const VIEWPORT_CALCULATOR_DEFINITION: ToolDefinition = {
 
 export const VIEWPORT_CALCULATOR_MANIFEST: FeatureManifest = {
   id: 'viewport-calculator',
-  title: "Viewport Unit Calculator",
-  shortDescription: "Viewport Unit Calculator vw, vh, vmin and vmax to pixels",
+  title: "Unidades de viewport Calculadora",
+  shortDescription: "Unidades de viewport Calculadora: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   category: 'developer',
   experienceKind: 'calculator',
   route: 'tool/viewport-calculator',

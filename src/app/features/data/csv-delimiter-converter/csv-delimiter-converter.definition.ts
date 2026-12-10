@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const CSV_DELIMITER_CONVERTER_DEFINITION: ToolDefinition = {
   "id": "csv-delimiter-converter",
-  "name": "CSV Delimiter Converter",
-  "shortDescription": "CSV CSV Delimiter Converter Switch between comma, semicolon, tab and pipe",
-  "description": "CSV CSV Delimiter Converter Switch between comma, semicolon, tab and pipe",
+  "name": "CSV Delimiter Conversor",
+  "shortDescription": "CSV Delimiter Conversor: convierte, valida y analiza datos estructurados con vista previa y exportación directa.",
+  "description": "CSV Delimiter Conversor: convierte, valida y analiza datos estructurados con vista previa y exportación directa.",
   "category": "data",
   "icon": "fx-data",
   "archetype": "text-transform",
@@ -47,8 +47,8 @@ export const CSV_DELIMITER_CONVERTER_DEFINITION: ToolDefinition = {
 
 export const CSV_DELIMITER_CONVERTER_MANIFEST: FeatureManifest = {
   id: 'csv-delimiter-converter',
-  title: "CSV Delimiter Converter",
-  shortDescription: "CSV CSV Delimiter Converter Switch between comma, semicolon, tab and pipe",
+  title: "CSV Delimiter Conversor",
+  shortDescription: "CSV Delimiter Conversor: convierte, valida y analiza datos estructurados con vista previa y exportación directa.",
   category: 'data',
   experienceKind: 'transformer',
   route: 'tool/csv-delimiter-converter',

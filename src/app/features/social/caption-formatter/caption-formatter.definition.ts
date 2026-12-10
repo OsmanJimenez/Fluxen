@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const CAPTION_FORMATTER_DEFINITION: ToolDefinition = {
   "id": "caption-formatter",
-  "name": "Caption Formatter",
-  "shortDescription": "Caption Formatter 100% local en tu navegador sin subir datos a servidores.",
-  "description": "Caption Formatter 100% local en tu navegador sin subir datos a servidores.",
+  "name": "Caption Formateador",
+  "shortDescription": "Caption Formateador: prepara gráficos y contenidos para redes sociales con vista previa y exportación directa.",
+  "description": "Caption Formateador: prepara gráficos y contenidos para redes sociales con vista previa y exportación directa.",
   "category": "social",
   "icon": "fx-social",
   "archetype": "text-transform",
@@ -46,8 +46,8 @@ export const CAPTION_FORMATTER_DEFINITION: ToolDefinition = {
 
 export const CAPTION_FORMATTER_MANIFEST: FeatureManifest = {
   id: 'caption-formatter',
-  title: "Caption Formatter",
-  shortDescription: "Caption Formatter 100% local en tu navegador sin subir datos a servidores.",
+  title: "Caption Formateador",
+  shortDescription: "Caption Formateador: prepara gráficos y contenidos para redes sociales con vista previa y exportación directa.",
   category: 'social',
   experienceKind: 'transformer',
   route: 'tool/caption-formatter',

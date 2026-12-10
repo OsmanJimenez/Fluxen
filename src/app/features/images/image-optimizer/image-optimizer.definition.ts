@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const IMAGE_OPTIMIZER_DEFINITION: ToolDefinition = {
   "id": "image-optimizer",
-  "name": "Image Optimizer",
-  "shortDescription": "Image Image Optimizer One-click WebP optimization for the web",
-  "description": "Image Image Optimizer One-click WebP optimization for the web",
+  "name": "Imagen Optimizador",
+  "shortDescription": "Imagen Optimizador: procesa y transforma imágenes con vista previa y exportación directa.",
+  "description": "Imagen Optimizador: procesa y transforma imágenes con vista previa y exportación directa.",
   "category": "images",
   "icon": "fx-image",
   "archetype": "file-workspace",
@@ -47,8 +47,8 @@ export const IMAGE_OPTIMIZER_DEFINITION: ToolDefinition = {
 
 export const IMAGE_OPTIMIZER_MANIFEST: FeatureManifest = {
   id: 'image-optimizer',
-  title: "Image Optimizer",
-  shortDescription: "Image Image Optimizer One-click WebP optimization for the web",
+  title: "Imagen Optimizador",
+  shortDescription: "Imagen Optimizador: procesa y transforma imágenes con vista previa y exportación directa.",
   category: 'images',
   experienceKind: 'transformer',
   route: 'tool/image-optimizer',

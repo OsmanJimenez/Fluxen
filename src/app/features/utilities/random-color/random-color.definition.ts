@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const RANDOM_COLOR_DEFINITION: ToolDefinition = {
   "id": "random-color",
-  "name": "Random Color Generator",
-  "shortDescription": "Random Color Generator Random colors with HEX, RGB and HSL",
-  "description": "Random Color Generator Random colors with HEX, RGB and HSL",
+  "name": "Aleatorio Color Generador",
+  "shortDescription": "Aleatorio Color Generador: calcula, convierte o genera resultados al instante con vista previa y exportación directa.",
+  "description": "Aleatorio Color Generador: calcula, convierte o genera resultados al instante con vista previa y exportación directa.",
   "category": "utilities",
   "icon": "fx-calculator",
   "archetype": "calculator",
@@ -45,8 +45,8 @@ export const RANDOM_COLOR_DEFINITION: ToolDefinition = {
 
 export const RANDOM_COLOR_MANIFEST: FeatureManifest = {
   id: 'random-color',
-  title: "Random Color Generator",
-  shortDescription: "Random Color Generator Random colors with HEX, RGB and HSL",
+  title: "Aleatorio Color Generador",
+  shortDescription: "Aleatorio Color Generador: calcula, convierte o genera resultados al instante con vista previa y exportación directa.",
   category: 'utilities',
   experienceKind: 'calculator',
   route: 'tool/random-color',

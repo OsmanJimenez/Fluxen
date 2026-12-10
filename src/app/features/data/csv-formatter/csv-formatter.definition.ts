@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const CSV_FORMATTER_DEFINITION: ToolDefinition = {
   "id": "csv-formatter",
-  "name": "CSV Formatter",
-  "shortDescription": "CSV CSV Formatter Normalize quoting, trim cells and fix line endings",
-  "description": "CSV CSV Formatter Normalize quoting, trim cells and fix line endings",
+  "name": "CSV Formateador",
+  "shortDescription": "CSV Formateador: convierte, valida y analiza datos estructurados con vista previa y exportación directa.",
+  "description": "CSV Formateador: convierte, valida y analiza datos estructurados con vista previa y exportación directa.",
   "category": "data",
   "icon": "fx-data",
   "archetype": "text-transform",
@@ -46,8 +46,8 @@ export const CSV_FORMATTER_DEFINITION: ToolDefinition = {
 
 export const CSV_FORMATTER_MANIFEST: FeatureManifest = {
   id: 'csv-formatter',
-  title: "CSV Formatter",
-  shortDescription: "CSV CSV Formatter Normalize quoting, trim cells and fix line endings",
+  title: "CSV Formateador",
+  shortDescription: "CSV Formateador: convierte, valida y analiza datos estructurados con vista previa y exportación directa.",
   category: 'data',
   experienceKind: 'transformer',
   route: 'tool/csv-formatter',

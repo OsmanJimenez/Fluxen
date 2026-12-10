@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const X_POST_IMAGE_DEFINITION: ToolDefinition = {
   "id": "x-post-image",
-  "name": "X / Twitter Post Image (1600×900)",
-  "shortDescription": "Image X / Twitter Post Image (1600×900) In-feed images that don’t get cropped",
-  "description": "Image X / Twitter Post Image (1600×900) In-feed images that don’t get cropped",
+  "name": "X / Twitter Post Imagen (1600×900)",
+  "shortDescription": "X / Twitter Post Imagen (1600×900): prepara gráficos y contenidos para redes sociales con vista previa y exportación directa.",
+  "description": "X / Twitter Post Imagen (1600×900): prepara gráficos y contenidos para redes sociales con vista previa y exportación directa.",
   "category": "social",
   "icon": "fx-social",
   "archetype": "generator",
@@ -46,8 +46,8 @@ export const X_POST_IMAGE_DEFINITION: ToolDefinition = {
 
 export const X_POST_IMAGE_MANIFEST: FeatureManifest = {
   id: 'x-post-image',
-  title: "X / Twitter Post Image (1600×900)",
-  shortDescription: "Image X / Twitter Post Image (1600×900) In-feed images that don’t get cropped",
+  title: "X / Twitter Post Imagen (1600×900)",
+  shortDescription: "X / Twitter Post Imagen (1600×900): prepara gráficos y contenidos para redes sociales con vista previa y exportación directa.",
   category: 'social',
   experienceKind: 'generator',
   route: 'tool/x-post-image',

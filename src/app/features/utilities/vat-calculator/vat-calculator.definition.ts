@@ -4,8 +4,8 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 export const VAT_CALCULATOR_DEFINITION: ToolDefinition = {
   "id": "vat-calculator",
   "name": "VAT / GST / Sales Tax",
-  "shortDescription": "VAT / GST / Sales Tax Add or remove tax from a price",
-  "description": "VAT / GST / Sales Tax Add or remove tax from a price",
+  "shortDescription": "VAT / GST / Sales Tax: calcula, convierte o genera resultados al instante con vista previa y exportación directa.",
+  "description": "VAT / GST / Sales Tax: calcula, convierte o genera resultados al instante con vista previa y exportación directa.",
   "category": "utilities",
   "icon": "fx-calculator",
   "archetype": "calculator",
@@ -46,7 +46,7 @@ export const VAT_CALCULATOR_DEFINITION: ToolDefinition = {
 export const VAT_CALCULATOR_MANIFEST: FeatureManifest = {
   id: 'vat-calculator',
   title: "VAT / GST / Sales Tax",
-  shortDescription: "VAT / GST / Sales Tax Add or remove tax from a price",
+  shortDescription: "VAT / GST / Sales Tax: calcula, convierte o genera resultados al instante con vista previa y exportación directa.",
   category: 'utilities',
   experienceKind: 'calculator',
   route: 'tool/vat-calculator',

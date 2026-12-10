@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const FRACTION_CALCULATOR_DEFINITION: ToolDefinition = {
   "id": "fraction-calculator",
-  "name": "Fraction Calculator",
-  "shortDescription": "Fraction Calculator Add, subtract, multiply and divide fractions",
-  "description": "Fraction Calculator Add, subtract, multiply and divide fractions",
+  "name": "Fracciones Calculadora",
+  "shortDescription": "Fracciones Calculadora: calcula, convierte o genera resultados al instante con vista previa y exportación directa.",
+  "description": "Fracciones Calculadora: calcula, convierte o genera resultados al instante con vista previa y exportación directa.",
   "category": "utilities",
   "icon": "fx-calculator",
   "archetype": "calculator",
@@ -45,8 +45,8 @@ export const FRACTION_CALCULATOR_DEFINITION: ToolDefinition = {
 
 export const FRACTION_CALCULATOR_MANIFEST: FeatureManifest = {
   id: 'fraction-calculator',
-  title: "Fraction Calculator",
-  shortDescription: "Fraction Calculator Add, subtract, multiply and divide fractions",
+  title: "Fracciones Calculadora",
+  shortDescription: "Fracciones Calculadora: calcula, convierte o genera resultados al instante con vista previa y exportación directa.",
   category: 'utilities',
   experienceKind: 'calculator',
   route: 'tool/fraction-calculator',

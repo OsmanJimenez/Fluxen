@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const UTM_CLEANER_DEFINITION: ToolDefinition = {
   "id": "utm-cleaner",
-  "name": "UTM Cleaner",
-  "shortDescription": "UTM Cleaner Remove UTM campaign parameters from a link",
-  "description": "UTM Cleaner Remove UTM campaign parameters from a link",
+  "name": "UTM Limpiador",
+  "shortDescription": "UTM Limpiador: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
+  "description": "UTM Limpiador: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   "category": "developer",
   "icon": "fx-dev",
   "archetype": "text-transform",
@@ -46,8 +46,8 @@ export const UTM_CLEANER_DEFINITION: ToolDefinition = {
 
 export const UTM_CLEANER_MANIFEST: FeatureManifest = {
   id: 'utm-cleaner',
-  title: "UTM Cleaner",
-  shortDescription: "UTM Cleaner Remove UTM campaign parameters from a link",
+  title: "UTM Limpiador",
+  shortDescription: "UTM Limpiador: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   category: 'developer',
   experienceKind: 'transformer',
   route: 'tool/utm-cleaner',

@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const PDF_SCREENSHOT_DEFINITION: ToolDefinition = {
   "id": "pdf-screenshot",
-  "name": "PDF Screenshot",
-  "shortDescription": "PDF PDF Screenshot Capture a region of a page as a crisp PNG",
-  "description": "PDF PDF Screenshot Capture a region of a page as a crisp PNG",
+  "name": "Captura de región PDF",
+  "shortDescription": "Selecciona y exporta una zona rectangular concreta de una página PDF.",
+  "description": "Selecciona y exporta una zona rectangular concreta de una página PDF.",
   "category": "pdf",
   "icon": "fx-pdf",
   "archetype": "pdf-session",
@@ -45,8 +45,8 @@ export const PDF_SCREENSHOT_DEFINITION: ToolDefinition = {
 
 export const PDF_SCREENSHOT_MANIFEST: FeatureManifest = {
   id: 'pdf-screenshot',
-  title: "PDF Screenshot",
-  shortDescription: "PDF PDF Screenshot Capture a region of a page as a crisp PNG",
+  title: "Captura de región PDF",
+  shortDescription: "Selecciona y exporta una zona rectangular concreta de una página PDF.",
   category: 'pdf',
   experienceKind: 'capturer',
   route: 'tool/pdf-screenshot',

@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const LINE_NUMBERS_DEFINITION: ToolDefinition = {
   "id": "line-numbers",
-  "name": "Line Numbers",
-  "shortDescription": "Text Line Numbers Add or remove line numbers",
-  "description": "Text Line Numbers Add or remove line numbers",
+  "name": "Línea Números",
+  "shortDescription": "Línea Números: analiza, limpia y transforma texto con vista previa y exportación directa.",
+  "description": "Línea Números: analiza, limpia y transforma texto con vista previa y exportación directa.",
   "category": "text",
   "icon": "fx-text",
   "archetype": "text-transform",
@@ -46,8 +46,8 @@ export const LINE_NUMBERS_DEFINITION: ToolDefinition = {
 
 export const LINE_NUMBERS_MANIFEST: FeatureManifest = {
   id: 'line-numbers',
-  title: "Line Numbers",
-  shortDescription: "Text Line Numbers Add or remove line numbers",
+  title: "Línea Números",
+  shortDescription: "Línea Números: analiza, limpia y transforma texto con vista previa y exportación directa.",
   category: 'text',
   experienceKind: 'transformer',
   route: 'tool/line-numbers',

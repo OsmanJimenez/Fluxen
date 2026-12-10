@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const JSON_MINIFIER_DEFINITION: ToolDefinition = {
   "id": "json-minifier",
-  "name": "JSON Minifier",
-  "shortDescription": "JSON JSON Minifier Remove whitespace and see the size saved",
-  "description": "JSON JSON Minifier Remove whitespace and see the size saved",
+  "name": "JSON Minificador",
+  "shortDescription": "JSON Minificador: convierte, valida y analiza datos estructurados con vista previa y exportación directa.",
+  "description": "JSON Minificador: convierte, valida y analiza datos estructurados con vista previa y exportación directa.",
   "category": "data",
   "icon": "fx-data",
   "archetype": "text-transform",
@@ -46,8 +46,8 @@ export const JSON_MINIFIER_DEFINITION: ToolDefinition = {
 
 export const JSON_MINIFIER_MANIFEST: FeatureManifest = {
   id: 'json-minifier',
-  title: "JSON Minifier",
-  shortDescription: "JSON JSON Minifier Remove whitespace and see the size saved",
+  title: "JSON Minificador",
+  shortDescription: "JSON Minificador: convierte, valida y analiza datos estructurados con vista previa y exportación directa.",
   category: 'data',
   experienceKind: 'transformer',
   route: 'tool/json-minifier',

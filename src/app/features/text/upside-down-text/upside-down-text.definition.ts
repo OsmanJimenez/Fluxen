@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const UPSIDE_DOWN_TEXT_DEFINITION: ToolDefinition = {
   "id": "upside-down-text",
-  "name": "Upside Down Text",
-  "shortDescription": "Upside Down Text Flip text upside down (ʇxǝʇ uʍop ǝpısdn)",
-  "description": "Upside Down Text Flip text upside down (ʇxǝʇ uʍop ǝpısdn)",
+  "name": "Invertido Texto",
+  "shortDescription": "Invertido Texto: analiza, limpia y transforma texto con vista previa y exportación directa.",
+  "description": "Invertido Texto: analiza, limpia y transforma texto con vista previa y exportación directa.",
   "category": "text",
   "icon": "fx-text",
   "archetype": "text-transform",
@@ -47,8 +47,8 @@ export const UPSIDE_DOWN_TEXT_DEFINITION: ToolDefinition = {
 
 export const UPSIDE_DOWN_TEXT_MANIFEST: FeatureManifest = {
   id: 'upside-down-text',
-  title: "Upside Down Text",
-  shortDescription: "Upside Down Text Flip text upside down (ʇxǝʇ uʍop ǝpısdn)",
+  title: "Invertido Texto",
+  shortDescription: "Invertido Texto: analiza, limpia y transforma texto con vista previa y exportación directa.",
   category: 'text',
   experienceKind: 'transformer',
   route: 'tool/upside-down-text',

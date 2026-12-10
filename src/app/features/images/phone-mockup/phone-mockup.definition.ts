@@ -4,8 +4,8 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 export const PHONE_MOCKUP_DEFINITION: ToolDefinition = {
   "id": "phone-mockup",
   "name": "Phone Mockup",
-  "shortDescription": "Image Phone Mockup Screenshot inside a modern phone frame",
-  "description": "Image Phone Mockup Screenshot inside a modern phone frame",
+  "shortDescription": "Phone Mockup: procesa y transforma imágenes con vista previa y exportación directa.",
+  "description": "Phone Mockup: procesa y transforma imágenes con vista previa y exportación directa.",
   "category": "images",
   "icon": "fx-image",
   "archetype": "file-workspace",
@@ -48,7 +48,7 @@ export const PHONE_MOCKUP_DEFINITION: ToolDefinition = {
 export const PHONE_MOCKUP_MANIFEST: FeatureManifest = {
   id: 'phone-mockup',
   title: "Phone Mockup",
-  shortDescription: "Image Phone Mockup Screenshot inside a modern phone frame",
+  shortDescription: "Phone Mockup: procesa y transforma imágenes con vista previa y exportación directa.",
   category: 'images',
   experienceKind: 'transformer',
   route: 'tool/phone-mockup',

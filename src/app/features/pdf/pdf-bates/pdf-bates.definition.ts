@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const PDF_BATES_DEFINITION: ToolDefinition = {
   "id": "pdf-bates",
-  "name": "Bates Numbering",
-  "shortDescription": "Sequential legal numbering like ACME-000001",
-  "description": "Sequential legal numbering like ACME-000001",
+  "name": "Numeración Bates PDF",
+  "shortDescription": "Aplica numeración secuencial legal con prefijo y relleno numérico.",
+  "description": "Aplica numeración secuencial legal con prefijo y relleno numérico.",
   "category": "pdf",
   "icon": "fx-pdf",
   "archetype": "file-workspace",
@@ -52,8 +52,8 @@ export const PDF_BATES_DEFINITION: ToolDefinition = {
 
 export const PDF_BATES_MANIFEST: FeatureManifest = {
   id: 'pdf-bates',
-  title: "Bates Numbering",
-  shortDescription: "Sequential legal numbering like ACME-000001",
+  title: "Numeración Bates PDF",
+  shortDescription: "Aplica numeración secuencial legal con prefijo y relleno numérico.",
   category: 'pdf',
   experienceKind: 'transformer',
   route: 'tool/pdf-bates',

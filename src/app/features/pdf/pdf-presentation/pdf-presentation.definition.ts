@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const PDF_PRESENTATION_DEFINITION: ToolDefinition = {
   "id": "pdf-presentation",
-  "name": "PDF Presentation Mode",
-  "shortDescription": "PDF PDF Presentation Mode Full-screen slides with keyboard navigation",
-  "description": "PDF PDF Presentation Mode Full-screen slides with keyboard navigation",
+  "name": "Presentación PDF",
+  "shortDescription": "Muestra un documento PDF en modo presentación a pantalla completa.",
+  "description": "Muestra un documento PDF en modo presentación a pantalla completa.",
   "category": "pdf",
   "icon": "fx-pdf",
   "archetype": "pdf-session",
@@ -45,8 +45,8 @@ export const PDF_PRESENTATION_DEFINITION: ToolDefinition = {
 
 export const PDF_PRESENTATION_MANIFEST: FeatureManifest = {
   id: 'pdf-presentation',
-  title: "PDF Presentation Mode",
-  shortDescription: "PDF PDF Presentation Mode Full-screen slides with keyboard navigation",
+  title: "Presentación PDF",
+  shortDescription: "Muestra un documento PDF en modo presentación a pantalla completa.",
   category: 'pdf',
   experienceKind: 'viewer',
   route: 'tool/pdf-presentation',

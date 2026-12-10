@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const PDF_RESIZE_DEFINITION: ToolDefinition = {
   "id": "pdf-resize",
-  "name": "Resize PDF Pages",
-  "shortDescription": "PDF Resize PDF Pages Scale pages to A4, Letter, A3, A5 or Legal",
-  "description": "PDF Resize PDF Pages Scale pages to A4, Letter, A3, A5 or Legal",
+  "name": "Cambiar tamaño de página PDF",
+  "shortDescription": "Ajusta el formato de papel (A4, Carta, Legal) de cada página.",
+  "description": "Ajusta el formato de papel (A4, Carta, Legal) de cada página.",
   "category": "pdf",
   "icon": "fx-pdf",
   "archetype": "file-workspace",
@@ -55,8 +55,8 @@ export const PDF_RESIZE_DEFINITION: ToolDefinition = {
 
 export const PDF_RESIZE_MANIFEST: FeatureManifest = {
   id: 'pdf-resize',
-  title: "Resize PDF Pages",
-  shortDescription: "PDF Resize PDF Pages Scale pages to A4, Letter, A3, A5 or Legal",
+  title: "Cambiar tamaño de página PDF",
+  shortDescription: "Ajusta el formato de papel (A4, Carta, Legal) de cada página.",
   category: 'pdf',
   experienceKind: 'transformer',
   route: 'tool/pdf-resize',

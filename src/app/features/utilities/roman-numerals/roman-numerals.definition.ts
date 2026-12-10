@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const ROMAN_NUMERALS_DEFINITION: ToolDefinition = {
   "id": "roman-numerals",
-  "name": "Roman Numeral Converter",
-  "shortDescription": "Roman Numeral Converter Numbers to Roman numerals and back (1–3999)",
-  "description": "Roman Numeral Converter Numbers to Roman numerals and back (1–3999)",
+  "name": "Roman Numeral Conversor",
+  "shortDescription": "Roman Numeral Conversor: calcula, convierte o genera resultados al instante con vista previa y exportación directa.",
+  "description": "Roman Numeral Conversor: calcula, convierte o genera resultados al instante con vista previa y exportación directa.",
   "category": "utilities",
   "icon": "fx-calculator",
   "archetype": "calculator",
@@ -45,8 +45,8 @@ export const ROMAN_NUMERALS_DEFINITION: ToolDefinition = {
 
 export const ROMAN_NUMERALS_MANIFEST: FeatureManifest = {
   id: 'roman-numerals',
-  title: "Roman Numeral Converter",
-  shortDescription: "Roman Numeral Converter Numbers to Roman numerals and back (1–3999)",
+  title: "Roman Numeral Conversor",
+  shortDescription: "Roman Numeral Conversor: calcula, convierte o genera resultados al instante con vista previa y exportación directa.",
   category: 'utilities',
   experienceKind: 'calculator',
   route: 'tool/roman-numerals',

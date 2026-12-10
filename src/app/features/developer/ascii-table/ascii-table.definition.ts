@@ -4,8 +4,8 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 export const ASCII_TABLE_DEFINITION: ToolDefinition = {
   "id": "ascii-table",
   "name": "ASCII Table",
-  "shortDescription": "ASCII Table All 128 ASCII characters with decimal, hex, octal and binary",
-  "description": "ASCII Table All 128 ASCII characters with decimal, hex, octal and binary",
+  "shortDescription": "ASCII Table: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
+  "description": "ASCII Table: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   "category": "developer",
   "icon": "fx-dev",
   "archetype": "text-transform",
@@ -47,7 +47,7 @@ export const ASCII_TABLE_DEFINITION: ToolDefinition = {
 export const ASCII_TABLE_MANIFEST: FeatureManifest = {
   id: 'ascii-table',
   title: "ASCII Table",
-  shortDescription: "ASCII Table All 128 ASCII characters with decimal, hex, octal and binary",
+  shortDescription: "ASCII Table: herramienta técnica para desarrollo y depuración con vista previa y exportación directa.",
   category: 'developer',
   experienceKind: 'transformer',
   route: 'tool/ascii-table',

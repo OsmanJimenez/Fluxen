@@ -3,9 +3,9 @@ import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature
 
 export const ADD_TEXT_TO_IMAGE_DEFINITION: ToolDefinition = {
   "id": "add-text-to-image",
-  "name": "Add Text to Image",
-  "shortDescription": "Image Add Text to Image Place text with outline, font and position on a photo",
-  "description": "Image Add Text to Image Place text with outline, font and position on a photo",
+  "name": "Añadir Texto a Imagen",
+  "shortDescription": "Añadir Texto a Imagen: procesa y transforma imágenes con vista previa y exportación directa.",
+  "description": "Añadir Texto a Imagen: procesa y transforma imágenes con vista previa y exportación directa.",
   "category": "images",
   "icon": "fx-image",
   "archetype": "file-workspace",
@@ -56,8 +56,8 @@ export const ADD_TEXT_TO_IMAGE_DEFINITION: ToolDefinition = {
 
 export const ADD_TEXT_TO_IMAGE_MANIFEST: FeatureManifest = {
   id: 'add-text-to-image',
-  title: "Add Text to Image",
-  shortDescription: "Image Add Text to Image Place text with outline, font and position on a photo",
+  title: "Añadir Texto a Imagen",
+  shortDescription: "Añadir Texto a Imagen: procesa y transforma imágenes con vista previa y exportación directa.",
   category: 'images',
   experienceKind: 'transformer',
   route: 'tool/add-text-to-image',
