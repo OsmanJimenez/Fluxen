@@ -1,0 +1,30 @@
+<fx-feature-page-shell [definition]="definition">
+  <section class="fx-pat-layout">
+    <div class="fx-pat-stage">
+      <img [src]="previewUrl()" alt="Vista previa de patrón geométrico" />
+    </div>
+
+    <aside class="fx-pat-controls">
+      <div class="fx-pat-kinds">
+        <button atrButton type="button" size="small" [appearance]="kind() === 'dots' ? 'filled' : 'outlined'" (click)="kind.set('dots')">Puntos</button>
+        <button atrButton type="button" size="small" [appearance]="kind() === 'grid' ? 'filled' : 'outlined'" (click)="kind.set('grid')">Cuadrícula</button>
+        <button atrButton type="button" size="small" [appearance]="kind() === 'stripes' ? 'filled' : 'outlined'" (click)="kind.set('stripes')">Rayas</button>
+        <button atrButton type="button" size="small" [appearance]="kind() === 'checker' ? 'filled' : 'outlined'" (click)="kind.set('checker')">Ajedrez</button>
+        <button atrButton type="button" size="small" [appearance]="kind() === 'waves' ? 'filled' : 'outlined'" (click)="kind.set('waves')">Ondas</button>
+        <button atrButton type="button" size="small" [appearance]="kind() === 'diamonds' ? 'filled' : 'outlined'" (click)="kind.set('diamonds')">Rombos</button>
+      </div>
+
+      <label><span>Espaciado ({{ tileSizePx() }}px)</span><input type="range" min="16" max="96" step="2" [ngModel]="tileSizePx()" (ngModelChange)="tileSizePx.set(+$event)" /></label>
+      <label><span>Grosor / Radio ({{ strokeWidth() }}px)</span><input type="range" min="1" max="12" step="1" [ngModel]="strokeWidth()" (ngModelChange)="strokeWidth.set(+$event)" /></label>
+      <div class="fx-pat-colors">
+        <label><span>Trazo</span><input type="color" [ngModel]="fgColor()" (ngModelChange)="fgColor.set($event)" /></label>
+        <label><span>Fondo</span><input type="color" [ngModel]="bgColor()" (ngModelChange)="bgColor.set($event)" /></label>
+      </div>
+
+      <div class="fx-pat-actions">
+        <button atrButton type="button" size="small" appearance="filled" (click)="downloadPng()">Descargar PNG</button>
+        <button atrButton type="button" size="small" appearance="outlined" (click)="downloadSvg()">Descargar SVG</button>
+      </div>
+    </aside>
+  </section>
+</fx-feature-page-shell>

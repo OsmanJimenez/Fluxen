@@ -1,0 +1,58 @@
+.fx-pat-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(270px, 0.85fr);
+  gap: 1rem;
+  align-items: start;
+}
+
+.fx-pat-stage,
+.fx-pat-controls {
+  background: var(--fx-surface-card, #fff);
+  border: 1px solid var(--fx-border, rgba(15, 23, 42, 0.1));
+  border-radius: 14px;
+  padding: 1rem;
+}
+
+.fx-pat-stage img {
+  width: 100%;
+  border-radius: 10px;
+  display: block;
+}
+
+.fx-pat-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+
+  > label {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--fx-text-secondary, #475569);
+  }
+}
+
+.fx-pat-kinds,
+.fx-pat-colors,
+.fx-pat-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  align-items: center;
+}
+
+.fx-pat-colors label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+@media (max-width: 820px) {
+  .fx-pat-layout {
+    grid-template-columns: 1fr;
+  }
+}

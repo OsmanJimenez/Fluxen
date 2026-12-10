@@ -1,0 +1,48 @@
+<fx-feature-page-shell [definition]="definition">
+  @if (!sourceFile()) {
+    <label class="fx-pi-dropzone">
+      <input type="file" accept="application/pdf,.pdf" (change)="onFileSelected($event)" />
+      <strong>Selecciona un archivo PDF para extraer sus imágenes incrustadas</strong>
+      <span>Analiza los objetos XObject reales dentro del PDF y exporta cada imagen como PNG o ZIP</span>
+    </label>
+  } @else {
+    <section class="fx-pi-bar">
+      <div class="fx-pi-meta">
+        <strong>{{ sourceFile()?.name }}</strong>
+        <atr-badge tone="info" appearance="soft" size="small">
+          {{ busy() ? 'Analizando páginas…' : images().length + ' imagen(es) encontrada(s)' }}
+        </atr-badge>
+      </div>
+      <div class="fx-pi-actions">
+        @if (images().length > 1) {
+          <button atrButton type="button" size="small" appearance="filled" (click)="downloadAllZip()">Descargar todas (.zip)</button>
+        }
+        <button atrButton type="button" size="small" appearance="outlined" (click)="clear()">Otro PDF</button>
+      </div>
+    </section>
+
+    @if (finished() && images().length === 0) {
+      <p class="fx-pi-empty">
+        No se encontraron imágenes raster incrustadas (XObject) en este PDF. Es posible que el documento contenga únicamente texto o gráficos vectoriales.
+      </p>
+    }
+
+    @if (images().length > 0) {
+      <section class="fx-pi-grid">
+        @for (img of images(); track img.id) {
+          <article class="fx-pi-card">
+            <img [src]="img.url" [alt]="img.fileName" />
+            <div class="fx-pi-card-meta">
+              <strong>Pág. {{ img.pageNumber }} · {{ img.width }}×{{ img.height }}</strong>
+              <button atrButton type="button" size="small" appearance="outlined" (click)="downloadOne(img)">Descargar PNG</button>
+            </div>
+          </article>
+        }
+      </section>
+    }
+  }
+
+  @if (errorMessage(); as err) {
+    <p class="fx-pi-error" role="alert">{{ err }}</p>
+  }
+</fx-feature-page-shell>

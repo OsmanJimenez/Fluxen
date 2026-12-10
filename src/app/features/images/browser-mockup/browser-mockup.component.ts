@@ -1,13 +1,15 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { ToolWorkspaceComponent } from '../../../workspace/tool-workspace.component';
+import { FeaturePageShellComponent } from '../../../shared/shells/feature-page-shell.component';
+import { MockupStudioShellComponent } from '../../../shared/shells/mockup-studio-shell.component';
 import { BROWSER_MOCKUP_DEFINITION } from './browser-mockup.definition';
 
 @Component({
   selector: 'fx-feat-browser-mockup',
   standalone: true,
-  imports: [ToolWorkspaceComponent],
+  imports: [FeaturePageShellComponent, MockupStudioShellComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<fx-tool-workspace [toolIdOverride]="definition.id" />`,
+  templateUrl: './browser-mockup.component.html',
+  styleUrl: './browser-mockup.component.scss',
 })
 export class BrowserMockupComponent {
   readonly definition = BROWSER_MOCKUP_DEFINITION;

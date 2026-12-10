@@ -1,0 +1,25 @@
+<fx-feature-page-shell [definition]="definition">
+  <section class="fx-ss-modes">
+    @for (m of modes; track m.kind) {
+      <button
+        atrButton
+        type="button"
+        size="small"
+        [appearance]="selectedKind() === m.kind ? 'filled' : 'outlined'"
+        (click)="selectedKind.set(m.kind)"
+      >
+        {{ m.label }}
+      </button>
+    }
+  </section>
+
+  <fx-mockup-studio-shell
+    [kind]="selectedKind()"
+    defaultTitle="Fluxen Screenshot Studio"
+    titleLabel="Título / URL"
+    [showTitleInput]="selectedKind() === 'macos' || selectedKind() === 'windows' || selectedKind() === 'browser'"
+    [showThemeToggle]="selectedKind() === 'macos' || selectedKind() === 'windows' || selectedKind() === 'browser'"
+    dropTitle="Sube una captura para embellecerla en Screenshot Studio"
+    dropHint="Cambia entre marco limpio, macOS, Windows, Navegador, Portátil o Teléfono"
+  />
+</fx-feature-page-shell>

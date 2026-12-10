@@ -1,0 +1,55 @@
+@if (!sourceFile()) {
+  <label class="fx-ms-dropzone">
+    <input type="file" accept="image/*" (change)="onFileSelected($event)" />
+    <strong>{{ dropTitle() }}</strong>
+    <span>{{ dropHint() }}</span>
+  </label>
+} @else {
+  <section class="fx-ms-layout">
+    <div class="fx-ms-stage">
+      @if (previewUrl(); as url) {
+        <img [src]="url" alt="Vista previa de mockup" />
+      }
+    </div>
+
+    <aside class="fx-ms-controls">
+      @if (showTitleInput()) {
+        <label>
+          <span>{{ titleLabel() }}</span>
+          <input type="text" [ngModel]="titleText()" (ngModelChange)="titleText.set($event)" (change)="render()" [placeholder]="defaultTitle()" />
+        </label>
+      }
+
+      @if (showThemeToggle()) {
+        <div class="fx-ms-row">
+          <button atrButton type="button" size="small" [appearance]="!darkChrome() ? 'filled' : 'outlined'" (click)="darkChrome.set(false); render()">Marco claro</button>
+          <button atrButton type="button" size="small" [appearance]="darkChrome() ? 'filled' : 'outlined'" (click)="darkChrome.set(true); render()">Marco oscuro</button>
+        </div>
+      }
+
+      <div class="fx-ms-presets">
+        @for (p of presets; track p.label) {
+          <button type="button" (click)="applyBackdrop(p.start, p.end)">{{ p.label }}</button>
+        }
+      </div>
+
+      <label><span>Margen ({{ paddingPx() }}px)</span><input type="range" min="16" max="160" step="4" [ngModel]="paddingPx()" (ngModelChange)="paddingPx.set(+$event)" (change)="render()" /></label>
+      <label><span>Radio ({{ cornerRadiusPx() }}px)</span><input type="range" min="0" max="42" step="2" [ngModel]="cornerRadiusPx()" (ngModelChange)="cornerRadiusPx.set(+$event)" (change)="render()" /></label>
+
+      <div class="fx-ms-colors">
+        <label><span>Fondo 1</span><input type="color" [ngModel]="bgStart()" (ngModelChange)="bgStart.set($event); render()" /></label>
+        <label><span>Fondo 2</span><input type="color" [ngModel]="bgEnd()" (ngModelChange)="bgEnd.set($event); render()" /></label>
+      </div>
+
+      <div class="fx-ms-row">
+        <button atrButton type="button" size="small" appearance="filled" (click)="render()">Actualizar</button>
+        <button atrButton type="button" size="small" appearance="filled" [disabled]="!outputBlob()" (click)="download()">Descargar PNG</button>
+        <button atrButton type="button" size="small" appearance="outlined" (click)="clear()">Cambiar</button>
+      </div>
+    </aside>
+  </section>
+}
+
+@if (errorMessage(); as err) {
+  <p class="fx-ms-error" role="alert">{{ err }}</p>
+}

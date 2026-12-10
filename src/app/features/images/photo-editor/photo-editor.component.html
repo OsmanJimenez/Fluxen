@@ -1,0 +1,47 @@
+<fx-feature-page-shell [definition]="definition">
+  @if (!sourceFile()) {
+    <label class="fx-pe-dropzone">
+      <input type="file" accept="image/*" (change)="onFileSelected($event)" />
+      <strong>Abre una foto en el editor no destructivo</strong>
+      <span>Ajusta brillo, contraste, saturación, tono, sepia, desenfoque, rotación y volteo en vivo</span>
+    </label>
+  } @else {
+    <section class="fx-pe-layout">
+      <div class="fx-pe-stage">
+        @if (previewUrl(); as url) {
+          <img [src]="url" [style.filter]="filterCss()" [style.transform]="transformCss()" alt="Vista previa editada" />
+        }
+      </div>
+
+      <aside class="fx-pe-controls">
+        <div class="fx-pe-row">
+          <button atrButton type="button" size="small" appearance="outlined" (click)="rotateRight()">Rotar 90°</button>
+          <button atrButton type="button" size="small" [appearance]="state().flipH ? 'filled' : 'outlined'" (click)="patch('flipH', !state().flipH)">Espejo H</button>
+          <button atrButton type="button" size="small" [appearance]="state().flipV ? 'filled' : 'outlined'" (click)="patch('flipV', !state().flipV)">Espejo V</button>
+          <button atrButton type="button" size="small" appearance="outlined" (click)="reset()">Restablecer</button>
+        </div>
+
+        <label><span>Brillo ({{ state().brightnessPct }}%)</span><input type="range" min="30" max="200" [ngModel]="state().brightnessPct" (ngModelChange)="patch('brightnessPct', +$event)" /></label>
+        <label><span>Contraste ({{ state().contrastPct }}%)</span><input type="range" min="30" max="220" [ngModel]="state().contrastPct" (ngModelChange)="patch('contrastPct', +$event)" /></label>
+        <label><span>Saturación ({{ state().saturatePct }}%)</span><input type="range" min="0" max="250" [ngModel]="state().saturatePct" (ngModelChange)="patch('saturatePct', +$event)" /></label>
+        <label><span>Tono / Hue ({{ state().hueDeg }}°)</span><input type="range" min="-180" max="180" [ngModel]="state().hueDeg" (ngModelChange)="patch('hueDeg', +$event)" /></label>
+        <label><span>Sepia ({{ state().sepiaPct }}%)</span><input type="range" min="0" max="100" [ngModel]="state().sepiaPct" (ngModelChange)="patch('sepiaPct', +$event)" /></label>
+        <label><span>Desenfoque ({{ state().blurPx }}px)</span><input type="range" min="0" max="12" step="0.5" [ngModel]="state().blurPx" (ngModelChange)="patch('blurPx', +$event)" /></label>
+
+        <label>
+          <span>Formato de exportación</span>
+          <select [ngModel]="format()" (ngModelChange)="format.set($event)">
+            <option value="jpg">JPG</option>
+            <option value="png">PNG</option>
+            <option value="webp">WebP</option>
+          </select>
+        </label>
+
+        <div class="fx-pe-row">
+          <button atrButton type="button" size="small" appearance="filled" [disabled]="busy()" (click)="download()">Exportar {{ format().toUpperCase() }}</button>
+          <button atrButton type="button" size="small" appearance="outlined" (click)="clear()">Cambiar foto</button>
+        </div>
+      </aside>
+    </section>
+  }
+</fx-feature-page-shell>

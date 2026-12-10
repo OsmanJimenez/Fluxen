@@ -1,5 +1,19 @@
-# `image-transform`
+# Rotate, Flip & Crop (Batch) (`image-transform`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Transformador geométrico combinado que aplica rotación (`0°/90°/180°/270°`), espejo horizontal/vertical y recorte centrado por proporción en una o múltiples imágenes.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Funcionalidad real
+
+- **Transformación unificada:** combina recorte por relación de aspecto, rotación ortogonal y volteo en una sola pasada de Canvas.
+- **Descarga individual o ZIP:** empaqueta el lote transformado localmente.
+
+## Estructura del Vertical Slice
+
+- `image-transform.definition.ts` — Registro y carga diferida.
+- `image-transform.logic.ts` — `buildImageTransformSpec` y `runImageTransformItem`.
+- `image-transform.component.ts` / `.html` / `.scss` — Barra de transformaciones + `ImageBatchRunnerComponent`.
+- `image-transform.spec.ts` — Pruebas del contrato combinado de transformación.
+
+## Limitaciones reales
+
+- El recorte se aplica centrado automáticamente; para encuadre manual usa `image-crop`.

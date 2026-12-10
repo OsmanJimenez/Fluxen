@@ -1,0 +1,23 @@
+<fx-feature-page-shell [definition]="definition">
+  <section class="fx-ntg-layout">
+    <div class="fx-ntg-stage">
+      @if (previewUrl(); as url) {
+        <img [src]="url" alt="Textura de grano PNG generada" />
+      }
+    </div>
+
+    <aside class="fx-ntg-controls">
+      <div class="fx-ntg-dims">
+        <label><span>Ancho (px)</span><input type="number" min="64" max="2048" [ngModel]="width()" (ngModelChange)="width.set(+$event || 512)" (change)="render()" /></label>
+        <label><span>Alto (px)</span><input type="number" min="64" max="2048" [ngModel]="height()" (ngModelChange)="height.set(+$event || 512)" (change)="render()" /></label>
+      </div>
+      <label class="fx-ntg-color"><span>Color base</span><input type="color" [ngModel]="baseHex()" (ngModelChange)="baseHex.set($event); render()" /></label>
+      <label><span>Intensidad de grano ({{ intensity() }})</span><input type="range" min="0.04" max="0.95" step="0.02" [ngModel]="intensity()" (ngModelChange)="intensity.set(+$event)" (change)="render()" /></label>
+      <label class="fx-ntg-check"><input type="checkbox" [ngModel]="monochrome()" (ngModelChange)="monochrome.set(!!$event); render()" /><span>Grano monocromático</span></label>
+      <div class="fx-ntg-actions">
+        <button atrButton type="button" size="small" appearance="outlined" (click)="randomize()">Nueva semilla</button>
+        <button atrButton type="button" size="small" appearance="filled" [disabled]="!outputBlob()" (click)="downloadPng()">Descargar PNG</button>
+      </div>
+    </aside>
+  </section>
+</fx-feature-page-shell>

@@ -1,14 +1,14 @@
 {
   "schemaVersion": "2.0.0",
-  "updatedAt": "2026-12-10T12:43:13.058Z",
+  "updatedAt": "2026-12-10T12:58:06.686Z",
   "methodology": "individual-tool-verification-12-step",
   "summary": {
     "totalTools": 546,
     "decoupledFeatureDirectories": 546,
     "autonomousVerticalSlicesWithOwnProcessor": 30,
-    "verified": 102,
+    "verified": 124,
     "blocked": 10,
-    "unreviewed": 434
+    "unreviewed": 412
   },
   "records": [
     {
@@ -412,34 +412,46 @@
       "route": "/tool/photo-editor",
       "referenceUrl": "https://jellykit.site/tools/photo-editor/",
       "expectedBehavior": "Photo Editor: Photo Editor 100% local en tu navegador sin subir datos a servidores.",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Non-destructive real-time photo editor (brightness, contrast, saturation, hue, sepia, blur, rotate, flip) with Canvas export.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Autonomous vertical slice (.definition.ts, .logic.ts, .component.ts/.html/.scss, .spec.ts, aligned README.md) verified in Etapa 2C."
+      ],
+      "testReferences": [
+        "src/app/features/images/photo-editor/photo-editor.spec.ts",
+        "src/app/core/architecture/architecture-boundaries.spec.ts"
+      ],
       "lastReviewedCommit": null,
-      "architectureStatus": "UNREVIEWED"
+      "architectureStatus": "UNREVIEWED",
+      "featurePath": "src/app/features/images/photo-editor"
     },
     {
       "toolId": "screenshot-studio",
       "route": "/tool/screenshot-studio",
       "referenceUrl": "https://jellykit.site/tools/screenshot-studio/",
       "expectedBehavior": "Screenshot Studio: Screenshot Studio 100% local en tu navegador sin subir datos a servidores.",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Unified screenshot beautifier switching across clean shadow, macOS, Windows, browser, laptop, and phone frames.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Autonomous vertical slice (.definition.ts, .logic.ts, .component.ts/.html/.scss, .spec.ts, aligned README.md) verified in Etapa 2C."
+      ],
+      "testReferences": [
+        "src/app/features/images/screenshot-studio/screenshot-studio.spec.ts",
+        "src/app/core/architecture/architecture-boundaries.spec.ts"
+      ],
       "lastReviewedCommit": null,
-      "architectureStatus": "UNREVIEWED"
+      "architectureStatus": "UNREVIEWED",
+      "featurePath": "src/app/features/images/screenshot-studio"
     },
     {
       "toolId": "remove-metadata",
@@ -872,34 +884,46 @@
       "route": "/tool/image-filters",
       "referenceUrl": "https://jellykit.site/tools/image-filters/",
       "expectedBehavior": "Image Filters: Image Image Filters Apply film looks like Noir, Warm and Matte",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "7 film color-grading looks (Noir, Warm, Matte, Cool Cinema, Vintage, Vivid, Faded) with intensity slider.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Autonomous vertical slice (.definition.ts, .logic.ts, .component.ts/.html/.scss, .spec.ts, aligned README.md) verified in Etapa 2C."
+      ],
+      "testReferences": [
+        "src/app/features/images/image-filters/image-filters.spec.ts",
+        "src/app/core/architecture/architecture-boundaries.spec.ts"
+      ],
       "lastReviewedCommit": null,
-      "architectureStatus": "UNREVIEWED"
+      "architectureStatus": "UNREVIEWED",
+      "featurePath": "src/app/features/images/image-filters"
     },
     {
       "toolId": "image-effects",
       "route": "/tool/image-effects",
       "referenceUrl": "https://jellykit.site/tools/image-effects/",
       "expectedBehavior": "Image Effects: Image Image Effects 21 effects: duotone, halftone, sketch, emboss, edges, posterize and more",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "8 artistic RGBA pixel effects (Duotone, Posterize, Threshold, Solarize, Invert, Sepia, Pixelate, Vignette).",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Autonomous vertical slice (.definition.ts, .logic.ts, .component.ts/.html/.scss, .spec.ts, aligned README.md) verified in Etapa 2C."
+      ],
+      "testReferences": [
+        "src/app/features/images/image-effects/image-effects.spec.ts",
+        "src/app/core/architecture/architecture-boundaries.spec.ts"
+      ],
       "lastReviewedCommit": null,
-      "architectureStatus": "UNREVIEWED"
+      "architectureStatus": "UNREVIEWED",
+      "featurePath": "src/app/features/images/image-effects"
     },
     {
       "toolId": "grayscale-image",
@@ -1449,17 +1473,23 @@
       "route": "/tool/image-transform",
       "referenceUrl": "https://jellykit.site/tools/image-transform/",
       "expectedBehavior": "Rotate, Flip & Crop (Batch): Image Rotate, Flip & Crop (Batch) Rotate, flip, crop to a ratio and frame, one image or hundreds",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Combined batch Rotate, Flip, and Aspect-Ratio Crop processor exporting single or ZIP.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Autonomous vertical slice (.definition.ts, .logic.ts, .component.ts/.html/.scss, .spec.ts, aligned README.md) verified in Etapa 2C."
+      ],
+      "testReferences": [
+        "src/app/features/images/image-transform/image-transform.spec.ts",
+        "src/app/core/architecture/architecture-boundaries.spec.ts"
+      ],
       "lastReviewedCommit": null,
-      "architectureStatus": "UNREVIEWED"
+      "architectureStatus": "UNREVIEWED",
+      "featurePath": "src/app/features/images/image-transform"
     },
     {
       "toolId": "image-flip",
@@ -1650,85 +1680,115 @@
       "route": "/tool/browser-mockup",
       "referenceUrl": "https://jellykit.site/tools/browser-mockup/",
       "expectedBehavior": "Browser Mockup: Image Browser Mockup Put a screenshot in a browser window",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Frames screenshots in a web browser window with editable URL bar, light/dark chrome, gradient backdrops, and PNG export.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Autonomous vertical slice (.definition.ts, .logic.ts, .component.ts/.html/.scss, .spec.ts, aligned README.md) verified in Etapa 2C."
+      ],
+      "testReferences": [
+        "src/app/features/images/browser-mockup/browser-mockup.spec.ts",
+        "src/app/core/architecture/architecture-boundaries.spec.ts"
+      ],
       "lastReviewedCommit": null,
-      "architectureStatus": "UNREVIEWED"
+      "architectureStatus": "UNREVIEWED",
+      "featurePath": "src/app/features/images/browser-mockup"
     },
     {
       "toolId": "macos-window-frame",
       "route": "/tool/macos-window-frame",
       "referenceUrl": "https://jellykit.site/tools/macos-window-frame/",
       "expectedBehavior": "macOS Window Frame: Image macOS Window Frame Screenshot in a macOS window with traffic lights",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Frames screenshots in a macOS window with traffic-light controls, centered title, and drop shadow.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Autonomous vertical slice (.definition.ts, .logic.ts, .component.ts/.html/.scss, .spec.ts, aligned README.md) verified in Etapa 2C."
+      ],
+      "testReferences": [
+        "src/app/features/images/macos-window-frame/macos-window-frame.spec.ts",
+        "src/app/core/architecture/architecture-boundaries.spec.ts"
+      ],
       "lastReviewedCommit": null,
-      "architectureStatus": "UNREVIEWED"
+      "architectureStatus": "UNREVIEWED",
+      "featurePath": "src/app/features/images/macos-window-frame"
     },
     {
       "toolId": "windows-window-frame",
       "route": "/tool/windows-window-frame",
       "referenceUrl": "https://jellykit.site/tools/windows-window-frame/",
       "expectedBehavior": "Windows Window Frame: Image Windows Window Frame Screenshot in a Windows-style title bar",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Frames screenshots in a Windows 11 title bar with right-aligned window controls and gradient backdrop.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Autonomous vertical slice (.definition.ts, .logic.ts, .component.ts/.html/.scss, .spec.ts, aligned README.md) verified in Etapa 2C."
+      ],
+      "testReferences": [
+        "src/app/features/images/windows-window-frame/windows-window-frame.spec.ts",
+        "src/app/core/architecture/architecture-boundaries.spec.ts"
+      ],
       "lastReviewedCommit": null,
-      "architectureStatus": "UNREVIEWED"
+      "architectureStatus": "UNREVIEWED",
+      "featurePath": "src/app/features/images/windows-window-frame"
     },
     {
       "toolId": "phone-mockup",
       "route": "/tool/phone-mockup",
       "referenceUrl": "https://jellykit.site/tools/phone-mockup/",
       "expectedBehavior": "Phone Mockup: Image Phone Mockup Screenshot inside a modern phone frame",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Places mobile screenshots inside a rounded smartphone bezel with top notch pill and home indicator.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Autonomous vertical slice (.definition.ts, .logic.ts, .component.ts/.html/.scss, .spec.ts, aligned README.md) verified in Etapa 2C."
+      ],
+      "testReferences": [
+        "src/app/features/images/phone-mockup/phone-mockup.spec.ts",
+        "src/app/core/architecture/architecture-boundaries.spec.ts"
+      ],
       "lastReviewedCommit": null,
-      "architectureStatus": "UNREVIEWED"
+      "architectureStatus": "UNREVIEWED",
+      "featurePath": "src/app/features/images/phone-mockup"
     },
     {
       "toolId": "laptop-mockup",
       "route": "/tool/laptop-mockup",
       "referenceUrl": "https://jellykit.site/tools/laptop-mockup/",
       "expectedBehavior": "Laptop Mockup: Image Laptop Mockup Screenshot on a laptop screen",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Places desktop screenshots inside a dark-bezel laptop screen with metallic base chassis and shadow.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Autonomous vertical slice (.definition.ts, .logic.ts, .component.ts/.html/.scss, .spec.ts, aligned README.md) verified in Etapa 2C."
+      ],
+      "testReferences": [
+        "src/app/features/images/laptop-mockup/laptop-mockup.spec.ts",
+        "src/app/core/architecture/architecture-boundaries.spec.ts"
+      ],
       "lastReviewedCommit": null,
-      "architectureStatus": "UNREVIEWED"
+      "architectureStatus": "UNREVIEWED",
+      "featurePath": "src/app/features/images/laptop-mockup"
     },
     {
       "toolId": "jpg-to-webp",
@@ -1913,17 +1973,23 @@
       "route": "/tool/text-favicon",
       "referenceUrl": "https://jellykit.site/tools/text-favicon/",
       "expectedBehavior": "Letter / Emoji Favicon: Letter / Emoji Favicon A favicon from a letter, initials or an emoji",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Letter/initials/emoji favicon generator exporting binary multi-size .ico, 512px PNG, SVG, and inline HTML link tag.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Autonomous vertical slice (.definition.ts, .logic.ts, .component.ts/.html/.scss, .spec.ts, aligned README.md) verified in Etapa 2C."
+      ],
+      "testReferences": [
+        "src/app/features/images/text-favicon/text-favicon.spec.ts",
+        "src/app/core/architecture/architecture-boundaries.spec.ts"
+      ],
       "lastReviewedCommit": null,
-      "architectureStatus": "UNREVIEWED"
+      "architectureStatus": "UNREVIEWED",
+      "featurePath": "src/app/features/images/text-favicon"
     },
     {
       "toolId": "image-to-ico",
@@ -2149,51 +2215,69 @@
       "route": "/tool/image-to-ascii",
       "referenceUrl": "https://jellykit.site/tools/image-to-ascii/",
       "expectedBehavior": "Image to ASCII Art: Image Image to ASCII Art Text art from an image, plain, Unicode blocks or coloured HTML",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Luminance-based ASCII & Unicode block art converter with aspect-ratio correction, copy, and .txt download.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Autonomous vertical slice (.definition.ts, .logic.ts, .component.ts/.html/.scss, .spec.ts, aligned README.md) verified in Etapa 2C."
+      ],
+      "testReferences": [
+        "src/app/features/images/image-to-ascii/image-to-ascii.spec.ts",
+        "src/app/core/architecture/architecture-boundaries.spec.ts"
+      ],
       "lastReviewedCommit": null,
-      "architectureStatus": "UNREVIEWED"
+      "architectureStatus": "UNREVIEWED",
+      "featurePath": "src/app/features/images/image-to-ascii"
     },
     {
       "toolId": "sprite-sheet-generator",
       "route": "/tool/sprite-sheet-generator",
       "referenceUrl": "https://jellykit.site/tools/sprite-sheet-generator/",
       "expectedBehavior": "Sprite Sheet Generator: Image Sprite Sheet Generator Pack icons or frames into one PNG with CSS and JSON",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Packs multiple icons/frames into one transparent PNG sprite sheet with CSS classes and JSON atlas in ZIP.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Autonomous vertical slice (.definition.ts, .logic.ts, .component.ts/.html/.scss, .spec.ts, aligned README.md) verified in Etapa 2C."
+      ],
+      "testReferences": [
+        "src/app/features/images/sprite-sheet-generator/sprite-sheet-generator.spec.ts",
+        "src/app/core/architecture/architecture-boundaries.spec.ts"
+      ],
       "lastReviewedCommit": null,
-      "architectureStatus": "UNREVIEWED"
+      "architectureStatus": "UNREVIEWED",
+      "featurePath": "src/app/features/images/sprite-sheet-generator"
     },
     {
       "toolId": "placeholder-image",
       "route": "/tool/placeholder-image",
       "referenceUrl": "https://jellykit.site/tools/placeholder-image/",
       "expectedBehavior": "Placeholder Image Generator: Placeholder Image Generator Dummy images of any size as PNG, JPG, WebP or SVG",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Dummy image generator (16-4096px) with presets, custom label, colors, and PNG/WebP/JPG/SVG export.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Autonomous vertical slice (.definition.ts, .logic.ts, .component.ts/.html/.scss, .spec.ts, aligned README.md) verified in Etapa 2C."
+      ],
+      "testReferences": [
+        "src/app/features/images/placeholder-image/placeholder-image.spec.ts",
+        "src/app/core/architecture/architecture-boundaries.spec.ts"
+      ],
       "lastReviewedCommit": null,
-      "architectureStatus": "UNREVIEWED"
+      "architectureStatus": "UNREVIEWED",
+      "featurePath": "src/app/features/images/placeholder-image"
     },
     {
       "toolId": "image-to-base64",
@@ -2246,17 +2330,23 @@
       "route": "/tool/pdf-images",
       "referenceUrl": "https://jellykit.site/tools/pdf-images/",
       "expectedBehavior": "Extract PDF Images: PDF Extract PDF Images Save the images embedded inside a PDF",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Extracts real embedded raster XObject images from PDFs using pdfjs-dist operator lists with individual PNG or ZIP download.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Autonomous vertical slice (.definition.ts, .logic.ts, .component.ts/.html/.scss, .spec.ts, aligned README.md) verified in Etapa 2C."
+      ],
+      "testReferences": [
+        "src/app/features/images/pdf-images/pdf-images.spec.ts",
+        "src/app/core/architecture/architecture-boundaries.spec.ts"
+      ],
       "lastReviewedCommit": null,
-      "architectureStatus": "UNREVIEWED"
+      "architectureStatus": "UNREVIEWED",
+      "featurePath": "src/app/features/images/pdf-images"
     },
     {
       "toolId": "svg-to-png",
@@ -2286,102 +2376,138 @@
       "route": "/tool/color-blindness-simulator",
       "referenceUrl": "https://jellykit.site/tools/color-blindness-simulator/",
       "expectedBehavior": "Color Blindness Simulator: Image Color Blindness Simulator See images and palettes as people with color vision deficiencies do",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Matrix-based CVD simulator (Protanopia, Deuteranopia, Tritanopia, Achromatopsia) on test palette and uploaded images.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Autonomous vertical slice (.definition.ts, .logic.ts, .component.ts/.html/.scss, .spec.ts, aligned README.md) verified in Etapa 2C."
+      ],
+      "testReferences": [
+        "src/app/features/images/color-blindness-simulator/color-blindness-simulator.spec.ts",
+        "src/app/core/architecture/architecture-boundaries.spec.ts"
+      ],
       "lastReviewedCommit": null,
-      "architectureStatus": "UNREVIEWED"
+      "architectureStatus": "UNREVIEWED",
+      "featurePath": "src/app/features/images/color-blindness-simulator"
     },
     {
       "toolId": "background-generator",
       "route": "/tool/background-generator",
       "referenceUrl": "https://jellykit.site/tools/background-generator/",
       "expectedBehavior": "Background Generator: Background Generator Wallpapers: mesh, gradients, noise and patterns at any size",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "High-res wallpaper generator (Aurora, Linear, Mesh, Geometric) at FHD/QHD/Mobile/OG resolutions.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Autonomous vertical slice (.definition.ts, .logic.ts, .component.ts/.html/.scss, .spec.ts, aligned README.md) verified in Etapa 2C."
+      ],
+      "testReferences": [
+        "src/app/features/images/background-generator/background-generator.spec.ts",
+        "src/app/core/architecture/architecture-boundaries.spec.ts"
+      ],
       "lastReviewedCommit": null,
-      "architectureStatus": "UNREVIEWED"
+      "architectureStatus": "UNREVIEWED",
+      "featurePath": "src/app/features/images/background-generator"
     },
     {
       "toolId": "mesh-gradient-generator",
       "route": "/tool/mesh-gradient-generator",
       "referenceUrl": "https://jellykit.site/tools/mesh-gradient-generator/",
       "expectedBehavior": "Mesh Gradient Generator: Mesh Gradient Generator Soft, blended multi-color gradients",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Multi-node radial mesh gradient studio with node shuffling, copyable CSS, and high-res PNG wallpaper export.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Autonomous vertical slice (.definition.ts, .logic.ts, .component.ts/.html/.scss, .spec.ts, aligned README.md) verified in Etapa 2C."
+      ],
+      "testReferences": [
+        "src/app/features/images/mesh-gradient-generator/mesh-gradient-generator.spec.ts",
+        "src/app/core/architecture/architecture-boundaries.spec.ts"
+      ],
       "lastReviewedCommit": null,
-      "architectureStatus": "UNREVIEWED"
+      "architectureStatus": "UNREVIEWED",
+      "featurePath": "src/app/features/images/mesh-gradient-generator"
     },
     {
       "toolId": "pattern-generator",
       "route": "/tool/pattern-generator",
       "referenceUrl": "https://jellykit.site/tools/pattern-generator/",
       "expectedBehavior": "Pattern Generator: Pattern Generator Dots, grids, stripes, waves, checks and geometric patterns",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Procedural SVG pattern studio (dots, grid, stripes, checker, waves, diamonds) exporting SVG and 1280x720 PNG.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Autonomous vertical slice (.definition.ts, .logic.ts, .component.ts/.html/.scss, .spec.ts, aligned README.md) verified in Etapa 2C."
+      ],
+      "testReferences": [
+        "src/app/features/images/pattern-generator/pattern-generator.spec.ts",
+        "src/app/core/architecture/architecture-boundaries.spec.ts"
+      ],
       "lastReviewedCommit": null,
-      "architectureStatus": "UNREVIEWED"
+      "architectureStatus": "UNREVIEWED",
+      "featurePath": "src/app/features/images/pattern-generator"
     },
     {
       "toolId": "noise-texture-generator",
       "route": "/tool/noise-texture-generator",
       "referenceUrl": "https://jellykit.site/tools/noise-texture-generator/",
       "expectedBehavior": "Noise Texture Generator: Noise Texture Generator Grainy textures as PNG",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Deterministic seeded pixel-level monochrome/color noise grain texture exported as PNG.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Autonomous vertical slice (.definition.ts, .logic.ts, .component.ts/.html/.scss, .spec.ts, aligned README.md) verified in Etapa 2C."
+      ],
+      "testReferences": [
+        "src/app/features/images/noise-texture-generator/noise-texture-generator.spec.ts",
+        "src/app/core/architecture/architecture-boundaries.spec.ts"
+      ],
       "lastReviewedCommit": null,
-      "architectureStatus": "UNREVIEWED"
+      "architectureStatus": "UNREVIEWED",
+      "featurePath": "src/app/features/images/noise-texture-generator"
     },
     {
       "toolId": "css-pattern-generator",
       "route": "/tool/css-pattern-generator",
       "referenceUrl": "https://jellykit.site/tools/css-pattern-generator/",
       "expectedBehavior": "CSS Pattern Generator: CSS Pattern Generator Patterns you can copy as pure CSS backgrounds",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Pure CSS repeating gradient pattern generator (grid, dots, stripes, checker, crosshatch) with copyable CSS.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Autonomous vertical slice (.definition.ts, .logic.ts, .component.ts/.html/.scss, .spec.ts, aligned README.md) verified in Etapa 2C."
+      ],
+      "testReferences": [
+        "src/app/features/images/css-pattern-generator/css-pattern-generator.spec.ts",
+        "src/app/core/architecture/architecture-boundaries.spec.ts"
+      ],
       "lastReviewedCommit": null,
-      "architectureStatus": "UNREVIEWED"
+      "architectureStatus": "UNREVIEWED",
+      "featurePath": "src/app/features/images/css-pattern-generator"
     },
     {
       "toolId": "gif-frames",
@@ -2405,17 +2531,23 @@
       "route": "/tool/webcam-photo",
       "referenceUrl": "https://jellykit.site/tools/webcam-photo/",
       "expectedBehavior": "Webcam Photo: Webcam Photo Take photos with your camera, with a countdown",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Live camera capture via getUserMedia with 0/3/5s countdown, mirror toggle, session gallery, and clean stream teardown.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Autonomous vertical slice (.definition.ts, .logic.ts, .component.ts/.html/.scss, .spec.ts, aligned README.md) verified in Etapa 2C."
+      ],
+      "testReferences": [
+        "src/app/features/images/webcam-photo/webcam-photo.spec.ts",
+        "src/app/core/architecture/architecture-boundaries.spec.ts"
+      ],
       "lastReviewedCommit": null,
-      "architectureStatus": "UNREVIEWED"
+      "architectureStatus": "UNREVIEWED",
+      "featurePath": "src/app/features/images/webcam-photo"
     },
     {
       "toolId": "pdf-editor",

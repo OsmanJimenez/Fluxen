@@ -55,7 +55,7 @@ describe('Architectural Boundaries & 546 Decoupled Features Integrity', () => {
     }
   });
 
-  it('enforces all 92 autonomous vertical slices have full DoD anatomy and zero monolithic imports', () => {
+  it('enforces all 114 autonomous vertical slices have full DoD anatomy and zero monolithic imports', () => {
     const bespokeDirs = [
       'features/images/image-crop',
       'features/images/image-rotate',
@@ -152,8 +152,31 @@ describe('Architectural Boundaries & 546 Decoupled Features Integrity', () => {
       'features/images/image-to-ico',
       'features/images/favicon-generator',
       'features/images/app-icon-generator',
+      // Etapa 2C — Images Mockups, Generators & Utilities (22/22 complete)
+      'features/images/browser-mockup',
+      'features/images/macos-window-frame',
+      'features/images/windows-window-frame',
+      'features/images/laptop-mockup',
+      'features/images/phone-mockup',
+      'features/images/screenshot-studio',
+      'features/images/placeholder-image',
+      'features/images/text-favicon',
+      'features/images/mesh-gradient-generator',
+      'features/images/noise-texture-generator',
+      'features/images/pattern-generator',
+      'features/images/css-pattern-generator',
+      'features/images/background-generator',
+      'features/images/image-to-ascii',
+      'features/images/sprite-sheet-generator',
+      'features/images/color-blindness-simulator',
+      'features/images/image-filters',
+      'features/images/image-effects',
+      'features/images/photo-editor',
+      'features/images/image-transform',
+      'features/images/webcam-photo',
+      'features/images/pdf-images',
     ];
-    expect(bespokeDirs.length).toBe(92);
+    expect(bespokeDirs.length).toBe(114);
 
     for (const rel of bespokeDirs) {
       const dirPath = path.join(APP_ROOT, rel);

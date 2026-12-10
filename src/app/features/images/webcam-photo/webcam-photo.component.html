@@ -1,0 +1,69 @@
+<fx-feature-page-shell [definition]="definition">
+  <section class="fx-wc-card">
+    <div class="fx-wc-bar">
+      <div class="fx-wc-group">
+        @if (!active()) {
+          <button atrButton type="button" size="small" appearance="filled" [disabled]="!cameraSupported" (click)="startCamera()">
+            Activar cámara
+          </button>
+        } @else {
+          <button atrButton type="button" size="small" appearance="filled" [disabled]="remainingSec() !== null" (click)="triggerCapture()">
+            {{ remainingSec() !== null ? 'Capturando en ' + remainingSec() + 's…' : 'Tomar foto' }}
+          </button>
+          <button atrButton type="button" size="small" appearance="outlined" (click)="stopCamera()">
+            Detener cámara
+          </button>
+        }
+      </div>
+
+      <div class="fx-wc-group">
+        <label class="fx-wc-select">
+          <span>Temporizador</span>
+          <select [ngModel]="countdownSec()" (ngModelChange)="countdownSec.set(+$event)">
+            <option [ngValue]="0">Inmediato (0s)</option>
+            <option [ngValue]="3">3 segundos</option>
+            <option [ngValue]="5">5 segundos</option>
+          </select>
+        </label>
+        <label class="fx-wc-check">
+          <input type="checkbox" [ngModel]="mirror()" (ngModelChange)="mirror.set(!!$event)" />
+          <span>Modo espejo</span>
+        </label>
+      </div>
+    </div>
+
+    <div class="fx-wc-stage">
+      @if (active()) {
+        <video #videoEl autoplay playsinline muted [class.is-mirrored]="mirror()"></video>
+        @if (remainingSec(); as sec) {
+          <div class="fx-wc-countdown">{{ sec }}</div>
+        }
+      } @else {
+        <p class="fx-wc-placeholder">
+          La cámara se procesa 100 % localmente en tu navegador. Ningún fotograma se envía a servidores.
+        </p>
+      }
+    </div>
+  </section>
+
+  @if (errorMessage(); as err) {
+    <p class="fx-wc-error" role="alert">{{ err }}</p>
+  }
+
+  @if (shots().length > 0) {
+    <section class="fx-wc-gallery">
+      <h3>Fotos capturadas ({{ shots().length }})</h3>
+      <div class="fx-wc-grid">
+        @for (s of shots(); track s.id) {
+          <article class="fx-wc-shot">
+            <img [src]="s.url" alt="Foto capturada desde webcam" />
+            <div class="fx-wc-shot-bar">
+              <atr-badge tone="neutral" appearance="soft" size="small">{{ s.width }}×{{ s.height }} · {{ s.timestamp }}</atr-badge>
+              <button atrButton type="button" size="small" appearance="filled" (click)="downloadShot(s)">Descargar PNG</button>
+            </div>
+          </article>
+        }
+      </div>
+    </section>
+  }
+</fx-feature-page-shell>

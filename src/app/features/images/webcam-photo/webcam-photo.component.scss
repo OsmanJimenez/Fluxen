@@ -1,0 +1,119 @@
+.fx-wc-card,
+.fx-wc-gallery {
+  background: var(--fx-surface-card, #fff);
+  border: 1px solid var(--fx-border, rgba(15, 23, 42, 0.1));
+  border-radius: 14px;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+
+  h3 {
+    margin: 0;
+    font-size: 0.95rem;
+  }
+}
+
+.fx-wc-bar,
+.fx-wc-group {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.fx-wc-select,
+.fx-wc-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--fx-text-secondary, #475569);
+
+  select {
+    padding: 0.4rem 0.55rem;
+    border-radius: 8px;
+    border: 1px solid var(--fx-border, rgba(15, 23, 42, 0.16));
+    background: var(--fx-surface-subtle, #f8fafc);
+  }
+}
+
+.fx-wc-stage {
+  position: relative;
+  min-height: 280px;
+  border-radius: 12px;
+  background: #0f172a;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+
+  video {
+    width: 100%;
+    max-height: 420px;
+    object-fit: contain;
+
+    &.is-mirrored {
+      transform: scaleX(-1);
+    }
+  }
+}
+
+.fx-wc-countdown {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgba(15, 23, 42, 0.45);
+  color: #ffffff;
+  font-size: 5rem;
+  font-weight: 900;
+}
+
+.fx-wc-placeholder {
+  margin: 0;
+  padding: 1.5rem;
+  color: #cbd5e1;
+  text-align: center;
+  font-size: 0.88rem;
+}
+
+.fx-wc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 0.8rem;
+}
+
+.fx-wc-shot {
+  border: 1px solid var(--fx-border, rgba(15, 23, 42, 0.1));
+  border-radius: 12px;
+  padding: 0.65rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+
+  img {
+    width: 100%;
+    max-height: 200px;
+    object-fit: contain;
+    border-radius: 8px;
+    background: #0f172a;
+  }
+}
+
+.fx-wc-shot-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.fx-wc-error {
+  margin: 0;
+  padding: 0.75rem 1rem;
+  border-radius: 10px;
+  background: rgba(220, 38, 38, 0.08);
+  color: #b91c1c;
+}

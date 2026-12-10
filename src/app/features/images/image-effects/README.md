@@ -1,5 +1,19 @@
-# `image-effects`
+# Image Effects (`image-effects`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Estudio unificado de 8 efectos creativos sobre píxeles RGBA (`Duotone`, `Posterize`, `Threshold`, `Solarize`, `Invertir`, `Sepia`, `Pixelado` y `Viñeta`) con control de intensidad.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Funcionalidad real
+
+- **Procesamiento real de píxeles:** ejecuta cada algoritmo directamente sobre `ImageData` en Canvas 2D y previsualiza en tiempo real.
+- **Exportación PNG:** descarga la imagen procesada localmente.
+
+## Estructura del Vertical Slice
+
+- `image-effects.definition.ts` — Registro y carga diferida.
+- `image-effects.logic.ts` — `ARTISTIC_EFFECTS`, `applyArtisticEffectRgba` y `renderArtisticEffect`.
+- `image-effects.component.ts` / `.html` / `.scss` — Estudio visual de efectos.
+- `image-effects.spec.ts` — Pruebas de inversión y umbralización de píxeles.
+
+## Limitaciones reales
+
+- Para controles avanzados específicos de convolución (bordes, relieve, boceto o trama halftone), usa las herramientas dedicadas individuales de cada efecto.

@@ -1,13 +1,15 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { ToolWorkspaceComponent } from '../../../workspace/tool-workspace.component';
+import { FeaturePageShellComponent } from '../../../shared/shells/feature-page-shell.component';
+import { MockupStudioShellComponent } from '../../../shared/shells/mockup-studio-shell.component';
 import { MACOS_WINDOW_FRAME_DEFINITION } from './macos-window-frame.definition';
 
 @Component({
   selector: 'fx-feat-macos-window-frame',
   standalone: true,
-  imports: [ToolWorkspaceComponent],
+  imports: [FeaturePageShellComponent, MockupStudioShellComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<fx-tool-workspace [toolIdOverride]="definition.id" />`,
+  templateUrl: './macos-window-frame.component.html',
+  styleUrl: './macos-window-frame.component.scss',
 })
 export class MacosWindowFrameComponent {
   readonly definition = MACOS_WINDOW_FRAME_DEFINITION;

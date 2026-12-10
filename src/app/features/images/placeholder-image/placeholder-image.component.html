@@ -1,0 +1,40 @@
+<fx-feature-page-shell [definition]="definition">
+  <section class="fx-phi-layout">
+    <div class="fx-phi-preview-col">
+      <div class="fx-phi-stage">
+        <img [src]="previewDataUrl()" alt="Vista previa de imagen placeholder" />
+      </div>
+      <div class="fx-phi-presets">
+        <button type="button" (click)="applyPreset(1200, 630)">OG (1200×630)</button>
+        <button type="button" (click)="applyPreset(1920, 1080)">Full HD (1920×1080)</button>
+        <button type="button" (click)="applyPreset(800, 450)">16:9 (800×450)</button>
+        <button type="button" (click)="applyPreset(512, 512)">Cuadrado (512×512)</button>
+        <button type="button" (click)="applyPreset(300, 250)">Banner (300×250)</button>
+      </div>
+    </div>
+
+    <aside class="fx-phi-controls">
+      <div class="fx-phi-dims">
+        <label><span>Ancho (px)</span><input type="number" min="16" max="4096" [ngModel]="width()" (ngModelChange)="width.set(+$event || 16)" /></label>
+        <label><span>Alto (px)</span><input type="number" min="16" max="4096" [ngModel]="height()" (ngModelChange)="height.set(+$event || 16)" /></label>
+      </div>
+      <label><span>Texto personalizado (opcional)</span><input type="text" [ngModel]="label()" (ngModelChange)="label.set($event)" [placeholder]="width() + ' × ' + height()" /></label>
+      <div class="fx-phi-colors">
+        <label><span>Fondo</span><input type="color" [ngModel]="bgColor()" (ngModelChange)="bgColor.set($event)" /></label>
+        <label><span>Texto</span><input type="color" [ngModel]="textColor()" (ngModelChange)="textColor.set($event)" /></label>
+      </div>
+      <label>
+        <span>Formato</span>
+        <select [ngModel]="format()" (ngModelChange)="format.set($event)">
+          <option value="png">PNG</option>
+          <option value="webp">WebP</option>
+          <option value="jpg">JPG</option>
+          <option value="svg">SVG (vectorial)</option>
+        </select>
+      </label>
+      <button atrButton type="button" size="small" appearance="filled" (click)="download()">
+        Descargar {{ format().toUpperCase() }}
+      </button>
+    </aside>
+  </section>
+</fx-feature-page-shell>

@@ -1,5 +1,19 @@
-# `css-pattern-generator`
+# CSS Pattern Generator (`css-pattern-generator`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Generador de fondos de patrones geométricos en CSS puro (`linear-gradient`, `radial-gradient`, `conic-gradient`) sin imágenes ni SVG.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Funcionalidad real
+
+- **5 patrones en CSS puro:** Cuadrícula, Puntos, Rayas diagonales, Ajedrez y Trama cruzada.
+- **Copia directa:** genera la clase `.css-pattern` con `background-color`, `background-image` y `background-size`.
+
+## Estructura del Vertical Slice
+
+- `css-pattern-generator.definition.ts` — Registro y carga diferida.
+- `css-pattern-generator.logic.ts` — `buildCssPattern`.
+- `css-pattern-generator.component.ts` / `.html` / `.scss` — Vista previa + bloque CSS copiable.
+- `css-pattern-generator.spec.ts` — Pruebas de generación de gradientes CSS puros.
+
+## Limitaciones reales
+
+- Los patrones usan exclusivamente funciones de gradiente CSS estándar; para exportar como PNG o SVG usa `pattern-generator`.

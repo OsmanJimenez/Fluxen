@@ -1,0 +1,47 @@
+<fx-feature-page-shell [definition]="definition">
+  <section class="fx-bg-layout">
+    <div class="fx-bg-preview-col">
+      <div class="fx-bg-stage" [style.background]="previewBg()"></div>
+      <div class="fx-bg-presets">
+        @for (p of presets; track p.label) {
+          <button type="button" (click)="applySize(p.width, p.height)">{{ p.label }}</button>
+        }
+      </div>
+    </div>
+
+    <aside class="fx-bg-controls">
+      <div class="fx-bg-styles">
+        <button atrButton type="button" size="small" [appearance]="style() === 'aurora' ? 'filled' : 'outlined'" (click)="style.set('aurora')">Aurora</button>
+        <button atrButton type="button" size="small" [appearance]="style() === 'linear' ? 'filled' : 'outlined'" (click)="style.set('linear')">Lineal</button>
+        <button atrButton type="button" size="small" [appearance]="style() === 'sunset-mesh' ? 'filled' : 'outlined'" (click)="style.set('sunset-mesh')">Mesh</button>
+        <button atrButton type="button" size="small" [appearance]="style() === 'geometric' ? 'filled' : 'outlined'" (click)="style.set('geometric')">Geométrico</button>
+      </div>
+
+      <div class="fx-bg-dims">
+        <label><span>Ancho</span><input type="number" min="128" max="3840" [ngModel]="width()" (ngModelChange)="width.set(+$event || 1920)" /></label>
+        <label><span>Alto</span><input type="number" min="128" max="3840" [ngModel]="height()" (ngModelChange)="height.set(+$event || 1080)" /></label>
+      </div>
+
+      <label><span>Ángulo ({{ angleDeg() }}°)</span><input type="range" min="0" max="360" [ngModel]="angleDeg()" (ngModelChange)="angleDeg.set(+$event)" /></label>
+
+      <div class="fx-bg-colors">
+        <label><span>Color 1</span><input type="color" [ngModel]="colorA()" (ngModelChange)="colorA.set($event)" /></label>
+        <label><span>Color 2</span><input type="color" [ngModel]="colorB()" (ngModelChange)="colorB.set($event)" /></label>
+        <label><span>Base</span><input type="color" [ngModel]="colorC()" (ngModelChange)="colorC.set($event)" /></label>
+      </div>
+
+      <label>
+        <span>Formato</span>
+        <select [ngModel]="format()" (ngModelChange)="format.set($event)">
+          <option value="png">PNG</option>
+          <option value="webp">WebP</option>
+          <option value="jpg">JPG</option>
+        </select>
+      </label>
+
+      <button atrButton type="button" size="small" appearance="filled" (click)="download()">
+        Descargar fondo ({{ width() }}×{{ height() }})
+      </button>
+    </aside>
+  </section>
+</fx-feature-page-shell>

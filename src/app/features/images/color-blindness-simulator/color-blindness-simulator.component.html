@@ -1,0 +1,41 @@
+<fx-feature-page-shell [definition]="definition">
+  <section class="fx-cbs-bar">
+    <button atrButton type="button" size="small" [appearance]="mode() === 'protanopia' ? 'filled' : 'outlined'" (click)="setMode('protanopia')">Protanopia (sin rojo)</button>
+    <button atrButton type="button" size="small" [appearance]="mode() === 'deuteranopia' ? 'filled' : 'outlined'" (click)="setMode('deuteranopia')">Deuteranopia (sin verde)</button>
+    <button atrButton type="button" size="small" [appearance]="mode() === 'tritanopia' ? 'filled' : 'outlined'" (click)="setMode('tritanopia')">Tritanopia (sin azul)</button>
+    <button atrButton type="button" size="small" [appearance]="mode() === 'achromatopsia' ? 'filled' : 'outlined'" (click)="setMode('achromatopsia')">Acromatopsia</button>
+    <button atrButton type="button" size="small" [appearance]="mode() === 'normal' ? 'filled' : 'outlined'" (click)="setMode('normal')">Visión normal</button>
+  </section>
+
+  <section class="fx-cbs-palette-card">
+    <h3>Paleta de referencia ({{ mode() }})</h3>
+    <div class="fx-cbs-swatches">
+      @for (item of simulatedPalette(); track item.original) {
+        <div class="fx-cbs-pair">
+          <span class="fx-cbs-half" [style.background]="item.original" title="Original"></span>
+          <span class="fx-cbs-half" [style.background]="item.simulated" title="Simulado"></span>
+          <code>{{ item.simulated }}</code>
+        </div>
+      }
+    </div>
+  </section>
+
+  @if (!sourceFile()) {
+    <label class="fx-cbs-dropzone">
+      <input type="file" accept="image/*" (change)="onFileSelected($event)" />
+      <strong>Sube una imagen o diseño UI para auditar daltonismo</strong>
+      <span>Compara lado a lado la imagen original con la simulación matricial real</span>
+    </label>
+  } @else {
+    <section class="fx-cbs-compare">
+      <figure><figcaption>Original</figcaption>@if (origUrl(); as u) { <img [src]="u" alt="Original" /> }</figure>
+      <figure>
+        <figcaption>
+          <span>Simulación: {{ mode() }}</span>
+          <button atrButton type="button" size="small" appearance="filled" [disabled]="!outputBlob()" (click)="download()">Descargar PNG</button>
+        </figcaption>
+        @if (simUrl(); as u) { <img [src]="u" alt="Simulada" /> }
+      </figure>
+    </section>
+  }
+</fx-feature-page-shell>

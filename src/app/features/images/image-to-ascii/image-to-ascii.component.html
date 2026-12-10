@@ -1,0 +1,39 @@
+<fx-feature-page-shell [definition]="definition">
+  @if (!sourceFile()) {
+    <label class="fx-asc-dropzone">
+      <input type="file" accept="image/*" (change)="onFileSelected($event)" />
+      <strong>Selecciona una imagen para convertirla a ASCII Art</strong>
+      <span>Soporta ASCII clásico, rampa detallada y bloques Unicode (█▓▒░)</span>
+    </label>
+  } @else {
+    <section class="fx-asc-bar">
+      <label>
+        <span>Ancho ({{ columns() }} columnas)</span>
+        <input type="range" min="32" max="150" step="4" [ngModel]="columns()" (ngModelChange)="columns.set(+$event)" (change)="render()" />
+      </label>
+      <label>
+        <span>Conjunto de caracteres</span>
+        <select [ngModel]="charset()" (ngModelChange)="charset.set($event); render()">
+          <option value="standard">ASCII estándar (@%#*+=-:. )</option>
+          <option value="detailed">ASCII detallado (70 niveles)</option>
+          <option value="blocks">Bloques Unicode (█▓▒░ )</option>
+        </select>
+      </label>
+      <label class="fx-asc-check">
+        <input type="checkbox" [ngModel]="invert()" (ngModelChange)="invert.set(!!$event); render()" />
+        <span>Invertir luminosidad</span>
+      </label>
+      <div class="fx-asc-actions">
+        <button type="button" atrCopyButton [text]="asciiArt()">Copiar ASCII</button>
+        <button atrButton type="button" size="small" appearance="filled" (click)="downloadTxt()">Descargar .txt</button>
+        <button atrButton type="button" size="small" appearance="outlined" (click)="clear()">Cambiar</button>
+      </div>
+    </section>
+
+    <pre class="fx-asc-output"><code>{{ asciiArt() }}</code></pre>
+  }
+
+  @if (errorMessage(); as err) {
+    <p class="fx-asc-error" role="alert">{{ err }}</p>
+  }
+</fx-feature-page-shell>

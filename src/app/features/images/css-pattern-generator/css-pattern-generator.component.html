@@ -1,0 +1,36 @@
+<fx-feature-page-shell [definition]="definition">
+  <section class="fx-cpg-layout">
+    <div class="fx-cpg-preview-col">
+      <div
+        class="fx-cpg-stage"
+        [style.background-color]="pattern().backgroundColor"
+        [style.background-image]="pattern().backgroundImage"
+        [style.background-size]="pattern().backgroundSize"
+      ></div>
+
+      <div class="fx-cpg-code-card">
+        <div class="fx-cpg-head">
+          <h3>CSS puro</h3>
+          <button type="button" atrCopyButton [text]="pattern().cssCode">Copiar CSS</button>
+        </div>
+        <pre class="fx-cpg-code"><code>{{ pattern().cssCode }}</code></pre>
+      </div>
+    </div>
+
+    <aside class="fx-cpg-controls">
+      <div class="fx-cpg-types">
+        <button atrButton type="button" size="small" [appearance]="type() === 'grid' ? 'filled' : 'outlined'" (click)="type.set('grid')">Cuadrícula</button>
+        <button atrButton type="button" size="small" [appearance]="type() === 'dots' ? 'filled' : 'outlined'" (click)="type.set('dots')">Puntos</button>
+        <button atrButton type="button" size="small" [appearance]="type() === 'stripes' ? 'filled' : 'outlined'" (click)="type.set('stripes')">Rayas</button>
+        <button atrButton type="button" size="small" [appearance]="type() === 'checker' ? 'filled' : 'outlined'" (click)="type.set('checker')">Ajedrez</button>
+        <button atrButton type="button" size="small" [appearance]="type() === 'crosshatch' ? 'filled' : 'outlined'" (click)="type.set('crosshatch')">Trama cruzada</button>
+      </div>
+
+      <label><span>Escala ({{ sizePx() }}px)</span><input type="range" min="10" max="72" step="2" [ngModel]="sizePx()" (ngModelChange)="sizePx.set(+$event)" /></label>
+      <div class="fx-cpg-colors">
+        <label><span>Trazo</span><input type="color" [ngModel]="fgColor()" (ngModelChange)="fgColor.set($event)" /></label>
+        <label><span>Fondo</span><input type="color" [ngModel]="bgColor()" (ngModelChange)="bgColor.set($event)" /></label>
+      </div>
+    </aside>
+  </section>
+</fx-feature-page-shell>

@@ -1,0 +1,42 @@
+<fx-feature-page-shell [definition]="definition">
+  <section class="fx-mgg-layout">
+    <div class="fx-mgg-preview-col">
+      <div class="fx-mgg-stage" [style.background]="cssBg()"></div>
+      <div class="fx-mgg-code-card">
+        <div class="fx-mgg-head">
+          <h3>CSS Mesh Gradient</h3>
+          <button type="button" atrCopyButton [text]="cssCode()">Copiar CSS</button>
+        </div>
+        <pre class="fx-mgg-code"><code>{{ cssCode() }}</code></pre>
+      </div>
+    </div>
+
+    <aside class="fx-mgg-controls">
+      <div class="fx-mgg-head">
+        <h3>Nodos de color</h3>
+        <button atrButton type="button" size="small" appearance="outlined" (click)="shufflePositions()">Mezclar posiciones</button>
+      </div>
+
+      <label class="fx-mgg-color">
+        <span>Color base</span>
+        <input type="color" [ngModel]="baseColor()" (ngModelChange)="baseColor.set($event)" />
+      </label>
+
+      @for (node of nodes(); track $index; let i = $index) {
+        <label class="fx-mgg-color">
+          <span>Nodo {{ i + 1 }} ({{ node.xPct }}%, {{ node.yPct }}%)</span>
+          <input type="color" [ngModel]="node.color" (ngModelChange)="updateNodeColor(i, $event)" />
+        </label>
+      }
+
+      <div class="fx-mgg-dims">
+        <label><span>Ancho PNG</span><input type="number" min="256" max="3840" [ngModel]="width()" (ngModelChange)="width.set(+$event || 1920)" /></label>
+        <label><span>Alto PNG</span><input type="number" min="256" max="2160" [ngModel]="height()" (ngModelChange)="height.set(+$event || 1080)" /></label>
+      </div>
+
+      <button atrButton type="button" size="small" appearance="filled" (click)="downloadPng()">
+        Descargar PNG ({{ width() }}×{{ height() }})
+      </button>
+    </aside>
+  </section>
+</fx-feature-page-shell>

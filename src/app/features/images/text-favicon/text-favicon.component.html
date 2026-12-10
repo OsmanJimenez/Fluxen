@@ -1,0 +1,40 @@
+<fx-feature-page-shell [definition]="definition">
+  <section class="fx-tf-layout">
+    <div class="fx-tf-preview-col">
+      <div class="fx-tf-stage">
+        <img class="fx-tf-lg" [src]="previewUrl()" alt="Favicon grande" />
+        <div class="fx-tf-tab">
+          <img class="fx-tf-sm" [src]="previewUrl()" alt="Favicon en pestaña" />
+          <span>Mi Sitio Web</span>
+        </div>
+      </div>
+
+      <div class="fx-tf-export-row">
+        <button atrButton type="button" size="small" appearance="filled" (click)="downloadIco()">Descargar .ico</button>
+        <button atrButton type="button" size="small" appearance="filled" (click)="downloadPng()">Descargar PNG (512px)</button>
+        <button atrButton type="button" size="small" appearance="outlined" (click)="downloadSvg()">Descargar SVG</button>
+        <button type="button" atrCopyButton [text]="htmlLinkTag()">Copiar &lt;link&gt; inline</button>
+      </div>
+    </div>
+
+    <aside class="fx-tf-controls">
+      <label>
+        <span>Letra, iniciales o emoji</span>
+        <input type="text" maxlength="4" [ngModel]="glyph()" (ngModelChange)="glyph.set($event)" />
+      </label>
+
+      <div class="fx-tf-shapes">
+        <button atrButton type="button" size="small" [appearance]="shape() === 'rounded' ? 'filled' : 'outlined'" (click)="shape.set('rounded')">Redondeado</button>
+        <button atrButton type="button" size="small" [appearance]="shape() === 'circle' ? 'filled' : 'outlined'" (click)="shape.set('circle')">Círculo</button>
+        <button atrButton type="button" size="small" [appearance]="shape() === 'square' ? 'filled' : 'outlined'" (click)="shape.set('square')">Cuadrado</button>
+      </div>
+
+      <label><span>Tamaño del glifo ({{ fontSizePct() }}%)</span><input type="range" min="28" max="80" [ngModel]="fontSizePct()" (ngModelChange)="fontSizePct.set(+$event)" /></label>
+
+      <div class="fx-tf-colors">
+        <label><span>Fondo</span><input type="color" [ngModel]="bgColor()" (ngModelChange)="bgColor.set($event)" /></label>
+        <label><span>Texto</span><input type="color" [ngModel]="textColor()" (ngModelChange)="textColor.set($event)" /></label>
+      </div>
+    </aside>
+  </section>
+</fx-feature-page-shell>

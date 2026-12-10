@@ -1,0 +1,52 @@
+<fx-feature-page-shell [definition]="definition">
+  <section class="fx-ssg-bar">
+    <label><span>Columnas ({{ columns() }})</span><input type="range" min="1" max="12" [ngModel]="columns()" (ngModelChange)="columns.set(+$event)" /></label>
+    <label><span>Padding ({{ paddingPx() }}px)</span><input type="range" min="0" max="24" [ngModel]="paddingPx()" (ngModelChange)="paddingPx.set(+$event)" /></label>
+    <div class="fx-ssg-actions">
+      <button atrButton type="button" size="small" appearance="filled" [disabled]="files().length < 2" (click)="generate()">Generar sprite sheet</button>
+      @if (output()) {
+        <button atrButton type="button" size="small" appearance="filled" (click)="downloadZip()">Descargar PNG + CSS + JSON (.zip)</button>
+      }
+      @if (files().length > 0) {
+        <button atrButton type="button" size="small" appearance="outlined" (click)="clear()">Limpiar</button>
+      }
+    </div>
+  </section>
+
+  <label class="fx-ssg-dropzone">
+    <input type="file" accept="image/*" multiple (change)="onFilesSelected($event)" />
+    <strong>Selecciona 2 o más iconos o fotogramas para empaquetar</strong>
+    <span>{{ files().length > 0 ? files().length + ' archivo(s) listos' : 'Genera PNG transparente, clases CSS background-position y atlas JSON' }}</span>
+  </label>
+
+  @if (output(); as out) {
+    <section class="fx-ssg-results">
+      <div class="fx-ssg-card">
+        <div class="fx-ssg-head">
+          <h3>Hoja PNG generada</h3>
+          <atr-badge tone="info" appearance="soft" size="small">{{ out.sheetWidth }} × {{ out.sheetHeight }} px · {{ out.frames.length }} frames</atr-badge>
+        </div>
+        @if (previewUrl(); as url) {
+          <div class="fx-ssg-stage">
+            <img [src]="url" alt="Sprite sheet PNG" />
+          </div>
+        }
+      </div>
+
+      <div class="fx-ssg-card">
+        <div class="fx-ssg-head">
+          <div class="fx-ssg-tabs">
+            <button atrButton type="button" size="small" [appearance]="activeTab() === 'css' ? 'filled' : 'outlined'" (click)="activeTab.set('css')">CSS</button>
+            <button atrButton type="button" size="small" [appearance]="activeTab() === 'json' ? 'filled' : 'outlined'" (click)="activeTab.set('json')">JSON Atlas</button>
+          </div>
+          <button type="button" atrCopyButton [text]="activeTab() === 'css' ? out.cssCode : out.jsonAtlas">Copiar</button>
+        </div>
+        <pre class="fx-ssg-code"><code>{{ activeTab() === 'css' ? out.cssCode : out.jsonAtlas }}</code></pre>
+      </div>
+    </section>
+  }
+
+  @if (errorMessage(); as err) {
+    <p class="fx-ssg-error" role="alert">{{ err }}</p>
+  }
+</fx-feature-page-shell>

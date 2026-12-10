@@ -1,0 +1,42 @@
+<fx-feature-page-shell [definition]="definition">
+  @if (!sourceFile()) {
+    <label class="fx-ifl-dropzone">
+      <input type="file" accept="image/*" (change)="onFileSelected($event)" />
+      <strong>Selecciona una foto para aplicar filtros cinematográficos</strong>
+      <span>Noir, Warm, Matte, Cool Cinema, Vintage, Vivid y Faded con control de intensidad</span>
+    </label>
+  } @else {
+    <section class="fx-ifl-layout">
+      <div class="fx-ifl-stage">
+        @if (previewUrl(); as url) {
+          <img [src]="url" alt="Vista previa con filtro cinematográfico" />
+        }
+      </div>
+
+      <aside class="fx-ifl-controls">
+        <h3>Filtros de película</h3>
+        <div class="fx-ifl-list">
+          @for (p of presets; track p.id) {
+            <button
+              type="button"
+              class="fx-ifl-btn"
+              [class.is-active]="selectedLook() === p.id"
+              (click)="selectLook(p.id)"
+            >
+              <strong>{{ p.label }}</strong>
+              <span>{{ p.description }}</span>
+            </button>
+          }
+        </div>
+        <label>
+          <span>Intensidad ({{ (intensity() * 100).toFixed(0) }}%)</span>
+          <input type="range" min="0" max="1" step="0.05" [ngModel]="intensity()" (ngModelChange)="intensity.set(+$event)" (change)="render()" />
+        </label>
+        <div class="fx-ifl-actions">
+          <button atrButton type="button" size="small" appearance="filled" [disabled]="!outputBlob()" (click)="download()">Descargar</button>
+          <button atrButton type="button" size="small" appearance="outlined" (click)="clear()">Cambiar</button>
+        </div>
+      </aside>
+    </section>
+  }
+</fx-feature-page-shell>

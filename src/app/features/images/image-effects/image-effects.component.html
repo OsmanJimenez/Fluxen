@@ -1,0 +1,42 @@
+<fx-feature-page-shell [definition]="definition">
+  @if (!sourceFile()) {
+    <label class="fx-ief-dropzone">
+      <input type="file" accept="image/*" (change)="onFileSelected($event)" />
+      <strong>Selecciona una imagen para explorar efectos creativos</strong>
+      <span>Duotone, Posterize, Threshold, Solarize, Invertir, Sepia, Pixelado y Viñeta</span>
+    </label>
+  } @else {
+    <section class="fx-ief-layout">
+      <div class="fx-ief-stage">
+        @if (previewUrl(); as url) {
+          <img [src]="url" alt="Vista previa con efecto artístico" />
+        }
+      </div>
+
+      <aside class="fx-ief-controls">
+        <h3>Efectos disponibles</h3>
+        <div class="fx-ief-grid">
+          @for (ef of effects; track ef.id) {
+            <button
+              atrButton
+              type="button"
+              size="small"
+              [appearance]="effect() === ef.id ? 'filled' : 'outlined'"
+              (click)="selectEffect(ef.id)"
+            >
+              {{ ef.label }}
+            </button>
+          }
+        </div>
+        <label>
+          <span>Intensidad / Parámetro ({{ (strength() * 100).toFixed(0) }}%)</span>
+          <input type="range" min="0.1" max="1" step="0.05" [ngModel]="strength()" (ngModelChange)="strength.set(+$event)" (change)="render()" />
+        </label>
+        <div class="fx-ief-actions">
+          <button atrButton type="button" size="small" appearance="filled" [disabled]="!outputBlob()" (click)="download()">Descargar PNG</button>
+          <button atrButton type="button" size="small" appearance="outlined" (click)="clear()">Cambiar</button>
+        </div>
+      </aside>
+    </section>
+  }
+</fx-feature-page-shell>

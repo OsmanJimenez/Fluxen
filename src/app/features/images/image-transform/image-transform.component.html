@@ -1,0 +1,49 @@
+<fx-feature-page-shell [definition]="definition">
+  <fx-image-batch-runner
+    accept="image/*"
+    dropTitle="Selecciona una o varias imágenes para rotar, voltear y recortar"
+    dropHint="Combina rotación, espejo y recorte por proporción en una sola operación (ZIP)"
+    actionLabel="Transformar imágenes"
+    zipFileName="fluxen-transformed.zip"
+    [processor]="processor"
+  >
+    <div class="fx-itr-bar">
+      <div class="fx-itr-group">
+        <span>Rotación</span>
+        <div class="fx-itr-btns">
+          @for (deg of [0, 90, 180, 270]; track deg) {
+            <button atrButton type="button" size="small" [appearance]="rotateDeg() === deg ? 'filled' : 'outlined'" (click)="rotateDeg.set($any(deg))">{{ deg }}°</button>
+          }
+        </div>
+      </div>
+
+      <div class="fx-itr-group">
+        <span>Volteo</span>
+        <div class="fx-itr-btns">
+          <button atrButton type="button" size="small" [appearance]="flipH() ? 'filled' : 'outlined'" (click)="flipH.set(!flipH())">H</button>
+          <button atrButton type="button" size="small" [appearance]="flipV() ? 'filled' : 'outlined'" (click)="flipV.set(!flipV())">V</button>
+        </div>
+      </div>
+
+      <label class="fx-itr-group">
+        <span>Recorte por proporción</span>
+        <select [ngModel]="cropRatio()" (ngModelChange)="cropRatio.set($event === 'null' ? null : +$event)">
+          <option [ngValue]="null">Original (sin recorte)</option>
+          <option [ngValue]="1">1:1 (Cuadrado)</option>
+          <option [ngValue]="0.8">4:5 (Vertical)</option>
+          <option [ngValue]="1.7777">16:9 (Widescreen)</option>
+          <option [ngValue]="0.5625">9:16 (Stories)</option>
+        </select>
+      </label>
+
+      <label class="fx-itr-group">
+        <span>Formato</span>
+        <select [ngModel]="format()" (ngModelChange)="format.set($event)">
+          <option value="webp">WebP</option>
+          <option value="png">PNG</option>
+          <option value="jpg">JPG</option>
+        </select>
+      </label>
+    </div>
+  </fx-image-batch-runner>
+</fx-feature-page-shell>
