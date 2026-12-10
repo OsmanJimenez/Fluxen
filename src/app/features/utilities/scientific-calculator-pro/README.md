@@ -1,5 +1,8 @@
-# `scientific-calculator-pro`
+# Scientific Calculator Pro (`scientific-calculator-pro`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Calculadora científica avanzada con soporte de variables personalizadas (x, y, z), modo grados/radianes, funciones trigonométricas, hiperbólicas, logaritmos, factoriales e historial.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Arquitectura
+- `scientific-calculator-pro.logic.ts`: Parser matemático seguro (`evaluateMathExpression`) con soporte DEG/RAD y variables.
+- `scientific-calculator-pro.component.{ts,html,scss}`: interfaz dedicada con Angular Signals y Atralume.
+- `scientific-calculator-pro.spec.ts`: pruebas unitarias verificando resultados y casos límite.

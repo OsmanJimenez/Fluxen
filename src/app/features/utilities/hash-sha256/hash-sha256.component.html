@@ -1,0 +1,13 @@
+<fx-feature-page-shell [definition]="def"><div class="fx-u">
+  <div class="fx-u__panel">
+    <label class="fx-u__field"><span>Algoritmo</span><select [ngModel]="alg()" (ngModelChange)="alg.set($event); hashText()"><option value="SHA-256">SHA-256</option><option value="SHA-512">SHA-512</option><option value="SHA-1">SHA-1</option></select></label>
+    <label class="fx-u__field"><span>O seleccionar archivo</span><input type="file" (change)="onFile($event)"></label>
+    <label class="fx-u__field" style="grid-column:1/-1;"><span>Texto</span><textarea rows="3" [ngModel]="text()" (ngModelChange)="text.set($event); hashText()"></textarea></label>
+    <label class="fx-u__field" style="grid-column:1/-1;"><span>Verificar contra hash esperado (opcional)</span><input type="text" [ngModel]="expected()" (ngModelChange)="expected.set($event)"></label>
+  </div>
+  <div class="fx-u__kpi"><span class="fx-u__kpi-label">{{ alg() }}</span><span class="fx-u__kpi-val" style="font-family:monospace;">{{ digest() }}</span></div>
+  <div class="fx-u__actions">
+    <button type="button" atrCopyButton [text]="digest()">Copiar hash</button>
+    @if (expected().trim()) { <span>{{ matches() ? 'Coincide exactamente' : 'No coincide' }}</span> }
+  </div>
+</div></fx-feature-page-shell>

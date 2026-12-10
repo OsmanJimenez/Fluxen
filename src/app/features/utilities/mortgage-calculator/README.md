@@ -1,5 +1,8 @@
-# `mortgage-calculator`
+# Mortgage Calculator (`mortgage-calculator`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Calcula cuota hipotecaria mensual (P&I + impuesto predial + seguro), enganche y costo total a largo plazo.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Arquitectura
+- `mortgage-calculator.logic.ts`: Amortización hipotecaria sobre precio menos enganche con impuestos y seguro anual prorrateado.
+- `mortgage-calculator.component.{ts,html,scss}`: interfaz interactiva con cálculo reactivo instantáneo mediante Angular Signals y Atralume.
+- `mortgage-calculator.spec.ts`: pruebas unitarias verificando fórmulas matemáticas y casos límite.

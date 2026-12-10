@@ -1,5 +1,8 @@
-# `modulo-calculator`
+# Modulo Calculator (`modulo-calculator`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Calcula módulo euclidiano (siempre ≥ 0), residuo truncado (JS %) y cociente entero.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Arquitectura
+- `modulo-calculator.logic.ts`: Diferencia módulo matemático ((a % b) + |b|) % |b| frente a residuo truncado.
+- `modulo-calculator.component.{ts,html,scss}`: interfaz interactiva con cálculo reactivo instantáneo mediante Angular Signals y Atralume.
+- `modulo-calculator.spec.ts`: pruebas unitarias verificando fórmulas matemáticas y casos límite.

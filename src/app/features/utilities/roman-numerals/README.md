@@ -1,5 +1,8 @@
-# `roman-numerals`
+# Roman Numeral Converter (`roman-numerals`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Convierte bidireccionalmente números arábigos (1–3999) a números romanos y valida la notación romana.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Arquitectura
+- `roman-numerals.logic.ts`: Conversión canónica con tabla sustractiva estándar (M, CM, D, CD, C, XC, L, XL, X, IX, V, IV, I).
+- `roman-numerals.component.{ts,html,scss}`: interfaz dedicada con Angular Signals y Atralume.
+- `roman-numerals.spec.ts`: pruebas unitarias verificando resultados y casos límite.

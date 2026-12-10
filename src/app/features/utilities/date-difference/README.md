@@ -1,5 +1,8 @@
-# `date-difference`
+# Date Difference (`date-difference`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Calcula días totales, semanas, horas y días laborables entre dos fechas.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Arquitectura
+- `date-difference.logic.ts`: Diferencia exacta en UTC y conteo de días hábiles lunes–viernes.
+- `date-difference.component.{ts,html,scss}`: interfaz dedicada con Angular Signals y Atralume.
+- `date-difference.spec.ts`: pruebas unitarias verificando resultados y casos límite.

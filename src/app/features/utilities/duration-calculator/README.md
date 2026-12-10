@@ -1,5 +1,8 @@
-# `duration-calculator`
+# Duration Calculator (`duration-calculator`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Suma duraciones en formato humano (ej. 1h 30m, 2:20:00, 45s) y las formatea como HH:MM:SS e ISO 8601 (PT...).
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Arquitectura
+- `duration-calculator.logic.ts`: Parser multi-formato de duraciones a segundos totales y serialización ISO 8601.
+- `duration-calculator.component.{ts,html,scss}`: interfaz dedicada con Angular Signals y Atralume.
+- `duration-calculator.spec.ts`: pruebas unitarias verificando resultados y casos límite.

@@ -1,15 +1,23 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { AtralumeButton } from '@osmanjimenez/atralume/button';
+import { AtralumeCopyButton } from '@osmanjimenez/atralume/copy-button';
 import { FeaturePageShellComponent } from '../../../shared/shells/feature-page-shell.component';
-import { CalculatorWorkspaceComponent } from '../../../workspace/archetypes/calculator-workspace.component';
 import { TIME_CALCULATOR_DEFINITION } from './time-calculator.definition';
+import { computeTimeArithmetic } from './time-calculator.logic';
 
 @Component({
-  selector: 'fx-feat-time-calculator',
+  selector: 'fx-time-calculator',
   standalone: true,
-  imports: [FeaturePageShellComponent, CalculatorWorkspaceComponent],
+  imports: [FormsModule, AtralumeButton, AtralumeCopyButton, FeaturePageShellComponent],
+  templateUrl: './time-calculator.component.html',
+  styleUrl: './time-calculator.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<fx-feature-page-shell [definition]="definition"><fx-calculator-workspace [tool]="definition" /></fx-feature-page-shell>`,
 })
 export class TimeCalculatorComponent {
-  readonly definition = TIME_CALCULATOR_DEFINITION;
+  readonly def = TIME_CALCULATOR_DEFINITION;
+  readonly h1 = signal(2); readonly m1 = signal(45); readonly s1 = signal(30);
+  readonly op = signal<'+' | '-'>('+');
+  readonly h2 = signal(1); readonly m2 = signal(30); readonly s2 = signal(45);
+  readonly result = computed(() => computeTimeArithmetic(this.h1(), this.m1(), this.s1(), this.op(), this.h2(), this.m2(), this.s2()));
 }

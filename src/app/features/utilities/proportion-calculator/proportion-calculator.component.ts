@@ -1,15 +1,23 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { AtralumeCopyButton } from '@osmanjimenez/atralume/copy-button';
 import { FeaturePageShellComponent } from '../../../shared/shells/feature-page-shell.component';
-import { CalculatorWorkspaceComponent } from '../../../workspace/archetypes/calculator-workspace.component';
 import { PROPORTION_CALCULATOR_DEFINITION } from './proportion-calculator.definition';
+import { solveProportion } from './proportion-calculator.logic';
 
 @Component({
-  selector: 'fx-feat-proportion-calculator',
+  selector: 'fx-proportion-calculator',
   standalone: true,
-  imports: [FeaturePageShellComponent, CalculatorWorkspaceComponent],
+  imports: [FormsModule, AtralumeCopyButton, FeaturePageShellComponent],
+  templateUrl: './proportion-calculator.component.html',
+  styleUrl: './proportion-calculator.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<fx-feature-page-shell [definition]="definition"><fx-calculator-workspace [tool]="definition" /></fx-feature-page-shell>`,
 })
 export class ProportionCalculatorComponent {
-  readonly definition = PROPORTION_CALCULATOR_DEFINITION;
+  readonly def = PROPORTION_CALCULATOR_DEFINITION;
+  readonly a = signal(4);
+  readonly b = signal(6);
+  readonly c = signal(10);
+  readonly result = computed(() => solveProportion(this.a(), this.b(), this.c()));
+  readonly summaryText = computed(() => `${this.a()} : ${this.b()} = ${this.c()} : ${this.result().x.toFixed(4)}`);
 }

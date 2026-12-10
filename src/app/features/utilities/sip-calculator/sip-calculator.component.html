@@ -1,0 +1,14 @@
+<fx-feature-page-shell [definition]="def">
+  <div class="fx-calc">
+    <div class="fx-calc__form">
+      <label class="fx-calc__field"><span>Inversión mensual</span><input type="number" min="0" [ngModel]="monthly()" (ngModelChange)="monthly.set(+$event)"></label>
+      <label class="fx-calc__field"><span>Retorno anual esperado (%)</span><input type="number" step="0.5" [ngModel]="annualReturn()" (ngModelChange)="annualReturn.set(+$event)"></label>
+      <label class="fx-calc__field"><span>Plazo (años)</span><input type="number" min="1" [ngModel]="years()" (ngModelChange)="years.set(+$event)"></label>
+    </div>
+    <div class="fx-calc__kpis">
+      <div class="fx-calc__kpi fx-calc__kpi--primary"><span class="fx-calc__kpi-label">Valor futuro</span><span class="fx-calc__kpi-val">{{ result().futureValue.toFixed(2) }}</span></div>
+      <div class="fx-calc__kpi"><span class="fx-calc__kpi-label">Capital invertido</span><span class="fx-calc__kpi-val">{{ result().invested.toFixed(2) }}</span></div>
+      <div class="fx-calc__kpi"><span class="fx-calc__kpi-label">Ganancia estimada</span><span class="fx-calc__kpi-val">{{ result().gain.toFixed(2) }}</span></div>
+    </div>
+  </div>
+</fx-feature-page-shell>

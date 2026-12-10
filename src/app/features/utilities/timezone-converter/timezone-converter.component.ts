@@ -1,15 +1,22 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { AtralumeButton } from '@osmanjimenez/atralume/button';
+import { AtralumeCopyButton } from '@osmanjimenez/atralume/copy-button';
 import { FeaturePageShellComponent } from '../../../shared/shells/feature-page-shell.component';
-import { CalculatorWorkspaceComponent } from '../../../workspace/archetypes/calculator-workspace.component';
 import { TIMEZONE_CONVERTER_DEFINITION } from './timezone-converter.definition';
+import { convertTimeZones, COMMON_ZONES } from './timezone-converter.logic';
 
 @Component({
-  selector: 'fx-feat-timezone-converter',
+  selector: 'fx-timezone-converter',
   standalone: true,
-  imports: [FeaturePageShellComponent, CalculatorWorkspaceComponent],
+  imports: [FormsModule, AtralumeButton, AtralumeCopyButton, FeaturePageShellComponent],
+  templateUrl: './timezone-converter.component.html',
+  styleUrl: './timezone-converter.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<fx-feature-page-shell [definition]="definition"><fx-calculator-workspace [tool]="definition" /></fx-feature-page-shell>`,
 })
 export class TimezoneConverterComponent {
-  readonly definition = TIMEZONE_CONVERTER_DEFINITION;
+  readonly def = TIMEZONE_CONVERTER_DEFINITION;
+  readonly zones = COMMON_ZONES;
+  readonly isoInstant = signal(new Date().toISOString().slice(0, 16));
+  readonly rows = computed(() => convertTimeZones(this.isoInstant()));
 }

@@ -1,5 +1,8 @@
-# `number-to-words`
+# Number to Words (`number-to-words`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Convierte cualquier número entero o decimal a palabras en inglés con soporte para negativos y escalas hasta cuatrillones.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Arquitectura
+- `number-to-words.logic.ts`: Delegación a `numberToEnglishWords` en infraestructura de utilidades.
+- `number-to-words.component.{ts,html,scss}`: interfaz dedicada con Angular Signals y Atralume.
+- `number-to-words.spec.ts`: pruebas unitarias verificando resultados y casos límite.

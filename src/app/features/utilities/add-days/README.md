@@ -1,5 +1,8 @@
-# `add-days`
+# Add / Subtract Days (`add-days`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Suma o resta N días (o semanas) a una fecha calendario y devuelve la fecha resultante y el día de la semana.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Arquitectura
+- `add-days.logic.ts`: Aritmética de fechas en UTC sin desplazamientos por horario de verano.
+- `add-days.component.{ts,html,scss}`: interfaz dedicada con Angular Signals y Atralume.
+- `add-days.spec.ts`: pruebas unitarias verificando resultados y casos límite.

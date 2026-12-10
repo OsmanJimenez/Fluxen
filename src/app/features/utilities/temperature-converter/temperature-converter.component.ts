@@ -1,15 +1,22 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { AtralumeButton } from '@osmanjimenez/atralume/button';
+import { AtralumeCopyButton } from '@osmanjimenez/atralume/copy-button';
 import { FeaturePageShellComponent } from '../../../shared/shells/feature-page-shell.component';
-import { CalculatorWorkspaceComponent } from '../../../workspace/archetypes/calculator-workspace.component';
 import { TEMPERATURE_CONVERTER_DEFINITION } from './temperature-converter.definition';
+import { convertAllTemp } from './temperature-converter.logic';
 
 @Component({
-  selector: 'fx-feat-temperature-converter',
+  selector: 'fx-temperature-converter',
   standalone: true,
-  imports: [FeaturePageShellComponent, CalculatorWorkspaceComponent],
+  imports: [FormsModule, AtralumeButton, AtralumeCopyButton, FeaturePageShellComponent],
+  templateUrl: './temperature-converter.component.html',
+  styleUrl: './temperature-converter.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<fx-feature-page-shell [definition]="definition"><fx-calculator-workspace [tool]="definition" /></fx-feature-page-shell>`,
 })
 export class TemperatureConverterComponent {
-  readonly definition = TEMPERATURE_CONVERTER_DEFINITION;
+  readonly def = TEMPERATURE_CONVERTER_DEFINITION;
+  readonly value = signal(25);
+  readonly from = signal<'C' | 'F' | 'K' | 'R'>('C');
+  readonly result = computed(() => convertAllTemp(this.value(), this.from()));
 }

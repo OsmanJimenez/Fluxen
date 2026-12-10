@@ -1,0 +1,17 @@
+<fx-feature-page-shell [definition]="def"><div class="fx-u">
+  <div class="fx-u__panel">
+    <label class="fx-u__field"><span>Nombre completo</span><input type="text" [ngModel]="fullName()" (ngModelChange)="fullName.set($event)"></label>
+    <label class="fx-u__field"><span>Empresa</span><input type="text" [ngModel]="org()" (ngModelChange)="org.set($event)"></label>
+    <label class="fx-u__field"><span>Teléfono</span><input type="text" [ngModel]="phone()" (ngModelChange)="phone.set($event)"></label>
+    <label class="fx-u__field"><span>Email</span><input type="email" [ngModel]="email()" (ngModelChange)="email.set($event)"></label>
+    <label class="fx-u__field"><span>Sitio web</span><input type="url" [ngModel]="url()" (ngModelChange)="url.set($event)"></label>
+  </div>
+  @if (qr().error) { <div class="fx-u__err">{{ qr().error }}</div> }
+  @else {
+    <div class="fx-u__preview" [innerHTML]="safeSvg()"></div>
+    <div class="fx-u__actions">
+      <button type="button" atrButton appearance="filled" (click)="downloadSvg()">Descargar SVG</button>
+      <button type="button" atrCopyButton [text]="qr().payload">Copiar vCard</button>
+    </div>
+  }
+</div></fx-feature-page-shell>

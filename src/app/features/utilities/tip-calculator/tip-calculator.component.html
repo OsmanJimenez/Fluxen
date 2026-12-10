@@ -1,0 +1,19 @@
+<fx-feature-page-shell [definition]="def">
+  <div class="fx-calc">
+    <div class="fx-calc__form">
+      <label class="fx-calc__field"><span>Consumo</span><input type="number" min="0" [ngModel]="amount()" (ngModelChange)="amount.set(+$event)"></label>
+      <label class="fx-calc__field"><span>Propina (%)</span><input type="number" min="0" [ngModel]="tipPct()" (ngModelChange)="tipPct.set(+$event)"></label>
+      <label class="fx-calc__field"><span>Dividir entre</span><input type="number" min="1" [ngModel]="split()" (ngModelChange)="split.set(+$event)"></label>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      @for (p of [10, 15, 18, 20, 25]; track p) {
+        <button type="button" atrButton appearance="tonal" size="small" (click)="tipPct.set(p)">{{ p }}%</button>
+      }
+    </div>
+    <div class="fx-calc__kpis">
+      <div class="fx-calc__kpi fx-calc__kpi--primary"><span class="fx-calc__kpi-label">Propina</span><span class="fx-calc__kpi-val">{{ result().tip.toFixed(2) }}</span></div>
+      <div class="fx-calc__kpi"><span class="fx-calc__kpi-label">Total</span><span class="fx-calc__kpi-val">{{ result().total.toFixed(2) }}</span></div>
+      <div class="fx-calc__kpi"><span class="fx-calc__kpi-label">Por persona</span><span class="fx-calc__kpi-val">{{ result().perPerson.toFixed(2) }}</span></div>
+    </div>
+  </div>
+</fx-feature-page-shell>

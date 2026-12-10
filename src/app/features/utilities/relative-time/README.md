@@ -1,5 +1,8 @@
-# `relative-time`
+# Relative Time (`relative-time`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Calcula tiempo relativo legible (ej. "hace 3 días", "dentro de 2 horas") entre una fecha objetivo y una referencia usando Intl.RelativeTimeFormat.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Arquitectura
+- `relative-time.logic.ts`: Selección automática de unidad óptima y formateo localizado con Intl.RelativeTimeFormat.
+- `relative-time.component.{ts,html,scss}`: interfaz dedicada con Angular Signals y Atralume.
+- `relative-time.spec.ts`: pruebas unitarias verificando resultados y casos límite.

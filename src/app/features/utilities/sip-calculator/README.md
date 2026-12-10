@@ -1,5 +1,8 @@
-# `sip-calculator`
+# SIP Calculator (`sip-calculator`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Calcula el valor futuro de un Plan de Inversión Sistemática (SIP) mensual con tasa anual esperada.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Arquitectura
+- `sip-calculator.logic.ts`: Fórmula de anualidad anticipada FV = P · [((1+i)^n - 1) / i] · (1+i).
+- `sip-calculator.component.{ts,html,scss}`: interfaz dedicada con Angular Signals y Atralume.
+- `sip-calculator.spec.ts`: pruebas unitarias verificando resultados y casos límite.

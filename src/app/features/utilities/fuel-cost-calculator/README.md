@@ -1,5 +1,8 @@
-# `fuel-cost-calculator`
+# Fuel Cost Calculator (`fuel-cost-calculator`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Calcula litros necesarios, costo total del combustible y costo por kilómetro de un viaje.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Arquitectura
+- `fuel-cost-calculator.logic.ts`: Cálculo a partir de distancia (km), rendimiento (L/100 km) y precio por litro.
+- `fuel-cost-calculator.component.{ts,html,scss}`: interfaz interactiva con cálculo reactivo instantáneo mediante Angular Signals y Atralume.
+- `fuel-cost-calculator.spec.ts`: pruebas unitarias verificando fórmulas matemáticas y casos límite.

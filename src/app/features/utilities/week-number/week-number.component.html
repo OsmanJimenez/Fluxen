@@ -1,0 +1,12 @@
+<fx-feature-page-shell [definition]="def">
+  <div class="fx-calc">
+    <div class="fx-calc__form">
+      <label class="fx-calc__field"><span>Fecha</span><input type="date" [ngModel]="date()" (ngModelChange)="date.set($event)"></label>
+    </div>
+    <div class="fx-calc__kpis">
+      <div class="fx-calc__kpi fx-calc__kpi--primary"><span class="fx-calc__kpi-label">Semana ISO</span><span class="fx-calc__kpi-val">{{ result().isoYear }}-W{{ ('' + result().isoWeek).padStart(2, '0') }}</span></div>
+      <div class="fx-calc__kpi"><span class="fx-calc__kpi-label">Día del año</span><span class="fx-calc__kpi-val">{{ result().dayOfYear }}</span></div>
+      <div class="fx-calc__kpi"><span class="fx-calc__kpi-label">Rango de semana</span><span class="fx-calc__kpi-val">{{ result().weekStart }} → {{ result().weekEnd }}</span></div>
+    </div>
+  </div>
+</fx-feature-page-shell>

@@ -1,0 +1,14 @@
+<fx-feature-page-shell [definition]="def">
+  <div class="fx-calc">
+    <div class="fx-calc__form">
+      <label class="fx-calc__field"><span>Subtotal de la cuenta</span><input type="number" min="0" [ngModel]="bill()" (ngModelChange)="bill.set(+$event)"></label>
+      <label class="fx-calc__field"><span>Propina (%)</span><input type="number" min="0" [ngModel]="tipPct()" (ngModelChange)="tipPct.set(+$event)"></label>
+      <label class="fx-calc__field"><span>Personas</span><input type="number" min="1" [ngModel]="people()" (ngModelChange)="people.set(+$event)"></label>
+    </div>
+    <div class="fx-calc__kpis">
+      <div class="fx-calc__kpi fx-calc__kpi--primary"><span class="fx-calc__kpi-label">Total por persona</span><span class="fx-calc__kpi-val">{{ result().perPerson.toFixed(2) }}</span></div>
+      <div class="fx-calc__kpi"><span class="fx-calc__kpi-label">Propina total</span><span class="fx-calc__kpi-val">{{ result().tipAmount.toFixed(2) }}</span></div>
+      <div class="fx-calc__kpi"><span class="fx-calc__kpi-label">Total cuenta</span><span class="fx-calc__kpi-val">{{ result().total.toFixed(2) }}</span></div>
+    </div>
+  </div>
+</fx-feature-page-shell>

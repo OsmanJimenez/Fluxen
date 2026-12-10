@@ -1,5 +1,3 @@
-# `countdown-timer`
+# Countdown (`countdown-timer`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
-
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+Cuenta regresiva en vivo hacia (o tiempo transcurrido desde) cualquier fecha y hora.

@@ -1,0 +1,22 @@
+<fx-feature-page-shell [definition]="def">
+  <div class="fx-calc">
+    <div class="fx-calc__form">
+      <label class="fx-calc__field" style="grid-column:1/-1;">
+        <span>Números (separados por coma, espacio o salto de línea)</span>
+        <textarea rows="3" [ngModel]="raw()" (ngModelChange)="raw.set($event)"></textarea>
+      </label>
+    </div>
+    <div class="fx-calc__kpis">
+      <div class="fx-calc__kpi fx-calc__kpi--primary"><span class="fx-calc__kpi-label">Media</span><span class="fx-calc__kpi-val">{{ result().mean.toFixed(4) }}</span></div>
+      <div class="fx-calc__kpi"><span class="fx-calc__kpi-label">Mediana</span><span class="fx-calc__kpi-val">{{ result().median }}</span></div>
+      <div class="fx-calc__kpi"><span class="fx-calc__kpi-label">Suma</span><span class="fx-calc__kpi-val">{{ result().sum }}</span></div>
+      <div class="fx-calc__kpi"><span class="fx-calc__kpi-label">Cantidad</span><span class="fx-calc__kpi-val">{{ result().count }}</span></div>
+      <div class="fx-calc__kpi"><span class="fx-calc__kpi-label">Mín / Máx</span><span class="fx-calc__kpi-val">{{ result().min }} / {{ result().max }}</span></div>
+      <div class="fx-calc__kpi"><span class="fx-calc__kpi-label">Desv. estándar</span><span class="fx-calc__kpi-val">{{ result().stdDev.toFixed(4) }}</span></div>
+    </div>
+    
+    <div style="display:flex;justify-content:flex-end;">
+      <button type="button" atrCopyButton [text]="summaryText()">Copiar resultado</button>
+    </div>
+  </div>
+</fx-feature-page-shell>

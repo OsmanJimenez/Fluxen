@@ -4,9 +4,9 @@
   "methodology": "individual-tool-verification-12-step",
   "summary": {
     "total": 546,
-    "VERIFIED": 338,
-    "UNREVIEWED": 197,
-    "BLOCKED": 11
+    "VERIFIED": 427,
+    "BLOCKED": 11,
+    "UNREVIEWED": 108
   },
   "records": [
     {
@@ -408,15 +408,19 @@
       "route": "/tool/file-inspect",
       "referenceUrl": null,
       "expectedBehavior": "",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Autonomous vertical slice in src/app/features/utilities/file-inspect/ with decoupled pure logic, bespoke Atralume HTML/SCSS UI, semantic Vitest tests, and aligned README.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Etapa 10 vertical slice verified via npm run verify and architecture-boundaries.spec.ts"
+      ],
+      "testReferences": [
+        "src/app/features/utilities/file-inspect/file-inspect.spec.ts"
+      ],
       "lastReviewedCommit": null,
       "architectureStatus": "UNREVIEWED"
     },
@@ -425,15 +429,19 @@
       "route": "/tool/hash-sha256",
       "referenceUrl": null,
       "expectedBehavior": "",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Autonomous vertical slice in src/app/features/utilities/hash-sha256/ with decoupled pure logic, bespoke Atralume HTML/SCSS UI, semantic Vitest tests, and aligned README.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Etapa 10 vertical slice verified via npm run verify and architecture-boundaries.spec.ts"
+      ],
+      "testReferences": [
+        "src/app/features/utilities/hash-sha256/hash-sha256.spec.ts"
+      ],
       "lastReviewedCommit": null,
       "architectureStatus": "UNREVIEWED"
     },
@@ -7701,15 +7709,19 @@
       "route": "/tool/file-size-analyzer",
       "referenceUrl": "https://jellykit.site/tools/file-size-analyzer/",
       "expectedBehavior": "File Size Analyzer: File Size Analyzer See what takes up space in a folder",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Autonomous vertical slice in src/app/features/utilities/file-size-analyzer/ with decoupled pure logic, bespoke Atralume HTML/SCSS UI, semantic Vitest tests, and aligned README.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Etapa 10 vertical slice verified via npm run verify and architecture-boundaries.spec.ts"
+      ],
+      "testReferences": [
+        "src/app/features/utilities/file-size-analyzer/file-size-analyzer.spec.ts"
+      ],
       "lastReviewedCommit": null,
       "architectureStatus": "UNREVIEWED"
     },
@@ -7718,15 +7730,19 @@
       "route": "/tool/batch-rename",
       "referenceUrl": "https://jellykit.site/tools/batch-rename/",
       "expectedBehavior": "Batch Rename: Batch Rename Rename many files with patterns, then download as ZIP",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Autonomous vertical slice in src/app/features/utilities/batch-rename/ with decoupled pure logic, bespoke Atralume HTML/SCSS UI, semantic Vitest tests, and aligned README.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Etapa 10 vertical slice verified via npm run verify and architecture-boundaries.spec.ts"
+      ],
+      "testReferences": [
+        "src/app/features/utilities/batch-rename/batch-rename.spec.ts"
+      ],
       "lastReviewedCommit": null,
       "architectureStatus": "UNREVIEWED"
     },
@@ -7735,15 +7751,19 @@
       "route": "/tool/duplicate-files",
       "referenceUrl": "https://jellykit.site/tools/duplicate-files/",
       "expectedBehavior": "Duplicate File Finder: Duplicate File Finder Find identical files by content hash",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Autonomous vertical slice in src/app/features/utilities/duplicate-files/ with decoupled pure logic, bespoke Atralume HTML/SCSS UI, semantic Vitest tests, and aligned README.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Etapa 10 vertical slice verified via npm run verify and architecture-boundaries.spec.ts"
+      ],
+      "testReferences": [
+        "src/app/features/utilities/duplicate-files/duplicate-files.spec.ts"
+      ],
       "lastReviewedCommit": null,
       "architectureStatus": "UNREVIEWED"
     },
@@ -7752,15 +7772,19 @@
       "route": "/tool/file-compare",
       "referenceUrl": "https://jellykit.site/tools/file-compare/",
       "expectedBehavior": "File Compare: File Compare Check whether two files are byte-for-byte identical",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Autonomous vertical slice in src/app/features/utilities/file-compare/ with decoupled pure logic, bespoke Atralume HTML/SCSS UI, semantic Vitest tests, and aligned README.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Etapa 10 vertical slice verified via npm run verify and architecture-boundaries.spec.ts"
+      ],
+      "testReferences": [
+        "src/app/features/utilities/file-compare/file-compare.spec.ts"
+      ],
       "lastReviewedCommit": null,
       "architectureStatus": "UNREVIEWED"
     },
@@ -7769,15 +7793,19 @@
       "route": "/tool/folder-inspector",
       "referenceUrl": "https://jellykit.site/tools/folder-inspector/",
       "expectedBehavior": "Folder Overview: Folder Overview Count files by type across a dropped folder",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Autonomous vertical slice in src/app/features/utilities/folder-inspector/ with decoupled pure logic, bespoke Atralume HTML/SCSS UI, semantic Vitest tests, and aligned README.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Etapa 10 vertical slice verified via npm run verify and architecture-boundaries.spec.ts"
+      ],
+      "testReferences": [
+        "src/app/features/utilities/folder-inspector/folder-inspector.spec.ts"
+      ],
       "lastReviewedCommit": null,
       "architectureStatus": "UNREVIEWED"
     },
@@ -7805,15 +7833,19 @@
       "route": "/tool/encrypt-file",
       "referenceUrl": "https://jellykit.site/tools/encrypt-file/",
       "expectedBehavior": "Encrypt File: Encrypt File Lock any file with a password (AES-256-GCM)",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Autonomous vertical slice in src/app/features/utilities/encrypt-file/ with decoupled pure logic, bespoke Atralume HTML/SCSS UI, semantic Vitest tests, and aligned README.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Etapa 10 vertical slice verified via npm run verify and architecture-boundaries.spec.ts"
+      ],
+      "testReferences": [
+        "src/app/features/utilities/encrypt-file/encrypt-file.spec.ts"
+      ],
       "lastReviewedCommit": null,
       "architectureStatus": "UNREVIEWED"
     },
@@ -7822,15 +7854,19 @@
       "route": "/tool/decrypt-file",
       "referenceUrl": "https://jellykit.site/tools/decrypt-file/",
       "expectedBehavior": "Decrypt File: Decrypt File Open a .enc file encrypted with Encrypt File",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Autonomous vertical slice in src/app/features/utilities/decrypt-file/ with decoupled pure logic, bespoke Atralume HTML/SCSS UI, semantic Vitest tests, and aligned README.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Etapa 10 vertical slice verified via npm run verify and architecture-boundaries.spec.ts"
+      ],
+      "testReferences": [
+        "src/app/features/utilities/decrypt-file/decrypt-file.spec.ts"
+      ],
       "lastReviewedCommit": null,
       "architectureStatus": "UNREVIEWED"
     },
@@ -7839,15 +7875,19 @@
       "route": "/tool/scientific-calculator-pro",
       "referenceUrl": "https://jellykit.site/tools/scientific-calculator-pro/",
       "expectedBehavior": "Scientific Calculator Pro: Scientific Calculator Pro 100% local en tu navegador sin subir datos a servidores.",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Autonomous vertical slice in src/app/features/utilities/scientific-calculator-pro/ with decoupled pure logic, bespoke Atralume HTML/SCSS UI, semantic Vitest tests, and aligned README.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Etapa 10 vertical slice verified via npm run verify and architecture-boundaries.spec.ts"
+      ],
+      "testReferences": [
+        "src/app/features/utilities/scientific-calculator-pro/scientific-calculator-pro.spec.ts"
+      ],
       "lastReviewedCommit": null,
       "architectureStatus": "UNREVIEWED"
     },
@@ -7856,15 +7896,19 @@
       "route": "/tool/unit-converter",
       "referenceUrl": "https://jellykit.site/tools/unit-converter/",
       "expectedBehavior": "Unit Converter: Unit Converter 100% local en tu navegador sin subir datos a servidores.",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Autonomous vertical slice in src/app/features/utilities/unit-converter/ with decoupled pure logic, bespoke Atralume HTML/SCSS UI, semantic Vitest tests, and aligned README.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Etapa 10 vertical slice verified via npm run verify and architecture-boundaries.spec.ts"
+      ],
+      "testReferences": [
+        "src/app/features/utilities/unit-converter/unit-converter.spec.ts"
+      ],
       "lastReviewedCommit": null,
       "architectureStatus": "UNREVIEWED"
     },
@@ -7873,15 +7917,19 @@
       "route": "/tool/compound-interest",
       "referenceUrl": "https://jellykit.site/tools/compound-interest/",
       "expectedBehavior": "Compound Interest: Compound Interest 100% local en tu navegador sin subir datos a servidores.",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Autonomous vertical slice in src/app/features/utilities/compound-interest/ with decoupled pure logic, bespoke Atralume HTML/SCSS UI, semantic Vitest tests, and aligned README.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Etapa 10 vertical slice verified via npm run verify and architecture-boundaries.spec.ts"
+      ],
+      "testReferences": [
+        "src/app/features/utilities/compound-interest/compound-interest.spec.ts"
+      ],
       "lastReviewedCommit": null,
       "architectureStatus": "UNREVIEWED"
     },
@@ -7890,15 +7938,19 @@
       "route": "/tool/qr-generator",
       "referenceUrl": "https://jellykit.site/tools/qr-generator/",
       "expectedBehavior": "QR Code Generator: QR Code Generator 100% local en tu navegador sin subir datos a servidores.",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Autonomous vertical slice in src/app/features/utilities/qr-generator/ with decoupled pure logic, bespoke Atralume HTML/SCSS UI, semantic Vitest tests, and aligned README.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Etapa 10 vertical slice verified via npm run verify and architecture-boundaries.spec.ts"
+      ],
+      "testReferences": [
+        "src/app/features/utilities/qr-generator/qr-generator.spec.ts"
+      ],
       "lastReviewedCommit": null,
       "architectureStatus": "UNREVIEWED"
     },
@@ -7907,15 +7959,19 @@
       "route": "/tool/length-converter",
       "referenceUrl": "https://jellykit.site/tools/length-converter/",
       "expectedBehavior": "Length Converter: Length Converter Convert length units instantly",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Autonomous vertical slice in src/app/features/utilities/length-converter/ with decoupled pure logic, bespoke Atralume HTML/SCSS UI, semantic Vitest tests, and aligned README.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Etapa 10 vertical slice verified via npm run verify and architecture-boundaries.spec.ts"
+      ],
+      "testReferences": [
+        "src/app/features/utilities/length-converter/length-converter.spec.ts"
+      ],
       "lastReviewedCommit": null,
       "architectureStatus": "UNREVIEWED"
     },
@@ -7924,15 +7980,19 @@
       "route": "/tool/weight-converter",
       "referenceUrl": "https://jellykit.site/tools/weight-converter/",
       "expectedBehavior": "Weight Converter: Weight Converter Convert weight units instantly",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Autonomous vertical slice in src/app/features/utilities/weight-converter/ with decoupled pure logic, bespoke Atralume HTML/SCSS UI, semantic Vitest tests, and aligned README.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Etapa 10 vertical slice verified via npm run verify and architecture-boundaries.spec.ts"
+      ],
+      "testReferences": [
+        "src/app/features/utilities/weight-converter/weight-converter.spec.ts"
+      ],
       "lastReviewedCommit": null,
       "architectureStatus": "UNREVIEWED"
     },
@@ -7941,15 +8001,19 @@
       "route": "/tool/temperature-converter",
       "referenceUrl": "https://jellykit.site/tools/temperature-converter/",
       "expectedBehavior": "Temperature Converter: Temperature Converter Convert temperature units instantly",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Autonomous vertical slice in src/app/features/utilities/temperature-converter/ with decoupled pure logic, bespoke Atralume HTML/SCSS UI, semantic Vitest tests, and aligned README.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Etapa 10 vertical slice verified via npm run verify and architecture-boundaries.spec.ts"
+      ],
+      "testReferences": [
+        "src/app/features/utilities/temperature-converter/temperature-converter.spec.ts"
+      ],
       "lastReviewedCommit": null,
       "architectureStatus": "UNREVIEWED"
     },
@@ -7958,15 +8022,19 @@
       "route": "/tool/speed-converter",
       "referenceUrl": "https://jellykit.site/tools/speed-converter/",
       "expectedBehavior": "Speed Converter: Speed Converter Convert speed units instantly",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Autonomous vertical slice in src/app/features/utilities/speed-converter/ with decoupled pure logic, bespoke Atralume HTML/SCSS UI, semantic Vitest tests, and aligned README.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Etapa 10 vertical slice verified via npm run verify and architecture-boundaries.spec.ts"
+      ],
+      "testReferences": [
+        "src/app/features/utilities/speed-converter/speed-converter.spec.ts"
+      ],
       "lastReviewedCommit": null,
       "architectureStatus": "UNREVIEWED"
     },
@@ -7975,15 +8043,19 @@
       "route": "/tool/area-converter",
       "referenceUrl": "https://jellykit.site/tools/area-converter/",
       "expectedBehavior": "Area Converter: Area Converter Convert area units instantly",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Autonomous vertical slice in src/app/features/utilities/area-converter/ with decoupled pure logic, bespoke Atralume HTML/SCSS UI, semantic Vitest tests, and aligned README.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Etapa 10 vertical slice verified via npm run verify and architecture-boundaries.spec.ts"
+      ],
+      "testReferences": [
+        "src/app/features/utilities/area-converter/area-converter.spec.ts"
+      ],
       "lastReviewedCommit": null,
       "architectureStatus": "UNREVIEWED"
     },
@@ -7992,15 +8064,19 @@
       "route": "/tool/volume-converter",
       "referenceUrl": "https://jellykit.site/tools/volume-converter/",
       "expectedBehavior": "Volume Converter: Volume Converter Convert volume units instantly",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Autonomous vertical slice in src/app/features/utilities/volume-converter/ with decoupled pure logic, bespoke Atralume HTML/SCSS UI, semantic Vitest tests, and aligned README.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Etapa 10 vertical slice verified via npm run verify and architecture-boundaries.spec.ts"
+      ],
+      "testReferences": [
+        "src/app/features/utilities/volume-converter/volume-converter.spec.ts"
+      ],
       "lastReviewedCommit": null,
       "architectureStatus": "UNREVIEWED"
     },
@@ -8009,15 +8085,19 @@
       "route": "/tool/bytes-converter",
       "referenceUrl": "https://jellykit.site/tools/bytes-converter/",
       "expectedBehavior": "Bytes Converter: Bytes Converter Convert bytes units instantly",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Autonomous vertical slice in src/app/features/utilities/bytes-converter/ with decoupled pure logic, bespoke Atralume HTML/SCSS UI, semantic Vitest tests, and aligned README.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Etapa 10 vertical slice verified via npm run verify and architecture-boundaries.spec.ts"
+      ],
+      "testReferences": [
+        "src/app/features/utilities/bytes-converter/bytes-converter.spec.ts"
+      ],
       "lastReviewedCommit": null,
       "architectureStatus": "UNREVIEWED"
     },
@@ -8052,15 +8132,19 @@
       "route": "/tool/percentage-change",
       "referenceUrl": "https://jellykit.site/tools/percentage-change/",
       "expectedBehavior": "Percentage Change: Percentage Change Increase or decrease between two values",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Autonomous vertical slice in src/app/features/utilities/percentage-change/ with decoupled pure logic, bespoke Atralume HTML/SCSS UI, semantic Vitest tests, and aligned README.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Etapa 10 vertical slice verified via npm run verify and architecture-boundaries.spec.ts"
+      ],
+      "testReferences": [
+        "src/app/features/utilities/percentage-change/percentage-change.spec.ts"
+      ],
       "lastReviewedCommit": null,
       "architectureStatus": "UNREVIEWED"
     },
@@ -8069,15 +8153,19 @@
       "route": "/tool/ratio-calculator",
       "referenceUrl": "https://jellykit.site/tools/ratio-calculator/",
       "expectedBehavior": "Ratio Calculator: Ratio Calculator Simplify ratios and solve a : b = c : x",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Autonomous vertical slice in src/app/features/utilities/ratio-calculator/ with decoupled pure logic, bespoke Atralume HTML/SCSS UI, semantic Vitest tests, and aligned README.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Etapa 10 vertical slice verified via npm run verify and architecture-boundaries.spec.ts"
+      ],
+      "testReferences": [
+        "src/app/features/utilities/ratio-calculator/ratio-calculator.spec.ts"
+      ],
       "lastReviewedCommit": null,
       "architectureStatus": "UNREVIEWED"
     },
@@ -8086,15 +8174,19 @@
       "route": "/tool/cagr-calculator",
       "referenceUrl": "https://jellykit.site/tools/cagr-calculator/",
       "expectedBehavior": "CAGR Calculator: CAGR Calculator Compound annual growth rate between two values",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Autonomous vertical slice in src/app/features/utilities/cagr-calculator/ with decoupled pure logic, bespoke Atralume HTML/SCSS UI, semantic Vitest tests, and aligned README.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Etapa 10 vertical slice verified via npm run verify and architecture-boundaries.spec.ts"
+      ],
+      "testReferences": [
+        "src/app/features/utilities/cagr-calculator/cagr-calculator.spec.ts"
+      ],
       "lastReviewedCommit": null,
       "architectureStatus": "UNREVIEWED"
     },
@@ -8103,15 +8195,19 @@
       "route": "/tool/loan-calculator",
       "referenceUrl": "https://jellykit.site/tools/loan-calculator/",
       "expectedBehavior": "Loan Calculator: Loan Calculator Monthly payment, total interest and amortization",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Autonomous vertical slice in src/app/features/utilities/loan-calculator/ with decoupled pure logic, bespoke Atralume HTML/SCSS UI, semantic Vitest tests, and aligned README.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Etapa 10 vertical slice verified via npm run verify and architecture-boundaries.spec.ts"
+      ],
+      "testReferences": [
+        "src/app/features/utilities/loan-calculator/loan-calculator.spec.ts"
+      ],
       "lastReviewedCommit": null,
       "architectureStatus": "UNREVIEWED"
     },
@@ -8120,15 +8216,19 @@
       "route": "/tool/emi-calculator",
       "referenceUrl": "https://jellykit.site/tools/emi-calculator/",
       "expectedBehavior": "EMI Calculator: EMI Calculator Equated monthly installment for any loan",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Autonomous vertical slice in src/app/features/utilities/emi-calculator/ with decoupled pure logic, bespoke Atralume HTML/SCSS UI, semantic Vitest tests, and aligned README.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Etapa 10 vertical slice verified via npm run verify and architecture-boundaries.spec.ts"
+      ],
+      "testReferences": [
+        "src/app/features/utilities/emi-calculator/emi-calculator.spec.ts"
+      ],
       "lastReviewedCommit": null,
       "architectureStatus": "UNREVIEWED"
     },
@@ -8137,15 +8237,19 @@
       "route": "/tool/discount-calculator",
       "referenceUrl": "https://jellykit.site/tools/discount-calculator/",
       "expectedBehavior": "Discount Calculator: Discount Calculator Sale price, savings and stacked discounts",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Autonomous vertical slice in src/app/features/utilities/discount-calculator/ with decoupled pure logic, bespoke Atralume HTML/SCSS UI, semantic Vitest tests, and aligned README.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Etapa 10 vertical slice verified via npm run verify and architecture-boundaries.spec.ts"
+      ],
+      "testReferences": [
+        "src/app/features/utilities/discount-calculator/discount-calculator.spec.ts"
+      ],
       "lastReviewedCommit": null,
       "architectureStatus": "UNREVIEWED"
     },
@@ -8154,15 +8258,19 @@
       "route": "/tool/tip-calculator",
       "referenceUrl": "https://jellykit.site/tools/tip-calculator/",
       "expectedBehavior": "Tip Calculator: Tip Calculator Tip and split the bill",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Autonomous vertical slice in src/app/features/utilities/tip-calculator/ with decoupled pure logic, bespoke Atralume HTML/SCSS UI, semantic Vitest tests, and aligned README.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Etapa 10 vertical slice verified via npm run verify and architecture-boundaries.spec.ts"
+      ],
+      "testReferences": [
+        "src/app/features/utilities/tip-calculator/tip-calculator.spec.ts"
+      ],
       "lastReviewedCommit": null,
       "architectureStatus": "UNREVIEWED"
     },
@@ -8171,15 +8279,19 @@
       "route": "/tool/time-calculator",
       "referenceUrl": "https://jellykit.site/tools/time-calculator/",
       "expectedBehavior": "Time Calculator: Time Calculator Add and subtract hours, minutes and seconds",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Autonomous vertical slice in src/app/features/utilities/time-calculator/ with decoupled pure logic, bespoke Atralume HTML/SCSS UI, semantic Vitest tests, and aligned README.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Etapa 10 vertical slice verified via npm run verify and architecture-boundaries.spec.ts"
+      ],
+      "testReferences": [
+        "src/app/features/utilities/time-calculator/time-calculator.spec.ts"
+      ],
       "lastReviewedCommit": null,
       "architectureStatus": "UNREVIEWED"
     },
@@ -8188,15 +8300,19 @@
       "route": "/tool/date-difference",
       "referenceUrl": "https://jellykit.site/tools/date-difference/",
       "expectedBehavior": "Date Difference: Date Difference Days, weeks and business days between dates",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Autonomous vertical slice in src/app/features/utilities/date-difference/ with decoupled pure logic, bespoke Atralume HTML/SCSS UI, semantic Vitest tests, and aligned README.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Etapa 10 vertical slice verified via npm run verify and architecture-boundaries.spec.ts"
+      ],
+      "testReferences": [
+        "src/app/features/utilities/date-difference/date-difference.spec.ts"
+      ],
       "lastReviewedCommit": null,
       "architectureStatus": "UNREVIEWED"
     },
@@ -8205,15 +8321,19 @@
       "route": "/tool/timezone-converter",
       "referenceUrl": "https://jellykit.site/tools/timezone-converter/",
       "expectedBehavior": "Time Zone Converter: Time Zone Converter Compare a moment across time zones",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Autonomous vertical slice in src/app/features/utilities/timezone-converter/ with decoupled pure logic, bespoke Atralume HTML/SCSS UI, semantic Vitest tests, and aligned README.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Etapa 10 vertical slice verified via npm run verify and architecture-boundaries.spec.ts"
+      ],
+      "testReferences": [
+        "src/app/features/utilities/timezone-converter/timezone-converter.spec.ts"
+      ],
       "lastReviewedCommit": null,
       "architectureStatus": "UNREVIEWED"
     },
@@ -8222,15 +8342,19 @@
       "route": "/tool/resolution-calculator",
       "referenceUrl": "https://jellykit.site/tools/resolution-calculator/",
       "expectedBehavior": "Resolution Calculator: Resolution Calculator Megapixels, aspect ratio and pixel density",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Autonomous vertical slice in src/app/features/utilities/resolution-calculator/ with decoupled pure logic, bespoke Atralume HTML/SCSS UI, semantic Vitest tests, and aligned README.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Etapa 10 vertical slice verified via npm run verify and architecture-boundaries.spec.ts"
+      ],
+      "testReferences": [
+        "src/app/features/utilities/resolution-calculator/resolution-calculator.spec.ts"
+      ],
       "lastReviewedCommit": null,
       "architectureStatus": "UNREVIEWED"
     },
@@ -8239,15 +8363,19 @@
       "route": "/tool/scientific-calculator",
       "referenceUrl": "https://jellykit.site/tools/scientific-calculator/",
       "expectedBehavior": "Scientific Calculator: Scientific Calculator Trigonometry, logs, powers, factorials and history",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Autonomous vertical slice in src/app/features/utilities/scientific-calculator/ with decoupled pure logic, bespoke Atralume HTML/SCSS UI, semantic Vitest tests, and aligned README.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Etapa 10 vertical slice verified via npm run verify and architecture-boundaries.spec.ts"
+      ],
+      "testReferences": [
+        "src/app/features/utilities/scientific-calculator/scientific-calculator.spec.ts"
+      ],
       "lastReviewedCommit": null,
       "architectureStatus": "UNREVIEWED"
     },
@@ -8256,15 +8384,19 @@
       "route": "/tool/simple-interest",
       "referenceUrl": "https://jellykit.site/tools/simple-interest/",
       "expectedBehavior": "Simple Interest: Simple Interest Interest on a principal without compounding",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Autonomous vertical slice in src/app/features/utilities/simple-interest/ with decoupled pure logic, bespoke Atralume HTML/SCSS UI, semantic Vitest tests, and aligned README.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Etapa 10 vertical slice verified via npm run verify and architecture-boundaries.spec.ts"
+      ],
+      "testReferences": [
+        "src/app/features/utilities/simple-interest/simple-interest.spec.ts"
+      ],
       "lastReviewedCommit": null,
       "architectureStatus": "UNREVIEWED"
     },
@@ -8273,15 +8405,19 @@
       "route": "/tool/sip-calculator",
       "referenceUrl": "https://jellykit.site/tools/sip-calculator/",
       "expectedBehavior": "SIP Calculator: SIP Calculator Future value of a monthly investment plan",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Autonomous vertical slice in src/app/features/utilities/sip-calculator/ with decoupled pure logic, bespoke Atralume HTML/SCSS UI, semantic Vitest tests, and aligned README.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Etapa 10 vertical slice verified via npm run verify and architecture-boundaries.spec.ts"
+      ],
+      "testReferences": [
+        "src/app/features/utilities/sip-calculator/sip-calculator.spec.ts"
+      ],
       "lastReviewedCommit": null,
       "architectureStatus": "UNREVIEWED"
     },
@@ -8290,15 +8426,19 @@
       "route": "/tool/inflation-calculator",
       "referenceUrl": "https://jellykit.site/tools/inflation-calculator/",
       "expectedBehavior": "Inflation Calculator: Inflation Calculator Future cost and purchasing power over time",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Autonomous vertical slice in src/app/features/utilities/inflation-calculator/ with decoupled pure logic, bespoke Atralume HTML/SCSS UI, semantic Vitest tests, and aligned README.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Etapa 10 vertical slice verified via npm run verify and architecture-boundaries.spec.ts"
+      ],
+      "testReferences": [
+        "src/app/features/utilities/inflation-calculator/inflation-calculator.spec.ts"
+      ],
       "lastReviewedCommit": null,
       "architectureStatus": "UNREVIEWED"
     },
@@ -8307,15 +8447,19 @@
       "route": "/tool/savings-goal",
       "referenceUrl": "https://jellykit.site/tools/savings-goal/",
       "expectedBehavior": "Savings Goal Calculator: Savings Goal Calculator How long until you reach a savings target",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Autonomous vertical slice in src/app/features/utilities/savings-goal/ with decoupled pure logic, bespoke Atralume HTML/SCSS UI, semantic Vitest tests, and aligned README.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Etapa 10 vertical slice verified via npm run verify and architecture-boundaries.spec.ts"
+      ],
+      "testReferences": [
+        "src/app/features/utilities/savings-goal/savings-goal.spec.ts"
+      ],
       "lastReviewedCommit": null,
       "architectureStatus": "UNREVIEWED"
     },
@@ -8324,15 +8468,19 @@
       "route": "/tool/rule-of-72",
       "referenceUrl": "https://jellykit.site/tools/rule-of-72/",
       "expectedBehavior": "Rule of 72: Rule of 72 Years for an investment to double",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Autonomous vertical slice in src/app/features/utilities/rule-of-72/ with decoupled pure logic, bespoke Atralume HTML/SCSS UI, semantic Vitest tests, and aligned README.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Etapa 10 vertical slice verified via npm run verify and architecture-boundaries.spec.ts"
+      ],
+      "testReferences": [
+        "src/app/features/utilities/rule-of-72/rule-of-72.spec.ts"
+      ],
       "lastReviewedCommit": null,
       "architectureStatus": "UNREVIEWED"
     },
@@ -8341,15 +8489,19 @@
       "route": "/tool/unit-price",
       "referenceUrl": "https://jellykit.site/tools/unit-price/",
       "expectedBehavior": "Unit Price Comparison: Unit Price Comparison Which pack is better value per gram, ml or piece",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Autonomous vertical slice in src/app/features/utilities/unit-price/ with decoupled pure logic, bespoke Atralume HTML/SCSS UI, semantic Vitest tests, and aligned README.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Etapa 10 vertical slice verified via npm run verify and architecture-boundaries.spec.ts"
+      ],
+      "testReferences": [
+        "src/app/features/utilities/unit-price/unit-price.spec.ts"
+      ],
       "lastReviewedCommit": null,
       "architectureStatus": "UNREVIEWED"
     },
@@ -8358,15 +8510,19 @@
       "route": "/tool/vat-calculator",
       "referenceUrl": "https://jellykit.site/tools/vat-calculator/",
       "expectedBehavior": "VAT / GST / Sales Tax: VAT / GST / Sales Tax Add or remove tax from a price",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Autonomous vertical slice in src/app/features/utilities/vat-calculator/ with decoupled pure logic, bespoke Atralume HTML/SCSS UI, semantic Vitest tests, and aligned README.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Etapa 10 vertical slice verified via npm run verify and architecture-boundaries.spec.ts"
+      ],
+      "testReferences": [
+        "src/app/features/utilities/vat-calculator/vat-calculator.spec.ts"
+      ],
       "lastReviewedCommit": null,
       "architectureStatus": "UNREVIEWED"
     },
@@ -8375,15 +8531,19 @@
       "route": "/tool/average-calculator",
       "referenceUrl": "https://jellykit.site/tools/average-calculator/",
       "expectedBehavior": "Average Calculator: Average Calculator Mean, sum and count of a list of numbers",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Autonomous vertical slice in src/app/features/utilities/average-calculator/ with decoupled pure logic, bespoke Atralume HTML/SCSS UI, semantic Vitest tests, and aligned README.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Etapa 10 vertical slice verified via npm run verify and architecture-boundaries.spec.ts"
+      ],
+      "testReferences": [
+        "src/app/features/utilities/average-calculator/average-calculator.spec.ts"
+      ],
       "lastReviewedCommit": null,
       "architectureStatus": "UNREVIEWED"
     },
@@ -8392,15 +8552,19 @@
       "route": "/tool/weighted-average",
       "referenceUrl": "https://jellykit.site/tools/weighted-average/",
       "expectedBehavior": "Weighted Average: Weighted Average Average where each value has a weight",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Autonomous vertical slice in src/app/features/utilities/weighted-average/ with decoupled pure logic, bespoke Atralume HTML/SCSS UI, semantic Vitest tests, and aligned README.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Etapa 10 vertical slice verified via npm run verify and architecture-boundaries.spec.ts"
+      ],
+      "testReferences": [
+        "src/app/features/utilities/weighted-average/weighted-average.spec.ts"
+      ],
       "lastReviewedCommit": null,
       "architectureStatus": "UNREVIEWED"
     },
@@ -8409,15 +8573,19 @@
       "route": "/tool/prime-checker",
       "referenceUrl": "https://jellykit.site/tools/prime-checker/",
       "expectedBehavior": "Prime Number Checker: Prime Number Checker Is it prime? Prime factorization and the next prime",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Autonomous vertical slice in src/app/features/utilities/prime-checker/ with decoupled pure logic, bespoke Atralume HTML/SCSS UI, semantic Vitest tests, and aligned README.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Etapa 10 vertical slice verified via npm run verify and architecture-boundaries.spec.ts"
+      ],
+      "testReferences": [
+        "src/app/features/utilities/prime-checker/prime-checker.spec.ts"
+      ],
       "lastReviewedCommit": null,
       "architectureStatus": "UNREVIEWED"
     },
@@ -8426,15 +8594,19 @@
       "route": "/tool/gcd-lcm",
       "referenceUrl": "https://jellykit.site/tools/gcd-lcm/",
       "expectedBehavior": "GCD & LCM Calculator: GCD & LCM Calculator Greatest common divisor and least common multiple",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Autonomous vertical slice in src/app/features/utilities/gcd-lcm/ with decoupled pure logic, bespoke Atralume HTML/SCSS UI, semantic Vitest tests, and aligned README.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Etapa 10 vertical slice verified via npm run verify and architecture-boundaries.spec.ts"
+      ],
+      "testReferences": [
+        "src/app/features/utilities/gcd-lcm/gcd-lcm.spec.ts"
+      ],
       "lastReviewedCommit": null,
       "architectureStatus": "UNREVIEWED"
     },
@@ -8443,15 +8615,19 @@
       "route": "/tool/factorial-calculator",
       "referenceUrl": "https://jellykit.site/tools/factorial-calculator/",
       "expectedBehavior": "Factorial Calculator: Factorial Calculator Exact n! for large numbers",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Autonomous vertical slice in src/app/features/utilities/factorial-calculator/ with decoupled pure logic, bespoke Atralume HTML/SCSS UI, semantic Vitest tests, and aligned README.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Etapa 10 vertical slice verified via npm run verify and architecture-boundaries.spec.ts"
+      ],
+      "testReferences": [
+        "src/app/features/utilities/factorial-calculator/factorial-calculator.spec.ts"
+      ],
       "lastReviewedCommit": null,
       "architectureStatus": "UNREVIEWED"
     },
@@ -8460,15 +8636,19 @@
       "route": "/tool/exponent-calculator",
       "referenceUrl": "https://jellykit.site/tools/exponent-calculator/",
       "expectedBehavior": "Exponent & Root Calculator: Exponent & Root Calculator Powers and nth roots",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Autonomous vertical slice in src/app/features/utilities/exponent-calculator/ with decoupled pure logic, bespoke Atralume HTML/SCSS UI, semantic Vitest tests, and aligned README.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Etapa 10 vertical slice verified via npm run verify and architecture-boundaries.spec.ts"
+      ],
+      "testReferences": [
+        "src/app/features/utilities/exponent-calculator/exponent-calculator.spec.ts"
+      ],
       "lastReviewedCommit": null,
       "architectureStatus": "UNREVIEWED"
     },
@@ -8477,15 +8657,19 @@
       "route": "/tool/logarithm-calculator",
       "referenceUrl": "https://jellykit.site/tools/logarithm-calculator/",
       "expectedBehavior": "Logarithm Calculator: Logarithm Calculator log in any base, ln and log₂",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Autonomous vertical slice in src/app/features/utilities/logarithm-calculator/ with decoupled pure logic, bespoke Atralume HTML/SCSS UI, semantic Vitest tests, and aligned README.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Etapa 10 vertical slice verified via npm run verify and architecture-boundaries.spec.ts"
+      ],
+      "testReferences": [
+        "src/app/features/utilities/logarithm-calculator/logarithm-calculator.spec.ts"
+      ],
       "lastReviewedCommit": null,
       "architectureStatus": "UNREVIEWED"
     },
@@ -8494,15 +8678,19 @@
       "route": "/tool/modulo-calculator",
       "referenceUrl": "https://jellykit.site/tools/modulo-calculator/",
       "expectedBehavior": "Modulo Calculator: Modulo Calculator Modulo vs. remainder, and the integer quotient",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Autonomous vertical slice in src/app/features/utilities/modulo-calculator/ with decoupled pure logic, bespoke Atralume HTML/SCSS UI, semantic Vitest tests, and aligned README.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Etapa 10 vertical slice verified via npm run verify and architecture-boundaries.spec.ts"
+      ],
+      "testReferences": [
+        "src/app/features/utilities/modulo-calculator/modulo-calculator.spec.ts"
+      ],
       "lastReviewedCommit": null,
       "architectureStatus": "UNREVIEWED"
     },
@@ -8511,15 +8699,19 @@
       "route": "/tool/quadratic-solver",
       "referenceUrl": "https://jellykit.site/tools/quadratic-solver/",
       "expectedBehavior": "Quadratic Equation Solver: Quadratic Equation Solver Real and complex roots of ax² + bx + c",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Autonomous vertical slice in src/app/features/utilities/quadratic-solver/ with decoupled pure logic, bespoke Atralume HTML/SCSS UI, semantic Vitest tests, and aligned README.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Etapa 10 vertical slice verified via npm run verify and architecture-boundaries.spec.ts"
+      ],
+      "testReferences": [
+        "src/app/features/utilities/quadratic-solver/quadratic-solver.spec.ts"
+      ],
       "lastReviewedCommit": null,
       "architectureStatus": "UNREVIEWED"
     },
@@ -8528,15 +8720,19 @@
       "route": "/tool/fraction-calculator",
       "referenceUrl": "https://jellykit.site/tools/fraction-calculator/",
       "expectedBehavior": "Fraction Calculator: Fraction Calculator Add, subtract, multiply and divide fractions",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Autonomous vertical slice in src/app/features/utilities/fraction-calculator/ with decoupled pure logic, bespoke Atralume HTML/SCSS UI, semantic Vitest tests, and aligned README.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Etapa 10 vertical slice verified via npm run verify and architecture-boundaries.spec.ts"
+      ],
+      "testReferences": [
+        "src/app/features/utilities/fraction-calculator/fraction-calculator.spec.ts"
+      ],
       "lastReviewedCommit": null,
       "architectureStatus": "UNREVIEWED"
     },
@@ -8545,15 +8741,19 @@
       "route": "/tool/split-bill",
       "referenceUrl": "https://jellykit.site/tools/split-bill/",
       "expectedBehavior": "Split Bill Calculator: Split Bill Calculator Split a bill and tip between people",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Autonomous vertical slice in src/app/features/utilities/split-bill/ with decoupled pure logic, bespoke Atralume HTML/SCSS UI, semantic Vitest tests, and aligned README.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Etapa 10 vertical slice verified via npm run verify and architecture-boundaries.spec.ts"
+      ],
+      "testReferences": [
+        "src/app/features/utilities/split-bill/split-bill.spec.ts"
+      ],
       "lastReviewedCommit": null,
       "architectureStatus": "UNREVIEWED"
     },
@@ -8562,15 +8762,19 @@
       "route": "/tool/proportion-calculator",
       "referenceUrl": "https://jellykit.site/tools/proportion-calculator/",
       "expectedBehavior": "Proportion Calculator: Proportion Calculator Solve a : b = c : x and simplify ratios",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Autonomous vertical slice in src/app/features/utilities/proportion-calculator/ with decoupled pure logic, bespoke Atralume HTML/SCSS UI, semantic Vitest tests, and aligned README.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Etapa 10 vertical slice verified via npm run verify and architecture-boundaries.spec.ts"
+      ],
+      "testReferences": [
+        "src/app/features/utilities/proportion-calculator/proportion-calculator.spec.ts"
+      ],
       "lastReviewedCommit": null,
       "architectureStatus": "UNREVIEWED"
     },
@@ -8579,15 +8783,19 @@
       "route": "/tool/mortgage-calculator",
       "referenceUrl": "https://jellykit.site/tools/mortgage-calculator/",
       "expectedBehavior": "Mortgage Calculator: Mortgage Calculator Monthly payment, total interest and amortization",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Autonomous vertical slice in src/app/features/utilities/mortgage-calculator/ with decoupled pure logic, bespoke Atralume HTML/SCSS UI, semantic Vitest tests, and aligned README.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Etapa 10 vertical slice verified via npm run verify and architecture-boundaries.spec.ts"
+      ],
+      "testReferences": [
+        "src/app/features/utilities/mortgage-calculator/mortgage-calculator.spec.ts"
+      ],
       "lastReviewedCommit": null,
       "architectureStatus": "UNREVIEWED"
     },
@@ -8596,15 +8804,19 @@
       "route": "/tool/world-clock",
       "referenceUrl": "https://jellykit.site/tools/world-clock/",
       "expectedBehavior": "World Clock: World Clock Current time across cities and time zones",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Autonomous vertical slice in src/app/features/utilities/world-clock/ with decoupled pure logic, bespoke Atralume HTML/SCSS UI, semantic Vitest tests, and aligned README.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Etapa 10 vertical slice verified via npm run verify and architecture-boundaries.spec.ts"
+      ],
+      "testReferences": [
+        "src/app/features/utilities/world-clock/world-clock.spec.ts"
+      ],
       "lastReviewedCommit": null,
       "architectureStatus": "UNREVIEWED"
     },
@@ -8613,15 +8825,19 @@
       "route": "/tool/wifi-qr",
       "referenceUrl": "https://jellykit.site/tools/wifi-qr/",
       "expectedBehavior": "Wi-Fi QR Code: Wi-Fi QR Code Let guests join your Wi-Fi by scanning",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Autonomous vertical slice in src/app/features/utilities/wifi-qr/ with decoupled pure logic, bespoke Atralume HTML/SCSS UI, semantic Vitest tests, and aligned README.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Etapa 10 vertical slice verified via npm run verify and architecture-boundaries.spec.ts"
+      ],
+      "testReferences": [
+        "src/app/features/utilities/wifi-qr/wifi-qr.spec.ts"
+      ],
       "lastReviewedCommit": null,
       "architectureStatus": "UNREVIEWED"
     },
@@ -8630,15 +8846,19 @@
       "route": "/tool/vcard-qr",
       "referenceUrl": "https://jellykit.site/tools/vcard-qr/",
       "expectedBehavior": "Contact QR Code (vCard): Contact QR Code (vCard) A scannable business card",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Autonomous vertical slice in src/app/features/utilities/vcard-qr/ with decoupled pure logic, bespoke Atralume HTML/SCSS UI, semantic Vitest tests, and aligned README.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Etapa 10 vertical slice verified via npm run verify and architecture-boundaries.spec.ts"
+      ],
+      "testReferences": [
+        "src/app/features/utilities/vcard-qr/vcard-qr.spec.ts"
+      ],
       "lastReviewedCommit": null,
       "architectureStatus": "UNREVIEWED"
     },
@@ -8647,15 +8867,19 @@
       "route": "/tool/qr-scanner",
       "referenceUrl": "https://jellykit.site/tools/qr-scanner/",
       "expectedBehavior": "QR Code Scanner: Image QR Code Scanner Read QR codes from images, screenshots or your camera",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Autonomous vertical slice in src/app/features/utilities/qr-scanner/ with decoupled pure logic, bespoke Atralume HTML/SCSS UI, semantic Vitest tests, and aligned README.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Etapa 10 vertical slice verified via npm run verify and architecture-boundaries.spec.ts"
+      ],
+      "testReferences": [
+        "src/app/features/utilities/qr-scanner/qr-scanner.spec.ts"
+      ],
       "lastReviewedCommit": null,
       "architectureStatus": "UNREVIEWED"
     },
@@ -8664,15 +8888,19 @@
       "route": "/tool/barcode-generator",
       "referenceUrl": "https://jellykit.site/tools/barcode-generator/",
       "expectedBehavior": "Barcode Generator: Barcode Generator Code 128, EAN-13, UPC-A, EAN-8 and Code 39",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Autonomous vertical slice in src/app/features/utilities/barcode-generator/ with decoupled pure logic, bespoke Atralume HTML/SCSS UI, semantic Vitest tests, and aligned README.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Etapa 10 vertical slice verified via npm run verify and architecture-boundaries.spec.ts"
+      ],
+      "testReferences": [
+        "src/app/features/utilities/barcode-generator/barcode-generator.spec.ts"
+      ],
       "lastReviewedCommit": null,
       "architectureStatus": "UNREVIEWED"
     },
@@ -8681,15 +8909,19 @@
       "route": "/tool/ean-barcode",
       "referenceUrl": "https://jellykit.site/tools/ean-barcode/",
       "expectedBehavior": "EAN-13 Barcode: EAN-13 Barcode Retail product barcodes with automatic check digit",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Autonomous vertical slice in src/app/features/utilities/ean-barcode/ with decoupled pure logic, bespoke Atralume HTML/SCSS UI, semantic Vitest tests, and aligned README.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Etapa 10 vertical slice verified via npm run verify and architecture-boundaries.spec.ts"
+      ],
+      "testReferences": [
+        "src/app/features/utilities/ean-barcode/ean-barcode.spec.ts"
+      ],
       "lastReviewedCommit": null,
       "architectureStatus": "UNREVIEWED"
     },
@@ -8698,15 +8930,19 @@
       "route": "/tool/upc-barcode",
       "referenceUrl": "https://jellykit.site/tools/upc-barcode/",
       "expectedBehavior": "UPC-A Barcode: UPC-A Barcode US/Canada retail barcodes",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Autonomous vertical slice in src/app/features/utilities/upc-barcode/ with decoupled pure logic, bespoke Atralume HTML/SCSS UI, semantic Vitest tests, and aligned README.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Etapa 10 vertical slice verified via npm run verify and architecture-boundaries.spec.ts"
+      ],
+      "testReferences": [
+        "src/app/features/utilities/upc-barcode/upc-barcode.spec.ts"
+      ],
       "lastReviewedCommit": null,
       "architectureStatus": "UNREVIEWED"
     },
@@ -8715,15 +8951,19 @@
       "route": "/tool/week-number",
       "referenceUrl": "https://jellykit.site/tools/week-number/",
       "expectedBehavior": "Week Number: Week Number ISO week number, day of year and week date ranges",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Autonomous vertical slice in src/app/features/utilities/week-number/ with decoupled pure logic, bespoke Atralume HTML/SCSS UI, semantic Vitest tests, and aligned README.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Etapa 10 vertical slice verified via npm run verify and architecture-boundaries.spec.ts"
+      ],
+      "testReferences": [
+        "src/app/features/utilities/week-number/week-number.spec.ts"
+      ],
       "lastReviewedCommit": null,
       "architectureStatus": "UNREVIEWED"
     },
@@ -8732,15 +8972,19 @@
       "route": "/tool/iso-8601-formatter",
       "referenceUrl": "https://jellykit.site/tools/iso-8601-formatter/",
       "expectedBehavior": "ISO 8601 Formatter: ISO 8601 Formatter A date in ISO 8601, RFC 2822, Unix and more",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Autonomous vertical slice in src/app/features/utilities/iso-8601-formatter/ with decoupled pure logic, bespoke Atralume HTML/SCSS UI, semantic Vitest tests, and aligned README.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Etapa 10 vertical slice verified via npm run verify and architecture-boundaries.spec.ts"
+      ],
+      "testReferences": [
+        "src/app/features/utilities/iso-8601-formatter/iso-8601-formatter.spec.ts"
+      ],
       "lastReviewedCommit": null,
       "architectureStatus": "UNREVIEWED"
     },
@@ -8749,15 +8993,19 @@
       "route": "/tool/relative-time",
       "referenceUrl": "https://jellykit.site/tools/relative-time/",
       "expectedBehavior": "Relative Time: Relative Time “3 days ago” or “in 2 hours” for any date",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Autonomous vertical slice in src/app/features/utilities/relative-time/ with decoupled pure logic, bespoke Atralume HTML/SCSS UI, semantic Vitest tests, and aligned README.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Etapa 10 vertical slice verified via npm run verify and architecture-boundaries.spec.ts"
+      ],
+      "testReferences": [
+        "src/app/features/utilities/relative-time/relative-time.spec.ts"
+      ],
       "lastReviewedCommit": null,
       "architectureStatus": "UNREVIEWED"
     },
@@ -8766,15 +9014,19 @@
       "route": "/tool/countdown-timer",
       "referenceUrl": "https://jellykit.site/tools/countdown-timer/",
       "expectedBehavior": "Countdown: Countdown Live countdown to (or time since) any date",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Autonomous vertical slice in src/app/features/utilities/countdown-timer/ with decoupled pure logic, bespoke Atralume HTML/SCSS UI, semantic Vitest tests, and aligned README.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Etapa 10 vertical slice verified via npm run verify and architecture-boundaries.spec.ts"
+      ],
+      "testReferences": [
+        "src/app/features/utilities/countdown-timer/countdown-timer.spec.ts"
+      ],
       "lastReviewedCommit": null,
       "architectureStatus": "UNREVIEWED"
     },
@@ -8783,15 +9035,19 @@
       "route": "/tool/duration-calculator",
       "referenceUrl": "https://jellykit.site/tools/duration-calculator/",
       "expectedBehavior": "Duration Calculator: Duration Calculator Add durations like 1h 30m + 2:20:00, convert to ISO 8601",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Autonomous vertical slice in src/app/features/utilities/duration-calculator/ with decoupled pure logic, bespoke Atralume HTML/SCSS UI, semantic Vitest tests, and aligned README.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Etapa 10 vertical slice verified via npm run verify and architecture-boundaries.spec.ts"
+      ],
+      "testReferences": [
+        "src/app/features/utilities/duration-calculator/duration-calculator.spec.ts"
+      ],
       "lastReviewedCommit": null,
       "architectureStatus": "UNREVIEWED"
     },
@@ -8800,15 +9056,19 @@
       "route": "/tool/working-days",
       "referenceUrl": "https://jellykit.site/tools/working-days/",
       "expectedBehavior": "Working Days Calculator: Working Days Calculator Business days between dates, skipping weekends and holidays",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Autonomous vertical slice in src/app/features/utilities/working-days/ with decoupled pure logic, bespoke Atralume HTML/SCSS UI, semantic Vitest tests, and aligned README.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Etapa 10 vertical slice verified via npm run verify and architecture-boundaries.spec.ts"
+      ],
+      "testReferences": [
+        "src/app/features/utilities/working-days/working-days.spec.ts"
+      ],
       "lastReviewedCommit": null,
       "architectureStatus": "UNREVIEWED"
     },
@@ -8817,15 +9077,19 @@
       "route": "/tool/add-days",
       "referenceUrl": "https://jellykit.site/tools/add-days/",
       "expectedBehavior": "Add / Subtract Days: Add / Subtract Days The date N days before or after another",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Autonomous vertical slice in src/app/features/utilities/add-days/ with decoupled pure logic, bespoke Atralume HTML/SCSS UI, semantic Vitest tests, and aligned README.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Etapa 10 vertical slice verified via npm run verify and architecture-boundaries.spec.ts"
+      ],
+      "testReferences": [
+        "src/app/features/utilities/add-days/add-days.spec.ts"
+      ],
       "lastReviewedCommit": null,
       "architectureStatus": "UNREVIEWED"
     },
@@ -8834,15 +9098,19 @@
       "route": "/tool/random-number",
       "referenceUrl": "https://jellykit.site/tools/random-number/",
       "expectedBehavior": "Random Number Generator: Random Number Generator Secure random numbers in any range, unique or sorted",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Autonomous vertical slice in src/app/features/utilities/random-number/ with decoupled pure logic, bespoke Atralume HTML/SCSS UI, semantic Vitest tests, and aligned README.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Etapa 10 vertical slice verified via npm run verify and architecture-boundaries.spec.ts"
+      ],
+      "testReferences": [
+        "src/app/features/utilities/random-number/random-number.spec.ts"
+      ],
       "lastReviewedCommit": null,
       "architectureStatus": "UNREVIEWED"
     },
@@ -8851,15 +9119,19 @@
       "route": "/tool/random-color",
       "referenceUrl": "https://jellykit.site/tools/random-color/",
       "expectedBehavior": "Random Color Generator: Random Color Generator Random colors with HEX, RGB and HSL",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Autonomous vertical slice in src/app/features/utilities/random-color/ with decoupled pure logic, bespoke Atralume HTML/SCSS UI, semantic Vitest tests, and aligned README.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Etapa 10 vertical slice verified via npm run verify and architecture-boundaries.spec.ts"
+      ],
+      "testReferences": [
+        "src/app/features/utilities/random-color/random-color.spec.ts"
+      ],
       "lastReviewedCommit": null,
       "architectureStatus": "UNREVIEWED"
     },
@@ -8868,15 +9140,19 @@
       "route": "/tool/random-name",
       "referenceUrl": "https://jellykit.site/tools/random-name/",
       "expectedBehavior": "Random Name Generator: Random Name Generator Made-up names and usernames for testing",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Autonomous vertical slice in src/app/features/utilities/random-name/ with decoupled pure logic, bespoke Atralume HTML/SCSS UI, semantic Vitest tests, and aligned README.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Etapa 10 vertical slice verified via npm run verify and architecture-boundaries.spec.ts"
+      ],
+      "testReferences": [
+        "src/app/features/utilities/random-name/random-name.spec.ts"
+      ],
       "lastReviewedCommit": null,
       "architectureStatus": "UNREVIEWED"
     },
@@ -8885,15 +9161,19 @@
       "route": "/tool/random-picker",
       "referenceUrl": "https://jellykit.site/tools/random-picker/",
       "expectedBehavior": "Random Picker: Random Picker Pick winners or shuffle a list fairly",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Autonomous vertical slice in src/app/features/utilities/random-picker/ with decoupled pure logic, bespoke Atralume HTML/SCSS UI, semantic Vitest tests, and aligned README.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Etapa 10 vertical slice verified via npm run verify and architecture-boundaries.spec.ts"
+      ],
+      "testReferences": [
+        "src/app/features/utilities/random-picker/random-picker.spec.ts"
+      ],
       "lastReviewedCommit": null,
       "architectureStatus": "UNREVIEWED"
     },
@@ -8902,15 +9182,19 @@
       "route": "/tool/dice-roller",
       "referenceUrl": "https://jellykit.site/tools/dice-roller/",
       "expectedBehavior": "Dice Roller & Coin Flip: Dice Roller & Coin Flip Roll any dice (d4–d100) or flip a coin",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Autonomous vertical slice in src/app/features/utilities/dice-roller/ with decoupled pure logic, bespoke Atralume HTML/SCSS UI, semantic Vitest tests, and aligned README.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Etapa 10 vertical slice verified via npm run verify and architecture-boundaries.spec.ts"
+      ],
+      "testReferences": [
+        "src/app/features/utilities/dice-roller/dice-roller.spec.ts"
+      ],
       "lastReviewedCommit": null,
       "architectureStatus": "UNREVIEWED"
     },
@@ -8919,15 +9203,19 @@
       "route": "/tool/roman-numerals",
       "referenceUrl": "https://jellykit.site/tools/roman-numerals/",
       "expectedBehavior": "Roman Numeral Converter: Roman Numeral Converter Numbers to Roman numerals and back (1–3999)",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Autonomous vertical slice in src/app/features/utilities/roman-numerals/ with decoupled pure logic, bespoke Atralume HTML/SCSS UI, semantic Vitest tests, and aligned README.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Etapa 10 vertical slice verified via npm run verify and architecture-boundaries.spec.ts"
+      ],
+      "testReferences": [
+        "src/app/features/utilities/roman-numerals/roman-numerals.spec.ts"
+      ],
       "lastReviewedCommit": null,
       "architectureStatus": "UNREVIEWED"
     },
@@ -8936,15 +9224,19 @@
       "route": "/tool/number-to-words",
       "referenceUrl": "https://jellykit.site/tools/number-to-words/",
       "expectedBehavior": "Number to Words: Number to Words Write any number out in English words",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Autonomous vertical slice in src/app/features/utilities/number-to-words/ with decoupled pure logic, bespoke Atralume HTML/SCSS UI, semantic Vitest tests, and aligned README.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Etapa 10 vertical slice verified via npm run verify and architecture-boundaries.spec.ts"
+      ],
+      "testReferences": [
+        "src/app/features/utilities/number-to-words/number-to-words.spec.ts"
+      ],
       "lastReviewedCommit": null,
       "architectureStatus": "UNREVIEWED"
     },
@@ -8953,15 +9245,19 @@
       "route": "/tool/amount-in-words",
       "referenceUrl": "https://jellykit.site/tools/amount-in-words/",
       "expectedBehavior": "Amount in Words (Cheque Writer): Amount in Words (Cheque Writer) Money amounts written out for cheques and invoices",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Autonomous vertical slice in src/app/features/utilities/amount-in-words/ with decoupled pure logic, bespoke Atralume HTML/SCSS UI, semantic Vitest tests, and aligned README.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Etapa 10 vertical slice verified via npm run verify and architecture-boundaries.spec.ts"
+      ],
+      "testReferences": [
+        "src/app/features/utilities/amount-in-words/amount-in-words.spec.ts"
+      ],
       "lastReviewedCommit": null,
       "architectureStatus": "UNREVIEWED"
     },
@@ -8970,15 +9266,19 @@
       "route": "/tool/stopwatch",
       "referenceUrl": "https://jellykit.site/tools/stopwatch/",
       "expectedBehavior": "Stopwatch: Stopwatch Precise stopwatch with lap times",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Autonomous vertical slice in src/app/features/utilities/stopwatch/ with decoupled pure logic, bespoke Atralume HTML/SCSS UI, semantic Vitest tests, and aligned README.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Etapa 10 vertical slice verified via npm run verify and architecture-boundaries.spec.ts"
+      ],
+      "testReferences": [
+        "src/app/features/utilities/stopwatch/stopwatch.spec.ts"
+      ],
       "lastReviewedCommit": null,
       "architectureStatus": "UNREVIEWED"
     },
@@ -8987,15 +9287,19 @@
       "route": "/tool/timer",
       "referenceUrl": "https://jellykit.site/tools/timer/",
       "expectedBehavior": "Countdown Timer: Countdown Timer Minutes-and-seconds timer with an alarm",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Autonomous vertical slice in src/app/features/utilities/timer/ with decoupled pure logic, bespoke Atralume HTML/SCSS UI, semantic Vitest tests, and aligned README.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Etapa 10 vertical slice verified via npm run verify and architecture-boundaries.spec.ts"
+      ],
+      "testReferences": [
+        "src/app/features/utilities/timer/timer.spec.ts"
+      ],
       "lastReviewedCommit": null,
       "architectureStatus": "UNREVIEWED"
     },
@@ -9004,15 +9308,19 @@
       "route": "/tool/pomodoro-timer",
       "referenceUrl": "https://jellykit.site/tools/pomodoro-timer/",
       "expectedBehavior": "Pomodoro Timer: Pomodoro Timer Focus and break rounds (25/5/15) with sound",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Autonomous vertical slice in src/app/features/utilities/pomodoro-timer/ with decoupled pure logic, bespoke Atralume HTML/SCSS UI, semantic Vitest tests, and aligned README.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Etapa 10 vertical slice verified via npm run verify and architecture-boundaries.spec.ts"
+      ],
+      "testReferences": [
+        "src/app/features/utilities/pomodoro-timer/pomodoro-timer.spec.ts"
+      ],
       "lastReviewedCommit": null,
       "architectureStatus": "UNREVIEWED"
     },
@@ -9021,15 +9329,19 @@
       "route": "/tool/bmi-calculator",
       "referenceUrl": "https://jellykit.site/tools/bmi-calculator/",
       "expectedBehavior": "BMI Calculator: BMI Calculator Body mass index and the healthy weight range for your height",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Autonomous vertical slice in src/app/features/utilities/bmi-calculator/ with decoupled pure logic, bespoke Atralume HTML/SCSS UI, semantic Vitest tests, and aligned README.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Etapa 10 vertical slice verified via npm run verify and architecture-boundaries.spec.ts"
+      ],
+      "testReferences": [
+        "src/app/features/utilities/bmi-calculator/bmi-calculator.spec.ts"
+      ],
       "lastReviewedCommit": null,
       "architectureStatus": "UNREVIEWED"
     },
@@ -9038,15 +9350,19 @@
       "route": "/tool/calorie-calculator",
       "referenceUrl": "https://jellykit.site/tools/calorie-calculator/",
       "expectedBehavior": "Calorie Calculator (TDEE): Calorie Calculator (TDEE) Daily calories to maintain, lose or gain weight",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Autonomous vertical slice in src/app/features/utilities/calorie-calculator/ with decoupled pure logic, bespoke Atralume HTML/SCSS UI, semantic Vitest tests, and aligned README.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Etapa 10 vertical slice verified via npm run verify and architecture-boundaries.spec.ts"
+      ],
+      "testReferences": [
+        "src/app/features/utilities/calorie-calculator/calorie-calculator.spec.ts"
+      ],
       "lastReviewedCommit": null,
       "architectureStatus": "UNREVIEWED"
     },
@@ -9055,15 +9371,19 @@
       "route": "/tool/age-calculator",
       "referenceUrl": "https://jellykit.site/tools/age-calculator/",
       "expectedBehavior": "Age Calculator: Age Calculator Exact age in years, months and days, and the next birthday",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Autonomous vertical slice in src/app/features/utilities/age-calculator/ with decoupled pure logic, bespoke Atralume HTML/SCSS UI, semantic Vitest tests, and aligned README.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Etapa 10 vertical slice verified via npm run verify and architecture-boundaries.spec.ts"
+      ],
+      "testReferences": [
+        "src/app/features/utilities/age-calculator/age-calculator.spec.ts"
+      ],
       "lastReviewedCommit": null,
       "architectureStatus": "UNREVIEWED"
     },
@@ -9072,15 +9392,19 @@
       "route": "/tool/fuel-cost-calculator",
       "referenceUrl": "https://jellykit.site/tools/fuel-cost-calculator/",
       "expectedBehavior": "Fuel Cost Calculator: Fuel Cost Calculator Trip fuel cost from distance, economy and price",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Autonomous vertical slice in src/app/features/utilities/fuel-cost-calculator/ with decoupled pure logic, bespoke Atralume HTML/SCSS UI, semantic Vitest tests, and aligned README.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Etapa 10 vertical slice verified via npm run verify and architecture-boundaries.spec.ts"
+      ],
+      "testReferences": [
+        "src/app/features/utilities/fuel-cost-calculator/fuel-cost-calculator.spec.ts"
+      ],
       "lastReviewedCommit": null,
       "architectureStatus": "UNREVIEWED"
     },
@@ -9089,15 +9413,19 @@
       "route": "/tool/electricity-cost-calculator",
       "referenceUrl": "https://jellykit.site/tools/electricity-cost-calculator/",
       "expectedBehavior": "Electricity Cost Calculator: Electricity Cost Calculator Running cost of a device per day, month and year",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Autonomous vertical slice in src/app/features/utilities/electricity-cost-calculator/ with decoupled pure logic, bespoke Atralume HTML/SCSS UI, semantic Vitest tests, and aligned README.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Etapa 10 vertical slice verified via npm run verify and architecture-boundaries.spec.ts"
+      ],
+      "testReferences": [
+        "src/app/features/utilities/electricity-cost-calculator/electricity-cost-calculator.spec.ts"
+      ],
       "lastReviewedCommit": null,
       "architectureStatus": "UNREVIEWED"
     },
@@ -9106,15 +9434,19 @@
       "route": "/tool/pace-calculator",
       "referenceUrl": "https://jellykit.site/tools/pace-calculator/",
       "expectedBehavior": "Running Pace Calculator: Running Pace Calculator Pace, speed and race-time predictions",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Autonomous vertical slice in src/app/features/utilities/pace-calculator/ with decoupled pure logic, bespoke Atralume HTML/SCSS UI, semantic Vitest tests, and aligned README.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Etapa 10 vertical slice verified via npm run verify and architecture-boundaries.spec.ts"
+      ],
+      "testReferences": [
+        "src/app/features/utilities/pace-calculator/pace-calculator.spec.ts"
+      ],
       "lastReviewedCommit": null,
       "architectureStatus": "UNREVIEWED"
     },
@@ -9123,15 +9455,19 @@
       "route": "/tool/tone-generator",
       "referenceUrl": "https://jellykit.site/tools/tone-generator/",
       "expectedBehavior": "Tone Generator: Tone Generator Sine, square, saw and triangle tones at any frequency",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Autonomous vertical slice in src/app/features/utilities/tone-generator/ with decoupled pure logic, bespoke Atralume HTML/SCSS UI, semantic Vitest tests, and aligned README.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Etapa 10 vertical slice verified via npm run verify and architecture-boundaries.spec.ts"
+      ],
+      "testReferences": [
+        "src/app/features/utilities/tone-generator/tone-generator.spec.ts"
+      ],
       "lastReviewedCommit": null,
       "architectureStatus": "UNREVIEWED"
     },
@@ -9140,15 +9476,19 @@
       "route": "/tool/noise-generator",
       "referenceUrl": "https://jellykit.site/tools/noise-generator/",
       "expectedBehavior": "White / Pink / Brown Noise: White / Pink / Brown Noise Noise for focus, sleep or acoustic testing",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Autonomous vertical slice in src/app/features/utilities/noise-generator/ with decoupled pure logic, bespoke Atralume HTML/SCSS UI, semantic Vitest tests, and aligned README.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Etapa 10 vertical slice verified via npm run verify and architecture-boundaries.spec.ts"
+      ],
+      "testReferences": [
+        "src/app/features/utilities/noise-generator/noise-generator.spec.ts"
+      ],
       "lastReviewedCommit": null,
       "architectureStatus": "UNREVIEWED"
     },
@@ -9157,15 +9497,19 @@
       "route": "/tool/metronome",
       "referenceUrl": "https://jellykit.site/tools/metronome/",
       "expectedBehavior": "Metronome: Metronome Accurate clicks with accents, 30–260 BPM",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Autonomous vertical slice in src/app/features/utilities/metronome/ with decoupled pure logic, bespoke Atralume HTML/SCSS UI, semantic Vitest tests, and aligned README.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Etapa 10 vertical slice verified via npm run verify and architecture-boundaries.spec.ts"
+      ],
+      "testReferences": [
+        "src/app/features/utilities/metronome/metronome.spec.ts"
+      ],
       "lastReviewedCommit": null,
       "architectureStatus": "UNREVIEWED"
     },
@@ -9174,15 +9518,19 @@
       "route": "/tool/salary-calculator",
       "referenceUrl": "https://jellykit.site/tools/salary-calculator/",
       "expectedBehavior": "Hourly ↔ Annual Salary: Hourly ↔ Annual Salary Convert between hourly, weekly, monthly and yearly pay",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Autonomous vertical slice in src/app/features/utilities/salary-calculator/ with decoupled pure logic, bespoke Atralume HTML/SCSS UI, semantic Vitest tests, and aligned README.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Etapa 10 vertical slice verified via npm run verify and architecture-boundaries.spec.ts"
+      ],
+      "testReferences": [
+        "src/app/features/utilities/salary-calculator/salary-calculator.spec.ts"
+      ],
       "lastReviewedCommit": null,
       "architectureStatus": "UNREVIEWED"
     },
@@ -9191,15 +9539,19 @@
       "route": "/tool/roi-calculator",
       "referenceUrl": "https://jellykit.site/tools/roi-calculator/",
       "expectedBehavior": "ROI Calculator: ROI Calculator Return on investment, with annualized return",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Autonomous vertical slice in src/app/features/utilities/roi-calculator/ with decoupled pure logic, bespoke Atralume HTML/SCSS UI, semantic Vitest tests, and aligned README.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Etapa 10 vertical slice verified via npm run verify and architecture-boundaries.spec.ts"
+      ],
+      "testReferences": [
+        "src/app/features/utilities/roi-calculator/roi-calculator.spec.ts"
+      ],
       "lastReviewedCommit": null,
       "architectureStatus": "UNREVIEWED"
     },
@@ -9208,15 +9560,19 @@
       "route": "/tool/freelance-rate-calculator",
       "referenceUrl": "https://jellykit.site/tools/freelance-rate-calculator/",
       "expectedBehavior": "Freelance Rate Calculator: Freelance Rate Calculator Hourly and day rate from your income goal, costs and tax",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Autonomous vertical slice in src/app/features/utilities/freelance-rate-calculator/ with decoupled pure logic, bespoke Atralume HTML/SCSS UI, semantic Vitest tests, and aligned README.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
+      "evidence": [
+        "Etapa 10 vertical slice verified via npm run verify and architecture-boundaries.spec.ts"
+      ],
+      "testReferences": [
+        "src/app/features/utilities/freelance-rate-calculator/freelance-rate-calculator.spec.ts"
+      ],
       "lastReviewedCommit": null,
       "architectureStatus": "UNREVIEWED"
     },

@@ -1,5 +1,8 @@
-# `factorial-calculator`
+# Factorial Calculator (`factorial-calculator`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Calcula el factorial exacto n! usando BigInt para enteros grandes hasta n = 2000 sin pérdida de precisión.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Arquitectura
+- `factorial-calculator.logic.ts`: Multiplicación exacta con BigInt y conteo de dígitos y ceros finales.
+- `factorial-calculator.component.{ts,html,scss}`: interfaz interactiva con cálculo reactivo instantáneo mediante Angular Signals y Atralume.
+- `factorial-calculator.spec.ts`: pruebas unitarias verificando fórmulas matemáticas y casos límite.

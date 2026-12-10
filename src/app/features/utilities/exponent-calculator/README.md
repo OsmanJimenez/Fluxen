@@ -1,5 +1,8 @@
-# `exponent-calculator`
+# Exponent & Root Calculator (`exponent-calculator`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Calcula potencias x^n y raíces enésimas n√x incluyendo exponentes negativos y fraccionarios.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Arquitectura
+- `exponent-calculator.logic.ts`: Cálculo exacto de Math.pow(base, exp) y raíz enésima real con soporte de bases negativas en índices impares.
+- `exponent-calculator.component.{ts,html,scss}`: interfaz interactiva con cálculo reactivo instantáneo mediante Angular Signals y Atralume.
+- `exponent-calculator.spec.ts`: pruebas unitarias verificando fórmulas matemáticas y casos límite.

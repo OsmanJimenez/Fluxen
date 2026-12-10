@@ -1,5 +1,8 @@
-# `cagr-calculator`
+# CAGR Calculator (`cagr-calculator`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Calcula la Tasa de Crecimiento Anual Compuesta (CAGR) entre un valor inicial y final en N años.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Arquitectura
+- `cagr-calculator.logic.ts`: Fórmula CAGR = (final / inicial)^(1/n) - 1 y crecimiento total acumulado.
+- `cagr-calculator.component.{ts,html,scss}`: interfaz interactiva con cálculo reactivo instantáneo mediante Angular Signals y Atralume.
+- `cagr-calculator.spec.ts`: pruebas unitarias verificando fórmulas matemáticas y casos límite.

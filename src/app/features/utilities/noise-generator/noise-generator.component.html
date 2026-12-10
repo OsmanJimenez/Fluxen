@@ -1,0 +1,7 @@
+<fx-feature-page-shell [definition]="def"><div class="fx-u">
+  <div class="fx-u__panel">
+    <label class="fx-u__field"><span>Tipo de ruido</span><select [ngModel]="color()" (ngModelChange)="setColor($event)"><option value="white">Blanco (White)</option><option value="pink">Rosa (Pink)</option><option value="brown">Marrón (Brown)</option></select></label>
+    <label class="fx-u__field"><span>Volumen ({{ (volume() * 100).toFixed(0) }}%)</span><input type="range" min="0" max="1" step="0.05" [ngModel]="volume()" (ngModelChange)="setVol(+$event)"></label>
+  </div>
+  <div class="fx-u__actions"><button type="button" atrButton appearance="filled" (click)="toggle()">{{ playing() ? 'Detener ruido' : 'Reproducir ruido' }}</button></div>
+</div></fx-feature-page-shell>

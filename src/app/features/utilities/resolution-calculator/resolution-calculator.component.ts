@@ -1,15 +1,23 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { AtralumeButton } from '@osmanjimenez/atralume/button';
+import { AtralumeCopyButton } from '@osmanjimenez/atralume/copy-button';
 import { FeaturePageShellComponent } from '../../../shared/shells/feature-page-shell.component';
-import { CalculatorWorkspaceComponent } from '../../../workspace/archetypes/calculator-workspace.component';
 import { RESOLUTION_CALCULATOR_DEFINITION } from './resolution-calculator.definition';
+import { computeResolution } from './resolution-calculator.logic';
 
 @Component({
-  selector: 'fx-feat-resolution-calculator',
+  selector: 'fx-resolution-calculator',
   standalone: true,
-  imports: [FeaturePageShellComponent, CalculatorWorkspaceComponent],
+  imports: [FormsModule, AtralumeButton, AtralumeCopyButton, FeaturePageShellComponent],
+  templateUrl: './resolution-calculator.component.html',
+  styleUrl: './resolution-calculator.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<fx-feature-page-shell [definition]="definition"><fx-calculator-workspace [tool]="definition" /></fx-feature-page-shell>`,
 })
 export class ResolutionCalculatorComponent {
-  readonly definition = RESOLUTION_CALCULATOR_DEFINITION;
+  readonly def = RESOLUTION_CALCULATOR_DEFINITION;
+  readonly width = signal(2560);
+  readonly height = signal(1440);
+  readonly diagonalInches = signal(27);
+  readonly result = computed(() => computeResolution(this.width(), this.height(), this.diagonalInches()));
 }

@@ -1,5 +1,8 @@
-# `ratio-calculator`
+# Ratio Calculator (`ratio-calculator`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Simplifica razones a : b a su mínima expresión entera y calcula porcentajes relativos.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Arquitectura
+- `ratio-calculator.logic.ts`: Reducción mediante máximo común divisor y distribución porcentual.
+- `ratio-calculator.component.{ts,html,scss}`: interfaz interactiva con cálculo reactivo instantáneo mediante Angular Signals y Atralume.
+- `ratio-calculator.spec.ts`: pruebas unitarias verificando fórmulas matemáticas y casos límite.

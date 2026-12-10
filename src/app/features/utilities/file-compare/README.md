@@ -1,5 +1,3 @@
-# `file-compare`
+# File Compare (`file-compare`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
-
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+Compara dos archivos byte a byte e informa cantidad de bytes distintos y el primer offset hexadecimal donde difieren.

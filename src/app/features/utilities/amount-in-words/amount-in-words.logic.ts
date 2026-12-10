@@ -1,0 +1,2 @@
+import { amountToChequeWords } from '../../../infrastructure/utilities/number-words';
+export function convertAmountToCheque(amount: number, currency = 'dollars'): string { return amountToChequeWords(amount, currency); }

@@ -1,0 +1,14 @@
+<fx-feature-page-shell [definition]="def"><div class="fx-u">
+  <div class="fx-u__panel">
+    <label class="fx-u__field"><span>Cantidad de dados</span><input type="number" min="1" max="50" [ngModel]="count()" (ngModelChange)="count.set(+$event)"></label>
+    <label class="fx-u__field"><span>Caras</span><select [ngModel]="sides()" (ngModelChange)="sides.set(+$event)"><option [ngValue]="4">d4</option><option [ngValue]="6">d6</option><option [ngValue]="8">d8</option><option [ngValue]="10">d10</option><option [ngValue]="12">d12</option><option [ngValue]="20">d20</option><option [ngValue]="100">d100</option></select></label>
+  </div>
+  <div class="fx-u__actions">
+    <button type="button" atrButton appearance="filled" (click)="roll()">Lanzar {{ count() }}d{{ sides() }}</button>
+    <button type="button" atrButton appearance="tonal" (click)="flip()">Lanzar moneda ({{ coin() }})</button>
+  </div>
+  <div class="fx-u__kpis">
+    <div class="fx-u__kpi"><span class="fx-u__kpi-label">Total</span><span class="fx-u__kpi-val">{{ lastRoll().total }}</span></div>
+    <div class="fx-u__kpi"><span class="fx-u__kpi-label">Tiradas</span><span class="fx-u__kpi-val">{{ lastRoll().rolls.join(', ') }}</span></div>
+  </div>
+</div></fx-feature-page-shell>

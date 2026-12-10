@@ -1,5 +1,3 @@
-# `dice-roller`
+# Dice Roller & Coin Flip (`dice-roller`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
-
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+Lanzador de dados (d4–d100) y moneda usando entropía criptográfica `crypto.getRandomValues` sin sesgo de módulo.

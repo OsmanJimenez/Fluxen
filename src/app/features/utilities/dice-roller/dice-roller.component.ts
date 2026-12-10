@@ -1,15 +1,24 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { AtralumeButton } from '@osmanjimenez/atralume/button';
+import { AtralumeCopyButton } from '@osmanjimenez/atralume/copy-button';
 import { FeaturePageShellComponent } from '../../../shared/shells/feature-page-shell.component';
-import { CalculatorWorkspaceComponent } from '../../../workspace/archetypes/calculator-workspace.component';
 import { DICE_ROLLER_DEFINITION } from './dice-roller.definition';
-
+import { flipCoin, rollDice } from './dice-roller.logic';
 @Component({
-  selector: 'fx-feat-dice-roller',
+  selector: 'fx-dice-roller',
   standalone: true,
-  imports: [FeaturePageShellComponent, CalculatorWorkspaceComponent],
+  imports: [FormsModule, AtralumeButton, AtralumeCopyButton, FeaturePageShellComponent],
+  templateUrl: './dice-roller.component.html',
+  styleUrl: './dice-roller.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<fx-feature-page-shell [definition]="definition"><fx-calculator-workspace [tool]="definition" /></fx-feature-page-shell>`,
 })
 export class DiceRollerComponent {
-  readonly definition = DICE_ROLLER_DEFINITION;
+  readonly def = DICE_ROLLER_DEFINITION;
+  readonly count = signal(2);
+  readonly sides = signal(6);
+  readonly lastRoll = signal(rollDice(2, 6));
+  readonly coin = signal<'Cara' | 'Cruz'>('Cara');
+  roll() { this.lastRoll.set(rollDice(this.count(), this.sides())); }
+  flip() { this.coin.set(flipCoin()); }
 }

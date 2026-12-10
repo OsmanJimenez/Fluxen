@@ -1,5 +1,8 @@
-# `bmi-calculator`
+# BMI Calculator (`bmi-calculator`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Calcula el Índice de Masa Corporal (IMC/BMI), clasificación OMS y rango de peso saludable según estatura.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Arquitectura
+- `bmi-calculator.logic.ts`: Fórmula peso / estatura² en unidades métricas y rangos OMS (18.5–24.9).
+- `bmi-calculator.component.{ts,html,scss}`: interfaz interactiva con cálculo reactivo instantáneo mediante Angular Signals y Atralume.
+- `bmi-calculator.spec.ts`: pruebas unitarias verificando fórmulas matemáticas y casos límite.

@@ -1,14 +1,23 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { ToolWorkspaceComponent } from '../../../workspace/tool-workspace.component';
+import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { AtralumeButton } from '@osmanjimenez/atralume/button';
+import { AtralumeCopyButton } from '@osmanjimenez/atralume/copy-button';
+import { FeaturePageShellComponent } from '../../../shared/shells/feature-page-shell.component';
 import { FILE_SIZE_ANALYZER_DEFINITION } from './file-size-analyzer.definition';
-
+import { analyzeFileSizes } from './file-size-analyzer.logic';
 @Component({
-  selector: 'fx-feat-file-size-analyzer',
+  selector: 'fx-file-size-analyzer',
   standalone: true,
-  imports: [ToolWorkspaceComponent],
+  imports: [FormsModule, AtralumeButton, AtralumeCopyButton, FeaturePageShellComponent],
+  templateUrl: './file-size-analyzer.component.html',
+  styleUrl: './file-size-analyzer.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<fx-tool-workspace [toolIdOverride]="definition.id" />`,
 })
 export class FileSizeAnalyzerComponent {
-  readonly definition = FILE_SIZE_ANALYZER_DEFINITION;
+  readonly def = FILE_SIZE_ANALYZER_DEFINITION;
+  readonly report = signal<ReturnType<typeof analyzeFileSizes>>({ totalBytes: 0, count: 0, items: [] });
+  onFiles(ev: Event) {
+    const files = Array.from((ev.target as HTMLInputElement).files ?? []);
+    this.report.set(analyzeFileSizes(files.map((f) => ({ name: f.name, size: f.size }))));
+  }
 }

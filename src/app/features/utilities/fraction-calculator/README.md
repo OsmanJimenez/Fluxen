@@ -1,5 +1,8 @@
-# `fraction-calculator`
+# Fraction Calculator (`fraction-calculator`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Suma, resta, multiplica y divide fracciones reduciendo automáticamente al máximo común divisor y número mixto.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Arquitectura
+- `fraction-calculator.logic.ts`: Aritmética racional exacta con algoritmo de Euclides para simplificación.
+- `fraction-calculator.component.{ts,html,scss}`: interfaz interactiva con cálculo reactivo instantáneo mediante Angular Signals y Atralume.
+- `fraction-calculator.spec.ts`: pruebas unitarias verificando fórmulas matemáticas y casos límite.

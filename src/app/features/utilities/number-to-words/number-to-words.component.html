@@ -1,0 +1,9 @@
+<fx-feature-page-shell [definition]="def">
+  <div class="fx-calc">
+    <div class="fx-calc__form">
+      <label class="fx-calc__field"><span>Número</span><input type="number" step="any" [ngModel]="num()" (ngModelChange)="num.set(+$event)"></label>
+    </div>
+    <div class="fx-calc__note">{{ words() }}</div>
+    <div><button type="button" atrCopyButton [text]="words()">Copiar texto</button></div>
+  </div>
+</fx-feature-page-shell>

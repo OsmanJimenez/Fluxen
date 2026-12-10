@@ -1,5 +1,8 @@
-# `quadratic-solver`
+# Quadratic Equation Solver (`quadratic-solver`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Resuelve ecuaciones cuadráticas ax² + bx + c = 0 devolviendo discriminante, raíces reales o complejas y vértice de la parábola.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Arquitectura
+- `quadratic-solver.logic.ts`: Fórmula general con soporte completo para discriminante positivo, cero y negativo (raíces complejas).
+- `quadratic-solver.component.{ts,html,scss}`: interfaz interactiva con cálculo reactivo instantáneo mediante Angular Signals y Atralume.
+- `quadratic-solver.spec.ts`: pruebas unitarias verificando fórmulas matemáticas y casos límite.

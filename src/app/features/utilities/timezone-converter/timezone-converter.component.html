@@ -1,0 +1,8 @@
+<fx-feature-page-shell [definition]="def">
+  <div class="fx-calc">
+    <div class="fx-calc__form">
+      <label class="fx-calc__field" style="grid-column:1/-1;"><span>Instante UTC/Local</span><input type="datetime-local" [ngModel]="isoInstant()" (ngModelChange)="isoInstant.set($event)"></label>
+    </div>
+    <div class="fx-calc__table-wrap"><table class="fx-calc__table"><thead><tr><th>Zona IANA</th><th>Hora local</th></tr></thead><tbody>@for (r of rows(); track r.zone) { <tr><td>{{ r.zone }}</td><td>{{ r.formatted }}</td></tr> }</tbody></table></div>
+  </div>
+</fx-feature-page-shell>

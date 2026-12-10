@@ -1,5 +1,8 @@
-# `rule-of-72`
+# Rule of 72 (`rule-of-72`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Estima los años necesarios para duplicar una inversión mediante la Regla del 72 y los compara con el cálculo logarítmico exacto.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Arquitectura
+- `rule-of-72.logic.ts`: Comparativa entre 72 / tasa y ln(2) / ln(1 + tasa/100).
+- `rule-of-72.component.{ts,html,scss}`: interfaz interactiva con cálculo reactivo instantáneo mediante Angular Signals y Atralume.
+- `rule-of-72.spec.ts`: pruebas unitarias verificando fórmulas matemáticas y casos límite.

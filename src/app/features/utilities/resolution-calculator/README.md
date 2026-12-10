@@ -1,5 +1,8 @@
-# `resolution-calculator`
+# Resolution Calculator (`resolution-calculator`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Calcula megapíxeles, relación de aspecto simplificada, densidad de píxeles (PPI) y tamaño de punto para cualquier pantalla o imagen.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Arquitectura
+- `resolution-calculator.logic.ts`: Cálculo de píxeles totales, MCD para relación de aspecto y PPI diagonal √(w²+h²)/pulgadas.
+- `resolution-calculator.component.{ts,html,scss}`: interfaz dedicada con Angular Signals y Atralume.
+- `resolution-calculator.spec.ts`: pruebas unitarias verificando resultados y casos límite.

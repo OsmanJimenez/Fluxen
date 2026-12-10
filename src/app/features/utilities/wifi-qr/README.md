@@ -1,5 +1,3 @@
-# `wifi-qr`
+# Wi-Fi QR Code (`wifi-qr`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
-
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+Genera códigos QR estándar `WIFI:` para conectar dispositivos a una red Wi-Fi sin compartir la contraseña manualmente.

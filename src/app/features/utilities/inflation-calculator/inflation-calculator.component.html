@@ -1,0 +1,18 @@
+<fx-feature-page-shell [definition]="def">
+  <div class="fx-calc">
+    <div class="fx-calc__form">
+      <label class="fx-calc__field"><span>Monto actual</span><input type="number" min="0" [ngModel]="amount()" (ngModelChange)="amount.set(+$event)"></label>
+      <label class="fx-calc__field"><span>Inflación anual (%)</span><input type="number" step="0.1" [ngModel]="ratePct()" (ngModelChange)="ratePct.set(+$event)"></label>
+      <label class="fx-calc__field"><span>Años</span><input type="number" min="0" [ngModel]="years()" (ngModelChange)="years.set(+$event)"></label>
+    </div>
+    <div class="fx-calc__kpis">
+      <div class="fx-calc__kpi fx-calc__kpi--primary"><span class="fx-calc__kpi-label">Costo futuro equivalente</span><span class="fx-calc__kpi-val">{{ result().futureCost.toFixed(2) }}</span></div>
+      <div class="fx-calc__kpi"><span class="fx-calc__kpi-label">Poder adquisitivo real</span><span class="fx-calc__kpi-val">{{ result().purchasingPower.toFixed(2) }}</span></div>
+      <div class="fx-calc__kpi"><span class="fx-calc__kpi-label">Inflación acumulada</span><span class="fx-calc__kpi-val">{{ result().cumulativePct.toFixed(2) }}%</span></div>
+    </div>
+    
+    <div style="display:flex;justify-content:flex-end;">
+      <button type="button" atrCopyButton [text]="summaryText()">Copiar resultado</button>
+    </div>
+  </div>
+</fx-feature-page-shell>

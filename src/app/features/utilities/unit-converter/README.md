@@ -1,5 +1,8 @@
-# `unit-converter`
+# Unit Converter (`unit-converter`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Conversor universal de unidades con categorías de longitud, peso, volumen, área, velocidad y datos digitales.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Arquitectura
+- `unit-converter.logic.ts`: Selector de categoría sobre las tablas exactas SI/NIST de infraestructura.
+- `unit-converter.component.{ts,html,scss}`: interfaz dedicada con Angular Signals y Atralume.
+- `unit-converter.spec.ts`: pruebas unitarias verificando resultados y casos límite.

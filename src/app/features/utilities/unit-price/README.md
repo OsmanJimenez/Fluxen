@@ -1,5 +1,8 @@
-# `unit-price`
+# Unit Price Comparison (`unit-price`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Compara dos presentaciones de un producto para determinar cuál ofrece menor precio por gramo, mililitro o unidad.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Arquitectura
+- `unit-price.logic.ts`: Normalización a precio por unidad base y porcentaje de ahorro entre opción A y B.
+- `unit-price.component.{ts,html,scss}`: interfaz dedicada con Angular Signals y Atralume.
+- `unit-price.spec.ts`: pruebas unitarias verificando resultados y casos límite.

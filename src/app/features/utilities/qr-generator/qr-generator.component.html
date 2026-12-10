@@ -1,0 +1,17 @@
+<fx-feature-page-shell [definition]="def"><div class="fx-u">
+  <div class="fx-u__panel">
+    <label class="fx-u__field" style="grid-column:1/-1;"><span>Contenido (URL o texto)</span><input type="text" [ngModel]="text()" (ngModelChange)="text.set($event)"></label>
+    <label class="fx-u__field"><span>Corrección de errores</span><select [ngModel]="ecc()" (ngModelChange)="ecc.set($event)"><option value="L">L (7%)</option><option value="M">M (15%)</option><option value="Q">Q (25%)</option><option value="H">H (30%)</option></select></label>
+    <label class="fx-u__field"><span>Color módulos</span><input type="color" [ngModel]="fg()" (ngModelChange)="fg.set($event)"></label>
+    <label class="fx-u__field"><span>Fondo</span><input type="color" [ngModel]="bg()" (ngModelChange)="bg.set($event)"></label>
+  </div>
+  @if (qr().error) { <div class="fx-u__err">{{ qr().error }}</div> }
+  @else {
+    <div class="fx-u__preview" [innerHTML]="safeSvg()"></div>
+    <div class="fx-u__actions">
+      <button type="button" atrButton appearance="filled" (click)="downloadSvg()">Descargar SVG</button>
+      <button type="button" atrCopyButton [text]="qr().svg">Copiar SVG</button>
+      <span>Versión {{ qr().version }} ({{ qr().size }}×{{ qr().size }} módulos)</span>
+    </div>
+  }
+</div></fx-feature-page-shell>

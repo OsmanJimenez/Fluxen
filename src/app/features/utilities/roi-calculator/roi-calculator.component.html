@@ -1,0 +1,18 @@
+<fx-feature-page-shell [definition]="def">
+  <div class="fx-calc">
+    <div class="fx-calc__form">
+      <label class="fx-calc__field"><span>Inversión inicial</span><input type="number" min="0.01" [ngModel]="invested()" (ngModelChange)="invested.set(+$event)"></label>
+      <label class="fx-calc__field"><span>Valor retornado</span><input type="number" min="0" [ngModel]="returned()" (ngModelChange)="returned.set(+$event)"></label>
+      <label class="fx-calc__field"><span>Horizonte (años)</span><input type="number" min="0.1" step="0.5" [ngModel]="years()" (ngModelChange)="years.set(+$event)"></label>
+    </div>
+    <div class="fx-calc__kpis">
+      <div class="fx-calc__kpi fx-calc__kpi--primary"><span class="fx-calc__kpi-label">ROI total</span><span class="fx-calc__kpi-val">{{ result().roiPct.toFixed(2) }}%</span></div>
+      <div class="fx-calc__kpi"><span class="fx-calc__kpi-label">ROI anualizado</span><span class="fx-calc__kpi-val">{{ result().annualizedPct.toFixed(2) }}%</span></div>
+      <div class="fx-calc__kpi"><span class="fx-calc__kpi-label">Ganancia neta</span><span class="fx-calc__kpi-val">{{ result().netProfit.toFixed(2) }}</span></div>
+    </div>
+    
+    <div style="display:flex;justify-content:flex-end;">
+      <button type="button" atrCopyButton [text]="summaryText()">Copiar resultado</button>
+    </div>
+  </div>
+</fx-feature-page-shell>

@@ -1,5 +1,8 @@
-# `percentage-change`
+# Percentage Change (`percentage-change`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Calcula el cambio porcentual (aumento o disminución) y la diferencia absoluta entre dos valores.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Arquitectura
+- `percentage-change.logic.ts`: Fórmula ((nuevo - anterior) / |anterior|) × 100 con clasificación de variación.
+- `percentage-change.component.{ts,html,scss}`: interfaz interactiva con cálculo reactivo instantáneo mediante Angular Signals y Atralume.
+- `percentage-change.spec.ts`: pruebas unitarias verificando fórmulas matemáticas y casos límite.

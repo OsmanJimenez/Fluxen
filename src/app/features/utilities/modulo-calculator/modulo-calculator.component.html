@@ -1,0 +1,17 @@
+<fx-feature-page-shell [definition]="def">
+  <div class="fx-calc">
+    <div class="fx-calc__form">
+      <label class="fx-calc__field"><span>Dividendo (a)</span><input type="number" [ngModel]="dividend()" (ngModelChange)="dividend.set(+$event)"></label>
+      <label class="fx-calc__field"><span>Divisor (b ≠ 0)</span><input type="number" [ngModel]="divisor()" (ngModelChange)="divisor.set(+$event)"></label>
+    </div>
+    <div class="fx-calc__kpis">
+      <div class="fx-calc__kpi fx-calc__kpi--primary"><span class="fx-calc__kpi-label">Módulo euclidiano</span><span class="fx-calc__kpi-val">{{ result().modulo }}</span></div>
+      <div class="fx-calc__kpi"><span class="fx-calc__kpi-label">Residuo (a % b)</span><span class="fx-calc__kpi-val">{{ result().remainder }}</span></div>
+      <div class="fx-calc__kpi"><span class="fx-calc__kpi-label">Cociente entero</span><span class="fx-calc__kpi-val">{{ result().quotient }}</span></div>
+    </div>
+    
+    <div style="display:flex;justify-content:flex-end;">
+      <button type="button" atrCopyButton [text]="summaryText()">Copiar resultado</button>
+    </div>
+  </div>
+</fx-feature-page-shell>

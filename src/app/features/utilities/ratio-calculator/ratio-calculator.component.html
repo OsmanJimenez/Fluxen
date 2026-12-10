@@ -1,0 +1,17 @@
+<fx-feature-page-shell [definition]="def">
+  <div class="fx-calc">
+    <div class="fx-calc__form">
+      <label class="fx-calc__field"><span>Valor A</span><input type="number" min="0" [ngModel]="a()" (ngModelChange)="a.set(+$event)"></label>
+      <label class="fx-calc__field"><span>Valor B</span><input type="number" min="0" [ngModel]="b()" (ngModelChange)="b.set(+$event)"></label>
+    </div>
+    <div class="fx-calc__kpis">
+      <div class="fx-calc__kpi fx-calc__kpi--primary"><span class="fx-calc__kpi-label">Razón simplificada</span><span class="fx-calc__kpi-val">{{ result().simplified }}</span></div>
+      <div class="fx-calc__kpi"><span class="fx-calc__kpi-label">Cociente A/B</span><span class="fx-calc__kpi-val">{{ result().decimal.toFixed(4) }}</span></div>
+      <div class="fx-calc__kpi"><span class="fx-calc__kpi-label">Distribución</span><span class="fx-calc__kpi-val">{{ result().pctA.toFixed(1) }}% / {{ result().pctB.toFixed(1) }}%</span></div>
+    </div>
+    
+    <div style="display:flex;justify-content:flex-end;">
+      <button type="button" atrCopyButton [text]="summaryText()">Copiar resultado</button>
+    </div>
+  </div>
+</fx-feature-page-shell>

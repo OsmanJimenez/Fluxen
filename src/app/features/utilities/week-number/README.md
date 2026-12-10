@@ -1,5 +1,8 @@
-# `week-number`
+# Week Number (`week-number`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Calcula el número de semana ISO 8601 (1–53), año ISO, día del año (1–366) y rango lunes–domingo de esa semana.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Arquitectura
+- `week-number.logic.ts`: Algoritmo ISO 8601 basado en el jueves de la semana actual en UTC.
+- `week-number.component.{ts,html,scss}`: interfaz dedicada con Angular Signals y Atralume.
+- `week-number.spec.ts`: pruebas unitarias verificando resultados y casos límite.

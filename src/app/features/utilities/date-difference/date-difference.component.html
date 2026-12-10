@@ -1,0 +1,13 @@
+<fx-feature-page-shell [definition]="def">
+  <div class="fx-calc">
+    <div class="fx-calc__form">
+      <label class="fx-calc__field"><span>Fecha inicio</span><input type="date" [ngModel]="start()" (ngModelChange)="start.set($event)"></label>
+      <label class="fx-calc__field"><span>Fecha fin</span><input type="date" [ngModel]="end()" (ngModelChange)="end.set($event)"></label>
+    </div>
+    <div class="fx-calc__kpis">
+      <div class="fx-calc__kpi fx-calc__kpi--primary"><span class="fx-calc__kpi-label">Días totales</span><span class="fx-calc__kpi-val">{{ result().days }}</span></div>
+      <div class="fx-calc__kpi"><span class="fx-calc__kpi-label">Semanas</span><span class="fx-calc__kpi-val">{{ result().weeks.toFixed(2) }}</span></div>
+      <div class="fx-calc__kpi"><span class="fx-calc__kpi-label">Días laborables</span><span class="fx-calc__kpi-val">{{ result().businessDays }}</span></div>
+    </div>
+  </div>
+</fx-feature-page-shell>

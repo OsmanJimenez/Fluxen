@@ -1,0 +1,14 @@
+<fx-feature-page-shell [definition]="def">
+  <div class="fx-calc">
+    <div class="fx-calc__form">
+      <label class="fx-calc__field"><span>Modo</span><select [ngModel]="mode()" (ngModelChange)="mode.set($event)"><option value="add">Agregar impuesto a precio neto</option><option value="remove">Extraer impuesto de precio bruto</option></select></label>
+      <label class="fx-calc__field"><span>Monto</span><input type="number" min="0" [ngModel]="amount()" (ngModelChange)="amount.set(+$event)"></label>
+      <label class="fx-calc__field"><span>Tasa IVA/GST (%)</span><input type="number" min="0" step="0.5" [ngModel]="ratePct()" (ngModelChange)="ratePct.set(+$event)"></label>
+    </div>
+    <div class="fx-calc__kpis">
+      <div class="fx-calc__kpi"><span class="fx-calc__kpi-label">Base imponible (Neto)</span><span class="fx-calc__kpi-val">{{ result().net.toFixed(2) }}</span></div>
+      <div class="fx-calc__kpi"><span class="fx-calc__kpi-label">Impuesto</span><span class="fx-calc__kpi-val">{{ result().tax.toFixed(2) }}</span></div>
+      <div class="fx-calc__kpi fx-calc__kpi--primary"><span class="fx-calc__kpi-label">Total (Bruto)</span><span class="fx-calc__kpi-val">{{ result().gross.toFixed(2) }}</span></div>
+    </div>
+  </div>
+</fx-feature-page-shell>

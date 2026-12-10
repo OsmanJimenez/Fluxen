@@ -1,5 +1,8 @@
-# `timezone-converter`
+# Time Zone Converter (`timezone-converter`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Compara un instante específico en múltiples zonas horarias IANA simultáneamente usando Intl.DateTimeFormat.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Arquitectura
+- `timezone-converter.logic.ts`: Formateo nativo IANA TZDB con soporte automático de horarios de verano (DST).
+- `timezone-converter.component.{ts,html,scss}`: interfaz dedicada con Angular Signals y Atralume.
+- `timezone-converter.spec.ts`: pruebas unitarias verificando resultados y casos límite.

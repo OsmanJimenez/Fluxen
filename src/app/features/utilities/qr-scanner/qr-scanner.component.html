@@ -1,0 +1,9 @@
+<fx-feature-page-shell [definition]="def"><div class="fx-u">
+  <div class="fx-u__panel">
+    <label class="fx-u__field" style="grid-column:1/-1;"><span>Imagen con código QR</span><input type="file" accept="image/*" (change)="onFile($event)"></label>
+  </div>
+  <div class="fx-u__kpi"><span class="fx-u__kpi-label">Estado ({{ supported ? 'BarcodeDetector disponible' : 'API no soportada en este navegador' }})</span><span class="fx-u__kpi-val">{{ status() }}</span></div>
+  @for (val of results(); track $index) {
+    <div class="fx-u__kpi"><span class="fx-u__kpi-label">Resultado #{{ $index + 1 }}</span><span class="fx-u__kpi-val">{{ val }}</span><button type="button" atrCopyButton [text]="val">Copiar</button></div>
+  }
+</div></fx-feature-page-shell>

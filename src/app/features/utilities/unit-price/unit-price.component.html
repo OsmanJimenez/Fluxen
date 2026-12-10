@@ -1,0 +1,15 @@
+<fx-feature-page-shell [definition]="def">
+  <div class="fx-calc">
+    <div class="fx-calc__form">
+      <label class="fx-calc__field"><span>Opción A — Precio</span><input type="number" min="0" step="0.01" [ngModel]="priceA()" (ngModelChange)="priceA.set(+$event)"></label>
+      <label class="fx-calc__field"><span>Opción A — Cantidad (g/ml/u)</span><input type="number" min="0.01" [ngModel]="qtyA()" (ngModelChange)="qtyA.set(+$event)"></label>
+      <label class="fx-calc__field"><span>Opción B — Precio</span><input type="number" min="0" step="0.01" [ngModel]="priceB()" (ngModelChange)="priceB.set(+$event)"></label>
+      <label class="fx-calc__field"><span>Opción B — Cantidad (g/ml/u)</span><input type="number" min="0.01" [ngModel]="qtyB()" (ngModelChange)="qtyB.set(+$event)"></label>
+    </div>
+    <div class="fx-calc__kpis">
+      <div class="fx-calc__kpi"><span class="fx-calc__kpi-label">Precio / 100u (A)</span><span class="fx-calc__kpi-val">{{ (result().unitA * 100).toFixed(4) }}</span></div>
+      <div class="fx-calc__kpi"><span class="fx-calc__kpi-label">Precio / 100u (B)</span><span class="fx-calc__kpi-val">{{ (result().unitB * 100).toFixed(4) }}</span></div>
+      <div class="fx-calc__kpi fx-calc__kpi--primary"><span class="fx-calc__kpi-label">Mejor opción</span><span class="fx-calc__kpi-val">{{ result().winner }} ({{ result().savingsPct.toFixed(1) }}% menos)</span></div>
+    </div>
+  </div>
+</fx-feature-page-shell>

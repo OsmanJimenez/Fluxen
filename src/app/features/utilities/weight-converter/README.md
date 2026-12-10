@@ -1,5 +1,8 @@
-# `weight-converter`
+# Weight Converter (`weight-converter`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Convierte unidades (kg a libras y todas las unidades de la tabla SI/NIST) con conversión instantánea y tabla comparativa completa.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Arquitectura
+- `weight-converter.logic.ts`: Conversión lineal exacta mediante `WEIGHT_UNITS` en `infrastructure/utilities/unit-tables.ts`.
+- `weight-converter.component.{ts,html,scss}`: interfaz dedicada con Angular Signals y Atralume.
+- `weight-converter.spec.ts`: pruebas unitarias verificando resultados y casos límite.

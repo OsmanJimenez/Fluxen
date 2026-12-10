@@ -1,15 +1,26 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { AtralumeButton } from '@osmanjimenez/atralume/button';
+import { AtralumeCopyButton } from '@osmanjimenez/atralume/copy-button';
 import { FeaturePageShellComponent } from '../../../shared/shells/feature-page-shell.component';
-import { CalculatorWorkspaceComponent } from '../../../workspace/archetypes/calculator-workspace.component';
 import { SPEED_CONVERTER_DEFINITION } from './speed-converter.definition';
+import { convertAll, UNITS } from './speed-converter.logic';
 
 @Component({
-  selector: 'fx-feat-speed-converter',
+  selector: 'fx-speed-converter',
   standalone: true,
-  imports: [FeaturePageShellComponent, CalculatorWorkspaceComponent],
+  imports: [FormsModule, AtralumeButton, AtralumeCopyButton, FeaturePageShellComponent],
+  templateUrl: './speed-converter.component.html',
+  styleUrl: './speed-converter.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<fx-feature-page-shell [definition]="definition"><fx-calculator-workspace [tool]="definition" /></fx-feature-page-shell>`,
 })
 export class SpeedConverterComponent {
-  readonly definition = SPEED_CONVERTER_DEFINITION;
+  readonly def = SPEED_CONVERTER_DEFINITION;
+  readonly units = UNITS;
+  readonly value = signal(100);
+  readonly fromUnit = signal('kmh');
+  readonly toUnit = signal('mph');
+  readonly table = computed(() => convertAll(this.value(), this.fromUnit()));
+  readonly primary = computed(() => this.table().find((r) => r.id === this.toUnit())?.value ?? 0);
+  swap() { const f = this.fromUnit(); this.fromUnit.set(this.toUnit()); this.toUnit.set(f); }
 }

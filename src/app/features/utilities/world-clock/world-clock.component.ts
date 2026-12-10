@@ -1,15 +1,22 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, signal, OnDestroy } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { AtralumeButton } from '@osmanjimenez/atralume/button';
+import { AtralumeCopyButton } from '@osmanjimenez/atralume/copy-button';
 import { FeaturePageShellComponent } from '../../../shared/shells/feature-page-shell.component';
-import { CalculatorWorkspaceComponent } from '../../../workspace/archetypes/calculator-workspace.component';
 import { WORLD_CLOCK_DEFINITION } from './world-clock.definition';
-
+import { getWorldClockSnapshot } from './world-clock.logic';
 @Component({
-  selector: 'fx-feat-world-clock',
+  selector: 'fx-world-clock',
   standalone: true,
-  imports: [FeaturePageShellComponent, CalculatorWorkspaceComponent],
+  imports: [FormsModule, AtralumeButton, AtralumeCopyButton, FeaturePageShellComponent],
+  templateUrl: './world-clock.component.html',
+  styleUrl: './world-clock.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<fx-feature-page-shell [definition]="definition"><fx-calculator-workspace [tool]="definition" /></fx-feature-page-shell>`,
 })
-export class WorldClockComponent {
-  readonly definition = WORLD_CLOCK_DEFINITION;
+export class WorldClockComponent implements OnDestroy {
+  readonly def = WORLD_CLOCK_DEFINITION;
+  readonly now = signal(new Date());
+  readonly clocks = computed(() => getWorldClockSnapshot(this.now()));
+  private readonly timer = setInterval(() => this.now.set(new Date()), 1000);
+  ngOnDestroy() { clearInterval(this.timer); }
 }

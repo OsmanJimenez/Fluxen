@@ -1,5 +1,8 @@
-# `freelance-rate-calculator`
+# Freelance Rate Calculator (`freelance-rate-calculator`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Calcula la tarifa por hora y diaria mínima para alcanzar un ingreso neto objetivo considerando gastos, impuestos y días facturables.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Arquitectura
+- `freelance-rate-calculator.logic.ts`: Cálculo de ingresos brutos necesarios considerando tasa fiscal, gastos fijos y porcentaje de utilización facturable.
+- `freelance-rate-calculator.component.{ts,html,scss}`: interfaz interactiva con cálculo reactivo instantáneo mediante Angular Signals y Atralume.
+- `freelance-rate-calculator.spec.ts`: pruebas unitarias verificando fórmulas matemáticas y casos límite.

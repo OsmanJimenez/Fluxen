@@ -1,15 +1,21 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { AtralumeButton } from '@osmanjimenez/atralume/button';
+import { AtralumeCopyButton } from '@osmanjimenez/atralume/copy-button';
 import { FeaturePageShellComponent } from '../../../shared/shells/feature-page-shell.component';
-import { CalculatorWorkspaceComponent } from '../../../workspace/archetypes/calculator-workspace.component';
 import { DURATION_CALCULATOR_DEFINITION } from './duration-calculator.definition';
+import { sumDurations } from './duration-calculator.logic';
 
 @Component({
-  selector: 'fx-feat-duration-calculator',
+  selector: 'fx-duration-calculator',
   standalone: true,
-  imports: [FeaturePageShellComponent, CalculatorWorkspaceComponent],
+  imports: [FormsModule, AtralumeButton, AtralumeCopyButton, FeaturePageShellComponent],
+  templateUrl: './duration-calculator.component.html',
+  styleUrl: './duration-calculator.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<fx-feature-page-shell [definition]="definition"><fx-calculator-workspace [tool]="definition" /></fx-feature-page-shell>`,
 })
 export class DurationCalculatorComponent {
-  readonly definition = DURATION_CALCULATOR_DEFINITION;
+  readonly def = DURATION_CALCULATOR_DEFINITION;
+  readonly raw = signal('1h 30m\n2:20:15\n45m 30s');
+  readonly result = computed(() => sumDurations(this.raw()));
 }

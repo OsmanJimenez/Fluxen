@@ -1,5 +1,8 @@
-# `loan-calculator`
+# Loan Calculator (`loan-calculator`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Calcula cuota mensual, interés total y tabla de amortización anual de un préstamo personal o comercial.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Arquitectura
+- `loan-calculator.logic.ts`: Amortización francesa con resumen por año de capital amortizado, intereses y saldo pendiente.
+- `loan-calculator.component.{ts,html,scss}`: interfaz interactiva con cálculo reactivo instantáneo mediante Angular Signals y Atralume.
+- `loan-calculator.spec.ts`: pruebas unitarias verificando fórmulas matemáticas y casos límite.

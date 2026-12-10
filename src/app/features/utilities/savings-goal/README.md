@@ -1,5 +1,8 @@
-# `savings-goal`
+# Savings Goal Calculator (`savings-goal`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Calcula cuántos meses y años toma alcanzar una meta de ahorro con depósitos mensuales e interés anual.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Arquitectura
+- `savings-goal.logic.ts`: Simulación mensual exacta con capitalización de intereses hasta alcanzar la meta.
+- `savings-goal.component.{ts,html,scss}`: interfaz dedicada con Angular Signals y Atralume.
+- `savings-goal.spec.ts`: pruebas unitarias verificando resultados y casos límite.

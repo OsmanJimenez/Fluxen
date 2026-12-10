@@ -1,5 +1,8 @@
-# `average-calculator`
+# Average Calculator (`average-calculator`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Calcula media aritmética, mediana, moda, suma, conteo, mínimo, máximo y desviación estándar de una lista de números.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Arquitectura
+- `average-calculator.logic.ts`: Parser numérico tolerante a comas/espacios/saltos de línea y estadísticas descriptivas exactas.
+- `average-calculator.component.{ts,html,scss}`: interfaz interactiva con cálculo reactivo instantáneo mediante Angular Signals y Atralume.
+- `average-calculator.spec.ts`: pruebas unitarias verificando fórmulas matemáticas y casos límite.

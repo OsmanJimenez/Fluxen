@@ -1,0 +1,13 @@
+<fx-feature-page-shell [definition]="def"><div class="fx-u">
+  <div class="fx-u__panel">
+    <label class="fx-u__field"><span>Archivo A</span><input type="file" (change)="onFile('a', $event)"></label>
+    <label class="fx-u__field"><span>Archivo B</span><input type="file" (change)="onFile('b', $event)"></label>
+  </div>
+  @if (result(); as r) {
+    <div class="fx-u__kpis">
+      <div class="fx-u__kpi"><span class="fx-u__kpi-label">Resultado</span><span class="fx-u__kpi-val">{{ r.identical ? 'Idénticos byte a byte' : 'Diferentes' }}</span></div>
+      <div class="fx-u__kpi"><span class="fx-u__kpi-label">Bytes distintos</span><span class="fx-u__kpi-val">{{ r.diffBytes }}</span></div>
+      <div class="fx-u__kpi"><span class="fx-u__kpi-label">Primer offset distinto</span><span class="fx-u__kpi-val">{{ r.firstDiffOffset === -1 ? 'Ninguno' : '0x' + r.firstDiffOffset.toString(16) }}</span></div>
+    </div>
+  }
+</div></fx-feature-page-shell>

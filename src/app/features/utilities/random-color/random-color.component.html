@@ -1,0 +1,16 @@
+<fx-feature-page-shell [definition]="def"><div class="fx-u">
+  <div class="fx-u__actions">
+    <label class="fx-u__field"><span>Cantidad</span><input type="number" min="1" max="24" [ngModel]="count()" (ngModelChange)="count.set(+$event)"></label>
+    <button type="button" atrButton appearance="filled" (click)="regenerate()">Generar paleta</button>
+  </div>
+  <div class="fx-u__kpis">
+    @for (c of colors(); track c.hex + $index) {
+      <div class="fx-u__kpi">
+        <div [style.background]="c.hex" style="height:56px;border-radius:8px;border:1px solid var(--fx-border-subtle);"></div>
+        <span class="fx-u__kpi-val">{{ c.hex }}</span>
+        <span class="fx-u__kpi-label">{{ c.rgb }} · {{ c.hsl }}</span>
+        <button type="button" atrCopyButton [text]="c.hex">Copiar HEX</button>
+      </div>
+    }
+  </div>
+</div></fx-feature-page-shell>

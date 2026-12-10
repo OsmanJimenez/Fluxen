@@ -1,0 +1,17 @@
+<fx-feature-page-shell [definition]="def">
+  <div class="fx-calc">
+    <div class="fx-calc__form">
+      <label class="fx-calc__field"><span>Valor</span><input type="number" step="any" [ngModel]="value()" (ngModelChange)="value.set(+$event)"></label>
+      <label class="fx-calc__field"><span>De</span><select [ngModel]="fromUnit()" (ngModelChange)="fromUnit.set($event)">@for (u of units; track u.id) { <option [value]="u.id">{{ u.label }} ({{ u.symbol }})</option> }</select></label>
+      <label class="fx-calc__field"><span>A</span><select [ngModel]="toUnit()" (ngModelChange)="toUnit.set($event)">@for (u of units; track u.id) { <option [value]="u.id">{{ u.label }} ({{ u.symbol }})</option> }</select></label>
+    </div>
+    <div style="display:flex;gap:8px;align-items:center;">
+      <button type="button" atrButton appearance="tonal" size="small" (click)="swap()">Intercambiar</button>
+      <button type="button" atrCopyButton [text]="'' + primary()">Copiar resultado</button>
+    </div>
+    <div class="fx-calc__kpis">
+      <div class="fx-calc__kpi fx-calc__kpi--primary"><span class="fx-calc__kpi-label">Resultado</span><span class="fx-calc__kpi-val">{{ primary().toPrecision(8) }}</span></div>
+    </div>
+    <div class="fx-calc__table-wrap"><table class="fx-calc__table"><thead><tr><th>Unidad</th><th>Equivalente</th></tr></thead><tbody>@for (row of table(); track row.id) { <tr><td>{{ row.label }} ({{ row.symbol }})</td><td>{{ row.value.toPrecision(8) }}</td></tr> }</tbody></table></div>
+  </div>
+</fx-feature-page-shell>

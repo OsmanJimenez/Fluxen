@@ -1,0 +1,8 @@
+<fx-feature-page-shell [definition]="def"><div class="fx-u">
+  <div class="fx-u__panel">
+    <label class="fx-u__field" style="grid-column:1/-1;"><span>Participantes (uno por línea)</span><textarea rows="5" [ngModel]="raw()" (ngModelChange)="raw.set($event)"></textarea></label>
+    <label class="fx-u__field"><span>Ganadores</span><input type="number" min="1" [ngModel]="winnersCount()" (ngModelChange)="winnersCount.set(+$event)"></label>
+  </div>
+  <div class="fx-u__actions"><button type="button" atrButton appearance="filled" (click)="pick()">Sortear</button></div>
+  <div class="fx-u__kpi"><span class="fx-u__kpi-label">Ganador(es)</span><span class="fx-u__kpi-val">{{ result().winners.join(', ') }}</span></div>
+</div></fx-feature-page-shell>

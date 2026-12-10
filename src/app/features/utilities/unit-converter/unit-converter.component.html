@@ -1,0 +1,13 @@
+<fx-feature-page-shell [definition]="def">
+  <div class="fx-calc">
+    <div class="fx-calc__form">
+      <label class="fx-calc__field"><span>Categoría</span><select [ngModel]="category()" (ngModelChange)="onCategoryChange($event)"><option value="length">Longitud</option><option value="weight">Peso</option><option value="volume">Volumen</option><option value="area">Área</option><option value="speed">Velocidad</option><option value="bytes">Datos (Bytes)</option></select></label>
+      <label class="fx-calc__field"><span>Valor</span><input type="number" step="any" [ngModel]="value()" (ngModelChange)="value.set(+$event)"></label>
+      <label class="fx-calc__field"><span>De</span><select [ngModel]="fromId()" (ngModelChange)="fromId.set($event)">@for (u of currentUnits(); track u.id) { <option [value]="u.id">{{ u.label }} ({{ u.symbol }})</option> }</select></label>
+      <label class="fx-calc__field"><span>A</span><select [ngModel]="toId()" (ngModelChange)="toId.set($event)">@for (u of currentUnits(); track u.id) { <option [value]="u.id">{{ u.label }} ({{ u.symbol }})</option> }</select></label>
+    </div>
+    <div class="fx-calc__kpis">
+      <div class="fx-calc__kpi fx-calc__kpi--primary"><span class="fx-calc__kpi-label">Resultado</span><span class="fx-calc__kpi-val">{{ result().toPrecision(8) }}</span></div>
+    </div>
+  </div>
+</fx-feature-page-shell>

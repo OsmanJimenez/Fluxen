@@ -1,0 +1,10 @@
+<fx-feature-page-shell [definition]="def">
+  <div class="fx-calc">
+    <div class="fx-calc__form">
+      <label class="fx-calc__field"><span>Monto</span><input type="number" min="0" step="0.01" [ngModel]="amount()" (ngModelChange)="amount.set(+$event)"></label>
+      <label class="fx-calc__field"><span>Moneda</span><select [ngModel]="currency()" (ngModelChange)="currency.set($event)"><option value="dollars">USD (dollars)</option><option value="euros">EUR (euros)</option><option value="pesos">Pesos</option><option value="pounds">GBP (pounds)</option></select></label>
+    </div>
+    <div class="fx-calc__note">{{ text() }}</div>
+    <div><button type="button" atrCopyButton [text]="text()">Copiar para cheque</button></div>
+  </div>
+</fx-feature-page-shell>

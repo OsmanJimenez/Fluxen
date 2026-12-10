@@ -1,5 +1,8 @@
-# `electricity-cost-calculator`
+# Electricity Cost Calculator (`electricity-cost-calculator`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Calcula el consumo en kWh y costo eléctrico diario, mensual y anual de un dispositivo según su potencia en Watts.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Arquitectura
+- `electricity-cost-calculator.logic.ts`: Conversión W × h / 1000 a kWh y proyección diaria, mensual (30d) y anual (365d).
+- `electricity-cost-calculator.component.{ts,html,scss}`: interfaz interactiva con cálculo reactivo instantáneo mediante Angular Signals y Atralume.
+- `electricity-cost-calculator.spec.ts`: pruebas unitarias verificando fórmulas matemáticas y casos límite.

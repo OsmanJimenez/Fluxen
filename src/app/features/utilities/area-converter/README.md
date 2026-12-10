@@ -1,5 +1,8 @@
-# `area-converter`
+# Area Converter (`area-converter`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Convierte unidades (m² a ft² y todas las unidades de la tabla SI/NIST) con conversión instantánea y tabla comparativa completa.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Arquitectura
+- `area-converter.logic.ts`: Conversión lineal exacta mediante `AREA_UNITS` en `infrastructure/utilities/unit-tables.ts`.
+- `area-converter.component.{ts,html,scss}`: interfaz dedicada con Angular Signals y Atralume.
+- `area-converter.spec.ts`: pruebas unitarias verificando resultados y casos límite.

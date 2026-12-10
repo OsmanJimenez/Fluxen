@@ -1,0 +1,8 @@
+<fx-feature-page-shell [definition]="def"><div class="fx-u">
+  <div class="fx-u__panel">
+    <label class="fx-u__field"><span>BPM (30–260)</span><input type="number" min="30" max="260" [ngModel]="bpm()" (ngModelChange)="setBpm(+$event)"></label>
+    <label class="fx-u__field"><span>Compás (pulsos)</span><select [ngModel]="beatsPerBar()" (ngModelChange)="beatsPerBar.set(+$event)"><option [ngValue]="2">2/4</option><option [ngValue]="3">3/4</option><option [ngValue]="4">4/4</option><option [ngValue]="6">6/8</option></select></label>
+  </div>
+  <div class="fx-u__big">{{ bpm() }} BPM · Pulso {{ currentBeat() || '-' }}/{{ beatsPerBar() }}</div>
+  <div class="fx-u__actions"><button type="button" atrButton appearance="filled" (click)="toggle()">{{ running() ? 'Detener' : 'Iniciar metrónomo' }}</button></div>
+</div></fx-feature-page-shell>

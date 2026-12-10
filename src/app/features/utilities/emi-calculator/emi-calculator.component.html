@@ -1,0 +1,18 @@
+<fx-feature-page-shell [definition]="def">
+  <div class="fx-calc">
+    <div class="fx-calc__form">
+      <label class="fx-calc__field"><span>Monto del préstamo</span><input type="number" min="0" [ngModel]="principal()" (ngModelChange)="principal.set(+$event)"></label>
+      <label class="fx-calc__field"><span>Tasa anual (%)</span><input type="number" min="0" step="0.1" [ngModel]="annualRate()" (ngModelChange)="annualRate.set(+$event)"></label>
+      <label class="fx-calc__field"><span>Plazo (meses)</span><input type="number" min="1" [ngModel]="months()" (ngModelChange)="months.set(+$event)"></label>
+    </div>
+    <div class="fx-calc__kpis">
+      <div class="fx-calc__kpi fx-calc__kpi--primary"><span class="fx-calc__kpi-label">Cuota mensual (EMI)</span><span class="fx-calc__kpi-val">{{ result().emi.toFixed(2) }}</span></div>
+      <div class="fx-calc__kpi"><span class="fx-calc__kpi-label">Total a pagar</span><span class="fx-calc__kpi-val">{{ result().totalPayment.toFixed(2) }}</span></div>
+      <div class="fx-calc__kpi"><span class="fx-calc__kpi-label">Interés total</span><span class="fx-calc__kpi-val">{{ result().totalInterest.toFixed(2) }}</span></div>
+    </div>
+    
+    <div style="display:flex;justify-content:flex-end;">
+      <button type="button" atrCopyButton [text]="summaryText()">Copiar resultado</button>
+    </div>
+  </div>
+</fx-feature-page-shell>

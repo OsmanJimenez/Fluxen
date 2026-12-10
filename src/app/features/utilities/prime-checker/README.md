@@ -1,5 +1,8 @@
-# `prime-checker`
+# Prime Number Checker (`prime-checker`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Comprueba si un entero es primo, calcula su factorización prima completa y encuentra el siguiente número primo.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Arquitectura
+- `prime-checker.logic.ts`: Prueba de primalidad 6k±1, factorización prima exacta y búsqueda del siguiente primo.
+- `prime-checker.component.{ts,html,scss}`: interfaz interactiva con cálculo reactivo instantáneo mediante Angular Signals y Atralume.
+- `prime-checker.spec.ts`: pruebas unitarias verificando fórmulas matemáticas y casos límite.

@@ -1,0 +1,12 @@
+<fx-feature-page-shell [definition]="def">
+  <div class="fx-calc">
+    <div class="fx-calc__form">
+      <label class="fx-calc__field" style="grid-column:1/-1;"><span>Duraciones (una por línea: "1h 30m", "02:20:15", "90s")</span><textarea rows="4" [ngModel]="raw()" (ngModelChange)="raw.set($event)"></textarea></label>
+    </div>
+    <div class="fx-calc__kpis">
+      <div class="fx-calc__kpi fx-calc__kpi--primary"><span class="fx-calc__kpi-label">Total (HH:MM:SS)</span><span class="fx-calc__kpi-val">{{ result().hms }}</span></div>
+      <div class="fx-calc__kpi"><span class="fx-calc__kpi-label">ISO 8601</span><span class="fx-calc__kpi-val">{{ result().iso8601 }}</span></div>
+      <div class="fx-calc__kpi"><span class="fx-calc__kpi-label">Segundos totales</span><span class="fx-calc__kpi-val">{{ result().totalSeconds }}</span></div>
+    </div>
+  </div>
+</fx-feature-page-shell>

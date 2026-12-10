@@ -1,5 +1,3 @@
-# `ean-barcode`
+# EAN-13 Barcode (`ean-barcode`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
-
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+Codificador 100% local de códigos de barras (ean13) con dígito verificador automático y exportación SVG.

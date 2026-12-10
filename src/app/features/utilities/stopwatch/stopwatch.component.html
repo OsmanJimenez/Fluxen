@@ -1,0 +1,11 @@
+<fx-feature-page-shell [definition]="def"><div class="fx-u">
+  <div class="fx-u__big">{{ display() }}</div>
+  <div class="fx-u__actions">
+    <button type="button" atrButton appearance="filled" (click)="toggle()">{{ running() ? 'Pausar' : 'Iniciar' }}</button>
+    <button type="button" atrButton appearance="tonal" (click)="lap()" [disabled]="!running()">Vuelta</button>
+    <button type="button" atrButton appearance="outlined" (click)="reset()">Reiniciar</button>
+  </div>
+  @if (laps().length) {
+    <table class="fx-u__table"><thead><tr><th>#</th><th>Tiempo</th></tr></thead><tbody>@for (l of laps(); track $index) { <tr><td>{{ laps().length - $index }}</td><td>{{ l }}</td></tr> }</tbody></table>
+  }
+</div></fx-feature-page-shell>

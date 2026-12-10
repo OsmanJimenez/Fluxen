@@ -1,5 +1,8 @@
-# `age-calculator`
+# Age Calculator (`age-calculator`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Calcula la edad exacta en años, meses y días, el total de días vividos y cuántos días faltan para el próximo cumpleaños.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Arquitectura
+- `age-calculator.logic.ts`: Diferencia calendárica exacta en UTC respetando meses de 28–31 días y años bisiestos.
+- `age-calculator.component.{ts,html,scss}`: interfaz dedicada con Angular Signals y Atralume.
+- `age-calculator.spec.ts`: pruebas unitarias verificando resultados y casos límite.

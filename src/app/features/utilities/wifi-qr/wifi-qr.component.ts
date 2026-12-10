@@ -1,15 +1,29 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { AtralumeButton } from '@osmanjimenez/atralume/button';
+import { AtralumeCopyButton } from '@osmanjimenez/atralume/copy-button';
 import { FeaturePageShellComponent } from '../../../shared/shells/feature-page-shell.component';
-import { GeneratorWorkspaceComponent } from '../../../workspace/archetypes/generator-workspace.component';
 import { WIFI_QR_DEFINITION } from './wifi-qr.definition';
-
+import { DomSanitizer } from '@angular/platform-browser';
+import { inject } from '@angular/core';
+import { triggerBlobDownload } from '../../../infrastructure/files/file-download';
+import { buildWifiQr } from './wifi-qr.logic';
 @Component({
-  selector: 'fx-feat-wifi-qr',
+  selector: 'fx-wifi-qr',
   standalone: true,
-  imports: [FeaturePageShellComponent, GeneratorWorkspaceComponent],
+  imports: [FormsModule, AtralumeButton, AtralumeCopyButton, FeaturePageShellComponent],
+  templateUrl: './wifi-qr.component.html',
+  styleUrl: './wifi-qr.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<fx-feature-page-shell [definition]="definition"><fx-generator-workspace [tool]="definition" /></fx-feature-page-shell>`,
 })
 export class WifiQrComponent {
-  readonly definition = WIFI_QR_DEFINITION;
+  readonly def = WIFI_QR_DEFINITION;
+  private readonly sanitizer = inject(DomSanitizer);
+  readonly ssid = signal('Fluxen-Guest');
+  readonly password = signal('clave-segura-2026');
+  readonly encryption = signal<'WPA' | 'WEP' | 'nopass'>('WPA');
+  readonly hidden = signal(false);
+  readonly qr = computed(() => buildWifiQr(this.ssid(), this.password(), this.encryption(), this.hidden()));
+  readonly safeSvg = computed(() => this.sanitizer.bypassSecurityTrustHtml(this.qr().svg));
+  downloadSvg() { if (this.qr().svg) triggerBlobDownload(new Blob([this.qr().svg], { type: 'image/svg+xml' }), 'wifi-qr.svg'); }
 }

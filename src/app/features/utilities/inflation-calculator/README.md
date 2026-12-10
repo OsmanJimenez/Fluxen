@@ -1,5 +1,8 @@
-# `inflation-calculator`
+# Inflation Calculator (`inflation-calculator`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Calcula el costo futuro equivalente y la pérdida de poder adquisitivo de un monto tras N años de inflación.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Arquitectura
+- `inflation-calculator.logic.ts`: Fórmula de costo futuro A·(1+i)^n y poder adquisitivo real A/(1+i)^n.
+- `inflation-calculator.component.{ts,html,scss}`: interfaz interactiva con cálculo reactivo instantáneo mediante Angular Signals y Atralume.
+- `inflation-calculator.spec.ts`: pruebas unitarias verificando fórmulas matemáticas y casos límite.

@@ -1,5 +1,8 @@
-# `vat-calculator`
+# VAT / GST / Sales Tax (`vat-calculator`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Agrega o extrae IVA/GST/impuesto sobre ventas de un precio neto o bruto.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Arquitectura
+- `vat-calculator.logic.ts`: Cálculo bidireccional: añadir impuesto (neto × (1 + r)) o extraerlo (bruto / (1 + r)).
+- `vat-calculator.component.{ts,html,scss}`: interfaz dedicada con Angular Signals y Atralume.
+- `vat-calculator.spec.ts`: pruebas unitarias verificando resultados y casos límite.

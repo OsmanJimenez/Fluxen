@@ -30,6 +30,12 @@ export function getSecureRandomInt(maxExclusive: number): number {
   }
 }
 
+export function secureRandomInt(minInclusive: number, maxInclusive: number): number {
+  const lo = Math.min(Math.trunc(minInclusive), Math.trunc(maxInclusive));
+  const hi = Math.max(Math.trunc(minInclusive), Math.trunc(maxInclusive));
+  return lo + getSecureRandomInt(hi - lo + 1);
+}
+
 export function shuffleSecure<T>(items: T[]): T[] {
   const arr = [...items];
   for (let i = arr.length - 1; i > 0; i--) {

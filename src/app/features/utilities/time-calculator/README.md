@@ -1,5 +1,8 @@
-# `time-calculator`
+# Time Calculator (`time-calculator`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Suma o resta dos intervalos de tiempo en horas, minutos y segundos.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Arquitectura
+- `time-calculator.logic.ts`: Normalización a segundos totales, aritmética con signo y descomposición a días/horas/minutos/segundos.
+- `time-calculator.component.{ts,html,scss}`: interfaz dedicada con Angular Signals y Atralume.
+- `time-calculator.spec.ts`: pruebas unitarias verificando resultados y casos límite.

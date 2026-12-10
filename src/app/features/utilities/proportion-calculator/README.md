@@ -1,5 +1,8 @@
-# `proportion-calculator`
+# Proportion Calculator (`proportion-calculator`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Resuelve reglas de tres directas a : b = c : x y simplifica la razón resultante.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Arquitectura
+- `proportion-calculator.logic.ts`: Regla de tres x = (b × c) / a con simplificación de razón entera.
+- `proportion-calculator.component.{ts,html,scss}`: interfaz interactiva con cálculo reactivo instantáneo mediante Angular Signals y Atralume.
+- `proportion-calculator.spec.ts`: pruebas unitarias verificando fórmulas matemáticas y casos límite.

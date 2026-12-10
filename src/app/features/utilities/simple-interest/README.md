@@ -1,5 +1,8 @@
-# `simple-interest`
+# Simple Interest (`simple-interest`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Calcula interés simple I = P × r × t sin capitalización.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Arquitectura
+- `simple-interest.logic.ts`: Fórmula exacta I = P · (r/100) · t y monto total P + I.
+- `simple-interest.component.{ts,html,scss}`: interfaz interactiva con cálculo reactivo instantáneo mediante Angular Signals y Atralume.
+- `simple-interest.spec.ts`: pruebas unitarias verificando fórmulas matemáticas y casos límite.

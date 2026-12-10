@@ -1,0 +1,4 @@
+<fx-feature-page-shell [definition]="def"><div class="fx-u">
+  <div class="fx-u__panel"><label class="fx-u__field"><span>Fecha objetivo</span><input type="datetime-local" [ngModel]="target()" (ngModelChange)="target.set($event)"></label></div>
+  <div class="fx-u__big">{{ parts().past ? 'Transcurrido: ' : 'Faltan: ' }}{{ parts().label }}</div>
+</div></fx-feature-page-shell>

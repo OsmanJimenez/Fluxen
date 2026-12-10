@@ -1,0 +1,12 @@
+<fx-feature-page-shell [definition]="def">
+  <div class="fx-calc">
+    <div class="fx-calc__form">
+      <label class="fx-calc__field"><span>Fecha base</span><input type="date" [ngModel]="baseDate()" (ngModelChange)="baseDate.set($event)"></label>
+      <label class="fx-calc__field"><span>Días (+ sumar / − restar)</span><input type="number" [ngModel]="days()" (ngModelChange)="days.set(+$event)"></label>
+    </div>
+    <div class="fx-calc__kpis">
+      <div class="fx-calc__kpi fx-calc__kpi--primary"><span class="fx-calc__kpi-label">Fecha resultante</span><span class="fx-calc__kpi-val">{{ result().isoDate }}</span></div>
+      <div class="fx-calc__kpi"><span class="fx-calc__kpi-label">Día de la semana</span><span class="fx-calc__kpi-val">{{ result().weekday }}</span></div>
+    </div>
+  </div>
+</fx-feature-page-shell>

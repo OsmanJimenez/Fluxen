@@ -1,0 +1,10 @@
+<fx-feature-page-shell [definition]="def"><div class="fx-u">
+  <div class="fx-u__panel"><label class="fx-u__field" style="grid-column:1/-1;"><span>Seleccionar archivos o carpeta</span><input type="file" multiple (change)="onFiles($event)"></label></div>
+  <div class="fx-u__kpis">
+    <div class="fx-u__kpi"><span class="fx-u__kpi-label">Archivos</span><span class="fx-u__kpi-val">{{ report().count }}</span></div>
+    <div class="fx-u__kpi"><span class="fx-u__kpi-label">Tamaño total</span><span class="fx-u__kpi-val">{{ (report().totalBytes / 1024).toFixed(2) }} KB</span></div>
+  </div>
+  @if (report().items.length) {
+    <table class="fx-u__table"><thead><tr><th>Archivo</th><th>Ext</th><th>Bytes</th><th>%</th></tr></thead><tbody>@for (i of report().items; track $index) { <tr><td>{{ i.name }}</td><td>{{ i.ext }}</td><td>{{ i.size }}</td><td>{{ i.pct.toFixed(1) }}%</td></tr> }</tbody></table>
+  }
+</div></fx-feature-page-shell>

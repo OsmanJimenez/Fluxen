@@ -1,5 +1,8 @@
-# `split-bill`
+# Split Bill Calculator (`split-bill`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Divide una cuenta entre varias personas aplicando propina, impuestos opcionales y redondeo por persona.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Arquitectura
+- `split-bill.logic.ts`: Cálculo de subtotal, propina, total grupal y cuota exacta por comensal.
+- `split-bill.component.{ts,html,scss}`: interfaz dedicada con Angular Signals y Atralume.
+- `split-bill.spec.ts`: pruebas unitarias verificando resultados y casos límite.

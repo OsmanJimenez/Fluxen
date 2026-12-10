@@ -1,0 +1,13 @@
+<fx-feature-page-shell [definition]="def"><div class="fx-u">
+  <div class="fx-u__panel">
+    <label class="fx-u__field" style="grid-column:1/-1;"><span>Seleccionar archivos</span><input type="file" multiple (change)="onFiles($event)"></label>
+    <label class="fx-u__field"><span>Prefijo (usa &#123;n&#125;)</span><input type="text" [ngModel]="prefix()" (ngModelChange)="prefix.set($event)"></label>
+    <label class="fx-u__field"><span>Sufijo</span><input type="text" [ngModel]="suffix()" (ngModelChange)="suffix.set($event)"></label>
+    <label class="fx-u__field"><span>Buscar</span><input type="text" [ngModel]="find()" (ngModelChange)="find.set($event)"></label>
+    <label class="fx-u__field"><span>Reemplazar</span><input type="text" [ngModel]="replace()" (ngModelChange)="replace.set($event)"></label>
+    <label class="fx-u__field"><span>Número inicial</span><input type="number" [ngModel]="startIndex()" (ngModelChange)="startIndex.set(+$event)"></label>
+    <label class="fx-u__field"><span>Relleno dígitos</span><input type="number" min="0" max="6" [ngModel]="padDigits()" (ngModelChange)="padDigits.set(+$event)"></label>
+  </div>
+  <div class="fx-u__actions"><button type="button" atrButton appearance="filled" [disabled]="!files().length" (click)="downloadZip()">Descargar ZIP renombrado ({{ files().length }})</button></div>
+  @if (preview().length) { <table class="fx-u__table"><thead><tr><th>Original</th><th>Nuevo nombre</th></tr></thead><tbody>@for (p of preview(); track $index) { <tr><td>{{ p.original }}</td><td>{{ p.renamed }}</td></tr> }</tbody></table> }
+</div></fx-feature-page-shell>

@@ -1,0 +1,18 @@
+<fx-feature-page-shell [definition]="def">
+  <div class="fx-calc">
+    <div class="fx-calc__form">
+      <label class="fx-calc__field"><span>Distancia (km)</span><input type="number" min="0" [ngModel]="distanceKm()" (ngModelChange)="distanceKm.set(+$event)"></label>
+      <label class="fx-calc__field"><span>Consumo (L / 100 km)</span><input type="number" min="0.1" step="0.1" [ngModel]="litersPer100Km()" (ngModelChange)="litersPer100Km.set(+$event)"></label>
+      <label class="fx-calc__field"><span>Precio por litro</span><input type="number" min="0" step="0.01" [ngModel]="pricePerLiter()" (ngModelChange)="pricePerLiter.set(+$event)"></label>
+    </div>
+    <div class="fx-calc__kpis">
+      <div class="fx-calc__kpi fx-calc__kpi--primary"><span class="fx-calc__kpi-label">Costo total</span><span class="fx-calc__kpi-val">{{ result().totalCost.toFixed(2) }}</span></div>
+      <div class="fx-calc__kpi"><span class="fx-calc__kpi-label">Litros requeridos</span><span class="fx-calc__kpi-val">{{ result().litersNeeded.toFixed(2) }} L</span></div>
+      <div class="fx-calc__kpi"><span class="fx-calc__kpi-label">Costo / km</span><span class="fx-calc__kpi-val">{{ result().costPerKm.toFixed(3) }}</span></div>
+    </div>
+    
+    <div style="display:flex;justify-content:flex-end;">
+      <button type="button" atrCopyButton [text]="summaryText()">Copiar resultado</button>
+    </div>
+  </div>
+</fx-feature-page-shell>

@@ -1,0 +1,14 @@
+<fx-feature-page-shell [definition]="def">
+  <div class="fx-calc">
+    <div class="fx-calc__form">
+      <label class="fx-calc__field"><span>Desde</span><input type="date" [ngModel]="start()" (ngModelChange)="start.set($event)"></label>
+      <label class="fx-calc__field"><span>Hasta (inclusivo)</span><input type="date" [ngModel]="end()" (ngModelChange)="end.set($event)"></label>
+      <label class="fx-calc__field" style="grid-column:1/-1;"><span>Festivos a excluir (YYYY-MM-DD, separados por coma o línea)</span><input type="text" [ngModel]="holidays()" (ngModelChange)="holidays.set($event)"></label>
+    </div>
+    <div class="fx-calc__kpis">
+      <div class="fx-calc__kpi fx-calc__kpi--primary"><span class="fx-calc__kpi-label">Días laborables</span><span class="fx-calc__kpi-val">{{ result().workingDays }}</span></div>
+      <div class="fx-calc__kpi"><span class="fx-calc__kpi-label">Fines de semana</span><span class="fx-calc__kpi-val">{{ result().weekendDays }}</span></div>
+      <div class="fx-calc__kpi"><span class="fx-calc__kpi-label">Festivos excluidos</span><span class="fx-calc__kpi-val">{{ result().excludedHolidays }}</span></div>
+    </div>
+  </div>
+</fx-feature-page-shell>

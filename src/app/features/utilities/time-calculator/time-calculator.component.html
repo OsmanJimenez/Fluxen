@@ -1,0 +1,17 @@
+<fx-feature-page-shell [definition]="def">
+  <div class="fx-calc">
+    <div class="fx-calc__form">
+      <label class="fx-calc__field"><span>H1</span><input type="number" [ngModel]="h1()" (ngModelChange)="h1.set(+$event)"></label>
+      <label class="fx-calc__field"><span>M1</span><input type="number" [ngModel]="m1()" (ngModelChange)="m1.set(+$event)"></label>
+      <label class="fx-calc__field"><span>S1</span><input type="number" [ngModel]="s1()" (ngModelChange)="s1.set(+$event)"></label>
+      <label class="fx-calc__field"><span>Operación</span><select [ngModel]="op()" (ngModelChange)="op.set($event)"><option value="+">Sumar (+)</option><option value="-">Restar (−)</option></select></label>
+      <label class="fx-calc__field"><span>H2</span><input type="number" [ngModel]="h2()" (ngModelChange)="h2.set(+$event)"></label>
+      <label class="fx-calc__field"><span>M2</span><input type="number" [ngModel]="m2()" (ngModelChange)="m2.set(+$event)"></label>
+      <label class="fx-calc__field"><span>S2</span><input type="number" [ngModel]="s2()" (ngModelChange)="s2.set(+$event)"></label>
+    </div>
+    <div class="fx-calc__kpis">
+      <div class="fx-calc__kpi fx-calc__kpi--primary"><span class="fx-calc__kpi-label">Resultado</span><span class="fx-calc__kpi-val">{{ result().formatted }}</span></div>
+      <div class="fx-calc__kpi"><span class="fx-calc__kpi-label">En horas decimales</span><span class="fx-calc__kpi-val">{{ result().decimalHours.toFixed(4) }} h</span></div>
+    </div>
+  </div>
+</fx-feature-page-shell>

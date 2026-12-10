@@ -1,0 +1,11 @@
+<fx-feature-page-shell [definition]="def"><div class="fx-u">
+  <div class="fx-u__panel">
+    <label class="fx-u__field"><span>Minutos</span><input type="number" min="0" [ngModel]="minutes()" (ngModelChange)="minutes.set(+$event); applyConfig()"></label>
+    <label class="fx-u__field"><span>Segundos</span><input type="number" min="0" max="59" [ngModel]="seconds()" (ngModelChange)="seconds.set(+$event); applyConfig()"></label>
+  </div>
+  <div class="fx-u__big">{{ formatted() }}</div>
+  <div class="fx-u__actions">
+    <button type="button" atrButton appearance="filled" (click)="running() ? pause() : start()">{{ running() ? 'Pausar' : 'Iniciar' }}</button>
+    <button type="button" atrButton appearance="outlined" (click)="applyConfig()">Reiniciar</button>
+  </div>
+</div></fx-feature-page-shell>

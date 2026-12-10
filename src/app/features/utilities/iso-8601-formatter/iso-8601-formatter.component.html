@@ -1,0 +1,14 @@
+<fx-feature-page-shell [definition]="def">
+  <div class="fx-calc">
+    <div class="fx-calc__form">
+      <label class="fx-calc__field" style="grid-column:1/-1;"><span>Fecha / hora (ISO, timestamp o texto)</span><input type="text" [ngModel]="input()" (ngModelChange)="input.set($event)"></label>
+    </div>
+    <div class="fx-calc__table-wrap"><table class="fx-calc__table"><thead><tr><th>Formato</th><th>Valor</th></tr></thead><tbody>
+      <tr><td>ISO 8601 (UTC)</td><td>{{ result().isoUtc }}</td></tr>
+      <tr><td>RFC 2822</td><td>{{ result().rfc2822 }}</td></tr>
+      <tr><td>Unix (segundos)</td><td>{{ result().unixSec }}</td></tr>
+      <tr><td>Unix (ms)</td><td>{{ result().unixMs }}</td></tr>
+      <tr><td>SQL DateTime</td><td>{{ result().sql }}</td></tr>
+    </tbody></table></div>
+  </div>
+</fx-feature-page-shell>

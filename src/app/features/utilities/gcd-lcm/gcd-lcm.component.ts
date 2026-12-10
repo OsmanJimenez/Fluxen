@@ -1,15 +1,21 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { AtralumeCopyButton } from '@osmanjimenez/atralume/copy-button';
 import { FeaturePageShellComponent } from '../../../shared/shells/feature-page-shell.component';
-import { CalculatorWorkspaceComponent } from '../../../workspace/archetypes/calculator-workspace.component';
 import { GCD_LCM_DEFINITION } from './gcd-lcm.definition';
+import { computeGcdLcm } from './gcd-lcm.logic';
 
 @Component({
-  selector: 'fx-feat-gcd-lcm',
+  selector: 'fx-gcd-lcm',
   standalone: true,
-  imports: [FeaturePageShellComponent, CalculatorWorkspaceComponent],
+  imports: [FormsModule, AtralumeCopyButton, FeaturePageShellComponent],
+  templateUrl: './gcd-lcm.component.html',
+  styleUrl: './gcd-lcm.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<fx-feature-page-shell [definition]="definition"><fx-calculator-workspace [tool]="definition" /></fx-feature-page-shell>`,
 })
 export class GcdLcmComponent {
-  readonly definition = GCD_LCM_DEFINITION;
+  readonly def = GCD_LCM_DEFINITION;
+  readonly raw = signal('48, 180, 72');
+  readonly result = computed(() => computeGcdLcm(this.raw()));
+  readonly summaryText = computed(() => `MCD (GCD): ${this.result().gcd} | MCM (LCM): ${this.result().lcm}`);
 }

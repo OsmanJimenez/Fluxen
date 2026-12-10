@@ -1,5 +1,8 @@
-# `iso-8601-formatter`
+# ISO 8601 Formatter (`iso-8601-formatter`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Convierte cualquier fecha/hora a ISO 8601 UTC, RFC 2822, Unix timestamp (segundos y milisegundos) y fecha SQL.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Arquitectura
+- `iso-8601-formatter.logic.ts`: Formateo estándar de objetos Date a múltiples formatos interoperables.
+- `iso-8601-formatter.component.{ts,html,scss}`: interfaz dedicada con Angular Signals y Atralume.
+- `iso-8601-formatter.spec.ts`: pruebas unitarias verificando resultados y casos límite.

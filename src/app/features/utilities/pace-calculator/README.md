@@ -1,5 +1,8 @@
-# `pace-calculator`
+# Running Pace Calculator (`pace-calculator`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Calcula ritmo por kilómetro y por milla, velocidad en km/h y tiempos estimados para 5K, 10K, media maratón y maratón.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Arquitectura
+- `pace-calculator.logic.ts`: Cálculo de ritmo (min:seg/km y min:seg/mi) y proyecciones de distancia.
+- `pace-calculator.component.{ts,html,scss}`: interfaz interactiva con cálculo reactivo instantáneo mediante Angular Signals y Atralume.
+- `pace-calculator.spec.ts`: pruebas unitarias verificando fórmulas matemáticas y casos límite.

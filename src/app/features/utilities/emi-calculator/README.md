@@ -1,5 +1,8 @@
-# `emi-calculator`
+# EMI Calculator (`emi-calculator`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Calcula la cuota mensual fija (EMI), interés total y pago acumulado de un préstamo amortizable.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Arquitectura
+- `emi-calculator.logic.ts`: Fórmula francesa de amortización EMI = P · r · (1+r)^n / ((1+r)^n - 1).
+- `emi-calculator.component.{ts,html,scss}`: interfaz interactiva con cálculo reactivo instantáneo mediante Angular Signals y Atralume.
+- `emi-calculator.spec.ts`: pruebas unitarias verificando fórmulas matemáticas y casos límite.

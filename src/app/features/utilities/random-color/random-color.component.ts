@@ -1,15 +1,21 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { AtralumeButton } from '@osmanjimenez/atralume/button';
+import { AtralumeCopyButton } from '@osmanjimenez/atralume/copy-button';
 import { FeaturePageShellComponent } from '../../../shared/shells/feature-page-shell.component';
-import { CalculatorWorkspaceComponent } from '../../../workspace/archetypes/calculator-workspace.component';
 import { RANDOM_COLOR_DEFINITION } from './random-color.definition';
-
+import { generateRandomColors } from './random-color.logic';
 @Component({
-  selector: 'fx-feat-random-color',
+  selector: 'fx-random-color',
   standalone: true,
-  imports: [FeaturePageShellComponent, CalculatorWorkspaceComponent],
+  imports: [FormsModule, AtralumeButton, AtralumeCopyButton, FeaturePageShellComponent],
+  templateUrl: './random-color.component.html',
+  styleUrl: './random-color.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<fx-feature-page-shell [definition]="definition"><fx-calculator-workspace [tool]="definition" /></fx-feature-page-shell>`,
 })
 export class RandomColorComponent {
-  readonly definition = RANDOM_COLOR_DEFINITION;
+  readonly def = RANDOM_COLOR_DEFINITION;
+  readonly count = signal(6);
+  readonly colors = signal(generateRandomColors(6));
+  regenerate() { this.colors.set(generateRandomColors(this.count())); }
 }

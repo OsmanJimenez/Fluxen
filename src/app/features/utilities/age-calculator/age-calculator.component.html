@@ -1,0 +1,13 @@
+<fx-feature-page-shell [definition]="def">
+  <div class="fx-calc">
+    <div class="fx-calc__form">
+      <label class="fx-calc__field"><span>Fecha de nacimiento</span><input type="date" [ngModel]="birthDate()" (ngModelChange)="birthDate.set($event)"></label>
+      <label class="fx-calc__field"><span>Fecha de referencia</span><input type="date" [ngModel]="refDate()" (ngModelChange)="refDate.set($event)"></label>
+    </div>
+    <div class="fx-calc__kpis">
+      <div class="fx-calc__kpi fx-calc__kpi--primary"><span class="fx-calc__kpi-label">Edad exacta</span><span class="fx-calc__kpi-val">{{ result().years }}a {{ result().months }}m {{ result().days }}d</span></div>
+      <div class="fx-calc__kpi"><span class="fx-calc__kpi-label">Total de días</span><span class="fx-calc__kpi-val">{{ result().totalDays }}</span></div>
+      <div class="fx-calc__kpi"><span class="fx-calc__kpi-label">Próximo cumpleaños</span><span class="fx-calc__kpi-val">En {{ result().daysToNextBirthday }} días</span></div>
+    </div>
+  </div>
+</fx-feature-page-shell>

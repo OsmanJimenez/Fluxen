@@ -1,0 +1,14 @@
+<fx-feature-page-shell [definition]="def"><div class="fx-u">
+  <div class="fx-u__panel">
+    <label class="fx-u__field"><span>Mínimo</span><input type="number" [ngModel]="min()" (ngModelChange)="min.set(+$event)"></label>
+    <label class="fx-u__field"><span>Máximo</span><input type="number" [ngModel]="max()" (ngModelChange)="max.set(+$event)"></label>
+    <label class="fx-u__field"><span>Cantidad</span><input type="number" min="1" max="500" [ngModel]="count()" (ngModelChange)="count.set(+$event)"></label>
+    <label class="fx-u__field"><span><input type="checkbox" [ngModel]="unique()" (ngModelChange)="unique.set($event)"> Sin repetidos</span></label>
+    <label class="fx-u__field"><span><input type="checkbox" [ngModel]="sorted()" (ngModelChange)="sorted.set($event)"> Ordenar ascendente</span></label>
+  </div>
+  <div class="fx-u__actions">
+    <button type="button" atrButton appearance="filled" (click)="generate()">Generar</button>
+    <button type="button" atrCopyButton [text]="text()">Copiar</button>
+  </div>
+  <div class="fx-u__kpi"><span class="fx-u__kpi-label">Números generados</span><span class="fx-u__kpi-val">{{ text() }}</span></div>
+</div></fx-feature-page-shell>

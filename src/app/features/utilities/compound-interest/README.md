@@ -1,5 +1,8 @@
-# `compound-interest`
+# Compound Interest (`compound-interest`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Calcula el monto futuro con interés compuesto, aportes mensuales periódicos y capitalización configurable.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Arquitectura
+- `compound-interest.logic.ts`: Fórmula de interés compuesto con aportes periódicos y desglose de capital vs intereses.
+- `compound-interest.component.{ts,html,scss}`: interfaz interactiva con cálculo reactivo instantáneo mediante Angular Signals y Atralume.
+- `compound-interest.spec.ts`: pruebas unitarias verificando fórmulas matemáticas y casos límite.

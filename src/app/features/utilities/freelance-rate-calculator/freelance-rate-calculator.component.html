@@ -1,0 +1,20 @@
+<fx-feature-page-shell [definition]="def">
+  <div class="fx-calc">
+    <div class="fx-calc__form">
+      <label class="fx-calc__field"><span>Ingreso neto anual deseado</span><input type="number" min="0" [ngModel]="targetNetAnnual()" (ngModelChange)="targetNetAnnual.set(+$event)"></label>
+      <label class="fx-calc__field"><span>Gastos anuales</span><input type="number" min="0" [ngModel]="annualExpenses()" (ngModelChange)="annualExpenses.set(+$event)"></label>
+      <label class="fx-calc__field"><span>Impuestos (%)</span><input type="number" min="0" max="80" [ngModel]="taxRatePct()" (ngModelChange)="taxRatePct.set(+$event)"></label>
+      <label class="fx-calc__field"><span>Horas facturables/semana</span><input type="number" min="1" max="80" [ngModel]="billableHoursPerWeek()" (ngModelChange)="billableHoursPerWeek.set(+$event)"></label>
+      <label class="fx-calc__field"><span>Semanas laborables/año</span><input type="number" min="1" max="52" [ngModel]="workingWeeks()" (ngModelChange)="workingWeeks.set(+$event)"></label>
+    </div>
+    <div class="fx-calc__kpis">
+      <div class="fx-calc__kpi fx-calc__kpi--primary"><span class="fx-calc__kpi-label">Tarifa por hora</span><span class="fx-calc__kpi-val">{{ result().hourlyRate.toFixed(2) }}</span></div>
+      <div class="fx-calc__kpi"><span class="fx-calc__kpi-label">Tarifa diaria (8h)</span><span class="fx-calc__kpi-val">{{ result().dayRate.toFixed(2) }}</span></div>
+      <div class="fx-calc__kpi"><span class="fx-calc__kpi-label">Bruto anual requerido</span><span class="fx-calc__kpi-val">{{ result().grossAnnual.toFixed(0) }}</span></div>
+    </div>
+    
+    <div style="display:flex;justify-content:flex-end;">
+      <button type="button" atrCopyButton [text]="summaryText()">Copiar resultado</button>
+    </div>
+  </div>
+</fx-feature-page-shell>

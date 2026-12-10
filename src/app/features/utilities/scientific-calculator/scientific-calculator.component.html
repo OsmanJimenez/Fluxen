@@ -1,0 +1,19 @@
+<fx-feature-page-shell [definition]="def">
+  <div class="fx-calc">
+    <div class="fx-calc__form">
+      <label class="fx-calc__field" style="grid-column:1/-1;"><span>Expresión matemática</span><input type="text" [ngModel]="expression()" (ngModelChange)="expression.set($event)" (keydown.enter)="saveHistory()"></label>
+      <label class="fx-calc__field"><span>Modo angular</span><select [ngModel]="angleMode()" (ngModelChange)="angleMode.set($event)"><option value="rad">Radianes (RAD)</option><option value="deg">Grados (DEG)</option></select></label>
+      
+    </div>
+    <div class="fx-calc__kpis">
+      <div class="fx-calc__kpi fx-calc__kpi--primary"><span class="fx-calc__kpi-label">Resultado</span><span class="fx-calc__kpi-val">{{ evalState().error ?? evalState().value }}</span></div>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <button type="button" atrButton appearance="filled" size="small" (click)="saveHistory()">Guardar en historial</button>
+      <button type="button" atrCopyButton [text]="'' + (evalState().value ?? '')">Copiar</button>
+    </div>
+    @if (history().length) {
+      <div class="fx-calc__table-wrap"><table class="fx-calc__table"><thead><tr><th>Expresión</th><th>Resultado</th></tr></thead><tbody>@for (h of history(); track $index) { <tr><td>{{ h.expr }}</td><td>{{ h.out }}</td></tr> }</tbody></table></div>
+    }
+  </div>
+</fx-feature-page-shell>

@@ -1,0 +1,8 @@
+<fx-feature-page-shell [definition]="def"><div class="fx-u">
+  <div class="fx-u__actions">
+    <label class="fx-u__field"><span>Cantidad</span><input type="number" min="1" max="50" [ngModel]="count()" (ngModelChange)="count.set(+$event)"></label>
+    <button type="button" atrButton appearance="filled" (click)="regenerate()">Generar nombres</button>
+    <button type="button" atrCopyButton [text]="copyText()">Copiar lista</button>
+  </div>
+  <table class="fx-u__table"><thead><tr><th>Nombre</th><th>Usuario</th></tr></thead><tbody>@for (i of items(); track $index) { <tr><td>{{ i.fullName }}</td><td>@{{ i.username }}</td></tr> }</tbody></table>
+</div></fx-feature-page-shell>

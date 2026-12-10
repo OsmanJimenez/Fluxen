@@ -1,0 +1,18 @@
+<fx-feature-page-shell [definition]="def">
+  <div class="fx-calc">
+    <div class="fx-calc__form">
+      <label class="fx-calc__field"><span>Valor x (&gt; 0)</span><input type="number" step="any" [ngModel]="x()" (ngModelChange)="x.set(+$event)"></label>
+      <label class="fx-calc__field"><span>Base b (&gt; 0, ≠ 1)</span><input type="number" step="any" [ngModel]="base()" (ngModelChange)="base.set(+$event)"></label>
+    </div>
+    <div class="fx-calc__kpis">
+      <div class="fx-calc__kpi fx-calc__kpi--primary"><span class="fx-calc__kpi-label">log_b(x)</span><span class="fx-calc__kpi-val">{{ result().logBase.toFixed(6) }}</span></div>
+      <div class="fx-calc__kpi"><span class="fx-calc__kpi-label">ln(x)</span><span class="fx-calc__kpi-val">{{ result().ln.toFixed(6) }}</span></div>
+      <div class="fx-calc__kpi"><span class="fx-calc__kpi-label">log₁₀(x)</span><span class="fx-calc__kpi-val">{{ result().log10.toFixed(6) }}</span></div>
+      <div class="fx-calc__kpi"><span class="fx-calc__kpi-label">log₂(x)</span><span class="fx-calc__kpi-val">{{ result().log2.toFixed(6) }}</span></div>
+    </div>
+    
+    <div style="display:flex;justify-content:flex-end;">
+      <button type="button" atrCopyButton [text]="summaryText()">Copiar resultado</button>
+    </div>
+  </div>
+</fx-feature-page-shell>

@@ -1,0 +1,18 @@
+<fx-feature-page-shell [definition]="def">
+  <div class="fx-calc">
+    <div class="fx-calc__form">
+      <label class="fx-calc__field"><span>Precio original</span><input type="number" min="0" [ngModel]="price()" (ngModelChange)="price.set(+$event)"></label>
+      <label class="fx-calc__field"><span>Descuento principal (%)</span><input type="number" min="0" max="100" [ngModel]="discount1()" (ngModelChange)="discount1.set(+$event)"></label>
+      <label class="fx-calc__field"><span>Descuento extra (%)</span><input type="number" min="0" max="100" [ngModel]="discount2()" (ngModelChange)="discount2.set(+$event)"></label>
+    </div>
+    <div class="fx-calc__kpis">
+      <div class="fx-calc__kpi fx-calc__kpi--primary"><span class="fx-calc__kpi-label">Precio final</span><span class="fx-calc__kpi-val">{{ result().finalPrice.toFixed(2) }}</span></div>
+      <div class="fx-calc__kpi"><span class="fx-calc__kpi-label">Ahorro total</span><span class="fx-calc__kpi-val">{{ result().savings.toFixed(2) }}</span></div>
+      <div class="fx-calc__kpi"><span class="fx-calc__kpi-label">Descuento efectivo</span><span class="fx-calc__kpi-val">{{ result().effectivePct.toFixed(2) }}%</span></div>
+    </div>
+    
+    <div style="display:flex;justify-content:flex-end;">
+      <button type="button" atrCopyButton [text]="summaryText()">Copiar resultado</button>
+    </div>
+  </div>
+</fx-feature-page-shell>

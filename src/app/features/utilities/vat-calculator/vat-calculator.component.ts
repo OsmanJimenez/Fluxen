@@ -1,15 +1,23 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { AtralumeButton } from '@osmanjimenez/atralume/button';
+import { AtralumeCopyButton } from '@osmanjimenez/atralume/copy-button';
 import { FeaturePageShellComponent } from '../../../shared/shells/feature-page-shell.component';
-import { CalculatorWorkspaceComponent } from '../../../workspace/archetypes/calculator-workspace.component';
 import { VAT_CALCULATOR_DEFINITION } from './vat-calculator.definition';
+import { computeVat } from './vat-calculator.logic';
 
 @Component({
-  selector: 'fx-feat-vat-calculator',
+  selector: 'fx-vat-calculator',
   standalone: true,
-  imports: [FeaturePageShellComponent, CalculatorWorkspaceComponent],
+  imports: [FormsModule, AtralumeButton, AtralumeCopyButton, FeaturePageShellComponent],
+  templateUrl: './vat-calculator.component.html',
+  styleUrl: './vat-calculator.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<fx-feature-page-shell [definition]="definition"><fx-calculator-workspace [tool]="definition" /></fx-feature-page-shell>`,
 })
 export class VatCalculatorComponent {
-  readonly definition = VAT_CALCULATOR_DEFINITION;
+  readonly def = VAT_CALCULATOR_DEFINITION;
+  readonly mode = signal<'add' | 'remove'>('add');
+  readonly amount = signal(100);
+  readonly ratePct = signal(19);
+  readonly result = computed(() => computeVat(this.mode(), this.amount(), this.ratePct()));
 }

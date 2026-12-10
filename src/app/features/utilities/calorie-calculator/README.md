@@ -1,5 +1,8 @@
-# `calorie-calculator`
+# Calorie Calculator (TDEE) (`calorie-calculator`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Calcula Tasa Metabólica Basal (Mifflin-St Jeor) y gasto calórico diario total (TDEE) para mantener, bajar o subir de peso.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Arquitectura
+- `calorie-calculator.logic.ts`: Ecuación Mifflin-St Jeor con multiplicadores de actividad física.
+- `calorie-calculator.component.{ts,html,scss}`: interfaz interactiva con cálculo reactivo instantáneo mediante Angular Signals y Atralume.
+- `calorie-calculator.spec.ts`: pruebas unitarias verificando fórmulas matemáticas y casos límite.

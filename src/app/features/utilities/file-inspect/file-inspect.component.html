@@ -1,0 +1,11 @@
+<fx-feature-page-shell [definition]="def"><div class="fx-u">
+  <div class="fx-u__panel"><label class="fx-u__field" style="grid-column:1/-1;"><span>Archivo a inspeccionar</span><input type="file" (change)="onFile($event)"></label></div>
+  @if (info(); as i) {
+    <div class="fx-u__kpis">
+      <div class="fx-u__kpi"><span class="fx-u__kpi-label">Formato detectado (magic bytes)</span><span class="fx-u__kpi-val">{{ i.detectedLabel }} ({{ i.detectedMime }})</span></div>
+      <div class="fx-u__kpi"><span class="fx-u__kpi-label">MIME declarado</span><span class="fx-u__kpi-val">{{ i.declaredMime }}</span></div>
+      <div class="fx-u__kpi"><span class="fx-u__kpi-label">Discrepancia</span><span class="fx-u__kpi-val">{{ i.mismatch ? 'Sí (posible extensión falsa)' : 'No' }}</span></div>
+    </div>
+    <div class="fx-u__kpi"><span class="fx-u__kpi-label">Cabecera hexadecimal (primeros 32 bytes)</span><span class="fx-u__kpi-val" style="font-family:monospace;">{{ i.hexHeader }}</span></div>
+  }
+</div></fx-feature-page-shell>

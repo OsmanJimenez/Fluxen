@@ -1,0 +1,15 @@
+<fx-feature-page-shell [definition]="def"><div class="fx-u">
+  <div class="fx-u__panel">
+    <label class="fx-u__field"><span>Nombre de red (SSID)</span><input type="text" [ngModel]="ssid()" (ngModelChange)="ssid.set($event)"></label>
+    <label class="fx-u__field"><span>Contraseña</span><input type="text" [ngModel]="password()" (ngModelChange)="password.set($event)"></label>
+    <label class="fx-u__field"><span>Seguridad</span><select [ngModel]="encryption()" (ngModelChange)="encryption.set($event)"><option value="WPA">WPA/WPA2/WPA3</option><option value="WEP">WEP</option><option value="nopass">Abierta</option></select></label>
+  </div>
+  @if (qr().error) { <div class="fx-u__err">{{ qr().error }}</div> }
+  @else {
+    <div class="fx-u__preview" [innerHTML]="safeSvg()"></div>
+    <div class="fx-u__actions">
+      <button type="button" atrButton appearance="filled" (click)="downloadSvg()">Descargar SVG</button>
+      <button type="button" atrCopyButton [text]="qr().payload">Copiar cadena WIFI:</button>
+    </div>
+  }
+</div></fx-feature-page-shell>

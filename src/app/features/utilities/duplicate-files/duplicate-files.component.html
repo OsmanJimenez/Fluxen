@@ -1,0 +1,10 @@
+<fx-feature-page-shell [definition]="def"><div class="fx-u">
+  <div class="fx-u__panel"><label class="fx-u__field" style="grid-column:1/-1;"><span>Selecciona múltiples archivos</span><input type="file" multiple (change)="onFiles($event)"></label></div>
+  <div class="fx-u__kpis">
+    <div class="fx-u__kpi"><span class="fx-u__kpi-label">Archivos analizados</span><span class="fx-u__kpi-val">{{ scanned() }}</span></div>
+    <div class="fx-u__kpi"><span class="fx-u__kpi-label">Grupos duplicados</span><span class="fx-u__kpi-val">{{ groups().length }}</span></div>
+  </div>
+  @for (g of groups(); track g.hash) {
+    <div class="fx-u__kpi"><span class="fx-u__kpi-label">SHA-256: {{ g.hash.slice(0, 16) }}… ({{ g.files.length }} copias)</span><span class="fx-u__kpi-val">{{ g.files.map(f => f.name).join(' · ') }}</span></div>
+  }
+</div></fx-feature-page-shell>

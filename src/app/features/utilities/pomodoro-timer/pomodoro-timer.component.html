@@ -1,0 +1,13 @@
+<fx-feature-page-shell [definition]="def"><div class="fx-u">
+  <div class="fx-u__actions">
+    <button type="button" atrButton [appearance]="phase() === 'focus' ? 'filled' : 'tonal'" size="small" (click)="setPhase('focus')">Enfoque (25m)</button>
+    <button type="button" atrButton [appearance]="phase() === 'shortBreak' ? 'filled' : 'tonal'" size="small" (click)="setPhase('shortBreak')">Descanso corto (5m)</button>
+    <button type="button" atrButton [appearance]="phase() === 'longBreak' ? 'filled' : 'tonal'" size="small" (click)="setPhase('longBreak')">Descanso largo (15m)</button>
+  </div>
+  <div class="fx-u__big">{{ display() }}</div>
+  <div class="fx-u__actions">
+    <button type="button" atrButton appearance="filled" (click)="toggle()">{{ running() ? 'Pausar' : 'Iniciar' }}</button>
+    <button type="button" atrButton appearance="outlined" (click)="setPhase(phase())">Reiniciar</button>
+    <span>Pomodoros completados: <strong>{{ completed() }}</strong></span>
+  </div>
+</div></fx-feature-page-shell>

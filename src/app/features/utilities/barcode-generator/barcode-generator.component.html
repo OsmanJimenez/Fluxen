@@ -1,0 +1,14 @@
+<fx-feature-page-shell [definition]="def"><div class="fx-u">
+  <div class="fx-u__panel">
+    <label class="fx-u__field"><span>Formato</span><select [ngModel]="format()" (ngModelChange)="format.set($event)"><option value="code128">Code 128</option><option value="ean13">EAN-13</option><option value="upca">UPC-A</option><option value="ean8">EAN-8</option><option value="code39">Code 39</option></select></label>
+    <label class="fx-u__field"><span>Código</span><input type="text" [ngModel]="value()" (ngModelChange)="value.set($event)"></label>
+  </div>
+  @if (out().error) { <div class="fx-u__err">{{ out().error }}</div> }
+  @else {
+    <div class="fx-u__preview" [innerHTML]="safeSvg()"></div>
+    <div class="fx-u__actions">
+      <button type="button" atrButton appearance="filled" (click)="downloadSvg()">Descargar SVG</button>
+      <button type="button" atrCopyButton [text]="out().result?.normalizedValue ?? ''">Copiar código ({{ out().result?.normalizedValue }})</button>
+    </div>
+  }
+</div></fx-feature-page-shell>

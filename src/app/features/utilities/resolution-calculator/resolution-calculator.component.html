@@ -1,0 +1,15 @@
+<fx-feature-page-shell [definition]="def">
+  <div class="fx-calc">
+    <div class="fx-calc__form">
+      <label class="fx-calc__field"><span>Ancho (px)</span><input type="number" min="1" [ngModel]="width()" (ngModelChange)="width.set(+$event)"></label>
+      <label class="fx-calc__field"><span>Alto (px)</span><input type="number" min="1" [ngModel]="height()" (ngModelChange)="height.set(+$event)"></label>
+      <label class="fx-calc__field"><span>Diagonal (pulgadas)</span><input type="number" min="0.5" step="0.1" [ngModel]="diagonalInches()" (ngModelChange)="diagonalInches.set(+$event)"></label>
+    </div>
+    <div class="fx-calc__kpis">
+      <div class="fx-calc__kpi fx-calc__kpi--primary"><span class="fx-calc__kpi-label">Densidad (PPI)</span><span class="fx-calc__kpi-val">{{ result().ppi.toFixed(2) }} PPI</span></div>
+      <div class="fx-calc__kpi"><span class="fx-calc__kpi-label">Megapíxeles</span><span class="fx-calc__kpi-val">{{ result().megapixels.toFixed(2) }} MP</span></div>
+      <div class="fx-calc__kpi"><span class="fx-calc__kpi-label">Relación de aspecto</span><span class="fx-calc__kpi-val">{{ result().aspectRatio }}</span></div>
+      <div class="fx-calc__kpi"><span class="fx-calc__kpi-label">Dot pitch</span><span class="fx-calc__kpi-val">{{ result().dotPitchMm.toFixed(3) }} mm</span></div>
+    </div>
+  </div>
+</fx-feature-page-shell>

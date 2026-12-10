@@ -1,0 +1,9 @@
+<fx-feature-page-shell [definition]="def"><div class="fx-u">
+  <div class="fx-u__panel">
+    <label class="fx-u__field"><span>Frecuencia (Hz)</span><input type="number" min="20" max="20000" [ngModel]="frequency()" (ngModelChange)="updateFreq(+$event)"></label>
+    <label class="fx-u__field"><span>Forma de onda</span><select [ngModel]="wave()" (ngModelChange)="updateWave($event)"><option value="sine">Senoidal</option><option value="square">Cuadrada</option><option value="sawtooth">Diente de sierra</option><option value="triangle">Triangular</option></select></label>
+    <label class="fx-u__field"><span>Volumen</span><input type="range" min="0" max="1" step="0.05" [ngModel]="volume()" (ngModelChange)="updateVol(+$event)"></label>
+  </div>
+  <div class="fx-u__big">{{ frequency() }} Hz · {{ noteName() }}</div>
+  <div class="fx-u__actions"><button type="button" atrButton appearance="filled" (click)="toggle()">{{ playing() ? 'Detener tono' : 'Reproducir tono' }}</button></div>
+</div></fx-feature-page-shell>

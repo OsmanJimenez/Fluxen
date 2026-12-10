@@ -1,5 +1,3 @@
-# `vcard-qr`
+# Contact QR Code (vCard) (`vcard-qr`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
-
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+Genera tarjetas de contacto vCard 3.0 codificadas en código QR SVG 100% local.

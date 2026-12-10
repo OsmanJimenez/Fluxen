@@ -1,5 +1,8 @@
-# `salary-calculator`
+# Hourly ↔ Annual Salary (`salary-calculator`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Convierte salarios entre tarifa por hora, diaria, semanal, quincenal, mensual y anual según jornada laboral.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Arquitectura
+- `salary-calculator.logic.ts`: Conversión bidireccional exacta basada en horas semanales y semanas por año.
+- `salary-calculator.component.{ts,html,scss}`: interfaz interactiva con cálculo reactivo instantáneo mediante Angular Signals y Atralume.
+- `salary-calculator.spec.ts`: pruebas unitarias verificando fórmulas matemáticas y casos límite.

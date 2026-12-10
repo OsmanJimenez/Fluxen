@@ -1,5 +1,8 @@
-# `amount-in-words`
+# Amount in Words (Cheque Writer) (`amount-in-words`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Escribe montos monetarios en palabras listas para cheques y facturas, incluyendo centavos en formato fraccionario.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Arquitectura
+- `amount-in-words.logic.ts`: Conversión de parte entera y centavos mediante `amountToChequeWords`.
+- `amount-in-words.component.{ts,html,scss}`: interfaz dedicada con Angular Signals y Atralume.
+- `amount-in-words.spec.ts`: pruebas unitarias verificando resultados y casos límite.

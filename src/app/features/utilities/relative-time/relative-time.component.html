@@ -1,0 +1,12 @@
+<fx-feature-page-shell [definition]="def">
+  <div class="fx-calc">
+    <div class="fx-calc__form">
+      <label class="fx-calc__field"><span>Fecha objetivo</span><input type="datetime-local" [ngModel]="target()" (ngModelChange)="target.set($event)"></label>
+      <label class="fx-calc__field"><span>Idioma</span><select [ngModel]="locale()" (ngModelChange)="locale.set($event)"><option value="es">Español</option><option value="en">English</option></select></label>
+    </div>
+    <div class="fx-calc__kpis">
+      <div class="fx-calc__kpi fx-calc__kpi--primary"><span class="fx-calc__kpi-label">Tiempo relativo</span><span class="fx-calc__kpi-val">{{ result().label }}</span></div>
+      <div class="fx-calc__kpi"><span class="fx-calc__kpi-label">Diferencia en segundos</span><span class="fx-calc__kpi-val">{{ result().diffSeconds }}</span></div>
+    </div>
+  </div>
+</fx-feature-page-shell>

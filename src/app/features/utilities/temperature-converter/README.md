@@ -1,5 +1,8 @@
-# `temperature-converter`
+# Temperature Converter (`temperature-converter`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Convierte temperaturas entre Celsius (°C), Fahrenheit (°F), Kelvin (K) y Rankine (°R).
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Arquitectura
+- `temperature-converter.logic.ts`: Fórmulas exactas de conversión térmica entre escalas C, F, K y R.
+- `temperature-converter.component.{ts,html,scss}`: interfaz dedicada con Angular Signals y Atralume.
+- `temperature-converter.spec.ts`: pruebas unitarias verificando resultados y casos límite.

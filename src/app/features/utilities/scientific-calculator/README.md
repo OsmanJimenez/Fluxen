@@ -1,5 +1,8 @@
-# `scientific-calculator`
+# Scientific Calculator (`scientific-calculator`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Calculadora científica segura basada en parser de descenso recursivo (sin eval) con trigonometría, logaritmos, potencias, factoriales e historial.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Arquitectura
+- `scientific-calculator.logic.ts`: Parser matemático seguro (`evaluateMathExpression`) con soporte DEG/RAD y variables.
+- `scientific-calculator.component.{ts,html,scss}`: interfaz dedicada con Angular Signals y Atralume.
+- `scientific-calculator.spec.ts`: pruebas unitarias verificando resultados y casos límite.

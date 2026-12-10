@@ -1,0 +1,21 @@
+<fx-feature-page-shell [definition]="def">
+  <div class="fx-calc">
+    <div class="fx-calc__form">
+      <label class="fx-calc__field"><span>Sexo biológico</span><select [ngModel]="sex()" (ngModelChange)="sex.set($event)"><option value="male">Masculino</option><option value="female">Femenino</option></select></label>
+      <label class="fx-calc__field"><span>Edad (años)</span><input type="number" min="10" max="120" [ngModel]="age()" (ngModelChange)="age.set(+$event)"></label>
+      <label class="fx-calc__field"><span>Peso (kg)</span><input type="number" min="20" [ngModel]="weightKg()" (ngModelChange)="weightKg.set(+$event)"></label>
+      <label class="fx-calc__field"><span>Estatura (cm)</span><input type="number" min="80" [ngModel]="heightCm()" (ngModelChange)="heightCm.set(+$event)"></label>
+      <label class="fx-calc__field"><span>Actividad</span><select [ngModel]="activity()" (ngModelChange)="activity.set(+$event)"><option [ngValue]="1.2">Sedentario (1.2)</option><option [ngValue]="1.375">Ligero (1.375)</option><option [ngValue]="1.55">Moderado (1.55)</option><option [ngValue]="1.725">Activo (1.725)</option><option [ngValue]="1.9">Muy activo (1.9)</option></select></label>
+    </div>
+    <div class="fx-calc__kpis">
+      <div class="fx-calc__kpi"><span class="fx-calc__kpi-label">BMR basal</span><span class="fx-calc__kpi-val">{{ result().bmr.toFixed(0) }} kcal</span></div>
+      <div class="fx-calc__kpi fx-calc__kpi--primary"><span class="fx-calc__kpi-label">Mantener (TDEE)</span><span class="fx-calc__kpi-val">{{ result().maintain.toFixed(0) }} kcal</span></div>
+      <div class="fx-calc__kpi"><span class="fx-calc__kpi-label">Déficit (-500)</span><span class="fx-calc__kpi-val">{{ result().lose.toFixed(0) }} kcal</span></div>
+      <div class="fx-calc__kpi"><span class="fx-calc__kpi-label">Superávit (+300)</span><span class="fx-calc__kpi-val">{{ result().gain.toFixed(0) }} kcal</span></div>
+    </div>
+    
+    <div style="display:flex;justify-content:flex-end;">
+      <button type="button" atrCopyButton [text]="summaryText()">Copiar resultado</button>
+    </div>
+  </div>
+</fx-feature-page-shell>

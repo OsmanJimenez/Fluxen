@@ -1,5 +1,8 @@
-# `gcd-lcm`
+# GCD & LCM Calculator (`gcd-lcm`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Calcula el Máximo Común Divisor (MCD/GCD) y Mínimo Común Múltiplo (MCM/LCM) para dos o más enteros.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Arquitectura
+- `gcd-lcm.logic.ts`: Algoritmo de Euclides iterativo extendido a listas arbitrarias de enteros.
+- `gcd-lcm.component.{ts,html,scss}`: interfaz interactiva con cálculo reactivo instantáneo mediante Angular Signals y Atralume.
+- `gcd-lcm.spec.ts`: pruebas unitarias verificando fórmulas matemáticas y casos límite.

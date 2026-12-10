@@ -1,15 +1,23 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { AtralumeButton } from '@osmanjimenez/atralume/button';
+import { AtralumeCopyButton } from '@osmanjimenez/atralume/copy-button';
 import { FeaturePageShellComponent } from '../../../shared/shells/feature-page-shell.component';
-import { CalculatorWorkspaceComponent } from '../../../workspace/archetypes/calculator-workspace.component';
 import { SPLIT_BILL_DEFINITION } from './split-bill.definition';
+import { computeSplitBill } from './split-bill.logic';
 
 @Component({
-  selector: 'fx-feat-split-bill',
+  selector: 'fx-split-bill',
   standalone: true,
-  imports: [FeaturePageShellComponent, CalculatorWorkspaceComponent],
+  imports: [FormsModule, AtralumeButton, AtralumeCopyButton, FeaturePageShellComponent],
+  templateUrl: './split-bill.component.html',
+  styleUrl: './split-bill.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<fx-feature-page-shell [definition]="definition"><fx-calculator-workspace [tool]="definition" /></fx-feature-page-shell>`,
 })
 export class SplitBillComponent {
-  readonly definition = SPLIT_BILL_DEFINITION;
+  readonly def = SPLIT_BILL_DEFINITION;
+  readonly bill = signal(180);
+  readonly tipPct = signal(15);
+  readonly people = signal(4);
+  readonly result = computed(() => computeSplitBill(this.bill(), this.tipPct(), this.people()));
 }
