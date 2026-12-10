@@ -1,5 +1,6 @@
 import { isDevMode } from '@angular/core';
 import { Routes } from '@angular/router';
+import { buildFeatureRoutes } from './core/routing/feature-routes';
 
 export const routes: Routes = [
   {
@@ -8,6 +9,7 @@ export const routes: Routes = [
       import('./features/home/home.component').then((m) => m.HomeComponent),
     title: 'Fluxen — Suite universal local de archivos',
   },
+  ...buildFeatureRoutes(),
   {
     path: 'tool/:id',
     loadComponent: () =>

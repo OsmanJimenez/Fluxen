@@ -1,16 +1,13 @@
 {
   "schemaVersion": "2.0.0",
-  "updatedAt": "2026-12-10T11:25:44.310Z",
+  "updatedAt": "2026-12-10T11:31:21.027Z",
   "methodology": "individual-tool-verification-12-step",
   "summary": {
     "totalTools": 546,
-    "unreviewed": 526,
-    "inReview": 0,
-    "defective": 0,
-    "partial": 0,
-    "corrected": 0,
-    "verified": 10,
-    "blocked": 10
+    "migratedVerticalSlices": 4,
+    "verified": 14,
+    "blocked": 10,
+    "unreviewed": 522
   },
   "records": [
     {
@@ -27,7 +24,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "image-compress",
@@ -43,7 +41,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "image-resize",
@@ -59,7 +58,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "pdf-merge",
@@ -75,7 +75,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "pdf-split",
@@ -91,7 +92,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "pdf-rotate",
@@ -107,7 +109,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "pdf-to-images",
@@ -127,7 +130,8 @@
       "testReferences": [
         "src/app/engines/pdf/pdfjs-batch.spec.ts"
       ],
-      "lastReviewedCommit": "batch-1-pdfjs"
+      "lastReviewedCommit": "batch-1-pdfjs",
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "images-to-pdf",
@@ -143,7 +147,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "word-to-pdf",
@@ -159,7 +164,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "pptx-to-pdf",
@@ -175,7 +181,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "excel-to-pdf",
@@ -191,7 +198,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "video-convert",
@@ -207,7 +215,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "video-compress",
@@ -223,7 +232,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "video-extract-audio",
@@ -239,7 +249,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "audio-convert",
@@ -255,7 +266,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "zip-create",
@@ -271,7 +283,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "zip-extract",
@@ -287,7 +300,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "csv-to-json",
@@ -303,7 +317,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "json-to-csv",
@@ -319,7 +334,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "xlsx-to-csv",
@@ -335,7 +351,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "file-inspect",
@@ -351,7 +368,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "hash-sha256",
@@ -367,7 +385,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "photo-editor",
@@ -383,7 +402,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "screenshot-studio",
@@ -399,7 +419,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "remove-metadata",
@@ -415,39 +436,60 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "image-crop",
       "route": "/tool/image-crop",
       "referenceUrl": "https://jellykit.site/tools/image-crop/",
       "expectedBehavior": "Image Cropper: Image Image Cropper Crop to any aspect ratio, then export",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Autonomous vertical slice: interactive pointer-drag marquee over image, aspect presets (Libre, 1:1, 16:9, 4:3, 9:16), real Canvas pixel crop via infrastructure/images/canvas-io.ts, PNG/WebP/JPG export. Zero dependency on CanvasImageEngine or ToolWorkspaceComponent.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
-      "lastReviewedCommit": null
+      "evidence": [
+        "Standalone lazy route via buildFeatureRoutes()",
+        "src/app/features/images/image-crop/image-crop.spec.ts",
+        "src/app/core/architecture/architecture-boundaries.spec.ts"
+      ],
+      "testReferences": [
+        "src/app/features/images/image-crop/image-crop.spec.ts",
+        "src/app/core/architecture/architecture-boundaries.spec.ts"
+      ],
+      "lastReviewedCommit": "etapa-c-vertical-slices",
+      "featurePath": "src/app/features/images/image-crop",
+      "architectureStatus": "VERIFIED",
+      "testStatus": "VERIFIED"
     },
     {
       "toolId": "image-rotate",
       "route": "/tool/image-rotate",
       "referenceUrl": "https://jellykit.site/tools/image-rotate/",
       "expectedBehavior": "Image Rotator: Image Image Rotator Rotate, flip and straighten images",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Autonomous vertical slice: direct visual controls (-90°, +90°, 180°, Flip H, Flip V) with instant live CSS transform preview and exact rotated Canvas pixel export (swapping width/height on 90°/270°). Zero dependency on CanvasImageEngine.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
-      "lastReviewedCommit": null
+      "evidence": [
+        "Standalone lazy route via buildFeatureRoutes()",
+        "src/app/features/images/image-rotate/image-rotate.spec.ts",
+        "src/app/core/architecture/architecture-boundaries.spec.ts"
+      ],
+      "testReferences": [
+        "src/app/features/images/image-rotate/image-rotate.spec.ts",
+        "src/app/core/architecture/architecture-boundaries.spec.ts"
+      ],
+      "lastReviewedCommit": "etapa-c-vertical-slices",
+      "featurePath": "src/app/features/images/image-rotate",
+      "architectureStatus": "VERIFIED",
+      "testStatus": "VERIFIED"
     },
     {
       "toolId": "image-metadata",
@@ -463,7 +505,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "image-optimizer",
@@ -479,7 +522,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "batch-resize",
@@ -495,7 +539,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "batch-convert",
@@ -511,7 +556,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "batch-compress",
@@ -527,7 +573,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "image-redact",
@@ -543,7 +590,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "image-pixelate",
@@ -559,7 +607,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "image-split",
@@ -575,7 +624,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "image-combine",
@@ -591,7 +641,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "contact-sheet",
@@ -607,7 +658,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "color-extractor",
@@ -623,7 +675,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "image-palette",
@@ -639,7 +692,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "image-dimensions",
@@ -655,7 +709,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "image-compare",
@@ -671,7 +726,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "image-watermark",
@@ -687,7 +743,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "image-filters",
@@ -703,7 +760,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "image-effects",
@@ -719,7 +777,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "grayscale-image",
@@ -735,7 +794,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "sepia-filter",
@@ -751,7 +811,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "invert-image",
@@ -767,7 +828,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "duotone-generator",
@@ -783,7 +845,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "posterize-image",
@@ -799,7 +862,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "threshold-image",
@@ -815,7 +879,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "emboss-image",
@@ -831,7 +896,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "edge-detection",
@@ -847,7 +913,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "photo-to-sketch",
@@ -863,7 +930,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "halftone-generator",
@@ -879,7 +947,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "pixel-art-maker",
@@ -895,7 +964,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "colorize-image",
@@ -911,7 +981,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "vignette-effect",
@@ -927,7 +998,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "film-grain",
@@ -943,7 +1015,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "blur-image",
@@ -959,7 +1032,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "sharpen-image",
@@ -975,7 +1049,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "gamma-correction",
@@ -991,7 +1066,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "hue-shift",
@@ -1007,7 +1083,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "solarize-image",
@@ -1023,7 +1100,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "image-color-blindness",
@@ -1039,7 +1117,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "image-viewer",
@@ -1055,7 +1134,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "image-transform",
@@ -1071,7 +1151,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "image-flip",
@@ -1087,7 +1168,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "batch-rotate",
@@ -1103,7 +1185,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "batch-crop",
@@ -1119,7 +1202,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "image-border",
@@ -1135,7 +1219,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "rounded-corners",
@@ -1151,7 +1236,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "circle-crop",
@@ -1167,7 +1253,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "screenshot-stitch-vertical",
@@ -1183,7 +1270,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "screenshot-stitch-horizontal",
@@ -1199,7 +1287,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "browser-mockup",
@@ -1215,7 +1304,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "macos-window-frame",
@@ -1231,7 +1321,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "windows-window-frame",
@@ -1247,7 +1338,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "phone-mockup",
@@ -1263,7 +1355,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "laptop-mockup",
@@ -1279,7 +1372,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "jpg-to-webp",
@@ -1295,7 +1389,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "png-to-webp",
@@ -1311,7 +1406,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "avif-to-jpg",
@@ -1327,7 +1423,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "avif-to-png",
@@ -1343,7 +1440,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "bmp-to-png",
@@ -1359,7 +1457,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "gif-to-png",
@@ -1375,7 +1474,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "gif-maker",
@@ -1391,7 +1491,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "BLOCKED"
     },
     {
       "toolId": "favicon-generator",
@@ -1407,7 +1508,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "text-favicon",
@@ -1423,7 +1525,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "image-to-ico",
@@ -1439,7 +1542,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "app-icon-generator",
@@ -1455,7 +1559,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "remove-background",
@@ -1471,7 +1576,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "remove-white-background",
@@ -1487,7 +1593,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "signature-extractor",
@@ -1503,7 +1610,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "green-screen-remover",
@@ -1519,7 +1627,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "meme-generator",
@@ -1535,7 +1644,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "add-caption",
@@ -1551,7 +1661,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "add-text-to-image",
@@ -1567,7 +1678,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "image-to-ascii",
@@ -1583,7 +1695,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "sprite-sheet-generator",
@@ -1599,7 +1712,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "placeholder-image",
@@ -1615,7 +1729,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "image-to-base64",
@@ -1631,7 +1746,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "batch-images",
@@ -1647,7 +1763,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "pdf-images",
@@ -1663,7 +1780,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "svg-to-png",
@@ -1679,7 +1797,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "color-blindness-simulator",
@@ -1695,7 +1814,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "background-generator",
@@ -1711,7 +1831,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "mesh-gradient-generator",
@@ -1727,7 +1848,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "pattern-generator",
@@ -1743,7 +1865,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "noise-texture-generator",
@@ -1759,7 +1882,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "css-pattern-generator",
@@ -1775,7 +1899,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "gif-frames",
@@ -1791,7 +1916,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "BLOCKED"
     },
     {
       "toolId": "webcam-photo",
@@ -1807,7 +1933,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "pdf-editor",
@@ -1823,7 +1950,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "pdf-studio",
@@ -1839,7 +1967,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "pdf-compress",
@@ -1855,7 +1984,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "pdf-unlock",
@@ -1871,7 +2001,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "BLOCKED"
     },
     {
       "toolId": "pdf-redact",
@@ -1887,7 +2018,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "BLOCKED"
     },
     {
       "toolId": "pdf-viewer",
@@ -1908,7 +2040,8 @@
       "testReferences": [
         "src/app/engines/pdf/pdfjs-batch.spec.ts"
       ],
-      "lastReviewedCommit": "batch-1-pdfjs"
+      "lastReviewedCommit": "batch-1-pdfjs",
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "pdf-extract",
@@ -1924,7 +2057,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "pdf-delete-pages",
@@ -1940,7 +2074,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "pdf-reorder",
@@ -1956,7 +2091,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "pdf-duplicate",
@@ -1972,7 +2108,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "pdf-reverse",
@@ -1988,7 +2125,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "pdf-organizer",
@@ -2004,7 +2142,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "pdf-annotate",
@@ -2020,7 +2159,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "pdf-sign",
@@ -2036,7 +2176,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "pdf-to-text",
@@ -2056,7 +2197,8 @@
       "testReferences": [
         "src/app/engines/pdf/pdfjs-batch.spec.ts"
       ],
-      "lastReviewedCommit": "batch-1-pdfjs"
+      "lastReviewedCommit": "batch-1-pdfjs",
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "pdf-inspector",
@@ -2072,7 +2214,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "pdf-remove-metadata",
@@ -2088,7 +2231,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "pdf-size-analyzer",
@@ -2104,7 +2248,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "pdf-watermark",
@@ -2120,7 +2265,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "pdf-page-numbers",
@@ -2136,7 +2282,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "pdf-screenshot",
@@ -2157,7 +2304,8 @@
       "testReferences": [
         "src/app/engines/pdf/pdfjs-batch.spec.ts"
       ],
-      "lastReviewedCommit": "batch-1-pdfjs"
+      "lastReviewedCommit": "batch-1-pdfjs",
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "pdf-delete-blank",
@@ -2173,7 +2321,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "BLOCKED"
     },
     {
       "toolId": "pdf-compare",
@@ -2189,7 +2338,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "pdf-header-footer",
@@ -2205,7 +2355,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "pdf-add-date",
@@ -2221,7 +2372,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "pdf-bates",
@@ -2237,7 +2389,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "pdf-flatten",
@@ -2253,7 +2406,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "pdf-structure",
@@ -2269,7 +2423,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "pdf-page-counter",
@@ -2285,7 +2440,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "pdf-page-dimensions",
@@ -2301,7 +2457,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "pdf-version",
@@ -2317,7 +2474,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "pdf-fonts",
@@ -2333,7 +2491,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "pdf-attachments",
@@ -2349,7 +2508,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "pdf-color-space",
@@ -2365,7 +2525,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "text-to-pdf",
@@ -2381,7 +2542,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "markdown-to-pdf",
@@ -2397,7 +2559,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "html-to-pdf",
@@ -2413,7 +2576,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "pdf-word-counter",
@@ -2434,7 +2598,8 @@
       "testReferences": [
         "src/app/engines/pdf/pdfjs-batch.spec.ts"
       ],
-      "lastReviewedCommit": "batch-1-pdfjs"
+      "lastReviewedCommit": "batch-1-pdfjs",
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "pdf-to-html",
@@ -2454,7 +2619,8 @@
       "testReferences": [
         "src/app/engines/pdf/pdfjs-batch.spec.ts"
       ],
-      "lastReviewedCommit": "batch-1-pdfjs"
+      "lastReviewedCommit": "batch-1-pdfjs",
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "pdf-presentation",
@@ -2475,7 +2641,8 @@
       "testReferences": [
         "src/app/engines/pdf/pdfjs-batch.spec.ts"
       ],
-      "lastReviewedCommit": "batch-1-pdfjs"
+      "lastReviewedCommit": "batch-1-pdfjs",
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "pdf-to-webp",
@@ -2495,7 +2662,8 @@
       "testReferences": [
         "src/app/engines/pdf/pdfjs-batch.spec.ts"
       ],
-      "lastReviewedCommit": "batch-1-pdfjs"
+      "lastReviewedCommit": "batch-1-pdfjs",
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "pdf-to-jpg",
@@ -2515,7 +2683,8 @@
       "testReferences": [
         "src/app/engines/pdf/pdfjs-batch.spec.ts"
       ],
-      "lastReviewedCommit": "batch-1-pdfjs"
+      "lastReviewedCommit": "batch-1-pdfjs",
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "pdf-to-png",
@@ -2535,7 +2704,8 @@
       "testReferences": [
         "src/app/engines/pdf/pdfjs-batch.spec.ts"
       ],
-      "lastReviewedCommit": "batch-1-pdfjs"
+      "lastReviewedCommit": "batch-1-pdfjs",
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "pdf-extract-odd-even",
@@ -2551,7 +2721,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "pdf-protect",
@@ -2567,7 +2738,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "BLOCKED"
     },
     {
       "toolId": "pdf-change-password",
@@ -2583,7 +2755,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "BLOCKED"
     },
     {
       "toolId": "pdf-restrict",
@@ -2599,7 +2772,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "BLOCKED"
     },
     {
       "toolId": "pdf-n-up",
@@ -2615,7 +2789,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "pdf-booklet",
@@ -2631,7 +2806,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "pdf-crop",
@@ -2647,7 +2823,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "pdf-resize",
@@ -2663,7 +2840,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "pdf-margins",
@@ -2679,7 +2857,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "pdf-interleave",
@@ -2695,7 +2874,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "latex-editor",
@@ -2711,7 +2891,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "csv-studio",
@@ -2727,7 +2908,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "json-studio",
@@ -2743,23 +2925,34 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "json-formatter",
       "route": "/tool/json-formatter",
       "referenceUrl": "https://jellykit.site/tools/json-formatter/",
       "expectedBehavior": "JSON Formatter: JSON Formatter 100% local en tu navegador sin subir datos a servidores.",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Autonomous vertical slice: dual-pane JSON formatter/minifier/validator with 2/4/tab/minify modes, recursive A-Z key sorting, depth & byte metrics, syntax error reporting, Copy and .json download. Zero dependency on DevTextEngine.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
-      "lastReviewedCommit": null
+      "evidence": [
+        "Standalone lazy route via buildFeatureRoutes()",
+        "src/app/features/developer/json-formatter/json-formatter.spec.ts",
+        "src/app/core/architecture/architecture-boundaries.spec.ts"
+      ],
+      "testReferences": [
+        "src/app/features/developer/json-formatter/json-formatter.spec.ts",
+        "src/app/core/architecture/architecture-boundaries.spec.ts"
+      ],
+      "lastReviewedCommit": "etapa-c-vertical-slices",
+      "featurePath": "src/app/features/developer/json-formatter",
+      "architectureStatus": "VERIFIED",
+      "testStatus": "VERIFIED"
     },
     {
       "toolId": "mock-data-generator",
@@ -2775,7 +2968,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "csv-analyzer",
@@ -2791,7 +2985,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "csv-cleaner",
@@ -2807,7 +3002,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "csv-chart",
@@ -2823,7 +3019,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "csv-duplicates",
@@ -2839,7 +3036,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "csv-missing",
@@ -2855,7 +3053,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "csv-split-column",
@@ -2871,7 +3070,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "csv-merge-columns",
@@ -2887,7 +3087,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "csv-sort-filter",
@@ -2903,7 +3104,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "json-validator",
@@ -2919,7 +3121,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "json-viewer",
@@ -2935,7 +3138,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "json-schema",
@@ -2951,7 +3155,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "json-diff",
@@ -2967,7 +3172,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "tsv-to-csv",
@@ -2983,7 +3189,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "csv-to-tsv",
@@ -2999,7 +3206,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "csv-delimiter-converter",
@@ -3015,7 +3223,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "csv-validator",
@@ -3031,7 +3240,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "csv-formatter",
@@ -3047,7 +3257,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "statistics-calculator",
@@ -3063,7 +3274,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "standard-deviation",
@@ -3079,7 +3291,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "percentile-calculator",
@@ -3095,7 +3308,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "yaml-json",
@@ -3111,7 +3325,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "json-minifier",
@@ -3127,7 +3342,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "json-sort-keys",
@@ -3143,7 +3359,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "json-flatten",
@@ -3159,7 +3376,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "json-unflatten",
@@ -3175,7 +3393,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "json-escape",
@@ -3191,7 +3410,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "json-unescape",
@@ -3207,7 +3427,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "json-path",
@@ -3223,7 +3444,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "json-to-typescript",
@@ -3239,7 +3461,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "csv-to-sql",
@@ -3255,7 +3478,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "json-to-sql",
@@ -3271,7 +3495,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "mock-csv",
@@ -3287,7 +3512,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "regex-tester",
@@ -3303,7 +3529,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "diff-checker",
@@ -3319,7 +3546,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "jwt-decoder",
@@ -3335,7 +3563,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "color-tools",
@@ -3351,7 +3580,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "uuid-generator",
@@ -3367,7 +3597,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "url-cleaner",
@@ -3383,7 +3614,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "timestamp-converter",
@@ -3399,7 +3631,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "base64",
@@ -3415,7 +3648,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "contrast-checker",
@@ -3431,7 +3665,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "regex-library",
@@ -3447,7 +3682,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "base64-decode",
@@ -3463,7 +3699,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "url-encoder",
@@ -3479,7 +3716,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "url-decoder",
@@ -3495,7 +3733,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "html-entities",
@@ -3511,7 +3750,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "html-decode",
@@ -3527,7 +3767,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "nanoid-generator",
@@ -3543,7 +3784,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "sql-formatter",
@@ -3559,7 +3801,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "sql-minifier",
@@ -3575,7 +3818,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "yaml-formatter",
@@ -3591,7 +3835,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "xml-formatter",
@@ -3607,7 +3852,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "xml-validator",
@@ -3623,7 +3869,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "cron-helper",
@@ -3639,7 +3886,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "http-status",
@@ -3655,7 +3903,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "mime-lookup",
@@ -3671,7 +3920,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "user-agent",
@@ -3687,7 +3937,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "browser-info",
@@ -3703,7 +3954,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "keyboard-tester",
@@ -3719,7 +3971,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "hex-encoder",
@@ -3735,7 +3988,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "hex-decoder",
@@ -3751,7 +4005,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "binary-converter",
@@ -3767,7 +4022,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "ascii-converter",
@@ -3783,7 +4039,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "octal-converter",
@@ -3799,7 +4056,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "unicode-converter",
@@ -3815,7 +4073,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "code-point-converter",
@@ -3831,7 +4090,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "base32-encoder",
@@ -3847,7 +4107,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "rot13",
@@ -3863,7 +4124,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "morse-code",
@@ -3879,7 +4141,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "unicode-inspector",
@@ -3895,7 +4158,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "url-parser",
@@ -3911,7 +4175,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "utm-cleaner",
@@ -3927,7 +4192,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "query-string-builder",
@@ -3943,7 +4209,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "query-string-parser",
@@ -3959,7 +4226,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "utm-builder",
@@ -3975,7 +4243,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "http-client",
@@ -3991,7 +4260,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "curl-converter",
@@ -4007,7 +4277,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "curl-generator",
@@ -4023,7 +4294,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "fetch-generator",
@@ -4039,7 +4311,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "axios-generator",
@@ -4055,7 +4328,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "httpie-generator",
@@ -4071,7 +4345,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "http-headers-reference",
@@ -4087,7 +4362,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "git-commands",
@@ -4103,7 +4379,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "ascii-table",
@@ -4119,7 +4396,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "gitignore-generator",
@@ -4135,7 +4413,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "conventional-commit",
@@ -4151,7 +4430,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "git-branch-name",
@@ -4167,7 +4447,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "semver-calculator",
@@ -4183,7 +4464,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "semver-parser",
@@ -4199,7 +4481,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "github-url-parser",
@@ -4215,7 +4498,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "sql-insert-generator",
@@ -4231,7 +4515,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "sql-in-clause",
@@ -4247,7 +4532,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "mock-json",
@@ -4263,7 +4549,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "html-formatter",
@@ -4279,7 +4566,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "html-minifier",
@@ -4295,7 +4583,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "css-formatter",
@@ -4311,7 +4600,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "css-minifier",
@@ -4327,7 +4617,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "html-playground",
@@ -4343,7 +4634,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "css-playground",
@@ -4359,7 +4651,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "javascript-playground",
@@ -4375,7 +4668,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "regex-escape",
@@ -4391,7 +4685,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "regex-splitter",
@@ -4407,7 +4702,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "regex-match-extractor",
@@ -4423,7 +4719,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "jwt-generator",
@@ -4439,7 +4736,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "subnet-calculator",
@@ -4455,7 +4753,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "cidr-splitter",
@@ -4471,7 +4770,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "ip-range-to-cidr",
@@ -4487,7 +4787,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "ipv6-calculator",
@@ -4503,7 +4804,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "ip-converter",
@@ -4519,7 +4821,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "chmod-calculator",
@@ -4535,7 +4838,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "code-to-image",
@@ -4551,7 +4855,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "unix-timestamp",
@@ -4567,7 +4872,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "camel-case",
@@ -4583,7 +4889,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "pascal-case",
@@ -4599,7 +4906,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "snake-case",
@@ -4615,7 +4923,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "kebab-case",
@@ -4631,7 +4940,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "slug-generator",
@@ -4647,7 +4957,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "whitespace-visualizer",
@@ -4663,7 +4974,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "constant-case",
@@ -4679,7 +4991,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "dot-case",
@@ -4695,7 +5008,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "path-case",
@@ -4711,7 +5025,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "lowercase",
@@ -4727,7 +5042,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "uppercase",
@@ -4743,7 +5059,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "title-case",
@@ -4759,7 +5076,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "sentence-case",
@@ -4775,7 +5093,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "clamp-generator",
@@ -4791,7 +5110,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "hex-viewer",
@@ -4807,7 +5127,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "px-to-rem",
@@ -4823,7 +5144,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "viewport-calculator",
@@ -4839,7 +5161,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "grid-calculator",
@@ -4855,7 +5178,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "golden-ratio",
@@ -4871,7 +5195,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "number-base-converter",
@@ -4887,7 +5212,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "random-string",
@@ -4903,7 +5229,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "secret-generator",
@@ -4919,7 +5246,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "file-hash",
@@ -4935,7 +5263,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "totp-generator",
@@ -4951,7 +5280,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "key-pair-generator",
@@ -4967,7 +5297,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "ssh-key-generator",
@@ -4983,7 +5314,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "rsa-key-generator",
@@ -4999,7 +5331,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "og-image-maker",
@@ -5015,7 +5348,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "markdown-editor",
@@ -5031,7 +5365,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "text-cleaner",
@@ -5047,7 +5382,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "word-counter",
@@ -5063,7 +5399,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "case-converter",
@@ -5079,7 +5416,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "markdown-preview",
@@ -5095,7 +5433,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "text-analyzer",
@@ -5111,7 +5450,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "character-counter",
@@ -5127,7 +5467,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "reading-time",
@@ -5143,7 +5484,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "remove-duplicate-lines",
@@ -5159,7 +5501,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "sort-lines",
@@ -5175,7 +5518,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "reverse-lines",
@@ -5191,7 +5535,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "remove-empty-lines",
@@ -5207,7 +5552,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "extract-urls",
@@ -5223,7 +5569,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "extract-emails",
@@ -5239,7 +5586,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "extract-hashtags",
@@ -5255,7 +5603,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "extract-mentions",
@@ -5271,7 +5620,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "lorem-ipsum",
@@ -5287,7 +5637,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "text-diff",
@@ -5303,7 +5654,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "find-replace",
@@ -5319,7 +5671,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "line-numbers",
@@ -5335,7 +5688,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "markdown-to-html",
@@ -5351,7 +5705,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "html-to-markdown",
@@ -5367,7 +5722,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "markdown-toc",
@@ -5383,7 +5739,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "markdown-link-extractor",
@@ -5399,7 +5756,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "markdown-formatter",
@@ -5415,7 +5773,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "duplicate-word-finder",
@@ -5431,7 +5790,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "repeated-phrase-finder",
@@ -5447,7 +5807,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "shuffle-lines",
@@ -5463,7 +5824,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "trim-whitespace",
@@ -5479,7 +5841,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "remove-extra-spaces",
@@ -5495,7 +5858,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "strip-html-tags",
@@ -5511,7 +5875,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "smart-quotes",
@@ -5527,7 +5892,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "extract-numbers",
@@ -5543,7 +5909,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "extract-phone-numbers",
@@ -5559,7 +5926,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "sentence-counter",
@@ -5575,7 +5943,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "paragraph-counter",
@@ -5591,7 +5960,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "line-counter",
@@ -5607,7 +5977,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "markdown-diff",
@@ -5623,7 +5994,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "fancy-text-generator",
@@ -5639,7 +6011,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "bold-text-generator",
@@ -5655,7 +6028,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "italic-text-generator",
@@ -5671,7 +6045,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "cursive-text-generator",
@@ -5687,7 +6062,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "strikethrough-text",
@@ -5703,7 +6079,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "upside-down-text",
@@ -5719,7 +6096,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "small-caps-text",
@@ -5735,7 +6113,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "bubble-text",
@@ -5751,7 +6130,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "fancy-to-plain-text",
@@ -5767,7 +6147,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "text-redactor",
@@ -5783,7 +6164,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "encrypt-text",
@@ -5799,7 +6181,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "decrypt-text",
@@ -5815,7 +6198,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "gradient-generator",
@@ -5831,7 +6215,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "svg-tools",
@@ -5847,7 +6232,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "palette-generator",
@@ -5863,7 +6249,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "css-shadow",
@@ -5879,7 +6266,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "border-radius",
@@ -5895,7 +6283,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "type-scale",
@@ -5911,7 +6300,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "font-pairing",
@@ -5927,7 +6317,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "font-inspector",
@@ -5943,7 +6334,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "svg-optimizer",
@@ -5959,7 +6351,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "svg-inspector",
@@ -5975,7 +6368,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "spacing-calculator",
@@ -5991,7 +6385,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "text-shadow-generator",
@@ -6007,7 +6402,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "glassmorphism-generator",
@@ -6023,7 +6419,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "neumorphism-generator",
@@ -6039,7 +6436,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "neo-brutalism-generator",
@@ -6055,7 +6453,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "css-button-generator",
@@ -6071,7 +6470,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "css-blob-generator",
@@ -6087,7 +6487,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "css-noise-generator",
@@ -6103,7 +6504,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "responsive-font-calculator",
@@ -6119,7 +6521,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "aspect-ratio",
@@ -6135,7 +6538,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "dpi-calculator",
@@ -6151,7 +6555,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "zip-tool",
@@ -6167,7 +6572,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "file-size-analyzer",
@@ -6183,7 +6589,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "batch-rename",
@@ -6199,7 +6606,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "duplicate-files",
@@ -6215,7 +6623,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "file-compare",
@@ -6231,7 +6640,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "folder-inspector",
@@ -6247,7 +6657,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "zip-browser",
@@ -6263,7 +6674,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "encrypt-file",
@@ -6279,7 +6691,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "decrypt-file",
@@ -6295,7 +6708,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "scientific-calculator-pro",
@@ -6311,7 +6725,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "unit-converter",
@@ -6327,7 +6742,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "compound-interest",
@@ -6343,7 +6759,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "qr-generator",
@@ -6359,7 +6776,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "length-converter",
@@ -6375,7 +6793,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "weight-converter",
@@ -6391,7 +6810,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "temperature-converter",
@@ -6407,7 +6827,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "speed-converter",
@@ -6423,7 +6844,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "area-converter",
@@ -6439,7 +6861,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "volume-converter",
@@ -6455,7 +6878,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "bytes-converter",
@@ -6471,23 +6895,34 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "percentage-calculator",
       "route": "/tool/percentage-calculator",
       "referenceUrl": "https://jellykit.site/tools/percentage-calculator/",
       "expectedBehavior": "Percentage Calculator: Percentage Calculator Percent of, what percent, change and difference",
-      "actualBehavior": "",
-      "functionalStatus": "UNREVIEWED",
-      "uiStatus": "UNREVIEWED",
-      "uxStatus": "UNREVIEWED",
-      "integrationStatus": "UNREVIEWED",
+      "actualBehavior": "Autonomous vertical slice: 3-mode interactive percentage calculator (X% of Y, X is what % of Y, % change) with formulas, zero-denominator validation, and instant copy. Zero dependency on CalculatorEngine.",
+      "functionalStatus": "VERIFIED",
+      "uiStatus": "VERIFIED",
+      "uxStatus": "VERIFIED",
+      "integrationStatus": "VERIFIED",
       "defects": [],
       "acceptanceCriteria": [],
-      "evidence": [],
-      "testReferences": [],
-      "lastReviewedCommit": null
+      "evidence": [
+        "Standalone lazy route via buildFeatureRoutes()",
+        "src/app/features/utilities/percentage-calculator/percentage-calculator.spec.ts",
+        "src/app/core/architecture/architecture-boundaries.spec.ts"
+      ],
+      "testReferences": [
+        "src/app/features/utilities/percentage-calculator/percentage-calculator.spec.ts",
+        "src/app/core/architecture/architecture-boundaries.spec.ts"
+      ],
+      "lastReviewedCommit": "etapa-c-vertical-slices",
+      "featurePath": "src/app/features/utilities/percentage-calculator",
+      "architectureStatus": "VERIFIED",
+      "testStatus": "VERIFIED"
     },
     {
       "toolId": "percentage-change",
@@ -6503,7 +6938,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "ratio-calculator",
@@ -6519,7 +6955,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "cagr-calculator",
@@ -6535,7 +6972,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "loan-calculator",
@@ -6551,7 +6989,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "emi-calculator",
@@ -6567,7 +7006,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "discount-calculator",
@@ -6583,7 +7023,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "tip-calculator",
@@ -6599,7 +7040,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "time-calculator",
@@ -6615,7 +7057,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "date-difference",
@@ -6631,7 +7074,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "timezone-converter",
@@ -6647,7 +7091,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "resolution-calculator",
@@ -6663,7 +7108,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "scientific-calculator",
@@ -6679,7 +7125,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "simple-interest",
@@ -6695,7 +7142,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "sip-calculator",
@@ -6711,7 +7159,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "inflation-calculator",
@@ -6727,7 +7176,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "savings-goal",
@@ -6743,7 +7193,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "rule-of-72",
@@ -6759,7 +7210,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "unit-price",
@@ -6775,7 +7227,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "vat-calculator",
@@ -6791,7 +7244,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "average-calculator",
@@ -6807,7 +7261,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "weighted-average",
@@ -6823,7 +7278,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "prime-checker",
@@ -6839,7 +7295,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "gcd-lcm",
@@ -6855,7 +7312,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "factorial-calculator",
@@ -6871,7 +7329,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "exponent-calculator",
@@ -6887,7 +7346,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "logarithm-calculator",
@@ -6903,7 +7363,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "modulo-calculator",
@@ -6919,7 +7380,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "quadratic-solver",
@@ -6935,7 +7397,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "fraction-calculator",
@@ -6951,7 +7414,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "split-bill",
@@ -6967,7 +7431,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "proportion-calculator",
@@ -6983,7 +7448,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "mortgage-calculator",
@@ -6999,7 +7465,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "world-clock",
@@ -7015,7 +7482,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "wifi-qr",
@@ -7031,7 +7499,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "vcard-qr",
@@ -7047,7 +7516,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "qr-scanner",
@@ -7063,7 +7533,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "barcode-generator",
@@ -7079,7 +7550,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "ean-barcode",
@@ -7095,7 +7567,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "upc-barcode",
@@ -7111,7 +7584,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "week-number",
@@ -7127,7 +7601,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "iso-8601-formatter",
@@ -7143,7 +7618,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "relative-time",
@@ -7159,7 +7635,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "countdown-timer",
@@ -7175,7 +7652,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "duration-calculator",
@@ -7191,7 +7669,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "working-days",
@@ -7207,7 +7686,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "add-days",
@@ -7223,7 +7703,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "random-number",
@@ -7239,7 +7720,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "random-color",
@@ -7255,7 +7737,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "random-name",
@@ -7271,7 +7754,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "random-picker",
@@ -7287,7 +7771,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "dice-roller",
@@ -7303,7 +7788,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "roman-numerals",
@@ -7319,7 +7805,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "number-to-words",
@@ -7335,7 +7822,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "amount-in-words",
@@ -7351,7 +7839,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "stopwatch",
@@ -7367,7 +7856,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "timer",
@@ -7383,7 +7873,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "pomodoro-timer",
@@ -7399,7 +7890,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "bmi-calculator",
@@ -7415,7 +7907,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "calorie-calculator",
@@ -7431,7 +7924,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "age-calculator",
@@ -7447,7 +7941,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "fuel-cost-calculator",
@@ -7463,7 +7958,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "electricity-cost-calculator",
@@ -7479,7 +7975,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "pace-calculator",
@@ -7495,7 +7992,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "tone-generator",
@@ -7511,7 +8009,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "noise-generator",
@@ -7527,7 +8026,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "metronome",
@@ -7543,7 +8043,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "salary-calculator",
@@ -7559,7 +8060,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "roi-calculator",
@@ -7575,7 +8077,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "freelance-rate-calculator",
@@ -7591,7 +8094,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "invoice-generator",
@@ -7607,7 +8111,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "receipt-generator",
@@ -7623,7 +8128,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "quote-generator",
@@ -7639,7 +8145,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "bill-generator",
@@ -7655,7 +8162,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "expense-report",
@@ -7671,7 +8179,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "packing-slip",
@@ -7687,7 +8196,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "profit-margin",
@@ -7703,7 +8213,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "markup-calculator",
@@ -7719,7 +8230,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "break-even-calculator",
@@ -7735,7 +8247,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "revenue-calculator",
@@ -7751,7 +8264,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "commission-calculator",
@@ -7767,7 +8281,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "roas-calculator",
@@ -7783,7 +8298,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "conversion-rate",
@@ -7799,7 +8315,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "ctr-calculator",
@@ -7815,7 +8332,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "cpm-calculator",
@@ -7831,7 +8349,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "cpc-calculator",
@@ -7847,7 +8366,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "invoice-hours",
@@ -7863,7 +8383,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "purchase-order",
@@ -7879,7 +8400,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "proforma-invoice",
@@ -7895,7 +8417,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "credit-note",
@@ -7911,7 +8434,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "social-image-maker",
@@ -7927,7 +8451,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "social-character-counter",
@@ -7943,7 +8468,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "caption-formatter",
@@ -7959,7 +8485,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "social-image-resizer",
@@ -7975,7 +8502,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "instagram-post-image",
@@ -7991,7 +8519,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "instagram-story-image",
@@ -8007,7 +8536,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "x-post-image",
@@ -8023,7 +8553,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "x-header-image",
@@ -8039,7 +8570,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "linkedin-post-image",
@@ -8055,7 +8587,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "linkedin-banner-image",
@@ -8071,7 +8604,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "youtube-thumbnail-image",
@@ -8087,7 +8621,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "youtube-banner-image",
@@ -8103,7 +8638,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "profile-picture-maker",
@@ -8119,7 +8655,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "line-break-formatter",
@@ -8135,7 +8672,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "hashtag-formatter",
@@ -8151,7 +8689,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "thread-splitter",
@@ -8167,7 +8706,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "password-generator",
@@ -8183,7 +8723,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "passphrase-generator",
@@ -8199,7 +8740,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "exif-viewer",
@@ -8215,7 +8757,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "exif-remover",
@@ -8231,7 +8774,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "jwt-inspect",
@@ -8247,7 +8791,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "random-hex",
@@ -8263,7 +8808,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "random-base64",
@@ -8279,7 +8825,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "pin-generator",
@@ -8295,7 +8842,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "audio-inspector",
@@ -8311,7 +8859,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "audio-trimmer",
@@ -8327,7 +8876,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "video-frames",
@@ -8343,7 +8893,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "video-trim",
@@ -8359,7 +8910,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "audio-waveform",
@@ -8375,7 +8927,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "video-inspector",
@@ -8391,7 +8944,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "video-thumbnails",
@@ -8407,7 +8961,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "video-to-gif",
@@ -8423,7 +8978,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "BLOCKED"
     },
     {
       "toolId": "audio-spectrogram",
@@ -8439,7 +8995,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "audio-volume",
@@ -8455,7 +9012,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "audio-fade",
@@ -8471,7 +9029,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "video-crop",
@@ -8487,7 +9046,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "video-resize",
@@ -8503,7 +9063,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "mute-video",
@@ -8519,7 +9080,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "gif-maker-media",
@@ -8535,7 +9097,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "BLOCKED"
     },
     {
       "toolId": "screen-recorder",
@@ -8551,7 +9114,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "webcam-recorder",
@@ -8567,7 +9131,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "voice-recorder",
@@ -8583,7 +9148,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "audio-speed",
@@ -8599,7 +9165,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "audio-tempo",
@@ -8615,7 +9182,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "audio-pitch",
@@ -8631,7 +9199,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "reverse-audio",
@@ -8647,7 +9216,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "normalize-audio",
@@ -8663,7 +9233,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "remove-silence",
@@ -8679,7 +9250,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "stereo-to-mono",
@@ -8695,7 +9267,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "audio-joiner",
@@ -8711,7 +9284,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "frequency-sweep",
@@ -8727,7 +9301,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "binaural-beats",
@@ -8743,7 +9318,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "dtmf-generator",
@@ -8759,7 +9335,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "video-rotate",
@@ -8775,7 +9352,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     },
     {
       "toolId": "video-speed",
@@ -8791,7 +9369,8 @@
       "acceptanceCriteria": [],
       "evidence": [],
       "testReferences": [],
-      "lastReviewedCommit": null
+      "lastReviewedCommit": null,
+      "architectureStatus": "UNREVIEWED"
     }
   ]
 }
