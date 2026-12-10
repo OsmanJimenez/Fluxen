@@ -1,0 +1,69 @@
+import { ToolDefinition } from '../../../core/models/tool.model';
+import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature-manifest.contract';
+
+export const GIF_TO_PNG_DEFINITION: ToolDefinition = {
+  "id": "gif-to-png",
+  "name": "GIF to PNG",
+  "shortDescription": "Image GIF to PNG Convert GIF images to PNG, one or many",
+  "description": "Image GIF to PNG Convert GIF images to PNG, one or many",
+  "category": "images",
+  "icon": "fx-image",
+  "archetype": "file-workspace",
+  "inputFormats": [
+    "png",
+    "jpg",
+    "webp"
+  ],
+  "acceptAttribute": ".png,.jpg,.jpeg,.webp,.avif,.bmp,.gif,.svg,image/*",
+  "outputFormats": [
+    "png"
+  ],
+  "minFiles": 1,
+  "maxFiles": 20,
+  "engineId": "native-canvas",
+  "operationId": "gif-to-png",
+  "operationType": "transform",
+  "fidelity": "lossy",
+  "limitations": [
+    "Procesamiento 100 % local en tu dispositivo."
+  ],
+  "requiredCapabilities": [],
+  "offlineCapable": true,
+  "requiresExternalNetwork": false,
+  "supportsBatch": true,
+  "supportsCancel": true,
+  "supportsRealProgress": true,
+  "supportsPreview": true,
+  "supportsPipeline": true,
+  "availability": "available",
+  "parameters": [],
+  "keywords": [
+    "gif",
+    "to",
+    "png",
+    "gif to png",
+    "images"
+  ]
+};
+
+export const GIF_TO_PNG_MANIFEST: FeatureManifest = {
+  id: 'gif-to-png',
+  title: "GIF to PNG",
+  shortDescription: "Image GIF to PNG Convert GIF images to PNG, one or many",
+  category: 'images',
+  experienceKind: 'transformer',
+  route: 'tool/gif-to-png',
+  capabilities: {
+    preview: true,
+    batch: true,
+    pipeline: true,
+    offline: true,
+  },
+  loadComponent: () =>
+    import('./gif-to-png.component').then((m) => m.GifToPngComponent),
+};
+
+export const GIF_TO_PNG_FEATURE: FeatureEntry = {
+  definition: GIF_TO_PNG_DEFINITION,
+  manifest: GIF_TO_PNG_MANIFEST,
+};

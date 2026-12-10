@@ -1,0 +1,67 @@
+import { ToolDefinition } from '../../../core/models/tool.model';
+import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature-manifest.contract';
+
+export const URL_PARSER_DEFINITION: ToolDefinition = {
+  "id": "url-parser",
+  "name": "URL Parser",
+  "shortDescription": "Text URL Parser Break a URL into protocol, host, path, query and fragment",
+  "description": "Text URL Parser Break a URL into protocol, host, path, query and fragment",
+  "category": "developer",
+  "icon": "fx-dev",
+  "archetype": "text-transform",
+  "inputFormats": [
+    "text"
+  ],
+  "acceptAttribute": "*/*",
+  "outputFormats": [
+    "text"
+  ],
+  "minFiles": 0,
+  "maxFiles": 1,
+  "engineId": "dev-text",
+  "operationId": "url-parser",
+  "operationType": "transform",
+  "fidelity": "lossless",
+  "limitations": [
+    "Procesamiento 100 % local en tu dispositivo."
+  ],
+  "requiredCapabilities": [],
+  "offlineCapable": true,
+  "requiresExternalNetwork": false,
+  "supportsBatch": false,
+  "supportsCancel": true,
+  "supportsRealProgress": false,
+  "supportsPreview": true,
+  "supportsPipeline": true,
+  "availability": "available",
+  "parameters": [],
+  "keywords": [
+    "url",
+    "parser",
+    "url parser",
+    "developer"
+  ],
+  "sampleInput": "https://osmanjimenez.github.io/Fluxen/?utm_source=demo&utm_medium=social&ref=123&tool=json"
+};
+
+export const URL_PARSER_MANIFEST: FeatureManifest = {
+  id: 'url-parser',
+  title: "URL Parser",
+  shortDescription: "Text URL Parser Break a URL into protocol, host, path, query and fragment",
+  category: 'developer',
+  experienceKind: 'transformer',
+  route: 'tool/url-parser',
+  capabilities: {
+    preview: true,
+    batch: false,
+    pipeline: true,
+    offline: true,
+  },
+  loadComponent: () =>
+    import('./url-parser.component').then((m) => m.UrlParserComponent),
+};
+
+export const URL_PARSER_FEATURE: FeatureEntry = {
+  definition: URL_PARSER_DEFINITION,
+  manifest: URL_PARSER_MANIFEST,
+};

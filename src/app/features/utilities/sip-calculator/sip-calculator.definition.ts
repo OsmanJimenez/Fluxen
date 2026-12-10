@@ -1,0 +1,66 @@
+import { ToolDefinition } from '../../../core/models/tool.model';
+import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature-manifest.contract';
+
+export const SIP_CALCULATOR_DEFINITION: ToolDefinition = {
+  "id": "sip-calculator",
+  "name": "SIP Calculator",
+  "shortDescription": "SIP Calculator Future value of a monthly investment plan",
+  "description": "SIP Calculator Future value of a monthly investment plan",
+  "category": "utilities",
+  "icon": "fx-calculator",
+  "archetype": "calculator",
+  "inputFormats": [
+    "text"
+  ],
+  "acceptAttribute": "*/*",
+  "outputFormats": [
+    "text"
+  ],
+  "minFiles": 0,
+  "maxFiles": 1,
+  "engineId": "calculator",
+  "operationId": "sip-calculator",
+  "operationType": "calculate",
+  "fidelity": "lossless",
+  "limitations": [
+    "Procesamiento 100 % local en tu dispositivo."
+  ],
+  "requiredCapabilities": [],
+  "offlineCapable": true,
+  "requiresExternalNetwork": false,
+  "supportsBatch": false,
+  "supportsCancel": true,
+  "supportsRealProgress": false,
+  "supportsPreview": true,
+  "supportsPipeline": false,
+  "availability": "available",
+  "parameters": [],
+  "keywords": [
+    "sip",
+    "calculator",
+    "sip calculator",
+    "utilities"
+  ]
+};
+
+export const SIP_CALCULATOR_MANIFEST: FeatureManifest = {
+  id: 'sip-calculator',
+  title: "SIP Calculator",
+  shortDescription: "SIP Calculator Future value of a monthly investment plan",
+  category: 'utilities',
+  experienceKind: 'calculator',
+  route: 'tool/sip-calculator',
+  capabilities: {
+    preview: true,
+    batch: false,
+    pipeline: false,
+    offline: true,
+  },
+  loadComponent: () =>
+    import('./sip-calculator.component').then((m) => m.SipCalculatorComponent),
+};
+
+export const SIP_CALCULATOR_FEATURE: FeatureEntry = {
+  definition: SIP_CALCULATOR_DEFINITION,
+  manifest: SIP_CALCULATOR_MANIFEST,
+};

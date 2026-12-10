@@ -5,6 +5,7 @@ import {
   OnInit,
   computed,
   inject,
+  input,
   signal,
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
@@ -987,6 +988,7 @@ export class ToolWorkspaceComponent implements OnInit, OnDestroy {
 
   private routeSub: Subscription | null = null;
 
+  readonly toolIdOverride = input<string | null>(null);
   readonly tool = signal<ToolDefinition | undefined>(undefined);
   readonly shortcutLabel = signal<string | null>(null);
   readonly handoffSourceName = signal<string | null>(null);
@@ -1137,6 +1139,11 @@ export class ToolWorkspaceComponent implements OnInit, OnDestroy {
   });
 
   ngOnInit(): void {
+    const override = this.toolIdOverride();
+    if (override) {
+      this.initializeForTool(override);
+      return;
+    }
     this.routeSub = this.route.paramMap.subscribe((params) => {
       const id = params.get('id') ?? '';
       this.initializeForTool(id);

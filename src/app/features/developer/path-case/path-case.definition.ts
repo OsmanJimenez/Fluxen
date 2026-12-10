@@ -1,0 +1,67 @@
+import { ToolDefinition } from '../../../core/models/tool.model';
+import { FeatureEntry, FeatureManifest } from '../../../shared/contracts/feature-manifest.contract';
+
+export const PATH_CASE_DEFINITION: ToolDefinition = {
+  "id": "path-case",
+  "name": "path/case",
+  "shortDescription": "Text path/case Convert text to path/case",
+  "description": "Text path/case Convert text to path/case",
+  "category": "developer",
+  "icon": "fx-dev",
+  "archetype": "text-transform",
+  "inputFormats": [
+    "text"
+  ],
+  "acceptAttribute": "*/*",
+  "outputFormats": [
+    "text"
+  ],
+  "minFiles": 0,
+  "maxFiles": 1,
+  "engineId": "dev-text",
+  "operationId": "path-case",
+  "operationType": "transform",
+  "fidelity": "lossless",
+  "limitations": [
+    "Procesamiento 100 % local en tu dispositivo."
+  ],
+  "requiredCapabilities": [],
+  "offlineCapable": true,
+  "requiresExternalNetwork": false,
+  "supportsBatch": false,
+  "supportsCancel": true,
+  "supportsRealProgress": false,
+  "supportsPreview": true,
+  "supportsPipeline": true,
+  "availability": "available",
+  "parameters": [],
+  "keywords": [
+    "path",
+    "case",
+    "path/case",
+    "developer"
+  ],
+  "sampleInput": "Fluxen — Suite universal de herramientas digitales 100% local en tu navegador."
+};
+
+export const PATH_CASE_MANIFEST: FeatureManifest = {
+  id: 'path-case',
+  title: "path/case",
+  shortDescription: "Text path/case Convert text to path/case",
+  category: 'developer',
+  experienceKind: 'transformer',
+  route: 'tool/path-case',
+  capabilities: {
+    preview: true,
+    batch: false,
+    pipeline: true,
+    offline: true,
+  },
+  loadComponent: () =>
+    import('./path-case.component').then((m) => m.PathCaseComponent),
+};
+
+export const PATH_CASE_FEATURE: FeatureEntry = {
+  definition: PATH_CASE_DEFINITION,
+  manifest: PATH_CASE_MANIFEST,
+};

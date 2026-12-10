@@ -1,5 +1,6 @@
 import { Type } from '@angular/core';
 import { FileCategory } from '../../core/models/format.model';
+import { ToolDefinition } from '../../core/models/tool.model';
 
 export type FeatureExperienceKind =
   | 'transformer'
@@ -28,4 +29,9 @@ export interface FeatureManifest {
   readonly route: string;
   readonly capabilities: FeatureCapabilities;
   readonly loadComponent: () => Promise<Type<unknown>>;
+}
+
+export interface FeatureEntry {
+  readonly definition: ToolDefinition;
+  readonly manifest: FeatureManifest;
 }

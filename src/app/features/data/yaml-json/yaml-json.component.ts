@@ -1,0 +1,15 @@
+import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { FeaturePageShellComponent } from '../../../shared/shells/feature-page-shell.component';
+import { TextTransformWorkspaceComponent } from '../../../workspace/archetypes/text-transform-workspace.component';
+import { YAML_JSON_DEFINITION } from './yaml-json.definition';
+
+@Component({
+  selector: 'fx-feat-yaml-json',
+  standalone: true,
+  imports: [FeaturePageShellComponent, TextTransformWorkspaceComponent],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: `<fx-feature-page-shell [definition]="definition"><fx-text-transform-workspace [tool]="definition" /></fx-feature-page-shell>`,
+})
+export class YamlJsonComponent {
+  readonly definition = YAML_JSON_DEFINITION;
+}
