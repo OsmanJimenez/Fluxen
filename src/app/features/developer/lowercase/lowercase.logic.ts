@@ -1,0 +1,1 @@
+export function toLowercaseText(t: string): string { return t.toLowerCase(); }

@@ -1,0 +1,4 @@
+<fx-feature-page-shell [definition]="def"><div class="fx-d">
+  <label class="fx-d__field"><span>Buscar patrón</span><input type="text" [ngModel]="query()" (ngModelChange)="query.set($event)" placeholder="ej. email, uuid, ipv4"></label>
+  <table class="fx-d__table"><thead><tr><th>Nombre</th><th>Patrón</th><th>Ejemplo</th><th></th></tr></thead><tbody>@for (p of items(); track p.name) { <tr><td>{{ p.name }}</td><td><code>{{ p.pattern }}</code></td><td>{{ p.sample }}</td><td><button type="button" atrCopyButton [text]="p.pattern">Copiar</button></td></tr> }</tbody></table>
+</div></fx-feature-page-shell>

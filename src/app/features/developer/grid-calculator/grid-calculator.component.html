@@ -1,0 +1,8 @@
+<fx-feature-page-shell [definition]="def"><div class="fx-d">
+  <div class="fx-d__grid">
+    <label class="fx-d__field"><span>Medida (px)</span><input type="number" [ngModel]="value()" (ngModelChange)="value.set(+$event)"></label>
+    <label class="fx-d__field"><span>Base de rejilla (px)</span><input type="number" min="1" [ngModel]="grid()" (ngModelChange)="grid.set(+$event)"></label>
+  </div>
+  <div class="fx-d__box">Más cercano: {{ res().nearest }}px · Inferior: {{ res().floor }}px · Superior: {{ res().ceil }}px
+Múltiplos: {{ res().multiples.join('px, ') }}px</div>
+</div></fx-feature-page-shell>

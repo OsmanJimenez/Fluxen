@@ -1,15 +1,19 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { FeaturePageShellComponent } from '../../../shared/shells/feature-page-shell.component';
-import { TextTransformWorkspaceComponent } from '../../../workspace/archetypes/text-transform-workspace.component';
-import { KEYBOARD_TESTER_DEFINITION } from './keyboard-tester.definition';
+import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
+import { FormsModule } from '@angular/forms';
 
+import { FeaturePageShellComponent } from '../../../shared/shells/feature-page-shell.component';
+import { KEYBOARD_TESTER_DEFINITION } from './keyboard-tester.definition';
+import { formatKeyEvent, KeyCapture } from './keyboard-tester.logic';
 @Component({
-  selector: 'fx-feat-keyboard-tester',
+  selector: 'fx-keyboard-tester',
   standalone: true,
-  imports: [FeaturePageShellComponent, TextTransformWorkspaceComponent],
+  imports: [FormsModule, FeaturePageShellComponent],
+  templateUrl: './keyboard-tester.component.html',
+  styleUrl: './keyboard-tester.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<fx-feature-page-shell [definition]="definition"><fx-text-transform-workspace [tool]="definition" /></fx-feature-page-shell>`,
 })
 export class KeyboardTesterComponent {
-  readonly definition = KEYBOARD_TESTER_DEFINITION;
+  readonly def = KEYBOARD_TESTER_DEFINITION;
+  readonly last = signal<KeyCapture | null>(null);
+  onKeyDown(ev: KeyboardEvent) { ev.preventDefault(); this.last.set(formatKeyEvent(ev)); }
 }

@@ -1,15 +1,19 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { AtralumeCopyButton } from '@osmanjimenez/atralume/copy-button';
 import { FeaturePageShellComponent } from '../../../shared/shells/feature-page-shell.component';
-import { TextTransformWorkspaceComponent } from '../../../workspace/archetypes/text-transform-workspace.component';
 import { REGEX_ESCAPE_DEFINITION } from './regex-escape.definition';
-
+import { escapeRegexLiteral } from './regex-escape.logic';
 @Component({
-  selector: 'fx-feat-regex-escape',
+  selector: 'fx-regex-escape',
   standalone: true,
-  imports: [FeaturePageShellComponent, TextTransformWorkspaceComponent],
+  imports: [FormsModule, FeaturePageShellComponent, AtralumeCopyButton],
+  templateUrl: './regex-escape.component.html',
+  styleUrl: './regex-escape.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<fx-feature-page-shell [definition]="definition"><fx-text-transform-workspace [tool]="definition" /></fx-feature-page-shell>`,
 })
 export class RegexEscapeComponent {
-  readonly definition = REGEX_ESCAPE_DEFINITION;
+  readonly def = REGEX_ESCAPE_DEFINITION;
+  readonly input = signal('price is $19.99 (USD) [v2]?');
+  readonly escaped = computed(() => escapeRegexLiteral(this.input()));
 }

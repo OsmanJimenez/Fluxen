@@ -1,0 +1,14 @@
+<fx-feature-page-shell [definition]="def"><div class="fx-d">
+  <table class="fx-d__table"><thead><tr><th>Rol</th><th>Read (4)</th><th>Write (2)</th><th>Execute (1)</th></tr></thead><tbody>
+    <tr><td>Propietario</td><td><input type="checkbox" [checked]="hasBit(owner(), 4)" (change)="toggle('owner', 4)"></td><td><input type="checkbox" [checked]="hasBit(owner(), 2)" (change)="toggle('owner', 2)"></td><td><input type="checkbox" [checked]="hasBit(owner(), 1)" (change)="toggle('owner', 1)"></td></tr>
+    <tr><td>Grupo</td><td><input type="checkbox" [checked]="hasBit(group(), 4)" (change)="toggle('group', 4)"></td><td><input type="checkbox" [checked]="hasBit(group(), 2)" (change)="toggle('group', 2)"></td><td><input type="checkbox" [checked]="hasBit(group(), 1)" (change)="toggle('group', 1)"></td></tr>
+    <tr><td>Otros</td><td><input type="checkbox" [checked]="hasBit(others(), 4)" (change)="toggle('others', 4)"></td><td><input type="checkbox" [checked]="hasBit(others(), 2)" (change)="toggle('others', 2)"></td><td><input type="checkbox" [checked]="hasBit(others(), 1)" (change)="toggle('others', 1)"></td></tr>
+  </tbody></table>
+  <table class="fx-d__table"><tbody>
+    <tr><th>Octal</th><td>{{ res().octal }}</td></tr>
+    <tr><th>Simbólico</th><td>{{ res().symbolic }}</td></tr>
+    <tr><th>Comando</th><td>{{ res().command }}</td></tr>
+    <tr><th>umask equivalente</th><td>{{ res().umask }}</td></tr>
+  </tbody></table>
+  <div class="fx-d__actions"><button type="button" atrCopyButton [text]="res().command">Copiar comando</button></div>
+</div></fx-feature-page-shell>

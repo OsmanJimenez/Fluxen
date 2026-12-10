@@ -1,0 +1,2 @@
+import { splitIdentifierWords } from '../../../infrastructure/developer/encoding-helpers';
+export function toCamelCase(t: string): string { const w = splitIdentifierWords(t); return w.map((s, i) => i === 0 ? s.toLowerCase() : s[0].toUpperCase() + s.slice(1).toLowerCase()).join(''); }

@@ -1,0 +1,8 @@
+<fx-feature-page-shell [definition]="def"><div class="fx-d">
+  <div class="fx-d__grid">
+    <label class="fx-d__field"><span>Original</span><textarea rows="6" [ngModel]="left()" (ngModelChange)="left.set($event)"></textarea></label>
+    <label class="fx-d__field"><span>Modificado</span><textarea rows="6" [ngModel]="right()" (ngModelChange)="right.set($event)"></textarea></label>
+  </div>
+  <div class="fx-d__box">{{ unified() }}</div>
+  <div class="fx-d__actions"><button type="button" atrCopyButton [text]="unified()">Copiar diff</button></div>
+</div></fx-feature-page-shell>

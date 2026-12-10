@@ -1,5 +1,8 @@
-# `binary-converter`
+# Text ⇄ Binary (`binary-converter`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Convierte texto UTF-8 a bytes binarios de 8 bits y viceversa.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Arquitectura
+- `binary-converter.logic.ts`: funciones puras `textToBinary` y `binaryToText`.
+- `binary-converter.component.{ts,html,scss}`: interfaz bidireccional con intercambio directo.
+- `binary-converter.spec.ts`: prueba de ida y vuelta (round-trip).

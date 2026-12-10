@@ -1,0 +1,2 @@
+import { splitIdentifierWords } from '../../../infrastructure/developer/encoding-helpers';
+export function toDotCase(t: string): string { return splitIdentifierWords(t).map((s) => s.toLowerCase()).join('.'); }

@@ -1,5 +1,3 @@
-# `utm-builder`
+# UTM Link Builder (`utm-builder`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
-
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+Construye enlaces de campaña con parámetros `utm_source`, `utm_medium`, `utm_campaign`, `utm_term` y `utm_content`.

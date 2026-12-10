@@ -1,15 +1,20 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { AtralumeCopyButton } from '@osmanjimenez/atralume/copy-button';
 import { FeaturePageShellComponent } from '../../../shared/shells/feature-page-shell.component';
-import { TextTransformWorkspaceComponent } from '../../../workspace/archetypes/text-transform-workspace.component';
 import { QUERY_STRING_BUILDER_DEFINITION } from './query-string-builder.definition';
-
+import { buildQueryString } from './query-string-builder.logic';
 @Component({
-  selector: 'fx-feat-query-string-builder',
+  selector: 'fx-query-string-builder',
   standalone: true,
-  imports: [FeaturePageShellComponent, TextTransformWorkspaceComponent],
+  imports: [FormsModule, FeaturePageShellComponent, AtralumeCopyButton],
+  templateUrl: './query-string-builder.component.html',
+  styleUrl: './query-string-builder.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<fx-feature-page-shell [definition]="definition"><fx-text-transform-workspace [tool]="definition" /></fx-feature-page-shell>`,
 })
 export class QueryStringBuilderComponent {
-  readonly definition = QUERY_STRING_BUILDER_DEFINITION;
+  readonly def = QUERY_STRING_BUILDER_DEFINITION;
+  readonly baseUrl = signal('https://api.example.com/search');
+  readonly pairs = signal('q=angular signals\npage=1\nsort=desc');
+  readonly result = computed(() => buildQueryString(this.baseUrl(), this.pairs()));
 }

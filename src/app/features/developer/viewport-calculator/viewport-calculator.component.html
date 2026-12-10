@@ -1,0 +1,13 @@
+<fx-feature-page-shell [definition]="def"><div class="fx-d">
+  <div class="fx-d__grid">
+    <label class="fx-d__field"><span>Tamaño (px)</span><input type="number" [ngModel]="px()" (ngModelChange)="px.set(+$event)"></label>
+    <label class="fx-d__field"><span>Ancho viewport</span><input type="number" [ngModel]="width()" (ngModelChange)="width.set(+$event)"></label>
+    <label class="fx-d__field"><span>Alto viewport</span><input type="number" [ngModel]="height()" (ngModelChange)="height.set(+$event)"></label>
+  </div>
+  <table class="fx-d__table"><tbody>
+    <tr><th>vw</th><td>{{ res().vw.toFixed(3) }}vw</td></tr>
+    <tr><th>vh</th><td>{{ res().vh.toFixed(3) }}vh</td></tr>
+    <tr><th>vmin</th><td>{{ res().vmin.toFixed(3) }}vmin</td></tr>
+    <tr><th>vmax</th><td>{{ res().vmax.toFixed(3) }}vmax</td></tr>
+  </tbody></table>
+</div></fx-feature-page-shell>

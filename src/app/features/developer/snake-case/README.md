@@ -1,5 +1,8 @@
-# `snake-case`
+# snake_case (`snake-case`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Convierte texto a formato snake_case localmente.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Arquitectura
+- `snake-case.logic.ts`: función pura `toSnakeCase` 100% local.
+- `snake-case.component.{ts,html,scss}`: editor interactivo entrada/salida con Angular Signals y Atralume.
+- `snake-case.spec.ts`: prueba semántica determinista.

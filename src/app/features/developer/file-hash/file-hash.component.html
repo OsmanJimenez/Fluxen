@@ -1,0 +1,15 @@
+<fx-feature-page-shell [definition]="def"><div class="fx-d">
+  <div class="fx-d__grid">
+    <label class="fx-d__field"><span>Archivo</span><input type="file" (change)="onFile($event)"></label>
+    <label class="fx-d__field"><span>Hash esperado (opcional)</span><input type="text" [ngModel]="expected()" (ngModelChange)="expected.set($event)"></label>
+  </div>
+  @if (hashes(); as h) {
+    <table class="fx-d__table"><tbody>
+      <tr><th>SHA-256</th><td>{{ h.sha256 }}</td></tr>
+      <tr><th>SHA-384</th><td>{{ h.sha384 }}</td></tr>
+      <tr><th>SHA-512</th><td>{{ h.sha512 }}</td></tr>
+      <tr><th>SHA-1</th><td>{{ h.sha1 }}</td></tr>
+    </tbody></table>
+    <div class="fx-d__actions"><button type="button" atrCopyButton [text]="h.sha256">Copiar SHA-256</button></div>
+  }
+</div></fx-feature-page-shell>

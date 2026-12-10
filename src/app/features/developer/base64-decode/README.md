@@ -1,5 +1,8 @@
-# `base64-decode`
+# Base64 Decoder (`base64-decode`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Decodifica cadenas Base64 y Base64URL a texto UTF-8 limpio.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Arquitectura
+- `base64-decode.logic.ts`: función pura `decodeBase64Strict` 100% local.
+- `base64-decode.component.{ts,html,scss}`: editor interactivo entrada/salida con Angular Signals y Atralume.
+- `base64-decode.spec.ts`: prueba semántica determinista.

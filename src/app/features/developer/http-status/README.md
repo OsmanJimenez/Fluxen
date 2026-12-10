@@ -1,5 +1,3 @@
-# `http-status`
+# HTTP Status Codes (`http-status`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
-
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+Referencia buscable de códigos de estado HTTP (1xx a 5xx) con su significado y uso recomendado.

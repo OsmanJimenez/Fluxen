@@ -1,0 +1,12 @@
+<fx-feature-page-shell [definition]="def"><div class="fx-d">
+  <div class="fx-d__grid">
+    <label class="fx-d__field"><span>Payload JSON</span><textarea rows="5" [ngModel]="payload()" (ngModelChange)="payload.set($event)"></textarea></label>
+    <label class="fx-d__field"><span>Secreto HMAC-SHA256</span><input type="text" [ngModel]="secret()" (ngModelChange)="secret.set($event)"></label>
+  </div>
+  <div class="fx-d__actions">
+    <button type="button" atrButton appearance="filled" (click)="sign()">Firmar JWT (HS256)</button>
+    <button type="button" atrCopyButton [text]="token()">Copiar JWT</button>
+  </div>
+  @if (error()) { <div class="fx-d__err">{{ error() }}</div> }
+  <div class="fx-d__box">{{ token() }}</div>
+</div></fx-feature-page-shell>

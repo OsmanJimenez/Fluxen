@@ -1,0 +1,1 @@
+export function toSentenceCase(t: string): string { return t.toLowerCase().replace(/(^|[.!?]\s+)([a-z\u00e0-\u00ff])/g, (_, p, c: string) => p + c.toUpperCase()); }

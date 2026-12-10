@@ -1,15 +1,19 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { FeaturePageShellComponent } from '../../../shared/shells/feature-page-shell.component';
-import { TextTransformWorkspaceComponent } from '../../../workspace/archetypes/text-transform-workspace.component';
-import { HTTP_STATUS_DEFINITION } from './http-status.definition';
+import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
+import { FormsModule } from '@angular/forms';
 
+import { FeaturePageShellComponent } from '../../../shared/shells/feature-page-shell.component';
+import { HTTP_STATUS_DEFINITION } from './http-status.definition';
+import { filterHttpStatuses } from './http-status.logic';
 @Component({
-  selector: 'fx-feat-http-status',
+  selector: 'fx-http-status',
   standalone: true,
-  imports: [FeaturePageShellComponent, TextTransformWorkspaceComponent],
+  imports: [FormsModule, FeaturePageShellComponent],
+  templateUrl: './http-status.component.html',
+  styleUrl: './http-status.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<fx-feature-page-shell [definition]="definition"><fx-text-transform-workspace [tool]="definition" /></fx-feature-page-shell>`,
 })
 export class HttpStatusComponent {
-  readonly definition = HTTP_STATUS_DEFINITION;
+  readonly def = HTTP_STATUS_DEFINITION;
+  readonly query = signal('');
+  readonly items = computed(() => filterHttpStatuses(this.query()));
 }

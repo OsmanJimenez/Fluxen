@@ -1,0 +1,16 @@
+<fx-feature-page-shell [definition]="def"><div class="fx-d">
+  <label class="fx-d__field"><span>URL de GitHub</span><input type="url" [ngModel]="url()" (ngModelChange)="url.set($event)"></label>
+  @if (info().error) { <div class="fx-d__err">{{ info().error }}</div> }
+  @else {
+    <table class="fx-d__table"><tbody>
+      <tr><th>Owner / Repo</th><td>{{ info().owner }} / {{ info().repo }}</td></tr>
+      <tr><th>Branch</th><td>{{ info().branch }}</td></tr>
+      <tr><th>Archivo</th><td>{{ info().filePath || '(raíz)' }}</td></tr>
+      <tr><th>Clone HTTPS</th><td>{{ info().cloneHttps }}</td></tr>
+      <tr><th>Clone SSH</th><td>{{ info().cloneSsh }}</td></tr>
+      <tr><th>ZIP</th><td>{{ info().zipUrl }}</td></tr>
+      @if (info().rawUrl) { <tr><th>Raw URL</th><td>{{ info().rawUrl }}</td></tr> }
+    </tbody></table>
+    <div class="fx-d__actions"><button type="button" atrCopyButton [text]="info().rawUrl || info().cloneHttps">Copiar enlace</button></div>
+  }
+</div></fx-feature-page-shell>

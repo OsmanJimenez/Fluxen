@@ -1,0 +1,12 @@
+<fx-feature-page-shell [definition]="def"><div class="fx-d">
+  <div class="fx-d__grid">
+    <label class="fx-d__field"><span>Longitud</span><input type="number" min="4" max="128" [ngModel]="length()" (ngModelChange)="length.set(+$event)"></label>
+    <label class="fx-d__field"><span>Cantidad</span><input type="number" min="1" max="50" [ngModel]="count()" (ngModelChange)="count.set(+$event)"></label>
+    <label class="fx-d__field"><span>Alfabeto</span><input type="text" [ngModel]="alphabet()" (ngModelChange)="alphabet.set($event)"></label>
+  </div>
+  <div class="fx-d__actions">
+    <button type="button" atrButton appearance="filled" (click)="regenerate()">Generar Nano IDs</button>
+    <button type="button" atrCopyButton [text]="joined()">Copiar</button>
+  </div>
+  <textarea rows="6" readonly [value]="joined()" style="font-family:monospace;padding:10px;"></textarea>
+</div></fx-feature-page-shell>

@@ -1,0 +1,14 @@
+<fx-feature-page-shell [definition]="def"><div class="fx-d">
+  <div class="fx-d__actions">
+    <select [ngModel]="bits()" (ngModelChange)="bits.set($event)"><option [ngValue]="2048">2048 bits</option><option [ngValue]="3072">3072 bits</option><option [ngValue]="4096">4096 bits</option></select>
+    <button type="button" atrButton appearance="filled" [disabled]="busy()" (click)="generate()">{{ busy() ? 'Generando...' : 'Generar par RSA' }}</button>
+  </div>
+  <div class="fx-d__grid">
+    <label class="fx-d__field"><span>Clave pública (SPKI PEM)</span><textarea rows="8" readonly [value]="publicPem()"></textarea></label>
+    <label class="fx-d__field"><span>Clave privada (PKCS#8 PEM)</span><textarea rows="8" readonly [value]="privatePem()"></textarea></label>
+  </div>
+  <div class="fx-d__actions">
+    <button type="button" atrCopyButton [text]="publicPem()">Copiar pública</button>
+    <button type="button" atrCopyButton [text]="privatePem()">Copiar privada</button>
+  </div>
+</div></fx-feature-page-shell>

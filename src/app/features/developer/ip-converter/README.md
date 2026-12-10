@@ -1,5 +1,3 @@
-# `ip-converter`
+# IP Address Converter (`ip-converter`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
-
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+Convierte direcciones IPv4 a entero sin signo de 32 bits, hexadecimal, binario y formato IPv4-mapped IPv6.

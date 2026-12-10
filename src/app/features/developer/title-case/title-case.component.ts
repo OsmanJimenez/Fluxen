@@ -1,15 +1,24 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { AtralumeButton } from '@osmanjimenez/atralume/button';
+import { AtralumeCopyButton } from '@osmanjimenez/atralume/copy-button';
 import { FeaturePageShellComponent } from '../../../shared/shells/feature-page-shell.component';
-import { TextTransformWorkspaceComponent } from '../../../workspace/archetypes/text-transform-workspace.component';
 import { TITLE_CASE_DEFINITION } from './title-case.definition';
-
+import { toTitleCase } from './title-case.logic';
 @Component({
-  selector: 'fx-feat-title-case',
+  selector: 'fx-title-case',
   standalone: true,
-  imports: [FeaturePageShellComponent, TextTransformWorkspaceComponent],
+  imports: [FormsModule, FeaturePageShellComponent, AtralumeButton, AtralumeCopyButton],
+  templateUrl: './title-case.component.html',
+  styleUrl: './title-case.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<fx-feature-page-shell [definition]="definition"><fx-text-transform-workspace [tool]="definition" /></fx-feature-page-shell>`,
 })
 export class TitleCaseComponent {
-  readonly definition = TITLE_CASE_DEFINITION;
+  readonly def = TITLE_CASE_DEFINITION;
+  readonly input = signal("the quick brown fox");
+  readonly state = computed(() => {
+    try { return { out: toTitleCase(this.input()), error: null as string | null }; }
+    catch (e) { return { out: '', error: e instanceof Error ? e.message : 'Error de transformación' }; }
+  });
+  clear() { this.input.set(''); }
 }

@@ -1,15 +1,19 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { FeaturePageShellComponent } from '../../../shared/shells/feature-page-shell.component';
-import { TextTransformWorkspaceComponent } from '../../../workspace/archetypes/text-transform-workspace.component';
-import { XML_VALIDATOR_DEFINITION } from './xml-validator.definition';
+import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
+import { FormsModule } from '@angular/forms';
 
+import { FeaturePageShellComponent } from '../../../shared/shells/feature-page-shell.component';
+import { XML_VALIDATOR_DEFINITION } from './xml-validator.definition';
+import { validateXmlStructure } from './xml-validator.logic';
 @Component({
-  selector: 'fx-feat-xml-validator',
+  selector: 'fx-xml-validator',
   standalone: true,
-  imports: [FeaturePageShellComponent, TextTransformWorkspaceComponent],
+  imports: [FormsModule, FeaturePageShellComponent],
+  templateUrl: './xml-validator.component.html',
+  styleUrl: './xml-validator.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<fx-feature-page-shell [definition]="definition"><fx-text-transform-workspace [tool]="definition" /></fx-feature-page-shell>`,
 })
 export class XmlValidatorComponent {
-  readonly definition = XML_VALIDATOR_DEFINITION;
+  readonly def = XML_VALIDATOR_DEFINITION;
+  readonly input = signal('<note><to>Ada</to><body/></note>');
+  readonly res = computed(() => validateXmlStructure(this.input()));
 }

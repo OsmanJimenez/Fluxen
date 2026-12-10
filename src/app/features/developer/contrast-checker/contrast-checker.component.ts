@@ -1,15 +1,19 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { FeaturePageShellComponent } from '../../../shared/shells/feature-page-shell.component';
-import { GeneratorWorkspaceComponent } from '../../../workspace/archetypes/generator-workspace.component';
-import { CONTRAST_CHECKER_DEFINITION } from './contrast-checker.definition';
+import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
+import { FormsModule } from '@angular/forms';
 
+import { FeaturePageShellComponent } from '../../../shared/shells/feature-page-shell.component';
+import { CONTRAST_CHECKER_DEFINITION } from './contrast-checker.definition';
+import { computeWcagContrast } from './contrast-checker.logic';
 @Component({
-  selector: 'fx-feat-contrast-checker',
+  selector: 'fx-contrast-checker',
   standalone: true,
-  imports: [FeaturePageShellComponent, GeneratorWorkspaceComponent],
+  imports: [FormsModule, FeaturePageShellComponent],
+  templateUrl: './contrast-checker.component.html',
+  styleUrl: './contrast-checker.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<fx-feature-page-shell [definition]="definition"><fx-generator-workspace [tool]="definition" /></fx-feature-page-shell>`,
 })
 export class ContrastCheckerComponent {
-  readonly definition = CONTRAST_CHECKER_DEFINITION;
+  readonly def = CONTRAST_CHECKER_DEFINITION;
+  readonly fg = signal('#0F172A'); readonly bg = signal('#FFFFFF');
+  readonly res = computed(() => computeWcagContrast(this.fg(), this.bg()));
 }

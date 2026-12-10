@@ -1,15 +1,19 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { AtralumeCopyButton } from '@osmanjimenez/atralume/copy-button';
 import { FeaturePageShellComponent } from '../../../shared/shells/feature-page-shell.component';
-import { TextTransformWorkspaceComponent } from '../../../workspace/archetypes/text-transform-workspace.component';
 import { REGEX_LIBRARY_DEFINITION } from './regex-library.definition';
-
+import { filterRegexLibrary } from './regex-library.logic';
 @Component({
-  selector: 'fx-feat-regex-library',
+  selector: 'fx-regex-library',
   standalone: true,
-  imports: [FeaturePageShellComponent, TextTransformWorkspaceComponent],
+  imports: [FormsModule, FeaturePageShellComponent, AtralumeCopyButton],
+  templateUrl: './regex-library.component.html',
+  styleUrl: './regex-library.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<fx-feature-page-shell [definition]="definition"><fx-text-transform-workspace [tool]="definition" /></fx-feature-page-shell>`,
 })
 export class RegexLibraryComponent {
-  readonly definition = REGEX_LIBRARY_DEFINITION;
+  readonly def = REGEX_LIBRARY_DEFINITION;
+  readonly query = signal('');
+  readonly items = computed(() => filterRegexLibrary(this.query()));
 }

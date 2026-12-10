@@ -1,0 +1,11 @@
+<fx-feature-page-shell [definition]="def"><div class="fx-d">
+  <div class="fx-d__grid">
+    <label class="fx-d__field"><span>CIDR padre</span><input type="text" [ngModel]="cidr()" (ngModelChange)="cidr.set($event)"></label>
+    <label class="fx-d__field"><span>Nuevo prefijo</span><input type="number" min="1" max="32" [ngModel]="newPrefix()" (ngModelChange)="newPrefix.set(+$event)"></label>
+  </div>
+  @if (res().error) { <div class="fx-d__err">{{ res().error }}</div> }
+  @else {
+    <div class="fx-d__actions"><button type="button" atrCopyButton [text]="listText()">Copiar subredes ({{ res().subnets.length }})</button></div>
+    <table class="fx-d__table"><thead><tr><th>Subred</th><th>Rango hosts</th><th>Broadcast</th><th>Usables</th></tr></thead><tbody>@for (s of res().subnets; track s.cidr) { <tr><td>{{ s.cidr }}</td><td>{{ s.firstHost }}–{{ s.lastHost }}</td><td>{{ s.broadcast }}</td><td>{{ s.usableHosts }}</td></tr> }</tbody></table>
+  }
+</div></fx-feature-page-shell>

@@ -1,0 +1,18 @@
+<fx-feature-page-shell [definition]="def"><div class="fx-d">
+  <div class="fx-d__grid">
+    <label class="fx-d__field"><span>Número</span><input type="text" [ngModel]="value()" (ngModelChange)="value.set($event)"></label>
+    <label class="fx-d__field"><span>Base origen (2–36)</span><input type="number" min="2" max="36" [ngModel]="fromBase()" (ngModelChange)="fromBase.set(+$event)"></label>
+    <label class="fx-d__field"><span>Base destino (2–36)</span><input type="number" min="2" max="36" [ngModel]="toBase()" (ngModelChange)="toBase.set(+$event)"></label>
+  </div>
+  @if (res().error) { <div class="fx-d__err">{{ res().error }}</div> }
+  @else {
+    <table class="fx-d__table"><tbody>
+      <tr><th>Base {{ toBase() }}</th><td>{{ res().target }}</td></tr>
+      <tr><th>Binario (2)</th><td>{{ res().bin }}</td></tr>
+      <tr><th>Octal (8)</th><td>{{ res().oct }}</td></tr>
+      <tr><th>Decimal (10)</th><td>{{ res().dec }}</td></tr>
+      <tr><th>Hex (16)</th><td>{{ res().hex }}</td></tr>
+    </tbody></table>
+    <div class="fx-d__actions"><button type="button" atrCopyButton [text]="res().target">Copiar resultado</button></div>
+  }
+</div></fx-feature-page-shell>

@@ -1,5 +1,8 @@
-# `url-decoder`
+# URL Decoder (`url-decoder`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Decodifica cadenas percent-encoded con decodeURIComponent.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Arquitectura
+- `url-decoder.logic.ts`: función pura `decodeUrlText` 100% local.
+- `url-decoder.component.{ts,html,scss}`: editor interactivo entrada/salida con Angular Signals y Atralume.
+- `url-decoder.spec.ts`: prueba semántica determinista.

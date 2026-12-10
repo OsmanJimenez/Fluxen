@@ -1,0 +1,11 @@
+<fx-feature-page-shell [definition]="def"><div class="fx-d">
+  <div class="fx-d__grid">
+    <label class="fx-d__field"><span>Registros</span><input type="number" min="1" max="100" [ngModel]="count()" (ngModelChange)="count.set(+$event)"></label>
+    <label class="fx-d__field"><span>Esquema (campo:tipo)</span><input type="text" [ngModel]="schema()" (ngModelChange)="schema.set($event)"></label>
+  </div>
+  <div class="fx-d__actions">
+    <button type="button" atrButton appearance="filled" (click)="regenerate()">Generar JSON</button>
+    <button type="button" atrCopyButton [text]="json()">Copiar JSON</button>
+  </div>
+  <textarea rows="10" readonly [value]="json()" style="font-family:monospace;padding:10px;"></textarea>
+</div></fx-feature-page-shell>

@@ -1,15 +1,22 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { AtralumeCopyButton } from '@osmanjimenez/atralume/copy-button';
 import { FeaturePageShellComponent } from '../../../shared/shells/feature-page-shell.component';
-import { TextTransformWorkspaceComponent } from '../../../workspace/archetypes/text-transform-workspace.component';
 import { FETCH_GENERATOR_DEFINITION } from './fetch-generator.definition';
-
+import { generateRequestCode } from './fetch-generator.logic';
 @Component({
-  selector: 'fx-feat-fetch-generator',
+  selector: 'fx-fetch-generator',
   standalone: true,
-  imports: [FeaturePageShellComponent, TextTransformWorkspaceComponent],
+  imports: [FormsModule, FeaturePageShellComponent, AtralumeCopyButton],
+  templateUrl: './fetch-generator.component.html',
+  styleUrl: './fetch-generator.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<fx-feature-page-shell [definition]="definition"><fx-text-transform-workspace [tool]="definition" /></fx-feature-page-shell>`,
 })
 export class FetchGeneratorComponent {
-  readonly definition = FETCH_GENERATOR_DEFINITION;
+  readonly def = FETCH_GENERATOR_DEFINITION;
+  readonly method = signal('POST');
+  readonly url = signal('https://api.example.com/v1/users');
+  readonly headers = signal('Content-Type: application/json\nAuthorization: Bearer YOUR_TOKEN');
+  readonly body = signal('{"name":"Ada"}');
+  readonly code = computed(() => generateRequestCode(this.method(), this.url(), this.headers(), this.body()));
 }

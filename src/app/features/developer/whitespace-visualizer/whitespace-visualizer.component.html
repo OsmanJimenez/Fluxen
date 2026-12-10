@@ -1,0 +1,5 @@
+<fx-feature-page-shell [definition]="def"><div class="fx-d">
+  <label class="fx-d__field"><span>Texto a inspeccionar</span><textarea rows="5" [ngModel]="input()" (ngModelChange)="input.set($event)"></textarea></label>
+  <div class="fx-d__box">{{ res().visible }}</div>
+  <div class="fx-d__actions"><span>Espacios: {{ res().spaces }} · Tabs: {{ res().tabs }} · NBSP: {{ res().nbsp }} · Zero-width: {{ res().zwsp }}</span><button type="button" atrCopyButton [text]="res().visible">Copiar vista</button></div>
+</div></fx-feature-page-shell>

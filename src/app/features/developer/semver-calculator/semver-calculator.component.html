@@ -1,0 +1,16 @@
+<fx-feature-page-shell [definition]="def"><div class="fx-d">
+  <div class="fx-d__grid">
+    <label class="fx-d__field"><span>Versión A</span><input type="text" [ngModel]="v1()" (ngModelChange)="v1.set($event)"></label>
+    <label class="fx-d__field"><span>Versión B</span><input type="text" [ngModel]="v2()" (ngModelChange)="v2.set($event)"></label>
+  </div>
+  @if (res().error) { <div class="fx-d__err">{{ res().error }}</div> }
+  @else {
+    <table class="fx-d__table"><tbody>
+      <tr><th>Comparación</th><td>{{ res().cmp }}</td></tr>
+      <tr><th>Next patch</th><td>{{ res().nextPatch }}</td></tr>
+      <tr><th>Next minor</th><td>{{ res().nextMinor }}</td></tr>
+      <tr><th>Next major</th><td>{{ res().nextMajor }}</td></tr>
+    </tbody></table>
+    <div class="fx-d__actions"><button type="button" atrCopyButton [text]="res().nextMinor">Copiar next minor</button></div>
+  }
+</div></fx-feature-page-shell>

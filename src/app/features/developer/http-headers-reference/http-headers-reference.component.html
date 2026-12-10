@@ -1,0 +1,4 @@
+<fx-feature-page-shell [definition]="def"><div class="fx-d">
+  <label class="fx-d__field"><span>Buscar cabecera HTTP</span><input type="text" [ngModel]="query()" (ngModelChange)="query.set($event)" placeholder="ej. Cache, CORS, Authorization"></label>
+  <table class="fx-d__table"><thead><tr><th>Cabecera</th><th>Tipo</th><th>Descripción</th></tr></thead><tbody>@for (h of items(); track h.name) { <tr><td>{{ h.name }}</td><td>{{ h.kind }}</td><td>{{ h.desc }}</td></tr> }</tbody></table>
+</div></fx-feature-page-shell>

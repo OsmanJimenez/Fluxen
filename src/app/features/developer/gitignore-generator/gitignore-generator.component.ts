@@ -1,15 +1,23 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { AtralumeCopyButton } from '@osmanjimenez/atralume/copy-button';
 import { FeaturePageShellComponent } from '../../../shared/shells/feature-page-shell.component';
-import { TextTransformWorkspaceComponent } from '../../../workspace/archetypes/text-transform-workspace.component';
 import { GITIGNORE_GENERATOR_DEFINITION } from './gitignore-generator.definition';
-
+import { combineGitignores, GITIGNORE_TEMPLATES } from './gitignore-generator.logic';
 @Component({
-  selector: 'fx-feat-gitignore-generator',
+  selector: 'fx-gitignore-generator',
   standalone: true,
-  imports: [FeaturePageShellComponent, TextTransformWorkspaceComponent],
+  imports: [FormsModule, FeaturePageShellComponent, AtralumeCopyButton],
+  templateUrl: './gitignore-generator.component.html',
+  styleUrl: './gitignore-generator.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<fx-feature-page-shell [definition]="definition"><fx-text-transform-workspace [tool]="definition" /></fx-feature-page-shell>`,
 })
 export class GitignoreGeneratorComponent {
-  readonly definition = GITIGNORE_GENERATOR_DEFINITION;
+  readonly def = GITIGNORE_GENERATOR_DEFINITION;
+  readonly keys = Object.keys(GITIGNORE_TEMPLATES);
+  readonly selected = signal<string[]>(['node', 'angular', 'ide']);
+  readonly output = computed(() => combineGitignores(this.selected()));
+  toggle(k: string) {
+    this.selected.update((arr) => arr.includes(k) ? arr.filter((x) => x !== k) : [...arr, k]);
+  }
 }

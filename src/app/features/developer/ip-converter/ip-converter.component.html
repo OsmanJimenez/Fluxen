@@ -1,0 +1,13 @@
+<fx-feature-page-shell [definition]="def"><div class="fx-d">
+  <label class="fx-d__field"><span>Dirección IPv4</span><input type="text" [ngModel]="ip()" (ngModelChange)="ip.set($event)"></label>
+  @if (res().error) { <div class="fx-d__err">{{ res().error }}</div> }
+  @else {
+    <table class="fx-d__table"><tbody>
+      <tr><th>Entero 32-bit</th><td>{{ res().integer }}</td></tr>
+      <tr><th>Hexadecimal</th><td>{{ res().hex }}</td></tr>
+      <tr><th>Binario</th><td>{{ res().binary }}</td></tr>
+      <tr><th>IPv4-mapped IPv6</th><td>{{ res().ipv6Mapped }}</td></tr>
+    </tbody></table>
+    <div class="fx-d__actions"><button type="button" atrCopyButton [text]="res().integer">Copiar entero</button></div>
+  }
+</div></fx-feature-page-shell>

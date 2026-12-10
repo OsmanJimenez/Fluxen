@@ -1,15 +1,19 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { AtralumeCopyButton } from '@osmanjimenez/atralume/copy-button';
 import { FeaturePageShellComponent } from '../../../shared/shells/feature-page-shell.component';
-import { GeneratorWorkspaceComponent } from '../../../workspace/archetypes/generator-workspace.component';
 import { COLOR_TOOLS_DEFINITION } from './color-tools.definition';
-
+import { convertHexColor } from './color-tools.logic';
 @Component({
-  selector: 'fx-feat-color-tools',
+  selector: 'fx-color-tools',
   standalone: true,
-  imports: [FeaturePageShellComponent, GeneratorWorkspaceComponent],
+  imports: [FormsModule, FeaturePageShellComponent, AtralumeCopyButton],
+  templateUrl: './color-tools.component.html',
+  styleUrl: './color-tools.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<fx-feature-page-shell [definition]="definition"><fx-generator-workspace [tool]="definition" /></fx-feature-page-shell>`,
 })
 export class ColorToolsComponent {
-  readonly definition = COLOR_TOOLS_DEFINITION;
+  readonly def = COLOR_TOOLS_DEFINITION;
+  readonly hex = signal('#3B82F6');
+  readonly color = computed(() => convertHexColor(this.hex()));
 }

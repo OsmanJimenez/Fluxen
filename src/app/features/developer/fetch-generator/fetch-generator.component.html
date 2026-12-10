@@ -1,0 +1,12 @@
+<fx-feature-page-shell [definition]="def"><div class="fx-d">
+  <div class="fx-d__grid">
+    <label class="fx-d__field"><span>Método</span><select [ngModel]="method()" (ngModelChange)="method.set($event)"><option>GET</option><option>POST</option><option>PUT</option><option>PATCH</option><option>DELETE</option></select></label>
+    <label class="fx-d__field"><span>URL</span><input type="url" [ngModel]="url()" (ngModelChange)="url.set($event)"></label>
+  </div>
+  <div class="fx-d__grid">
+    <label class="fx-d__field"><span>Headers (Clave: Valor)</span><textarea rows="4" [ngModel]="headers()" (ngModelChange)="headers.set($event)"></textarea></label>
+    <label class="fx-d__field"><span>Body</span><textarea rows="4" [ngModel]="body()" (ngModelChange)="body.set($event)"></textarea></label>
+  </div>
+  <label class="fx-d__field"><span>Código generado</span><textarea rows="7" readonly [value]="code()"></textarea></label>
+  <div class="fx-d__actions"><button type="button" atrCopyButton [text]="code()">Copiar código</button></div>
+</div></fx-feature-page-shell>

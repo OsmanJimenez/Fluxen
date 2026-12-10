@@ -1,15 +1,20 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { AtralumeCopyButton } from '@osmanjimenez/atralume/copy-button';
 import { FeaturePageShellComponent } from '../../../shared/shells/feature-page-shell.component';
-import { GeneratorWorkspaceComponent } from '../../../workspace/archetypes/generator-workspace.component';
 import { CLAMP_GENERATOR_DEFINITION } from './clamp-generator.definition';
-
+import { buildCssClamp } from './clamp-generator.logic';
 @Component({
-  selector: 'fx-feat-clamp-generator',
+  selector: 'fx-clamp-generator',
   standalone: true,
-  imports: [FeaturePageShellComponent, GeneratorWorkspaceComponent],
+  imports: [FormsModule, FeaturePageShellComponent, AtralumeCopyButton],
+  templateUrl: './clamp-generator.component.html',
+  styleUrl: './clamp-generator.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<fx-feature-page-shell [definition]="definition"><fx-generator-workspace [tool]="definition" /></fx-feature-page-shell>`,
 })
 export class ClampGeneratorComponent {
-  readonly definition = CLAMP_GENERATOR_DEFINITION;
+  readonly def = CLAMP_GENERATOR_DEFINITION;
+  readonly minPx = signal(16); readonly maxPx = signal(32);
+  readonly minVw = signal(375); readonly maxVw = signal(1440);
+  readonly css = computed(() => buildCssClamp(this.minPx(), this.maxPx(), this.minVw(), this.maxVw()));
 }

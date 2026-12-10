@@ -1,0 +1,11 @@
+<fx-feature-page-shell [definition]="def"><div class="fx-d">
+  <div class="fx-d__actions">
+    <button type="button" atrButton [appearance]="mode() === 'pretty' ? 'filled' : 'tonal'" size="small" (click)="mode.set('pretty')">Formatear</button>
+    <button type="button" atrButton [appearance]="mode() === 'minify' ? 'filled' : 'tonal'" size="small" (click)="mode.set('minify')">Minificar</button>
+  </div>
+  <div class="fx-d__grid">
+    <label class="fx-d__field"><span>XML</span><textarea rows="8" [ngModel]="input()" (ngModelChange)="input.set($event)"></textarea></label>
+    <label class="fx-d__field"><span>Salida</span><textarea rows="8" readonly [value]="output()"></textarea></label>
+  </div>
+  <div class="fx-d__actions"><button type="button" atrCopyButton [text]="output()">Copiar XML</button></div>
+</div></fx-feature-page-shell>

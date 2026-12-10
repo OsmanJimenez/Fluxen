@@ -1,5 +1,3 @@
-# `ip-range-to-cidr`
+# IP Range to CIDR (`ip-range-to-cidr`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
-
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+Calcula el conjunto mínimo de bloques CIDR IPv4 que cubren exactamente un rango [inicio, fin].

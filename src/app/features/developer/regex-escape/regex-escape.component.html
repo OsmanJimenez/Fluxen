@@ -1,0 +1,7 @@
+<fx-feature-page-shell [definition]="def"><div class="fx-d">
+  <div class="fx-d__grid">
+    <label class="fx-d__field"><span>Texto literal</span><textarea rows="5" [ngModel]="input()" (ngModelChange)="input.set($event)"></textarea></label>
+    <label class="fx-d__field"><span>Escapado para RegExp</span><textarea rows="5" readonly [value]="escaped()"></textarea></label>
+  </div>
+  <div class="fx-d__actions"><button type="button" atrCopyButton [text]="escaped()">Copiar</button></div>
+</div></fx-feature-page-shell>

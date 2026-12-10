@@ -1,0 +1,7 @@
+<fx-feature-page-shell [definition]="def"><div class="fx-d">
+  <div class="fx-d__grid">
+    <label class="fx-d__field"><span>Entrada</span><textarea rows="8" [ngModel]="input()" (ngModelChange)="input.set($event)"></textarea></label>
+    <label class="fx-d__field"><span>Salida</span><textarea rows="8" readonly [value]="output()"></textarea></label>
+  </div>
+  <div class="fx-d__actions"><button type="button" atrCopyButton [text]="output()">Copiar resultado</button></div>
+</div></fx-feature-page-shell>

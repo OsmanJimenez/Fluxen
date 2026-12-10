@@ -1,15 +1,21 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { AtralumeCopyButton } from '@osmanjimenez/atralume/copy-button';
 import { FeaturePageShellComponent } from '../../../shared/shells/feature-page-shell.component';
-import { TextTransformWorkspaceComponent } from '../../../workspace/archetypes/text-transform-workspace.component';
 import { REGEX_TESTER_DEFINITION } from './regex-tester.definition';
-
+import { testRegex } from './regex-tester.logic';
 @Component({
-  selector: 'fx-feat-regex-tester',
+  selector: 'fx-regex-tester',
   standalone: true,
-  imports: [FeaturePageShellComponent, TextTransformWorkspaceComponent],
+  imports: [FormsModule, FeaturePageShellComponent, AtralumeCopyButton],
+  templateUrl: './regex-tester.component.html',
+  styleUrl: './regex-tester.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<fx-feature-page-shell [definition]="definition"><fx-text-transform-workspace [tool]="definition" /></fx-feature-page-shell>`,
 })
 export class RegexTesterComponent {
-  readonly definition = REGEX_TESTER_DEFINITION;
+  readonly def = REGEX_TESTER_DEFINITION;
+  readonly pattern = signal('(\\w+)@([\\w.-]+)');
+  readonly flags = signal('gi');
+  readonly text = signal('Contact: ada@fluxen.dev or team@orbit.dev');
+  readonly res = computed(() => testRegex(this.pattern(), this.flags(), this.text()));
 }

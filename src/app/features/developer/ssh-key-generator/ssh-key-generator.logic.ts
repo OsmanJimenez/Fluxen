@@ -1,0 +1,2 @@
+import { generateEcdsaKeyPair } from '../../../infrastructure/developer/crypto-dev-helpers';
+export async function createAsymmetricKeyPair(curve: 'P-256' | 'P-384' = 'P-256') { return generateEcdsaKeyPair(curve); }

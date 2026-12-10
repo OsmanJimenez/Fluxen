@@ -1,15 +1,21 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { AtralumeCopyButton } from '@osmanjimenez/atralume/copy-button';
 import { FeaturePageShellComponent } from '../../../shared/shells/feature-page-shell.component';
-import { TextTransformWorkspaceComponent } from '../../../workspace/archetypes/text-transform-workspace.component';
 import { HTML_PLAYGROUND_DEFINITION } from './html-playground.definition';
-
+import { buildSandboxHtmlDoc } from './html-playground.logic';
 @Component({
-  selector: 'fx-feat-html-playground',
+  selector: 'fx-html-playground',
   standalone: true,
-  imports: [FeaturePageShellComponent, TextTransformWorkspaceComponent],
+  imports: [FormsModule, FeaturePageShellComponent, AtralumeCopyButton],
+  templateUrl: './html-playground.component.html',
+  styleUrl: './html-playground.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<fx-feature-page-shell [definition]="definition"><fx-text-transform-workspace [tool]="definition" /></fx-feature-page-shell>`,
 })
 export class HtmlPlaygroundComponent {
-  readonly definition = HTML_PLAYGROUND_DEFINITION;
+  readonly def = HTML_PLAYGROUND_DEFINITION;
+  readonly html = signal('<button id="btn">Contar: 0</button>');
+  readonly css = signal('button { padding: 10px 16px; border-radius: 8px; cursor: pointer; }');
+  readonly js = signal('let n = 0; const b = document.getElementById("btn"); b.onclick = () => { b.textContent = "Contar: " + (++n); };');
+  readonly srcdoc = computed(() => buildSandboxHtmlDoc(this.html(), this.css(), this.js()));
 }

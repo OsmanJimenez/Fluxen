@@ -1,0 +1,2 @@
+import { splitIdentifierWords } from '../../../infrastructure/developer/encoding-helpers';
+export function toPascalCase(t: string): string { return splitIdentifierWords(t).map((s) => s[0].toUpperCase() + s.slice(1).toLowerCase()).join(''); }

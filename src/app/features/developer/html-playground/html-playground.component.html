@@ -1,0 +1,9 @@
+<fx-feature-page-shell [definition]="def"><div class="fx-d">
+  <div class="fx-d__grid">
+    <label class="fx-d__field"><span>HTML</span><textarea rows="5" [ngModel]="html()" (ngModelChange)="html.set($event)"></textarea></label>
+    <label class="fx-d__field"><span>CSS</span><textarea rows="5" [ngModel]="css()" (ngModelChange)="css.set($event)"></textarea></label>
+    <label class="fx-d__field"><span>JavaScript</span><textarea rows="5" [ngModel]="js()" (ngModelChange)="js.set($event)"></textarea></label>
+  </div>
+  <iframe class="fx-d__frame" sandbox="allow-scripts" [attr.srcdoc]="srcdoc()" title="HTML/CSS/JS Sandbox"></iframe>
+  <div class="fx-d__actions"><button type="button" atrCopyButton [text]="srcdoc()">Copiar HTML completo</button></div>
+</div></fx-feature-page-shell>

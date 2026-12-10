@@ -1,0 +1,13 @@
+<fx-feature-page-shell [definition]="def"><div class="fx-d">
+  <div class="fx-d__actions">
+    <input type="text" [ngModel]="input()" (ngModelChange)="input.set($event)" style="flex:1;padding:8px 10px;font-family:monospace;">
+    <button type="button" atrButton appearance="tonal" size="small" (click)="setNow()">Ahora</button>
+  </div>
+  <table class="fx-d__table"><tbody>
+    <tr><th>Unix (seg)</th><td>{{ res().unixSec }}</td></tr>
+    <tr><th>Unix (ms)</th><td>{{ res().unixMs }}</td></tr>
+    <tr><th>ISO 8601</th><td>{{ res().iso }}</td></tr>
+    <tr><th>UTC</th><td>{{ res().utc }}</td></tr>
+  </tbody></table>
+  <div class="fx-d__actions"><button type="button" atrCopyButton [text]="res().iso">Copiar ISO</button></div>
+</div></fx-feature-page-shell>

@@ -1,0 +1,1 @@
+export function decodeUrlText(s: string): string { return decodeURIComponent(s); }

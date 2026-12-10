@@ -1,15 +1,19 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { FeaturePageShellComponent } from '../../../shared/shells/feature-page-shell.component';
-import { TextTransformWorkspaceComponent } from '../../../workspace/archetypes/text-transform-workspace.component';
-import { SEMVER_PARSER_DEFINITION } from './semver-parser.definition';
+import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
+import { FormsModule } from '@angular/forms';
 
+import { FeaturePageShellComponent } from '../../../shared/shells/feature-page-shell.component';
+import { SEMVER_PARSER_DEFINITION } from './semver-parser.definition';
+import { inspectSemVer } from './semver-parser.logic';
 @Component({
-  selector: 'fx-feat-semver-parser',
+  selector: 'fx-semver-parser',
   standalone: true,
-  imports: [FeaturePageShellComponent, TextTransformWorkspaceComponent],
+  imports: [FormsModule, FeaturePageShellComponent],
+  templateUrl: './semver-parser.component.html',
+  styleUrl: './semver-parser.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<fx-feature-page-shell [definition]="definition"><fx-text-transform-workspace [tool]="definition" /></fx-feature-page-shell>`,
 })
 export class SemverParserComponent {
-  readonly definition = SEMVER_PARSER_DEFINITION;
+  readonly def = SEMVER_PARSER_DEFINITION;
+  readonly input = signal('v3.14.2-rc.1+build.2026');
+  readonly parsed = computed(() => inspectSemVer(this.input()));
 }

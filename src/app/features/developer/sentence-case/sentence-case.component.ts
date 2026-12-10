@@ -1,15 +1,24 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { AtralumeButton } from '@osmanjimenez/atralume/button';
+import { AtralumeCopyButton } from '@osmanjimenez/atralume/copy-button';
 import { FeaturePageShellComponent } from '../../../shared/shells/feature-page-shell.component';
-import { TextTransformWorkspaceComponent } from '../../../workspace/archetypes/text-transform-workspace.component';
 import { SENTENCE_CASE_DEFINITION } from './sentence-case.definition';
-
+import { toSentenceCase } from './sentence-case.logic';
 @Component({
-  selector: 'fx-feat-sentence-case',
+  selector: 'fx-sentence-case',
   standalone: true,
-  imports: [FeaturePageShellComponent, TextTransformWorkspaceComponent],
+  imports: [FormsModule, FeaturePageShellComponent, AtralumeButton, AtralumeCopyButton],
+  templateUrl: './sentence-case.component.html',
+  styleUrl: './sentence-case.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<fx-feature-page-shell [definition]="definition"><fx-text-transform-workspace [tool]="definition" /></fx-feature-page-shell>`,
 })
 export class SentenceCaseComponent {
-  readonly definition = SENTENCE_CASE_DEFINITION;
+  readonly def = SENTENCE_CASE_DEFINITION;
+  readonly input = signal("HELLO WORLD. SECOND LINE!");
+  readonly state = computed(() => {
+    try { return { out: toSentenceCase(this.input()), error: null as string | null }; }
+    catch (e) { return { out: '', error: e instanceof Error ? e.message : 'Error de transformación' }; }
+  });
+  clear() { this.input.set(''); }
 }

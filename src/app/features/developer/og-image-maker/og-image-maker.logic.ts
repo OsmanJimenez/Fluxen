@@ -1,0 +1,4 @@
+export function renderOgSvg(title: string, subtitle: string, bg: string, accent: string): string {
+  const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630"><rect width="1200" height="630" fill="${bg}"/><rect x="64" y="64" width="120" height="10" rx="5" fill="${accent}"/><text x="64" y="250" fill="#ffffff" font-family="system-ui,sans-serif" font-size="68" font-weight="800">${esc(title)}</text><text x="64" y="340" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="34">${esc(subtitle)}</text></svg>`;
+}

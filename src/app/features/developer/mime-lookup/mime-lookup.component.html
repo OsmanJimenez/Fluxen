@@ -1,0 +1,4 @@
+<fx-feature-page-shell [definition]="def"><div class="fx-d">
+  <label class="fx-d__field"><span>Buscar extensión o tipo MIME</span><input type="text" [ngModel]="query()" (ngModelChange)="query.set($event)" placeholder="ej. webp, application/pdf"></label>
+  <table class="fx-d__table"><thead><tr><th>Extensión</th><th>Tipo MIME</th><th></th></tr></thead><tbody>@for (m of items(); track m.ext) { <tr><td>.{{ m.ext }}</td><td>{{ m.mime }}</td><td><button type="button" atrCopyButton [text]="m.mime">Copiar</button></td></tr> }</tbody></table>
+</div></fx-feature-page-shell>

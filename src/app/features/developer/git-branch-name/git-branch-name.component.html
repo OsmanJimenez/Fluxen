@@ -1,0 +1,9 @@
+<fx-feature-page-shell [definition]="def"><div class="fx-d">
+  <div class="fx-d__grid">
+    <label class="fx-d__field"><span>Tipo</span><select [ngModel]="prefix()" (ngModelChange)="prefix.set($event)"><option>feat</option><option>fix</option><option>chore</option><option>refactor</option><option>hotfix</option></select></label>
+    <label class="fx-d__field"><span>Ticket</span><input type="text" [ngModel]="ticket()" (ngModelChange)="ticket.set($event)"></label>
+    <label class="fx-d__field"><span>Descripción</span><input type="text" [ngModel]="title()" (ngModelChange)="title.set($event)"></label>
+  </div>
+  <label class="fx-d__field"><span>Nombre de rama</span><input type="text" readonly [value]="branch()"></label>
+  <div class="fx-d__actions"><button type="button" atrCopyButton [text]="'git checkout -b ' + branch()">Copiar git checkout -b</button></div>
+</div></fx-feature-page-shell>

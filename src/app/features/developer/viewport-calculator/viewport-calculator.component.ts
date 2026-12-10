@@ -1,15 +1,19 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { FeaturePageShellComponent } from '../../../shared/shells/feature-page-shell.component';
-import { CalculatorWorkspaceComponent } from '../../../workspace/archetypes/calculator-workspace.component';
-import { VIEWPORT_CALCULATOR_DEFINITION } from './viewport-calculator.definition';
+import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
+import { FormsModule } from '@angular/forms';
 
+import { FeaturePageShellComponent } from '../../../shared/shells/feature-page-shell.component';
+import { VIEWPORT_CALCULATOR_DEFINITION } from './viewport-calculator.definition';
+import { computeViewportUnits } from './viewport-calculator.logic';
 @Component({
-  selector: 'fx-feat-viewport-calculator',
+  selector: 'fx-viewport-calculator',
   standalone: true,
-  imports: [FeaturePageShellComponent, CalculatorWorkspaceComponent],
+  imports: [FormsModule, FeaturePageShellComponent],
+  templateUrl: './viewport-calculator.component.html',
+  styleUrl: './viewport-calculator.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<fx-feature-page-shell [definition]="definition"><fx-calculator-workspace [tool]="definition" /></fx-feature-page-shell>`,
 })
 export class ViewportCalculatorComponent {
-  readonly definition = VIEWPORT_CALCULATOR_DEFINITION;
+  readonly def = VIEWPORT_CALCULATOR_DEFINITION;
+  readonly px = signal(144); readonly width = signal(1440); readonly height = signal(900);
+  readonly res = computed(() => computeViewportUnits(this.px(), this.width(), this.height()));
 }

@@ -1,0 +1,4 @@
+<fx-feature-page-shell [definition]="def"><div class="fx-d">
+  <label class="fx-d__field"><span>Documento XML</span><textarea rows="8" [ngModel]="input()" (ngModelChange)="input.set($event)"></textarea></label>
+  <div class="fx-d__box">{{ res().valid ? 'XML bien formado (' + res().tagCount + ' etiquetas)' : 'Error: ' + res().error }}</div>
+</div></fx-feature-page-shell>

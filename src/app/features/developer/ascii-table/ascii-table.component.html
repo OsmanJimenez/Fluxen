@@ -1,0 +1,4 @@
+<fx-feature-page-shell [definition]="def"><div class="fx-d">
+  <label class="fx-d__field"><span>Filtrar por decimal, hex o carácter</span><input type="text" [ngModel]="query()" (ngModelChange)="query.set($event)" placeholder="ej. 65, 41, A, TAB"></label>
+  <table class="fx-d__table"><thead><tr><th>Dec</th><th>Hex</th><th>Oct</th><th>Bin</th><th>Carácter</th></tr></thead><tbody>@for (r of rows(); track r.dec) { <tr><td>{{ r.dec }}</td><td>0x{{ r.hex }}</td><td>{{ r.oct }}</td><td>{{ r.bin }}</td><td>{{ r.repr }}</td></tr> }</tbody></table>
+</div></fx-feature-page-shell>

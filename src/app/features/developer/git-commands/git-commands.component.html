@@ -1,0 +1,4 @@
+<fx-feature-page-shell [definition]="def"><div class="fx-d">
+  <label class="fx-d__field"><span>Buscar receta Git</span><input type="text" [ngModel]="query()" (ngModelChange)="query.set($event)" placeholder="ej. undo, stash, rebase, reflog"></label>
+  <table class="fx-d__table"><thead><tr><th>Objetivo</th><th>Comando</th><th></th></tr></thead><tbody>@for (r of items(); track r.cmd) { <tr><td>{{ r.task }}</td><td><code>{{ r.cmd }}</code></td><td><button type="button" atrCopyButton [text]="r.cmd">Copiar</button></td></tr> }</tbody></table>
+</div></fx-feature-page-shell>

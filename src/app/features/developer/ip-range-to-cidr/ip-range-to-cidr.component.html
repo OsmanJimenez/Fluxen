@@ -1,0 +1,11 @@
+<fx-feature-page-shell [definition]="def"><div class="fx-d">
+  <div class="fx-d__grid">
+    <label class="fx-d__field"><span>IP inicial</span><input type="text" [ngModel]="startIp()" (ngModelChange)="startIp.set($event)"></label>
+    <label class="fx-d__field"><span>IP final</span><input type="text" [ngModel]="endIp()" (ngModelChange)="endIp.set($event)"></label>
+  </div>
+  @if (res().error) { <div class="fx-d__err">{{ res().error }}</div> }
+  @else {
+    <textarea rows="5" readonly [value]="copyText()" style="font-family:monospace;padding:10px;"></textarea>
+    <div class="fx-d__actions"><button type="button" atrCopyButton [text]="copyText()">Copiar bloques CIDR</button></div>
+  }
+</div></fx-feature-page-shell>

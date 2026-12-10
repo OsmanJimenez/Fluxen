@@ -1,0 +1,9 @@
+<fx-feature-page-shell [definition]="def"><div class="fx-d">
+  <label class="fx-d__field"><span>Cadena User-Agent</span><textarea rows="3" [ngModel]="ua()" (ngModelChange)="ua.set($event)"></textarea></label>
+  <table class="fx-d__table"><tbody>
+    <tr><th>Navegador</th><td>{{ parsed().browser }}</td></tr>
+    <tr><th>Motor</th><td>{{ parsed().engine }}</td></tr>
+    <tr><th>Sistema Operativo</th><td>{{ parsed().os }}</td></tr>
+    <tr><th>Dispositivo</th><td>{{ parsed().device }}</td></tr>
+  </tbody></table>
+</div></fx-feature-page-shell>

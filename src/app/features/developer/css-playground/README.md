@@ -1,5 +1,3 @@
-# `css-playground`
+# CSS Playground (`css-playground`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
-
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+Prueba reglas CSS sobre HTML en vivo dentro de un `iframe` aislado con atributo `sandbox`.

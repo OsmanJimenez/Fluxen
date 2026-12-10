@@ -1,0 +1,18 @@
+<fx-feature-page-shell [definition]="def"><div class="fx-d">
+  <div class="fx-d__notice">Conexión externa explícita: al pulsar «Enviar solicitud», tu navegador realiza una petición directa <code>fetch()</code> al servidor destino sin proxies intermedios (sujeta a políticas CORS del servidor).</div>
+  <div class="fx-d__grid">
+    <label class="fx-d__field"><span>Método</span><select [ngModel]="method()" (ngModelChange)="method.set($event)"><option>GET</option><option>POST</option><option>PUT</option><option>PATCH</option><option>DELETE</option></select></label>
+    <label class="fx-d__field"><span>URL destino</span><input type="url" [ngModel]="url()" (ngModelChange)="url.set($event)"></label>
+  </div>
+  <div class="fx-d__grid">
+    <label class="fx-d__field"><span>Headers (Clave: Valor)</span><textarea rows="3" [ngModel]="headersRaw()" (ngModelChange)="headersRaw.set($event)"></textarea></label>
+    <label class="fx-d__field"><span>Body (POST/PUT/PATCH)</span><textarea rows="3" [ngModel]="body()" (ngModelChange)="body.set($event)"></textarea></label>
+  </div>
+  <div class="fx-d__actions">
+    <button type="button" atrButton appearance="filled" [disabled]="loading()" (click)="send()">{{ loading() ? 'Enviando...' : 'Enviar solicitud' }}</button>
+    @if (status()) { <span>Estado: <strong>{{ status() }}</strong></span> }
+    @if (responseBody()) { <button type="button" atrCopyButton [text]="responseBody()">Copiar respuesta</button> }
+  </div>
+  @if (error()) { <div class="fx-d__err">{{ error() }}</div> }
+  <label class="fx-d__field"><span>Respuesta</span><textarea rows="8" readonly [value]="responseBody()"></textarea></label>
+</div></fx-feature-page-shell>

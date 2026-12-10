@@ -1,0 +1,2 @@
+import { hexToBytes } from '../../../infrastructure/developer/encoding-helpers';
+export function decodeHexUtf8(raw: string): string { return raw.trim() ? new TextDecoder().decode(hexToBytes(raw)) : ''; }

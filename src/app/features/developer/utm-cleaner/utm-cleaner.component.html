@@ -1,0 +1,5 @@
+<fx-feature-page-shell [definition]="def"><div class="fx-d">
+  <label class="fx-d__field"><span>URL con parámetros UTM</span><input type="url" [ngModel]="input()" (ngModelChange)="input.set($event)"></label>
+  <label class="fx-d__field"><span>URL limpia</span><input type="text" readonly [value]="cleaned()"></label>
+  <div class="fx-d__actions"><button type="button" atrCopyButton [text]="cleaned()">Copiar URL limpia</button></div>
+</div></fx-feature-page-shell>

@@ -1,0 +1,4 @@
+<fx-feature-page-shell [definition]="def"><div class="fx-d">
+  <table class="fx-d__table"><tbody>@for (r of rows(); track r.label) { <tr><th>{{ r.label }}</th><td>{{ r.value }}</td></tr> }</tbody></table>
+  <div class="fx-d__actions"><button type="button" atrCopyButton [text]="reportText()">Copiar diagnóstico</button></div>
+</div></fx-feature-page-shell>

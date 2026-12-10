@@ -1,15 +1,21 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { AtralumeCopyButton } from '@osmanjimenez/atralume/copy-button';
 import { FeaturePageShellComponent } from '../../../shared/shells/feature-page-shell.component';
-import { CalculatorWorkspaceComponent } from '../../../workspace/archetypes/calculator-workspace.component';
 import { NUMBER_BASE_CONVERTER_DEFINITION } from './number-base-converter.definition';
-
+import { convertNumberBases } from './number-base-converter.logic';
 @Component({
-  selector: 'fx-feat-number-base-converter',
+  selector: 'fx-number-base-converter',
   standalone: true,
-  imports: [FeaturePageShellComponent, CalculatorWorkspaceComponent],
+  imports: [FormsModule, FeaturePageShellComponent, AtralumeCopyButton],
+  templateUrl: './number-base-converter.component.html',
+  styleUrl: './number-base-converter.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<fx-feature-page-shell [definition]="definition"><fx-calculator-workspace [tool]="definition" /></fx-feature-page-shell>`,
 })
 export class NumberBaseConverterComponent {
-  readonly definition = NUMBER_BASE_CONVERTER_DEFINITION;
+  readonly def = NUMBER_BASE_CONVERTER_DEFINITION;
+  readonly value = signal('255');
+  readonly fromBase = signal(10);
+  readonly toBase = signal(16);
+  readonly res = computed(() => convertNumberBases(this.value(), this.fromBase(), this.toBase()));
 }

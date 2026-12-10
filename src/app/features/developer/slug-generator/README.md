@@ -1,5 +1,8 @@
-# `slug-generator`
+# Slug Generator (`slug-generator`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Convierte texto a formato Slug Generator localmente.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Arquitectura
+- `slug-generator.logic.ts`: función pura `generateUrlSlug` 100% local.
+- `slug-generator.component.{ts,html,scss}`: editor interactivo entrada/salida con Angular Signals y Atralume.
+- `slug-generator.spec.ts`: prueba semántica determinista.

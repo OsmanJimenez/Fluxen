@@ -1,5 +1,3 @@
-# `utm-cleaner`
+# UTM Cleaner (`utm-cleaner`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
-
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+Elimina exclusivamente los parámetros `utm_*` de una URL conservando los demás parámetros y fragmentos.

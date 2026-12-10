@@ -1,15 +1,19 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { AtralumeCopyButton } from '@osmanjimenez/atralume/copy-button';
 import { FeaturePageShellComponent } from '../../../shared/shells/feature-page-shell.component';
-import { TextTransformWorkspaceComponent } from '../../../workspace/archetypes/text-transform-workspace.component';
 import { HTML_FORMATTER_DEFINITION } from './html-formatter.definition';
-
+import { formatHtml } from './html-formatter.logic';
 @Component({
-  selector: 'fx-feat-html-formatter',
+  selector: 'fx-html-formatter',
   standalone: true,
-  imports: [FeaturePageShellComponent, TextTransformWorkspaceComponent],
+  imports: [FormsModule, FeaturePageShellComponent, AtralumeCopyButton],
+  templateUrl: './html-formatter.component.html',
+  styleUrl: './html-formatter.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<fx-feature-page-shell [definition]="definition"><fx-text-transform-workspace [tool]="definition" /></fx-feature-page-shell>`,
 })
 export class HtmlFormatterComponent {
-  readonly definition = HTML_FORMATTER_DEFINITION;
+  readonly def = HTML_FORMATTER_DEFINITION;
+  readonly input = signal("<div><h1>Hola</h1><p>Mundo</p></div>");
+  readonly output = computed(() => formatHtml(this.input()));
 }

@@ -1,0 +1,8 @@
+<fx-feature-page-shell [definition]="def"><div class="fx-d">
+  <div class="fx-d__grid">
+    <label class="fx-d__field"><span>Píxeles (px)</span><input type="number" [ngModel]="px()" (ngModelChange)="px.set(+$event)"></label>
+    <label class="fx-d__field"><span>Raíz (px)</span><input type="number" min="1" [ngModel]="root()" (ngModelChange)="root.set(+$event)"></label>
+  </div>
+  <div class="fx-d__box">{{ px() }}px = {{ res().cssRem }}</div>
+  <div class="fx-d__actions"><button type="button" atrCopyButton [text]="res().cssRem">Copiar rem</button></div>
+</div></fx-feature-page-shell>

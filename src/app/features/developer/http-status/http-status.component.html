@@ -1,0 +1,4 @@
+<fx-feature-page-shell [definition]="def"><div class="fx-d">
+  <label class="fx-d__field"><span>Buscar código HTTP</span><input type="text" [ngModel]="query()" (ngModelChange)="query.set($event)" placeholder="ej. 404, 429, Timeout"></label>
+  <table class="fx-d__table"><thead><tr><th>Código</th><th>Nombre</th><th>Uso</th></tr></thead><tbody>@for (s of items(); track s.code) { <tr><td>{{ s.code }}</td><td>{{ s.text }}</td><td>{{ s.desc }}</td></tr> }</tbody></table>
+</div></fx-feature-page-shell>

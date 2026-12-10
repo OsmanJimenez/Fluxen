@@ -1,0 +1,2 @@
+import { splitIdentifierWords } from '../../../infrastructure/developer/encoding-helpers';
+export function toConstantCase(t: string): string { return splitIdentifierWords(t).map((s) => s.toUpperCase()).join('_'); }

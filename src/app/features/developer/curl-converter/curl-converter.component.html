@@ -1,0 +1,8 @@
+<fx-feature-page-shell [definition]="def"><div class="fx-d">
+  <label class="fx-d__field"><span>Destino</span><select [ngModel]="target()" (ngModelChange)="target.set($event)"><option value="fetch">JavaScript fetch()</option><option value="axios">Axios</option><option value="python">Python requests</option><option value="httpie">HTTPie</option></select></label>
+  <div class="fx-d__grid">
+    <label class="fx-d__field"><span>Comando cURL</span><textarea rows="6" [ngModel]="curl()" (ngModelChange)="curl.set($event)"></textarea></label>
+    <label class="fx-d__field"><span>Código convertido</span><textarea rows="6" readonly [value]="out()"></textarea></label>
+  </div>
+  <div class="fx-d__actions"><button type="button" atrCopyButton [text]="out()">Copiar código</button></div>
+</div></fx-feature-page-shell>

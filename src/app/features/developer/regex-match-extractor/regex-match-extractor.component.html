@@ -1,0 +1,12 @@
+<fx-feature-page-shell [definition]="def"><div class="fx-d">
+  <div class="fx-d__grid">
+    <label class="fx-d__field"><span>Patrón RegExp</span><input type="text" [ngModel]="pattern()" (ngModelChange)="pattern.set($event)"></label>
+    <label class="fx-d__field"><span>Flags</span><input type="text" [ngModel]="flags()" (ngModelChange)="flags.set($event)"></label>
+  </div>
+  <div class="fx-d__grid">
+    <label class="fx-d__field"><span>Texto</span><textarea rows="6" [ngModel]="text()" (ngModelChange)="text.set($event)"></textarea></label>
+    <label class="fx-d__field"><span>Coincidencias ({{ res().matches.length }})</span><textarea rows="6" readonly [value]="output()"></textarea></label>
+  </div>
+  @if (res().error) { <div class="fx-d__err">{{ res().error }}</div> }
+  <div class="fx-d__actions"><button type="button" atrCopyButton [text]="output()">Copiar coincidencias</button></div>
+</div></fx-feature-page-shell>

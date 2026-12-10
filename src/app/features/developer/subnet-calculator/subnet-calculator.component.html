@@ -1,0 +1,14 @@
+<fx-feature-page-shell [definition]="def"><div class="fx-d">
+  <label class="fx-d__field"><span>Bloque CIDR IPv4</span><input type="text" [ngModel]="cidr()" (ngModelChange)="cidr.set($event)"></label>
+  @if (res().error) { <div class="fx-d__err">{{ res().error }}</div> }
+  @else if (res().info; as i) {
+    <table class="fx-d__table"><tbody>
+      <tr><th>Red</th><td>{{ i.network }}/{{ i.prefix }}</td></tr>
+      <tr><th>Máscara</th><td>{{ i.mask }} (Wildcard: {{ i.wildcard }})</td></tr>
+      <tr><th>Broadcast</th><td>{{ i.broadcast }}</td></tr>
+      <tr><th>Rango de hosts</th><td>{{ i.firstHost }} – {{ i.lastHost }}</td></tr>
+      <tr><th>Hosts utilizables</th><td>{{ i.usableHosts }} (Total: {{ i.totalHosts }})</td></tr>
+    </tbody></table>
+    <div class="fx-d__actions"><button type="button" atrCopyButton [text]="i.cidr">Copiar CIDR</button></div>
+  }
+</div></fx-feature-page-shell>

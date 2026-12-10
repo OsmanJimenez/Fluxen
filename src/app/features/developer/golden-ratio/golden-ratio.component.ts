@@ -1,15 +1,19 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { AtralumeCopyButton } from '@osmanjimenez/atralume/copy-button';
 import { FeaturePageShellComponent } from '../../../shared/shells/feature-page-shell.component';
-import { CalculatorWorkspaceComponent } from '../../../workspace/archetypes/calculator-workspace.component';
 import { GOLDEN_RATIO_DEFINITION } from './golden-ratio.definition';
-
+import { computeGoldenScale } from './golden-ratio.logic';
 @Component({
-  selector: 'fx-feat-golden-ratio',
+  selector: 'fx-golden-ratio',
   standalone: true,
-  imports: [FeaturePageShellComponent, CalculatorWorkspaceComponent],
+  imports: [FormsModule, FeaturePageShellComponent, AtralumeCopyButton],
+  templateUrl: './golden-ratio.component.html',
+  styleUrl: './golden-ratio.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<fx-feature-page-shell [definition]="definition"><fx-calculator-workspace [tool]="definition" /></fx-feature-page-shell>`,
 })
 export class GoldenRatioComponent {
-  readonly definition = GOLDEN_RATIO_DEFINITION;
+  readonly def = GOLDEN_RATIO_DEFINITION;
+  readonly base = signal(16);
+  readonly res = computed(() => computeGoldenScale(this.base()));
 }

@@ -1,0 +1,6 @@
+<fx-feature-page-shell [definition]="def"><div class="fx-d">
+  <label class="fx-d__field"><span>URL base (opcional)</span><input type="text" [ngModel]="baseUrl()" (ngModelChange)="baseUrl.set($event)"></label>
+  <label class="fx-d__field"><span>Parámetros clave=valor (uno por línea)</span><textarea rows="5" [ngModel]="pairs()" (ngModelChange)="pairs.set($event)"></textarea></label>
+  <label class="fx-d__field"><span>URL resultante</span><input type="text" readonly [value]="result()"></label>
+  <div class="fx-d__actions"><button type="button" atrCopyButton [text]="result()">Copiar URL</button></div>
+</div></fx-feature-page-shell>

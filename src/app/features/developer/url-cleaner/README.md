@@ -1,5 +1,8 @@
-# `url-cleaner`
+# URL Cleaner (`url-cleaner`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Elimina parámetros de rastreo (utm_*, fbclid, gclid, msclkid, ref, mc_cid) preservando el resto de la URL.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Arquitectura
+- `url-cleaner.logic.ts`: función pura `cleanTrackingUrl` 100% local.
+- `url-cleaner.component.{ts,html,scss}`: editor interactivo entrada/salida con Angular Signals y Atralume.
+- `url-cleaner.spec.ts`: prueba semántica determinista.

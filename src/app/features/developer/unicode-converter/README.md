@@ -1,5 +1,8 @@
-# `unicode-converter`
+# Unicode Escape Converter (`unicode-converter`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Convierte texto a secuencias de escape \uXXXX / \u{XXXXX} y viceversa.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Arquitectura
+- `unicode-converter.logic.ts`: funciones puras `toUnicodeEscapes` y `fromUnicodeEscapes`.
+- `unicode-converter.component.{ts,html,scss}`: interfaz bidireccional con intercambio directo.
+- `unicode-converter.spec.ts`: prueba de ida y vuelta (round-trip).

@@ -1,5 +1,8 @@
-# `pascal-case`
+# PascalCase (`pascal-case`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Convierte texto a formato PascalCase localmente.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Arquitectura
+- `pascal-case.logic.ts`: función pura `toPascalCase` 100% local.
+- `pascal-case.component.{ts,html,scss}`: editor interactivo entrada/salida con Angular Signals y Atralume.
+- `pascal-case.spec.ts`: prueba semántica determinista.

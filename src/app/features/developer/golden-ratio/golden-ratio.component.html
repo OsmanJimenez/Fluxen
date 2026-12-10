@@ -1,0 +1,5 @@
+<fx-feature-page-shell [definition]="def"><div class="fx-d">
+  <label class="fx-d__field"><span>Tamaño base (px)</span><input type="number" min="1" [ngModel]="base()" (ngModelChange)="base.set(+$event)"></label>
+  <table class="fx-d__table"><thead><tr><th>Paso φⁿ</th><th>Valor (px)</th></tr></thead><tbody>@for (s of res().steps; track s.step) { <tr><td>φ^{{ s.step }}</td><td>{{ s.value.toFixed(2) }} px</td></tr> }</tbody></table>
+  <div class="fx-d__actions"><button type="button" atrCopyButton [text]="res().major.toFixed(2) + ' / ' + res().minor.toFixed(2)">Copiar división áurea</button></div>
+</div></fx-feature-page-shell>

@@ -1,15 +1,24 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { AtralumeButton } from '@osmanjimenez/atralume/button';
+import { AtralumeCopyButton } from '@osmanjimenez/atralume/copy-button';
 import { FeaturePageShellComponent } from '../../../shared/shells/feature-page-shell.component';
-import { GeneratorWorkspaceComponent } from '../../../workspace/archetypes/generator-workspace.component';
 import { NANOID_GENERATOR_DEFINITION } from './nanoid-generator.definition';
-
+import { DEFAULT_NANO_ALPHABET, generateNanoIds } from './nanoid-generator.logic';
 @Component({
-  selector: 'fx-feat-nanoid-generator',
+  selector: 'fx-nanoid-generator',
   standalone: true,
-  imports: [FeaturePageShellComponent, GeneratorWorkspaceComponent],
+  imports: [FormsModule, FeaturePageShellComponent, AtralumeButton, AtralumeCopyButton],
+  templateUrl: './nanoid-generator.component.html',
+  styleUrl: './nanoid-generator.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<fx-feature-page-shell [definition]="definition"><fx-generator-workspace [tool]="definition" /></fx-feature-page-shell>`,
 })
 export class NanoidGeneratorComponent {
-  readonly definition = NANOID_GENERATOR_DEFINITION;
+  readonly def = NANOID_GENERATOR_DEFINITION;
+  readonly length = signal(21);
+  readonly count = signal(5);
+  readonly alphabet = signal(DEFAULT_NANO_ALPHABET);
+  readonly ids = signal(generateNanoIds(21, 5));
+  readonly joined = computed(() => this.ids().join('\n'));
+  regenerate() { this.ids.set(generateNanoIds(this.length(), this.count(), this.alphabet())); }
 }

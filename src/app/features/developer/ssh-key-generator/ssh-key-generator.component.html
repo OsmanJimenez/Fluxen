@@ -1,0 +1,14 @@
+<fx-feature-page-shell [definition]="def"><div class="fx-d">
+  <div class="fx-d__actions">
+    <select [ngModel]="curve()" (ngModelChange)="curve.set($event)"><option value="P-256">ECDSA P-256</option><option value="P-384">ECDSA P-384</option></select>
+    <button type="button" atrButton appearance="filled" (click)="generate()">Generar par de claves</button>
+  </div>
+  <div class="fx-d__grid">
+    <label class="fx-d__field"><span>Clave pública (PEM)</span><textarea rows="7" readonly [value]="publicPem()"></textarea></label>
+    <label class="fx-d__field"><span>Clave privada (PKCS#8 PEM)</span><textarea rows="7" readonly [value]="privatePem()"></textarea></label>
+  </div>
+  <div class="fx-d__actions">
+    <button type="button" atrCopyButton [text]="publicPem()">Copiar pública</button>
+    <button type="button" atrCopyButton [text]="publicJwk()">Copiar JWK</button>
+  </div>
+</div></fx-feature-page-shell>

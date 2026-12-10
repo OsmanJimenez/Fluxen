@@ -1,0 +1,9 @@
+<fx-feature-page-shell [definition]="def"><div class="fx-d">
+  <label class="fx-d__field"><span>Separador RegExp</span><input type="text" [ngModel]="pattern()" (ngModelChange)="pattern.set($event)"></label>
+  <div class="fx-d__grid">
+    <label class="fx-d__field"><span>Entrada</span><textarea rows="5" [ngModel]="text()" (ngModelChange)="text.set($event)"></textarea></label>
+    <label class="fx-d__field"><span>Segmentos ({{ res().parts.length }})</span><textarea rows="5" readonly [value]="output()"></textarea></label>
+  </div>
+  @if (res().error) { <div class="fx-d__err">{{ res().error }}</div> }
+  <div class="fx-d__actions"><button type="button" atrCopyButton [text]="output()">Copiar segmentos</button></div>
+</div></fx-feature-page-shell>

@@ -1,15 +1,19 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { AtralumeCopyButton } from '@osmanjimenez/atralume/copy-button';
 import { FeaturePageShellComponent } from '../../../shared/shells/feature-page-shell.component';
-import { TextTransformWorkspaceComponent } from '../../../workspace/archetypes/text-transform-workspace.component';
 import { YAML_FORMATTER_DEFINITION } from './yaml-formatter.definition';
-
+import { formatYamlAndJson } from './yaml-formatter.logic';
 @Component({
-  selector: 'fx-feat-yaml-formatter',
+  selector: 'fx-yaml-formatter',
   standalone: true,
-  imports: [FeaturePageShellComponent, TextTransformWorkspaceComponent],
+  imports: [FormsModule, FeaturePageShellComponent, AtralumeCopyButton],
+  templateUrl: './yaml-formatter.component.html',
+  styleUrl: './yaml-formatter.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<fx-feature-page-shell [definition]="definition"><fx-text-transform-workspace [tool]="definition" /></fx-feature-page-shell>`,
 })
 export class YamlFormatterComponent {
-  readonly definition = YAML_FORMATTER_DEFINITION;
+  readonly def = YAML_FORMATTER_DEFINITION;
+  readonly input = signal('name: Fluxen\nversion: 2\nlocalOnly: true');
+  readonly res = computed(() => formatYamlAndJson(this.input()));
 }

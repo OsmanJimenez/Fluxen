@@ -1,0 +1,9 @@
+<fx-feature-page-shell [definition]="def"><div class="fx-d">
+  <label class="fx-d__field"><span>Nombre de tabla</span><input type="text" [ngModel]="table()" (ngModelChange)="table.set($event)"></label>
+  <div class="fx-d__grid">
+    <label class="fx-d__field"><span>Registros JSON</span><textarea rows="6" [ngModel]="json()" (ngModelChange)="json.set($event)"></textarea></label>
+    <label class="fx-d__field"><span>Sentencias INSERT</span><textarea rows="6" readonly [value]="res().sql"></textarea></label>
+  </div>
+  @if (res().error) { <div class="fx-d__err">{{ res().error }}</div> }
+  <div class="fx-d__actions"><button type="button" atrCopyButton [text]="res().sql">Copiar SQL</button></div>
+</div></fx-feature-page-shell>

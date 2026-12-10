@@ -1,0 +1,8 @@
+<fx-feature-page-shell [definition]="def"><div class="fx-d">
+  <div class="fx-d__grid">
+    <label class="fx-d__field"><span>HTML</span><textarea rows="6" [ngModel]="html()" (ngModelChange)="html.set($event)"></textarea></label>
+    <label class="fx-d__field"><span>CSS</span><textarea rows="6" [ngModel]="css()" (ngModelChange)="css.set($event)"></textarea></label>
+  </div>
+  <iframe class="fx-d__frame" sandbox="" [attr.srcdoc]="srcdoc()" title="Vista previa CSS"></iframe>
+  <div class="fx-d__actions"><button type="button" atrCopyButton [text]="css()">Copiar CSS</button></div>
+</div></fx-feature-page-shell>

@@ -1,5 +1,8 @@
-# `hex-decoder`
+# Hex Decoder (`hex-decoder`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Decodifica bytes hexadecimales a texto UTF-8.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Arquitectura
+- `hex-decoder.logic.ts`: función pura `decodeHexUtf8` 100% local.
+- `hex-decoder.component.{ts,html,scss}`: editor interactivo entrada/salida con Angular Signals y Atralume.
+- `hex-decoder.spec.ts`: prueba semántica determinista.

@@ -1,0 +1,8 @@
+<fx-feature-page-shell [definition]="def"><div class="fx-d">
+  <div class="fx-d__actions">
+    <input type="number" min="1" max="100" [ngModel]="count()" (ngModelChange)="count.set(+$event)">
+    <button type="button" atrButton appearance="filled" (click)="regenerate()">Generar UUID v4</button>
+    <button type="button" atrCopyButton [text]="joined()">Copiar todos</button>
+  </div>
+  <textarea rows="8" readonly [value]="joined()" style="font-family:monospace;padding:10px;"></textarea>
+</div></fx-feature-page-shell>

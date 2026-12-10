@@ -1,5 +1,8 @@
-# `base32-encoder`
+# Base32 Encode / Decode (`base32-encoder`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Codificador/decodificador RFC 4648 Base32 compatible con secretos TOTP.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Arquitectura
+- `base32-encoder.logic.ts`: funciones puras `encodeBase32Text` y `decodeBase32Text`.
+- `base32-encoder.component.{ts,html,scss}`: interfaz bidireccional con intercambio directo.
+- `base32-encoder.spec.ts`: prueba de ida y vuelta (round-trip).

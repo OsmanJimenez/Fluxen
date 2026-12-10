@@ -1,0 +1,14 @@
+<fx-feature-page-shell [definition]="def"><div class="fx-d">
+  <label class="fx-d__field"><span>URL</span><input type="text" [ngModel]="input()" (ngModelChange)="input.set($event)"></label>
+  @if (parts().error) { <div class="fx-d__err">{{ parts().error }}</div> }
+  @else {
+    <table class="fx-d__table"><tbody>
+      <tr><th>Protocolo</th><td>{{ parts().protocol }}</td></tr>
+      <tr><th>Host</th><td>{{ parts().hostname }}</td></tr>
+      <tr><th>Puerto</th><td>{{ parts().port }}</td></tr>
+      <tr><th>Ruta</th><td>{{ parts().pathname }}</td></tr>
+      <tr><th>Query</th><td>{{ parts().search || '(vacío)' }}</td></tr>
+      <tr><th>Fragmento</th><td>{{ parts().hash || '(vacío)' }}</td></tr>
+    </tbody></table>
+  }
+</div></fx-feature-page-shell>

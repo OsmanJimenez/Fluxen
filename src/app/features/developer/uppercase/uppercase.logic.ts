@@ -1,0 +1,1 @@
+export function toUppercaseText(t: string): string { return t.toUpperCase(); }

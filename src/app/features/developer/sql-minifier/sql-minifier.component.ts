@@ -1,15 +1,19 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { AtralumeCopyButton } from '@osmanjimenez/atralume/copy-button';
 import { FeaturePageShellComponent } from '../../../shared/shells/feature-page-shell.component';
-import { TextTransformWorkspaceComponent } from '../../../workspace/archetypes/text-transform-workspace.component';
 import { SQL_MINIFIER_DEFINITION } from './sql-minifier.definition';
-
+import { minifySql } from './sql-minifier.logic';
 @Component({
-  selector: 'fx-feat-sql-minifier',
+  selector: 'fx-sql-minifier',
   standalone: true,
-  imports: [FeaturePageShellComponent, TextTransformWorkspaceComponent],
+  imports: [FormsModule, FeaturePageShellComponent, AtralumeCopyButton],
+  templateUrl: './sql-minifier.component.html',
+  styleUrl: './sql-minifier.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<fx-feature-page-shell [definition]="definition"><fx-text-transform-workspace [tool]="definition" /></fx-feature-page-shell>`,
 })
 export class SqlMinifierComponent {
-  readonly definition = SQL_MINIFIER_DEFINITION;
+  readonly def = SQL_MINIFIER_DEFINITION;
+  readonly input = signal("-- fetch users\\nSELECT id, name\\nFROM users\\nWHERE active = 1;");
+  readonly output = computed(() => minifySql(this.input()));
 }

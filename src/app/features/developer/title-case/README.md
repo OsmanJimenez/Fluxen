@@ -1,5 +1,8 @@
-# `title-case`
+# Title Case (`title-case`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Convierte texto a formato Title Case localmente.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Arquitectura
+- `title-case.logic.ts`: función pura `toTitleCase` 100% local.
+- `title-case.component.{ts,html,scss}`: editor interactivo entrada/salida con Angular Signals y Atralume.
+- `title-case.spec.ts`: prueba semántica determinista.

@@ -1,15 +1,19 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { AtralumeCopyButton } from '@osmanjimenez/atralume/copy-button';
 import { FeaturePageShellComponent } from '../../../shared/shells/feature-page-shell.component';
-import { TextTransformWorkspaceComponent } from '../../../workspace/archetypes/text-transform-workspace.component';
 import { BROWSER_INFO_DEFINITION } from './browser-info.definition';
-
+import { collectBrowserInfo } from './browser-info.logic';
 @Component({
-  selector: 'fx-feat-browser-info',
+  selector: 'fx-browser-info',
   standalone: true,
-  imports: [FeaturePageShellComponent, TextTransformWorkspaceComponent],
+  imports: [FormsModule, FeaturePageShellComponent, AtralumeCopyButton],
+  templateUrl: './browser-info.component.html',
+  styleUrl: './browser-info.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<fx-feature-page-shell [definition]="definition"><fx-text-transform-workspace [tool]="definition" /></fx-feature-page-shell>`,
 })
 export class BrowserInfoComponent {
-  readonly definition = BROWSER_INFO_DEFINITION;
+  readonly def = BROWSER_INFO_DEFINITION;
+  readonly rows = signal(collectBrowserInfo());
+  readonly reportText = computed(() => this.rows().map((r) => `${r.label}: ${r.value}`).join('\n'));
 }

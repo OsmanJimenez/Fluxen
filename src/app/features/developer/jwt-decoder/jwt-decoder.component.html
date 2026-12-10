@@ -1,0 +1,11 @@
+<fx-feature-page-shell [definition]="def"><div class="fx-d">
+  <label class="fx-d__field"><span>Token JWT (decodificación local, no verifica firma)</span><textarea rows="3" [ngModel]="token()" (ngModelChange)="token.set($event)"></textarea></label>
+  @if (res().error) { <div class="fx-d__err">{{ res().error }}</div> }
+  @else {
+    <div class="fx-d__grid">
+      <label class="fx-d__field"><span>Header</span><textarea rows="6" readonly [value]="headerJson()"></textarea></label>
+      <label class="fx-d__field"><span>Payload</span><textarea rows="6" readonly [value]="payloadJson()"></textarea></label>
+    </div>
+    <div class="fx-d__actions"><button type="button" atrCopyButton [text]="payloadJson()">Copiar payload</button></div>
+  }
+</div></fx-feature-page-shell>

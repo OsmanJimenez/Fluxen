@@ -1,15 +1,19 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { AtralumeCopyButton } from '@osmanjimenez/atralume/copy-button';
 import { FeaturePageShellComponent } from '../../../shared/shells/feature-page-shell.component';
-import { CalculatorWorkspaceComponent } from '../../../workspace/archetypes/calculator-workspace.component';
 import { SUBNET_CALCULATOR_DEFINITION } from './subnet-calculator.definition';
-
+import { computeSubnetInfo } from './subnet-calculator.logic';
 @Component({
-  selector: 'fx-feat-subnet-calculator',
+  selector: 'fx-subnet-calculator',
   standalone: true,
-  imports: [FeaturePageShellComponent, CalculatorWorkspaceComponent],
+  imports: [FormsModule, FeaturePageShellComponent, AtralumeCopyButton],
+  templateUrl: './subnet-calculator.component.html',
+  styleUrl: './subnet-calculator.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<fx-feature-page-shell [definition]="definition"><fx-calculator-workspace [tool]="definition" /></fx-feature-page-shell>`,
 })
 export class SubnetCalculatorComponent {
-  readonly definition = SUBNET_CALCULATOR_DEFINITION;
+  readonly def = SUBNET_CALCULATOR_DEFINITION;
+  readonly cidr = signal('10.0.12.5/22');
+  readonly res = computed(() => computeSubnetInfo(this.cidr()));
 }

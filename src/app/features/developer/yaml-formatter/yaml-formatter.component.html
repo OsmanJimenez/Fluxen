@@ -1,0 +1,8 @@
+<fx-feature-page-shell [definition]="def"><div class="fx-d">
+  <div class="fx-d__grid">
+    <label class="fx-d__field"><span>YAML</span><textarea rows="8" [ngModel]="input()" (ngModelChange)="input.set($event)"></textarea></label>
+    <label class="fx-d__field"><span>JSON equivalente</span><textarea rows="8" readonly [value]="res().json"></textarea></label>
+  </div>
+  @if (res().error) { <div class="fx-d__err">{{ res().error }}</div> }
+  <div class="fx-d__actions"><button type="button" atrCopyButton [text]="res().formatted">Copiar YAML limpio</button></div>
+</div></fx-feature-page-shell>

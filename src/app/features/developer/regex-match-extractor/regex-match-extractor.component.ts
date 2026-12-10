@@ -1,15 +1,22 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { AtralumeCopyButton } from '@osmanjimenez/atralume/copy-button';
 import { FeaturePageShellComponent } from '../../../shared/shells/feature-page-shell.component';
-import { TextTransformWorkspaceComponent } from '../../../workspace/archetypes/text-transform-workspace.component';
 import { REGEX_MATCH_EXTRACTOR_DEFINITION } from './regex-match-extractor.definition';
-
+import { extractRegexMatches } from './regex-match-extractor.logic';
 @Component({
-  selector: 'fx-feat-regex-match-extractor',
+  selector: 'fx-regex-match-extractor',
   standalone: true,
-  imports: [FeaturePageShellComponent, TextTransformWorkspaceComponent],
+  imports: [FormsModule, FeaturePageShellComponent, AtralumeCopyButton],
+  templateUrl: './regex-match-extractor.component.html',
+  styleUrl: './regex-match-extractor.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<fx-feature-page-shell [definition]="definition"><fx-text-transform-workspace [tool]="definition" /></fx-feature-page-shell>`,
 })
 export class RegexMatchExtractorComponent {
-  readonly definition = REGEX_MATCH_EXTRACTOR_DEFINITION;
+  readonly def = REGEX_MATCH_EXTRACTOR_DEFINITION;
+  readonly pattern = signal('#([a-zA-Z0-9_]+)');
+  readonly flags = signal('g');
+  readonly text = signal('Tags: #angular #fluxen #typescript');
+  readonly res = computed(() => extractRegexMatches(this.text(), this.pattern(), this.flags()));
+  readonly output = computed(() => this.res().matches.join('\n'));
 }

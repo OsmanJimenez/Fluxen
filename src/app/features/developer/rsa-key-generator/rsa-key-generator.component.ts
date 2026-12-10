@@ -1,15 +1,27 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { AtralumeButton } from '@osmanjimenez/atralume/button';
+import { AtralumeCopyButton } from '@osmanjimenez/atralume/copy-button';
 import { FeaturePageShellComponent } from '../../../shared/shells/feature-page-shell.component';
-import { GeneratorWorkspaceComponent } from '../../../workspace/archetypes/generator-workspace.component';
 import { RSA_KEY_GENERATOR_DEFINITION } from './rsa-key-generator.definition';
-
+import { createRsaKeys } from './rsa-key-generator.logic';
 @Component({
-  selector: 'fx-feat-rsa-key-generator',
+  selector: 'fx-rsa-key-generator',
   standalone: true,
-  imports: [FeaturePageShellComponent, GeneratorWorkspaceComponent],
+  imports: [FormsModule, FeaturePageShellComponent, AtralumeButton, AtralumeCopyButton],
+  templateUrl: './rsa-key-generator.component.html',
+  styleUrl: './rsa-key-generator.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<fx-feature-page-shell [definition]="definition"><fx-generator-workspace [tool]="definition" /></fx-feature-page-shell>`,
 })
 export class RsaKeyGeneratorComponent {
-  readonly definition = RSA_KEY_GENERATOR_DEFINITION;
+  readonly def = RSA_KEY_GENERATOR_DEFINITION;
+  readonly bits = signal<2048 | 3072 | 4096>(2048);
+  readonly publicPem = signal('');
+  readonly privatePem = signal('');
+  readonly busy = signal(false);
+  async generate() {
+    this.busy.set(true);
+    try { const k = await createRsaKeys(this.bits()); this.publicPem.set(k.publicPem); this.privatePem.set(k.privatePem); }
+    finally { this.busy.set(false); }
+  }
 }

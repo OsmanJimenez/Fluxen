@@ -1,15 +1,19 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { FeaturePageShellComponent } from '../../../shared/shells/feature-page-shell.component';
-import { TextTransformWorkspaceComponent } from '../../../workspace/archetypes/text-transform-workspace.component';
-import { HTTP_HEADERS_REFERENCE_DEFINITION } from './http-headers-reference.definition';
+import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
+import { FormsModule } from '@angular/forms';
 
+import { FeaturePageShellComponent } from '../../../shared/shells/feature-page-shell.component';
+import { HTTP_HEADERS_REFERENCE_DEFINITION } from './http-headers-reference.definition';
+import { filterHttpHeaders } from './http-headers-reference.logic';
 @Component({
-  selector: 'fx-feat-http-headers-reference',
+  selector: 'fx-http-headers-reference',
   standalone: true,
-  imports: [FeaturePageShellComponent, TextTransformWorkspaceComponent],
+  imports: [FormsModule, FeaturePageShellComponent],
+  templateUrl: './http-headers-reference.component.html',
+  styleUrl: './http-headers-reference.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<fx-feature-page-shell [definition]="definition"><fx-text-transform-workspace [tool]="definition" /></fx-feature-page-shell>`,
 })
 export class HttpHeadersReferenceComponent {
-  readonly definition = HTTP_HEADERS_REFERENCE_DEFINITION;
+  readonly def = HTTP_HEADERS_REFERENCE_DEFINITION;
+  readonly query = signal('');
+  readonly items = computed(() => filterHttpHeaders(this.query()));
 }

@@ -1,5 +1,3 @@
-# `http-headers-reference`
+# HTTP Headers Reference (`http-headers-reference`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
-
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+Referencia interactiva y buscable de cabeceras HTTP estándar de solicitud, respuesta y seguridad.

@@ -1,0 +1,9 @@
+<fx-feature-page-shell [definition]="def"><div class="fx-d">
+  <label class="fx-d__field"><span>JavaScript (sandbox sin red vía CSP)</span><textarea rows="7" [ngModel]="code()" (ngModelChange)="code.set($event)"></textarea></label>
+  <div class="fx-d__actions">
+    <button type="button" atrButton appearance="filled" (click)="run()">Ejecutar en sandbox</button>
+    <button type="button" atrCopyButton [text]="joinedLogs()">Copiar salida</button>
+  </div>
+  <div class="fx-d__box">{{ joinedLogs() || '(Pulsa Ejecutar para ver la salida de console.log)' }}</div>
+  @if (srcdoc()) { <iframe sandbox="allow-scripts" [attr.srcdoc]="srcdoc()" style="display:none;" title="JS Sandbox"></iframe> }
+</div></fx-feature-page-shell>

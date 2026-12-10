@@ -1,15 +1,21 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { AtralumeButton } from '@osmanjimenez/atralume/button';
+import { AtralumeCopyButton } from '@osmanjimenez/atralume/copy-button';
 import { FeaturePageShellComponent } from '../../../shared/shells/feature-page-shell.component';
-import { GeneratorWorkspaceComponent } from '../../../workspace/archetypes/generator-workspace.component';
 import { SECRET_GENERATOR_DEFINITION } from './secret-generator.definition';
-
+import { generateSecretKey } from './secret-generator.logic';
 @Component({
-  selector: 'fx-feat-secret-generator',
+  selector: 'fx-secret-generator',
   standalone: true,
-  imports: [FeaturePageShellComponent, GeneratorWorkspaceComponent],
+  imports: [FormsModule, FeaturePageShellComponent, AtralumeButton, AtralumeCopyButton],
+  templateUrl: './secret-generator.component.html',
+  styleUrl: './secret-generator.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<fx-feature-page-shell [definition]="definition"><fx-generator-workspace [tool]="definition" /></fx-feature-page-shell>`,
 })
 export class SecretGeneratorComponent {
-  readonly definition = SECRET_GENERATOR_DEFINITION;
+  readonly def = SECRET_GENERATOR_DEFINITION;
+  readonly bytes = signal(32);
+  readonly secret = signal(generateSecretKey(32));
+  regenerate() { this.secret.set(generateSecretKey(this.bytes())); }
 }

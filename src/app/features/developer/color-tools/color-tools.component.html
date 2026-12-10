@@ -1,0 +1,15 @@
+<fx-feature-page-shell [definition]="def"><div class="fx-d">
+  <div class="fx-d__grid">
+    <label class="fx-d__field"><span>Selector</span><input type="color" [ngModel]="hex()" (ngModelChange)="hex.set($event)"></label>
+    <label class="fx-d__field"><span>HEX</span><input type="text" [ngModel]="hex()" (ngModelChange)="hex.set($event)"></label>
+  </div>
+  @if (color(); as c) {
+    <div [style.background]="c.hex" style="height:64px;border-radius:10px;border:1px solid var(--fx-border-subtle);"></div>
+    <table class="fx-d__table"><tbody>
+      <tr><th>HEX</th><td>{{ c.hex }}</td></tr>
+      <tr><th>RGB</th><td>{{ c.rgb }}</td></tr>
+      <tr><th>HSL</th><td>{{ c.hsl }}</td></tr>
+    </tbody></table>
+    <div class="fx-d__actions"><button type="button" atrCopyButton [text]="c.hsl">Copiar HSL</button></div>
+  }
+</div></fx-feature-page-shell>

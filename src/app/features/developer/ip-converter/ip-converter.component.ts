@@ -1,15 +1,19 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { AtralumeCopyButton } from '@osmanjimenez/atralume/copy-button';
 import { FeaturePageShellComponent } from '../../../shared/shells/feature-page-shell.component';
-import { CalculatorWorkspaceComponent } from '../../../workspace/archetypes/calculator-workspace.component';
 import { IP_CONVERTER_DEFINITION } from './ip-converter.definition';
-
+import { convertIpv4Representations } from './ip-converter.logic';
 @Component({
-  selector: 'fx-feat-ip-converter',
+  selector: 'fx-ip-converter',
   standalone: true,
-  imports: [FeaturePageShellComponent, CalculatorWorkspaceComponent],
+  imports: [FormsModule, FeaturePageShellComponent, AtralumeCopyButton],
+  templateUrl: './ip-converter.component.html',
+  styleUrl: './ip-converter.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<fx-feature-page-shell [definition]="definition"><fx-calculator-workspace [tool]="definition" /></fx-feature-page-shell>`,
 })
 export class IpConverterComponent {
-  readonly definition = IP_CONVERTER_DEFINITION;
+  readonly def = IP_CONVERTER_DEFINITION;
+  readonly ip = signal('192.168.1.1');
+  readonly res = computed(() => convertIpv4Representations(this.ip()));
 }

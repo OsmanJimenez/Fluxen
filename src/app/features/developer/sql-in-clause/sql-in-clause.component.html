@@ -1,0 +1,8 @@
+<fx-feature-page-shell [definition]="def"><div class="fx-d">
+  <label class="fx-d__field"><span><input type="checkbox" [ngModel]="quote()" (ngModelChange)="quote.set($event)"> Entrecomillar como texto ('...')</span></label>
+  <div class="fx-d__grid">
+    <label class="fx-d__field"><span>Valores (uno por línea o separados por coma)</span><textarea rows="6" [ngModel]="raw()" (ngModelChange)="raw.set($event)"></textarea></label>
+    <label class="fx-d__field"><span>Cláusula SQL IN</span><textarea rows="6" readonly [value]="clause()"></textarea></label>
+  </div>
+  <div class="fx-d__actions"><button type="button" atrCopyButton [text]="clause()">Copiar IN (...)</button></div>
+</div></fx-feature-page-shell>

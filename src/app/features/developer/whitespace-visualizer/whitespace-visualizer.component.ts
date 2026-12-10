@@ -1,15 +1,19 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { AtralumeCopyButton } from '@osmanjimenez/atralume/copy-button';
 import { FeaturePageShellComponent } from '../../../shared/shells/feature-page-shell.component';
-import { TextTransformWorkspaceComponent } from '../../../workspace/archetypes/text-transform-workspace.component';
 import { WHITESPACE_VISUALIZER_DEFINITION } from './whitespace-visualizer.definition';
-
+import { visualizeWhitespace } from './whitespace-visualizer.logic';
 @Component({
-  selector: 'fx-feat-whitespace-visualizer',
+  selector: 'fx-whitespace-visualizer',
   standalone: true,
-  imports: [FeaturePageShellComponent, TextTransformWorkspaceComponent],
+  imports: [FormsModule, FeaturePageShellComponent, AtralumeCopyButton],
+  templateUrl: './whitespace-visualizer.component.html',
+  styleUrl: './whitespace-visualizer.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<fx-feature-page-shell [definition]="definition"><fx-text-transform-workspace [tool]="definition" /></fx-feature-page-shell>`,
 })
 export class WhitespaceVisualizerComponent {
-  readonly definition = WHITESPACE_VISUALIZER_DEFINITION;
+  readonly def = WHITESPACE_VISUALIZER_DEFINITION;
+  readonly input = signal('Hola\tmundo\u00a0oculto\u200b!\nSegunda línea  ');
+  readonly res = computed(() => visualizeWhitespace(this.input()));
 }

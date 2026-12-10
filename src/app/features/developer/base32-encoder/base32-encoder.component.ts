@@ -1,15 +1,25 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { AtralumeButton } from '@osmanjimenez/atralume/button';
+import { AtralumeCopyButton } from '@osmanjimenez/atralume/copy-button';
 import { FeaturePageShellComponent } from '../../../shared/shells/feature-page-shell.component';
-import { TextTransformWorkspaceComponent } from '../../../workspace/archetypes/text-transform-workspace.component';
 import { BASE32_ENCODER_DEFINITION } from './base32-encoder.definition';
-
+import { encodeBase32Text, decodeBase32Text } from './base32-encoder.logic';
 @Component({
-  selector: 'fx-feat-base32-encoder',
+  selector: 'fx-base32-encoder',
   standalone: true,
-  imports: [FeaturePageShellComponent, TextTransformWorkspaceComponent],
+  imports: [FormsModule, FeaturePageShellComponent, AtralumeButton, AtralumeCopyButton],
+  templateUrl: './base32-encoder.component.html',
+  styleUrl: './base32-encoder.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<fx-feature-page-shell [definition]="definition"><fx-text-transform-workspace [tool]="definition" /></fx-feature-page-shell>`,
 })
 export class Base32EncoderComponent {
-  readonly definition = BASE32_ENCODER_DEFINITION;
+  readonly def = BASE32_ENCODER_DEFINITION;
+  readonly mode = signal<'encode' | 'decode'>('encode');
+  readonly input = signal("Fluxen");
+  readonly state = computed(() => {
+    try { return { out: this.mode() === 'encode' ? encodeBase32Text(this.input()) : decodeBase32Text(this.input()), error: null as string | null }; }
+    catch (e) { return { out: '', error: e instanceof Error ? e.message : 'Error de conversión' }; }
+  });
+  swap() { const cur = this.state().out; this.mode.update((m) => m === 'encode' ? 'decode' : 'encode'); if (cur) this.input.set(cur); }
 }

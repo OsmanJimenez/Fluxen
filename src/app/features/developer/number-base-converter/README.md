@@ -1,5 +1,3 @@
-# `number-base-converter`
+# Number Base Converter (`number-base-converter`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
-
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+Conversor de bases numéricas arbitrarias (2 a 36) usando BigInt sin límite de 53 bits.

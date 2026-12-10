@@ -1,0 +1,10 @@
+.fx-d { display: grid; gap: var(--fx-space-4); }
+.fx-d__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--fx-space-3); }
+.fx-d__field { display: grid; gap: 6px; font-size: 0.85rem; color: var(--fx-text-secondary); }
+.fx-d__field input, .fx-d__field select, .fx-d__field textarea { border: 1px solid var(--fx-border-subtle); border-radius: var(--fx-radius-md); padding: 8px 10px; background: var(--fx-surface-base); color: var(--fx-text-primary); font-family: var(--fx-font-mono, monospace); font-size: 0.88rem; }
+.fx-d__actions { display: flex; flex-wrap: wrap; gap: var(--fx-space-2); align-items: center; }
+.fx-d__table { width: 100%; border-collapse: collapse; font-size: 0.85rem; font-family: var(--fx-font-mono, monospace); }
+.fx-d__table th, .fx-d__table td { padding: 6px 10px; border-bottom: 1px solid var(--fx-border-subtle); text-align: left; }
+.fx-d__err { color: var(--fx-status-error, #dc2626); font-size: 0.86rem; }
+.fx-d__box { background: var(--fx-surface-elevated); border: 1px solid var(--fx-border-subtle); border-radius: var(--fx-radius-md); padding: var(--fx-space-3); font-family: var(--fx-font-mono, monospace); white-space: pre-wrap; word-break: break-word; }
+.fx-d__frame { width: 100%; min-height: 280px; border: 1px solid var(--fx-border-subtle); border-radius: var(--fx-radius-md); background: #fff; }

@@ -1,15 +1,22 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { AtralumeCopyButton } from '@osmanjimenez/atralume/copy-button';
 import { FeaturePageShellComponent } from '../../../shared/shells/feature-page-shell.component';
-import { TextTransformWorkspaceComponent } from '../../../workspace/archetypes/text-transform-workspace.component';
 import { AXIOS_GENERATOR_DEFINITION } from './axios-generator.definition';
-
+import { generateRequestCode } from './axios-generator.logic';
 @Component({
-  selector: 'fx-feat-axios-generator',
+  selector: 'fx-axios-generator',
   standalone: true,
-  imports: [FeaturePageShellComponent, TextTransformWorkspaceComponent],
+  imports: [FormsModule, FeaturePageShellComponent, AtralumeCopyButton],
+  templateUrl: './axios-generator.component.html',
+  styleUrl: './axios-generator.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<fx-feature-page-shell [definition]="definition"><fx-text-transform-workspace [tool]="definition" /></fx-feature-page-shell>`,
 })
 export class AxiosGeneratorComponent {
-  readonly definition = AXIOS_GENERATOR_DEFINITION;
+  readonly def = AXIOS_GENERATOR_DEFINITION;
+  readonly method = signal('POST');
+  readonly url = signal('https://api.example.com/v1/users');
+  readonly headers = signal('Content-Type: application/json\nAuthorization: Bearer YOUR_TOKEN');
+  readonly body = signal('{"name":"Ada"}');
+  readonly code = computed(() => generateRequestCode(this.method(), this.url(), this.headers(), this.body()));
 }

@@ -1,5 +1,3 @@
-# `rsa-key-generator`
+# RSA Key Generator (`rsa-key-generator`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
-
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+Genera pares de claves RSA (2048–4096 bits) en formato PEM SPKI y PKCS#8 mediante Web Crypto API.

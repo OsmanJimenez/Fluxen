@@ -1,0 +1,6 @@
+<fx-feature-page-shell [definition]="def"><div class="fx-d">
+  <label class="fx-d__field"><span>Expresión Cron (5 campos: min hora día mes dow)</span><input type="text" [ngModel]="expr()" (ngModelChange)="expr.set($event)"></label>
+  <div class="fx-d__notice">{{ res().summary }}</div>
+  <table class="fx-d__table"><thead><tr><th>#</th><th>Próxima ejecución</th></tr></thead><tbody>@for (r of res().nextRuns; track $index) { <tr><td>{{ $index + 1 }}</td><td>{{ r }}</td></tr> }</tbody></table>
+  <div class="fx-d__actions"><button type="button" atrCopyButton [text]="expr()">Copiar cron</button></div>
+</div></fx-feature-page-shell>

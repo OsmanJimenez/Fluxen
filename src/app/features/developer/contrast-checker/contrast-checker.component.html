@@ -1,0 +1,9 @@
+<fx-feature-page-shell [definition]="def"><div class="fx-d">
+  <div class="fx-d__grid">
+    <label class="fx-d__field"><span>Texto</span><input type="color" [ngModel]="fg()" (ngModelChange)="fg.set($event)"></label>
+    <label class="fx-d__field"><span>Fondo</span><input type="color" [ngModel]="bg()" (ngModelChange)="bg.set($event)"></label>
+  </div>
+  <div [style.color]="fg()" [style.background]="bg()" style="padding:20px;border-radius:10px;border:1px solid var(--fx-border-subtle);font-weight:600;">
+    Texto de muestra — Ratio {{ res().ratio.toFixed(2) }}:1 (WCAG AA: {{ res().aaNormal ? 'Pasa' : 'Falla' }} · AAA: {{ res().aaaNormal ? 'Pasa' : 'Falla' }})
+  </div>
+</div></fx-feature-page-shell>

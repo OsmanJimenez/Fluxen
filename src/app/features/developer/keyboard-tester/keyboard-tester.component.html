@@ -1,0 +1,13 @@
+<fx-feature-page-shell [definition]="def"><div class="fx-d">
+  <div tabindex="0" (keydown)="onKeyDown($event)" class="fx-d__box" style="text-align:center;cursor:pointer;padding:24px;">
+    Haz clic aquí y presiona cualquier tecla o combinación...
+    @if (last(); as k) { <div style="font-size:1.6rem;margin-top:12px;">{{ k.combo }}</div> }
+  </div>
+  @if (last(); as k) {
+    <table class="fx-d__table"><tbody>
+      <tr><th>event.key</th><td>{{ k.key }}</td></tr>
+      <tr><th>event.code</th><td>{{ k.code }}</td></tr>
+      <tr><th>Modificadores</th><td>Ctrl: {{ k.ctrl }} · Alt: {{ k.alt }} · Shift: {{ k.shift }} · Meta: {{ k.meta }}</td></tr>
+    </tbody></table>
+  }
+</div></fx-feature-page-shell>

@@ -1,5 +1,3 @@
-# `totp-generator`
+# 2FA Code Generator (TOTP) (`totp-generator`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
-
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+Generador TOTP conforme a RFC 6238 (HMAC-SHA1, ventana de 30s, 6 dígitos) con soporte de secretos Base32 y URIs `otpauth://`.

@@ -1,5 +1,3 @@
-# `github-url-parser`
+# GitHub URL Parser (`github-url-parser`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
-
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+Extrae propietario, repositorio, rama, ruta y enlaces directos raw/clone/ZIP desde cualquier URL de GitHub.

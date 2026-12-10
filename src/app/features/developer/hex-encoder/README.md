@@ -1,5 +1,8 @@
-# `hex-encoder`
+# Hex Encoder (`hex-encoder`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Codifica texto UTF-8 a bytes hexadecimales.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Arquitectura
+- `hex-encoder.logic.ts`: función pura `encodeHexUtf8` 100% local.
+- `hex-encoder.component.{ts,html,scss}`: editor interactivo entrada/salida con Angular Signals y Atralume.
+- `hex-encoder.spec.ts`: prueba semántica determinista.

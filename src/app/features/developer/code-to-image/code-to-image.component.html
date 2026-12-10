@@ -1,0 +1,12 @@
+<fx-feature-page-shell [definition]="def"><div class="fx-d">
+  <div class="fx-d__grid">
+    <label class="fx-d__field"><span>Título de ventana</span><input type="text" [ngModel]="title()" (ngModelChange)="title.set($event)"></label>
+    <label class="fx-d__field"><span>Fondo</span><input type="color" [ngModel]="bg()" (ngModelChange)="bg.set($event)"></label>
+  </div>
+  <label class="fx-d__field"><span>Código</span><textarea rows="5" [ngModel]="code()" (ngModelChange)="code.set($event)"></textarea></label>
+  <div [innerHTML]="safeSvg()" style="max-width:100%;overflow:auto;"></div>
+  <div class="fx-d__actions">
+    <button type="button" atrButton appearance="filled" (click)="downloadSvg()">Descargar SVG</button>
+    <button type="button" atrCopyButton [text]="svg()">Copiar SVG</button>
+  </div>
+</div></fx-feature-page-shell>

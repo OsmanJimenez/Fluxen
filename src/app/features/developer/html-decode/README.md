@@ -1,5 +1,8 @@
-# `html-decode`
+# HTML Decoder (`html-decode`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Decodifica entidades HTML nombradas y numéricas (decimal/hex) a texto.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Arquitectura
+- `html-decode.logic.ts`: función pura `decodeHtml` 100% local.
+- `html-decode.component.{ts,html,scss}`: editor interactivo entrada/salida con Angular Signals y Atralume.
+- `html-decode.spec.ts`: prueba semántica determinista.

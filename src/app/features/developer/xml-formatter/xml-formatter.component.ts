@@ -1,15 +1,21 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { AtralumeButton } from '@osmanjimenez/atralume/button';
+import { AtralumeCopyButton } from '@osmanjimenez/atralume/copy-button';
 import { FeaturePageShellComponent } from '../../../shared/shells/feature-page-shell.component';
-import { TextTransformWorkspaceComponent } from '../../../workspace/archetypes/text-transform-workspace.component';
 import { XML_FORMATTER_DEFINITION } from './xml-formatter.definition';
-
+import { formatXml, minifyXml } from './xml-formatter.logic';
 @Component({
-  selector: 'fx-feat-xml-formatter',
+  selector: 'fx-xml-formatter',
   standalone: true,
-  imports: [FeaturePageShellComponent, TextTransformWorkspaceComponent],
+  imports: [FormsModule, FeaturePageShellComponent, AtralumeButton, AtralumeCopyButton],
+  templateUrl: './xml-formatter.component.html',
+  styleUrl: './xml-formatter.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<fx-feature-page-shell [definition]="definition"><fx-text-transform-workspace [tool]="definition" /></fx-feature-page-shell>`,
 })
 export class XmlFormatterComponent {
-  readonly definition = XML_FORMATTER_DEFINITION;
+  readonly def = XML_FORMATTER_DEFINITION;
+  readonly input = signal('<catalog><item id="1"><name>Fluxen</name></item></catalog>');
+  readonly mode = signal<'pretty' | 'minify'>('pretty');
+  readonly output = computed(() => this.mode() === 'pretty' ? formatXml(this.input()) : minifyXml(this.input()));
 }

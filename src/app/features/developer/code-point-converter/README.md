@@ -1,5 +1,8 @@
-# `code-point-converter`
+# Text ⇄ Unicode Code Points (`code-point-converter`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Convierte caracteres a notación U+XXXX y viceversa, incluyendo pares sustitutos y emojis.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Arquitectura
+- `code-point-converter.logic.ts`: funciones puras `textToCodePoints` y `codePointsToText`.
+- `code-point-converter.component.{ts,html,scss}`: interfaz bidireccional con intercambio directo.
+- `code-point-converter.spec.ts`: prueba de ida y vuelta (round-trip).

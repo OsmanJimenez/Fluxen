@@ -1,5 +1,3 @@
-# `query-string-parser`
+# Query String Parser (`query-string-parser`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
-
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+Extrae y decodifica todos los parámetros de consulta de cualquier URL.

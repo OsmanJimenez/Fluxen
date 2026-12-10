@@ -1,15 +1,24 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { AtralumeButton } from '@osmanjimenez/atralume/button';
+import { AtralumeCopyButton } from '@osmanjimenez/atralume/copy-button';
 import { FeaturePageShellComponent } from '../../../shared/shells/feature-page-shell.component';
-import { TextTransformWorkspaceComponent } from '../../../workspace/archetypes/text-transform-workspace.component';
 import { HTML_ENTITIES_DEFINITION } from './html-entities.definition';
-
+import { encodeHtml } from './html-entities.logic';
 @Component({
-  selector: 'fx-feat-html-entities',
+  selector: 'fx-html-entities',
   standalone: true,
-  imports: [FeaturePageShellComponent, TextTransformWorkspaceComponent],
+  imports: [FormsModule, FeaturePageShellComponent, AtralumeButton, AtralumeCopyButton],
+  templateUrl: './html-entities.component.html',
+  styleUrl: './html-entities.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<fx-feature-page-shell [definition]="definition"><fx-text-transform-workspace [tool]="definition" /></fx-feature-page-shell>`,
 })
 export class HtmlEntitiesComponent {
-  readonly definition = HTML_ENTITIES_DEFINITION;
+  readonly def = HTML_ENTITIES_DEFINITION;
+  readonly input = signal("<div class=\"a\">A & B</div>");
+  readonly state = computed(() => {
+    try { return { out: encodeHtml(this.input()), error: null as string | null }; }
+    catch (e) { return { out: '', error: e instanceof Error ? e.message : 'Error de transformación' }; }
+  });
+  clear() { this.input.set(''); }
 }

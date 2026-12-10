@@ -1,0 +1,12 @@
+<fx-feature-page-shell [definition]="def"><div class="fx-d">
+  <label class="fx-d__field"><span>Versión SemVer</span><input type="text" [ngModel]="input()" (ngModelChange)="input.set($event)"></label>
+  @if (parsed(); as p) {
+    <table class="fx-d__table"><tbody>
+      <tr><th>Major</th><td>{{ p.major }}</td></tr>
+      <tr><th>Minor</th><td>{{ p.minor }}</td></tr>
+      <tr><th>Patch</th><td>{{ p.patch }}</td></tr>
+      <tr><th>Prerelease</th><td>{{ p.prerelease || '(ninguno)' }}</td></tr>
+      <tr><th>Build metadata</th><td>{{ p.build || '(ninguno)' }}</td></tr>
+    </tbody></table>
+  } @else { <div class="fx-d__err">No cumple con SemVer 2.0.0</div> }
+</div></fx-feature-page-shell>

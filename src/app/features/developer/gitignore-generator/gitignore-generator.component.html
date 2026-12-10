@@ -1,0 +1,9 @@
+<fx-feature-page-shell [definition]="def"><div class="fx-d">
+  <div class="fx-d__actions">
+    @for (k of keys; track k) {
+      <label style="display:flex;gap:6px;align-items:center;"><input type="checkbox" [checked]="selected().includes(k)" (change)="toggle(k)"> {{ k }}</label>
+    }
+  </div>
+  <label class="fx-d__field"><span>.gitignore generado</span><textarea rows="10" readonly [value]="output()"></textarea></label>
+  <div class="fx-d__actions"><button type="button" atrCopyButton [text]="output()">Copiar .gitignore</button></div>
+</div></fx-feature-page-shell>

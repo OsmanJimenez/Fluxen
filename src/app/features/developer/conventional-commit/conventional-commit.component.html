@@ -1,0 +1,11 @@
+<fx-feature-page-shell [definition]="def"><div class="fx-d">
+  <div class="fx-d__grid">
+    <label class="fx-d__field"><span>Tipo</span><select [ngModel]="type()" (ngModelChange)="type.set($event)"><option>feat</option><option>fix</option><option>refactor</option><option>perf</option><option>docs</option><option>test</option><option>chore</option><option>ci</option></select></label>
+    <label class="fx-d__field"><span>Scope (opcional)</span><input type="text" [ngModel]="scope()" (ngModelChange)="scope.set($event)"></label>
+    <label class="fx-d__field"><span><input type="checkbox" [ngModel]="breaking()" (ngModelChange)="breaking.set($event)"> Breaking change (!)</span></label>
+  </div>
+  <label class="fx-d__field"><span>Descripción breve</span><input type="text" [ngModel]="subject()" (ngModelChange)="subject.set($event)"></label>
+  <label class="fx-d__field"><span>Cuerpo (opcional)</span><textarea rows="3" [ngModel]="body()" (ngModelChange)="body.set($event)"></textarea></label>
+  <label class="fx-d__field"><span>Mensaje Conventional Commit</span><textarea rows="4" readonly [value]="msg()"></textarea></label>
+  <div class="fx-d__actions"><button type="button" atrCopyButton [text]="msg()">Copiar commit</button></div>
+</div></fx-feature-page-shell>

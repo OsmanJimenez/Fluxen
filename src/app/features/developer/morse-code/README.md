@@ -1,5 +1,8 @@
-# `morse-code`
+# Morse Code Translator (`morse-code`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
+Traduce texto al código Morse internacional y viceversa.
 
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+## Arquitectura
+- `morse-code.logic.ts`: funciones puras `encodeMorse` y `decodeMorse`.
+- `morse-code.component.{ts,html,scss}`: interfaz bidireccional con intercambio directo.
+- `morse-code.spec.ts`: prueba de ida y vuelta (round-trip).

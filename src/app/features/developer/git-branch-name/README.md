@@ -1,5 +1,3 @@
-# `git-branch-name`
+# Git Branch Name Generator (`git-branch-name`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
-
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+Genera nombres de rama Git limpios y válidos a partir de prefijo, número de ticket y título.

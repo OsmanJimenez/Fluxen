@@ -1,5 +1,3 @@
-# `golden-ratio`
+# Golden Ratio Calculator (`golden-ratio`)
 
-> **Estado:** `UNREVIEWED` — Pendiente de auditoría individual, desacoplamiento de lógica propia (`.logic.ts` / `.processor.ts`), interfaz dedicada (`.html` + `.scss`) y pruebas semánticas (`.spec.ts`) según el plan por etapas.
-
-Actualmente opera a través de la capa de compatibilidad legacy mientras llega su lote de migración.
+Divide cualquier tamaño según la proporción áurea φ (1.6180339...) y genera una escala tipográfica.

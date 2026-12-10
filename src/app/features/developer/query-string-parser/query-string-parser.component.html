@@ -1,0 +1,5 @@
+<fx-feature-page-shell [definition]="def"><div class="fx-d">
+  <label class="fx-d__field"><span>URL o query string</span><input type="text" [ngModel]="input()" (ngModelChange)="input.set($event)"></label>
+  <table class="fx-d__table"><thead><tr><th>Clave</th><th>Valor decodificado</th></tr></thead><tbody>@for (r of rows(); track $index) { <tr><td>{{ r.key }}</td><td>{{ r.value }}</td></tr> }</tbody></table>
+  <div class="fx-d__actions"><button type="button" atrCopyButton [text]="asJson()">Copiar JSON</button></div>
+</div></fx-feature-page-shell>

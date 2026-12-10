@@ -1,15 +1,19 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { AtralumeCopyButton } from '@osmanjimenez/atralume/copy-button';
 import { FeaturePageShellComponent } from '../../../shared/shells/feature-page-shell.component';
-import { TextTransformWorkspaceComponent } from '../../../workspace/archetypes/text-transform-workspace.component';
 import { UTM_CLEANER_DEFINITION } from './utm-cleaner.definition';
-
+import { stripUtmParams } from './utm-cleaner.logic';
 @Component({
-  selector: 'fx-feat-utm-cleaner',
+  selector: 'fx-utm-cleaner',
   standalone: true,
-  imports: [FeaturePageShellComponent, TextTransformWorkspaceComponent],
+  imports: [FormsModule, FeaturePageShellComponent, AtralumeCopyButton],
+  templateUrl: './utm-cleaner.component.html',
+  styleUrl: './utm-cleaner.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<fx-feature-page-shell [definition]="definition"><fx-text-transform-workspace [tool]="definition" /></fx-feature-page-shell>`,
 })
 export class UtmCleanerComponent {
-  readonly definition = UTM_CLEANER_DEFINITION;
+  readonly def = UTM_CLEANER_DEFINITION;
+  readonly input = signal('https://example.com/blog?id=7&utm_source=x&utm_medium=social&utm_campaign=q1');
+  readonly cleaned = computed(() => stripUtmParams(this.input()));
 }

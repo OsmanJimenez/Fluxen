@@ -1,0 +1,12 @@
+<fx-feature-page-shell [definition]="def"><div class="fx-d">
+  <div class="fx-d__grid">
+    <label class="fx-d__field"><span>URL destino</span><input type="url" [ngModel]="base()" (ngModelChange)="base.set($event)"></label>
+    <label class="fx-d__field"><span>utm_source</span><input type="text" [ngModel]="source()" (ngModelChange)="source.set($event)"></label>
+    <label class="fx-d__field"><span>utm_medium</span><input type="text" [ngModel]="medium()" (ngModelChange)="medium.set($event)"></label>
+    <label class="fx-d__field"><span>utm_campaign</span><input type="text" [ngModel]="campaign()" (ngModelChange)="campaign.set($event)"></label>
+    <label class="fx-d__field"><span>utm_term (opcional)</span><input type="text" [ngModel]="term()" (ngModelChange)="term.set($event)"></label>
+    <label class="fx-d__field"><span>utm_content (opcional)</span><input type="text" [ngModel]="content()" (ngModelChange)="content.set($event)"></label>
+  </div>
+  <label class="fx-d__field"><span>Enlace con UTM</span><input type="text" readonly [value]="url()"></label>
+  <div class="fx-d__actions"><button type="button" atrCopyButton [text]="url()">Copiar enlace UTM</button></div>
+</div></fx-feature-page-shell>

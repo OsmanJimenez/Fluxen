@@ -1,0 +1,5 @@
+<fx-feature-page-shell [definition]="def"><div class="fx-d">
+  <label class="fx-d__field"><span>Cargar archivo binario ({{ fileInfo() }})</span><input type="file" (change)="onFile($event)"></label>
+  <div class="fx-d__box">{{ dump() }}</div>
+  <div class="fx-d__actions"><button type="button" atrCopyButton [text]="dump()">Copiar dump hex</button></div>
+</div></fx-feature-page-shell>

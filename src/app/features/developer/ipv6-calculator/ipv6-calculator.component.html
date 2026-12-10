@@ -1,0 +1,11 @@
+<fx-feature-page-shell [definition]="def"><div class="fx-d">
+  <label class="fx-d__field"><span>Dirección IPv6</span><input type="text" [ngModel]="addr()" (ngModelChange)="addr.set($event)"></label>
+  @if (res().error) { <div class="fx-d__err">{{ res().error }}</div> }
+  @else {
+    <table class="fx-d__table"><tbody>
+      <tr><th>Comprimida (RFC 5952)</th><td>{{ res().compressed }}</td></tr>
+      <tr><th>Expandida (32 hex)</th><td>{{ res().expanded }}</td></tr>
+    </tbody></table>
+    <div class="fx-d__actions"><button type="button" atrCopyButton [text]="res().compressed">Copiar comprimida</button></div>
+  }
+</div></fx-feature-page-shell>

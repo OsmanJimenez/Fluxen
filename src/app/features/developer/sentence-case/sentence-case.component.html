@@ -1,0 +1,11 @@
+<fx-feature-page-shell [definition]="def"><div class="fx-d">
+  <div class="fx-d__grid">
+    <label class="fx-d__field"><span>Entrada</span><textarea rows="7" [ngModel]="input()" (ngModelChange)="input.set($event)"></textarea></label>
+    <label class="fx-d__field"><span>Resultado</span><textarea rows="7" readonly [value]="state().out"></textarea></label>
+  </div>
+  @if (state().error) { <div class="fx-d__err">{{ state().error }}</div> }
+  <div class="fx-d__actions">
+    <button type="button" atrCopyButton [text]="state().out">Copiar resultado</button>
+    <button type="button" atrButton appearance="outlined" size="small" (click)="clear()">Limpiar</button>
+  </div>
+</div></fx-feature-page-shell>

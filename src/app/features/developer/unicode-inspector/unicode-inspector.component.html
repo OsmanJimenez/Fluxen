@@ -1,0 +1,4 @@
+<fx-feature-page-shell [definition]="def"><div class="fx-d">
+  <label class="fx-d__field"><span>Texto a inspeccionar</span><input type="text" [ngModel]="input()" (ngModelChange)="input.set($event)"></label>
+  <table class="fx-d__table"><thead><tr><th>Char</th><th>Code Point</th><th>UTF-8</th><th>UTF-16</th></tr></thead><tbody>@for (r of rows(); track $index) { <tr><td>{{ r.char }}</td><td>{{ r.codePoint }}</td><td>{{ r.utf8 }}</td><td>{{ r.utf16 }}</td></tr> }</tbody></table>
+</div></fx-feature-page-shell>

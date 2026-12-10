@@ -1,0 +1,8 @@
+<fx-feature-page-shell [definition]="def"><div class="fx-d">
+  <label class="fx-d__field"><span>Secreto Base32 o URI otpauth://</span><input type="text" [ngModel]="secret()" (ngModelChange)="secret.set($event); refresh()"></label>
+  @if (error()) { <div class="fx-d__err">{{ error() }}</div> }
+  @else {
+    <div class="fx-d__box" style="font-size:2rem;text-align:center;letter-spacing:0.2em;">{{ code() }} ({{ remaining() }}s)</div>
+    <div class="fx-d__actions"><button type="button" atrCopyButton [text]="code()">Copiar código 2FA</button></div>
+  }
+</div></fx-feature-page-shell>

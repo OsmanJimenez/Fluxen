@@ -1,15 +1,19 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { FeaturePageShellComponent } from '../../../shared/shells/feature-page-shell.component';
-import { TextTransformWorkspaceComponent } from '../../../workspace/archetypes/text-transform-workspace.component';
-import { UNICODE_INSPECTOR_DEFINITION } from './unicode-inspector.definition';
+import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
+import { FormsModule } from '@angular/forms';
 
+import { FeaturePageShellComponent } from '../../../shared/shells/feature-page-shell.component';
+import { UNICODE_INSPECTOR_DEFINITION } from './unicode-inspector.definition';
+import { inspectUnicodeChars } from './unicode-inspector.logic';
 @Component({
-  selector: 'fx-feat-unicode-inspector',
+  selector: 'fx-unicode-inspector',
   standalone: true,
-  imports: [FeaturePageShellComponent, TextTransformWorkspaceComponent],
+  imports: [FormsModule, FeaturePageShellComponent],
+  templateUrl: './unicode-inspector.component.html',
+  styleUrl: './unicode-inspector.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<fx-feature-page-shell [definition]="definition"><fx-text-transform-workspace [tool]="definition" /></fx-feature-page-shell>`,
 })
 export class UnicodeInspectorComponent {
-  readonly definition = UNICODE_INSPECTOR_DEFINITION;
+  readonly def = UNICODE_INSPECTOR_DEFINITION;
+  readonly input = signal('Añ€🚀');
+  readonly rows = computed(() => inspectUnicodeChars(this.input()));
 }

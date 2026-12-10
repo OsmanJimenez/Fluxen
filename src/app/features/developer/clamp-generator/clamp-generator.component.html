@@ -1,0 +1,10 @@
+<fx-feature-page-shell [definition]="def"><div class="fx-d">
+  <div class="fx-d__grid">
+    <label class="fx-d__field"><span>Mínimo (px)</span><input type="number" [ngModel]="minPx()" (ngModelChange)="minPx.set(+$event)"></label>
+    <label class="fx-d__field"><span>Máximo (px)</span><input type="number" [ngModel]="maxPx()" (ngModelChange)="maxPx.set(+$event)"></label>
+    <label class="fx-d__field"><span>Viewport mín (px)</span><input type="number" [ngModel]="minVw()" (ngModelChange)="minVw.set(+$event)"></label>
+    <label class="fx-d__field"><span>Viewport máx (px)</span><input type="number" [ngModel]="maxVw()" (ngModelChange)="maxVw.set(+$event)"></label>
+  </div>
+  <div class="fx-d__box">font-size: {{ css() }};</div>
+  <div class="fx-d__actions"><button type="button" atrCopyButton [text]="css()">Copiar clamp()</button></div>
+</div></fx-feature-page-shell>

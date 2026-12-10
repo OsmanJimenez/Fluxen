@@ -1,15 +1,19 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { AtralumeCopyButton } from '@osmanjimenez/atralume/copy-button';
 import { FeaturePageShellComponent } from '../../../shared/shells/feature-page-shell.component';
-import { TextTransformWorkspaceComponent } from '../../../workspace/archetypes/text-transform-workspace.component';
 import { CSS_MINIFIER_DEFINITION } from './css-minifier.definition';
-
+import { minifyCss } from './css-minifier.logic';
 @Component({
-  selector: 'fx-feat-css-minifier',
+  selector: 'fx-css-minifier',
   standalone: true,
-  imports: [FeaturePageShellComponent, TextTransformWorkspaceComponent],
+  imports: [FormsModule, FeaturePageShellComponent, AtralumeCopyButton],
+  templateUrl: './css-minifier.component.html',
+  styleUrl: './css-minifier.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<fx-feature-page-shell [definition]="definition"><fx-text-transform-workspace [tool]="definition" /></fx-feature-page-shell>`,
 })
 export class CssMinifierComponent {
-  readonly definition = CSS_MINIFIER_DEFINITION;
+  readonly def = CSS_MINIFIER_DEFINITION;
+  readonly input = signal("/* reset */\\nbody { color: #111; margin: 0px; }");
+  readonly output = computed(() => minifyCss(this.input()));
 }

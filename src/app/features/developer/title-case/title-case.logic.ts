@@ -1,0 +1,1 @@
+export function toTitleCase(t: string): string { return t.toLowerCase().replace(/\b([a-z\u00e0-\u00ff])/g, (c) => c.toUpperCase()); }
