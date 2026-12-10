@@ -1,0 +1,42 @@
+<fx-feature-page-shell [definition]="definition">
+  <section class="soc-count">
+    <div class="soc-count__stats">
+      <atr-badge tone="info" appearance="soft" size="small">{{ report().characters }} caracteres</atr-badge>
+      <atr-badge tone="neutral" appearance="soft" size="small">{{ report().words }} palabras</atr-badge>
+      <atr-badge tone="neutral" appearance="soft" size="small">{{ report().hashtags }} hashtags</atr-badge>
+      <atr-badge tone="neutral" appearance="soft" size="small">{{ report().mentions }} menciones</atr-badge>
+      <atr-badge tone="neutral" appearance="soft" size="small">{{ report().urls }} enlaces</atr-badge>
+      <button type="button" atrCopyButton [text]="text()">Copiar</button>
+      <button type="button" atrButton appearance="text" size="small" (click)="clear()">Limpiar</button>
+    </div>
+
+    <textarea
+      class="soc-count__textarea"
+      rows="6"
+      placeholder="Escribe tu publicación para comprobar límites en todas las redes..."
+      [value]="text()"
+      (input)="onInput($event)"
+    ></textarea>
+
+    <div class="soc-count__grid">
+      @for (p of report().platforms; track p.id) {
+        <article class="soc-count__card" [class.soc-count__card--over]="p.overLimit">
+          <div class="soc-count__card-head">
+            <strong>{{ p.name }}</strong>
+            <atr-badge
+              [tone]="p.overLimit ? 'error' : p.percent > 85 ? 'warning' : 'success'"
+              appearance="soft"
+              size="small"
+            >
+              {{ p.overLimit ? '+' + (-p.remaining) + ' exceso' : p.remaining + ' libres' }}
+            </atr-badge>
+          </div>
+          <div class="soc-count__bar">
+            <div class="soc-count__fill" [style.width.%]="p.percent"></div>
+          </div>
+          <span class="soc-count__meta">{{ p.used }} / {{ p.limit }}</span>
+        </article>
+      }
+    </div>
+  </section>
+</fx-feature-page-shell>

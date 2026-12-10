@@ -1,0 +1,83 @@
+<fx-feature-page-shell [definition]="definition">
+  <section class="cap-fmt">
+    <div class="cap-fmt__options">
+      <label class="cap-fmt__check">
+        <input
+          type="checkbox"
+          [checked]="preserveBlankLines()"
+          (change)="preserveBlankLines.set(!preserveBlankLines())"
+        />
+        Preservar saltos vacíos (Instagram / LinkedIn)
+      </label>
+
+      <label class="cap-fmt__check">
+        <input
+          type="checkbox"
+          [checked]="normalizeBullets()"
+          (change)="normalizeBullets.set(!normalizeBullets())"
+        />
+        Estilizar viñetas (<code>-</code> / <code>*</code>)
+      </label>
+
+      <label class="cap-fmt__field">
+        <span>Viñeta</span>
+        <select [value]="bulletSymbol()" (change)="onBulletChange($event)">
+          <option value="✦">✦ Estrella</option>
+          <option value="•">• Punto</option>
+          <option value="→">→ Flecha</option>
+          <option value="✓">✓ Check</option>
+          <option value="▪">▪ Cuadro</option>
+        </select>
+      </label>
+
+      <label class="cap-fmt__field">
+        <span>Línea CTA opcional</span>
+        <input
+          type="text"
+          placeholder="Ej. Guarda este post o comenta abajo"
+          [value]="ctaLine()"
+          (input)="onCtaInput($event)"
+        />
+      </label>
+
+      <label class="cap-fmt__field">
+        <span>Espacios antes del CTA: <strong>{{ spacing() }}</strong></span>
+        <input type="range" min="1" max="4" [value]="spacing()" (input)="onSpacingChange($event)" />
+      </label>
+    </div>
+
+    <div class="cap-fmt__grid">
+      <div class="cap-fmt__pane">
+        <div class="cap-fmt__pane-head">
+          <h3>Borrador</h3>
+          <button type="button" atrButton appearance="text" size="small" (click)="clear()">
+            Limpiar
+          </button>
+        </div>
+        <textarea
+          rows="10"
+          placeholder="Escribe tu caption..."
+          [value]="source()"
+          (input)="onSourceInput($event)"
+        ></textarea>
+      </div>
+
+      <div class="cap-fmt__pane">
+        <div class="cap-fmt__pane-head">
+          <h3>Caption listo para publicar</h3>
+          <div class="cap-fmt__badges">
+            <atr-badge
+              [tone]="result().instagramRemaining >= 0 ? 'success' : 'error'"
+              appearance="soft"
+              size="small"
+            >
+              {{ result().charCount }} / 2200 IG
+            </atr-badge>
+            <button type="button" atrCopyButton [text]="result().formatted">Copiar</button>
+          </div>
+        </div>
+        <textarea rows="10" readonly [value]="result().formatted"></textarea>
+      </div>
+    </div>
+  </section>
+</fx-feature-page-shell>

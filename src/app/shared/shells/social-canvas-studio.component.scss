@@ -1,0 +1,127 @@
+.soc-studio {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+
+  &__toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.65rem;
+  }
+
+  &__picker {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    padding: 0.5rem 0.9rem;
+    border-radius: 0.5rem;
+    background: var(--fx-accent, #2563eb);
+    color: #fff;
+    font-weight: 600;
+    font-size: 0.875rem;
+    cursor: pointer;
+
+    input {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      cursor: pointer;
+    }
+  }
+
+  &__select {
+    padding: 0.42rem 0.65rem;
+    border-radius: 0.45rem;
+    border: 1px solid var(--fx-border, rgba(148, 163, 184, 0.35));
+    background: var(--fx-surface, transparent);
+    color: inherit;
+    font-size: 0.85rem;
+  }
+
+  &__check {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.85rem;
+    cursor: pointer;
+  }
+
+  &__workspace {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 17rem;
+    gap: 1rem;
+    align-items: start;
+
+    @media (max-width: 820px) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  &__preview {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    border-radius: 0.75rem;
+    border: 1px solid var(--fx-border, rgba(148, 163, 184, 0.25));
+    background: repeating-conic-gradient(rgba(148, 163, 184, 0.12) 0% 25%, transparent 0% 50%) 50% / 16px 16px;
+    min-height: 18rem;
+  }
+
+  &__canvas {
+    max-width: 100%;
+    max-height: 28rem;
+    width: auto;
+    height: auto;
+    border-radius: 0.35rem;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+  }
+
+  &__sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 0.85rem;
+    border-radius: 0.65rem;
+    border: 1px solid var(--fx-border, rgba(148, 163, 184, 0.25));
+  }
+
+  &__field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    font-size: 0.82rem;
+
+    input[type='text'],
+    select {
+      padding: 0.42rem 0.6rem;
+      border-radius: 0.45rem;
+      border: 1px solid var(--fx-border, rgba(148, 163, 184, 0.35));
+      background: var(--fx-surface, transparent);
+      color: inherit;
+    }
+
+    input[type='color'] {
+      width: 100%;
+      height: 2rem;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+    }
+  }
+
+  &__colors {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(4.5rem, 1fr));
+    gap: 0.5rem;
+  }
+
+  &__error {
+    margin: 0;
+    padding: 0.75rem 1rem;
+    border-radius: 0.5rem;
+    background: rgba(239, 68, 68, 0.12);
+    color: #ef4444;
+  }
+}

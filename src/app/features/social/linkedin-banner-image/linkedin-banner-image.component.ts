@@ -1,15 +1,18 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { FeaturePageShellComponent } from '../../../shared/shells/feature-page-shell.component';
-import { GeneratorWorkspaceComponent } from '../../../workspace/archetypes/generator-workspace.component';
+import { SocialCanvasStudioComponent } from '../../../shared/shells/social-canvas-studio.component';
 import { LINKEDIN_BANNER_IMAGE_DEFINITION } from './linkedin-banner-image.definition';
+import { PRESETS } from './linkedin-banner-image.logic';
 
 @Component({
   selector: 'fx-feat-linkedin-banner-image',
   standalone: true,
-  imports: [FeaturePageShellComponent, GeneratorWorkspaceComponent],
+  imports: [FeaturePageShellComponent, SocialCanvasStudioComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<fx-feature-page-shell [definition]="definition"><fx-generator-workspace [tool]="definition" /></fx-feature-page-shell>`,
+  templateUrl: './linkedin-banner-image.component.html',
+  styleUrl: './linkedin-banner-image.component.scss',
 })
 export class LinkedinBannerImageComponent {
   readonly definition = LINKEDIN_BANNER_IMAGE_DEFINITION;
+  readonly presets = PRESETS;
 }

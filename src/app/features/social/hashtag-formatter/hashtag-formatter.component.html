@@ -1,0 +1,67 @@
+<fx-feature-page-shell [definition]="definition">
+  <section class="hash-fmt">
+    <div class="hash-fmt__options">
+      <label class="hash-fmt__field">
+        <span>Estilo</span>
+        <select [value]="caseStyle()" (change)="onCaseChange($event)">
+          <option value="camel">#CamelCase (recomendado accesibilidad)</option>
+          <option value="lower">#minusculas</option>
+          <option value="upper">#MAYUSCULAS</option>
+        </select>
+      </label>
+
+      <label class="hash-fmt__field">
+        <span>Máximo de hashtags: <strong>{{ maxTags() }}</strong></span>
+        <input type="range" min="3" max="30" [value]="maxTags()" (input)="onMaxTagsChange($event)" />
+      </label>
+
+      <label class="hash-fmt__check">
+        <input
+          type="checkbox"
+          [checked]="stripAccents()"
+          (change)="stripAccents.set(!stripAccents())"
+        />
+        Quitar tildes
+      </label>
+
+      <label class="hash-fmt__check">
+        <input
+          type="checkbox"
+          [checked]="deduplicate()"
+          (change)="deduplicate.set(!deduplicate())"
+        />
+        Eliminar duplicados
+      </label>
+    </div>
+
+    <div class="hash-fmt__grid">
+      <div class="hash-fmt__pane">
+        <div class="hash-fmt__head">
+          <h3>Palabras o frases (separadas por coma o salto de línea)</h3>
+          <button type="button" atrButton appearance="text" size="small" (click)="clear()">
+            Limpiar
+          </button>
+        </div>
+        <textarea rows="7" [value]="source()" (input)="onSourceInput($event)"></textarea>
+      </div>
+
+      <div class="hash-fmt__pane">
+        <div class="hash-fmt__head">
+          <h3>Hashtags generados</h3>
+          <div class="hash-fmt__badges">
+            <atr-badge tone="info" appearance="soft" size="small">
+              {{ result().tags.length }} tags
+            </atr-badge>
+            @if (result().duplicateCount > 0) {
+              <atr-badge tone="warning" appearance="soft" size="small">
+                {{ result().duplicateCount }} duplicados omitidos
+              </atr-badge>
+            }
+            <button type="button" atrCopyButton [text]="result().output">Copiar</button>
+          </div>
+        </div>
+        <textarea rows="7" readonly [value]="result().output"></textarea>
+      </div>
+    </div>
+  </section>
+</fx-feature-page-shell>

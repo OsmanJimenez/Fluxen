@@ -188,8 +188,25 @@ describe('Architectural Boundaries & 546 Decoupled Features Integrity', () => {
       'features/security/pin-generator',
       'features/security/random-base64',
       'features/security/random-hex',
+      // Etapa 4 — Social (16/16 complete)
+      'features/social/caption-formatter',
+      'features/social/hashtag-formatter',
+      'features/social/instagram-post-image',
+      'features/social/instagram-story-image',
+      'features/social/line-break-formatter',
+      'features/social/linkedin-banner-image',
+      'features/social/linkedin-post-image',
+      'features/social/profile-picture-maker',
+      'features/social/social-character-counter',
+      'features/social/social-image-maker',
+      'features/social/social-image-resizer',
+      'features/social/thread-splitter',
+      'features/social/x-header-image',
+      'features/social/x-post-image',
+      'features/social/youtube-banner-image',
+      'features/social/youtube-thumbnail-image',
     ];
-    expect(bespokeDirs.length).toBe(126);
+    expect(bespokeDirs.length).toBe(142);
 
     for (const rel of bespokeDirs) {
       const dirPath = path.join(APP_ROOT, rel);

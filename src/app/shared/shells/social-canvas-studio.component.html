@@ -1,0 +1,142 @@
+<div class="soc-studio">
+  <div class="soc-studio__toolbar">
+    <label class="soc-studio__picker">
+      <input type="file" accept="image/*" (change)="onFileSelected($event)" />
+      <span>{{ loadedFileName() ? 'Cambiar foto' : 'Subir foto (opcional)' }}</span>
+    </label>
+
+    @if (presets().length > 1) {
+      <select
+        class="soc-studio__select"
+        [value]="activePreset().id"
+        (change)="onStrInput(selectedPresetId, $event)"
+      >
+        @for (p of presets(); track p.id) {
+          <option [value]="p.id">{{ p.label }} ({{ p.width }}×{{ p.height }})</option>
+        }
+      </select>
+    }
+
+    <atr-badge tone="info" appearance="soft" size="small">
+      {{ activePreset().width }} × {{ activePreset().height }} px
+    </atr-badge>
+
+    @if (hasGuides()) {
+      <label class="soc-studio__check">
+        <input type="checkbox" [checked]="showGuides()" (change)="showGuides.set(!showGuides())" />
+        Mostrar áreas seguras
+      </label>
+    }
+
+    <select class="soc-studio__select" [value]="outputFormat()" (change)="onFormatChange($event)">
+      <option value="png">PNG</option>
+      <option value="jpg">JPG</option>
+      <option value="webp">WebP</option>
+    </select>
+
+    <button
+      type="button"
+      atrButton
+      appearance="filled"
+      size="small"
+      [disabled]="busy()"
+      (click)="download()"
+    >
+      {{ busy() ? 'Exportando...' : 'Descargar ' + outputFormat().toUpperCase() }}
+    </button>
+
+    @if (loadedFileName()) {
+      <button type="button" atrButton appearance="text" size="small" (click)="clearImage()">
+        Quitar foto
+      </button>
+    }
+  </div>
+
+  @if (errorMessage(); as err) {
+    <p class="soc-studio__error" role="alert">{{ err }}</p>
+  }
+
+  <div class="soc-studio__workspace">
+    <div class="soc-studio__preview">
+      <canvas #previewCanvas class="soc-studio__canvas"></canvas>
+    </div>
+
+    <aside class="soc-studio__sidebar">
+      <label class="soc-studio__field">
+        <span>Ajuste de imagen</span>
+        <select [value]="fitMode()" (change)="onFitChange($event)">
+          <option value="cover">Rellenar (Cover)</option>
+          <option value="contain">Ajustar completo (Contain)</option>
+          <option value="blur-fill">Fondo desenfocado (Blur Fill)</option>
+        </select>
+      </label>
+
+      <label class="soc-studio__field">
+        <span>Zoom: <strong>{{ zoom().toFixed(2) }}×</strong></span>
+        <input type="range" min="0.5" max="3" step="0.05" [value]="zoom()" (input)="onNumInput(zoom, $event)" />
+      </label>
+
+      <label class="soc-studio__field">
+        <span>Desplazar X: <strong>{{ panX() }}%</strong></span>
+        <input type="range" min="-100" max="100" step="1" [value]="panX()" (input)="onNumInput(panX, $event)" />
+      </label>
+
+      <label class="soc-studio__field">
+        <span>Desplazar Y: <strong>{{ panY() }}%</strong></span>
+        <input type="range" min="-100" max="100" step="1" [value]="panY()" (input)="onNumInput(panY, $event)" />
+      </label>
+
+      <div class="soc-studio__colors">
+        <label class="soc-studio__field">
+          <span>Fondo inicio</span>
+          <input type="color" [value]="bgStart()" (input)="onStrInput(bgStart, $event)" />
+        </label>
+        <label class="soc-studio__field">
+          <span>Fondo fin</span>
+          <input type="color" [value]="bgEnd()" (input)="onStrInput(bgEnd, $event)" />
+        </label>
+        @if (allowTextOverlay()) {
+          <label class="soc-studio__field">
+            <span>Texto</span>
+            <input type="color" [value]="textColor()" (input)="onStrInput(textColor, $event)" />
+          </label>
+        }
+      </div>
+
+      @if (allowTextOverlay()) {
+        <label class="soc-studio__field">
+          <span>Titular superpuesto</span>
+          <input
+            type="text"
+            placeholder="Texto principal opcional..."
+            [value]="headline()"
+            (input)="onStrInput(headline, $event)"
+          />
+        </label>
+
+        <label class="soc-studio__field">
+          <span>Subtítulo</span>
+          <input
+            type="text"
+            placeholder="Subtítulo opcional..."
+            [value]="subtitle()"
+            (input)="onStrInput(subtitle, $event)"
+          />
+        </label>
+      }
+
+      @if (allowRingBorder()) {
+        <div class="soc-studio__colors">
+          <label class="soc-studio__field">
+            <span>Aro circular: {{ ringWidth() }} px</span>
+            <input type="range" min="0" max="48" [value]="ringWidth()" (input)="onNumInput(ringWidth, $event)" />
+          </label>
+          <label class="soc-studio__field">
+            <span>Color aro</span>
+            <input type="color" [value]="ringColor()" (input)="onStrInput(ringColor, $event)" />
+          </label>
+        </div>
+      }
+    </aside>
+  </div>
+</div>

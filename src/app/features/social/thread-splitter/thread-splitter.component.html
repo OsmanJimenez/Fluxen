@@ -1,0 +1,63 @@
+<fx-feature-page-shell [definition]="definition">
+  <section class="thread-split">
+    <div class="thread-split__presets">
+      @for (preset of presets; track preset.limit) {
+        <button
+          type="button"
+          atrButton
+          [appearance]="maxLength() === preset.limit ? 'filled' : 'outlined'"
+          size="small"
+          (click)="maxLength.set(preset.limit)"
+        >
+          {{ preset.label }}
+        </button>
+      }
+
+      <label class="thread-split__inline">
+        <span>Límite:</span>
+        <input type="number" min="40" max="2000" [value]="maxLength()" (input)="onLimitInput($event)" />
+      </label>
+
+      <label class="thread-split__inline">
+        <span>Numeración:</span>
+        <select [value]="numbering()" (change)="onNumberingChange($event)">
+          <option value="fraction">(1/N)</option>
+          <option value="slash-end">1/N</option>
+          <option value="none">Sin numerar</option>
+        </select>
+      </label>
+    </div>
+
+    <textarea
+      class="thread-split__textarea"
+      rows="7"
+      placeholder="Pega un texto largo para dividirlo en un hilo..."
+      [value]="source()"
+      (input)="onSourceInput($event)"
+    ></textarea>
+
+    <div class="thread-split__summary">
+      <atr-badge tone="info" appearance="soft" size="small">
+        {{ posts().length }} publicaciones en el hilo
+      </atr-badge>
+      @if (posts().length > 0) {
+        <button type="button" atrCopyButton [text]="allJoined()">Copiar hilo completo</button>
+      }
+      <button type="button" atrButton appearance="text" size="small" (click)="clear()">Limpiar</button>
+    </div>
+
+    <ol class="thread-split__list">
+      @for (post of posts(); track post.index) {
+        <li class="thread-split__card">
+          <div class="thread-split__card-head">
+            <atr-badge tone="neutral" appearance="soft" size="small">
+              Post {{ post.index }} / {{ post.total }} · {{ post.length }}/{{ maxLength() }}
+            </atr-badge>
+            <button type="button" atrCopyButton [text]="post.text">Copiar</button>
+          </div>
+          <p>{{ post.text }}</p>
+        </li>
+      }
+    </ol>
+  </section>
+</fx-feature-page-shell>

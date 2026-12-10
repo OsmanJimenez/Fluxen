@@ -1,0 +1,33 @@
+<fx-feature-page-shell [definition]="definition">
+  <section class="lb-fmt">
+    <div class="lb-fmt__toolbar">
+      <label class="lb-fmt__field">
+        <span>Carácter de relleno en líneas vacías</span>
+        <select [value]="mode()" (change)="onModeChange($event)">
+          <option value="braille">Braille en blanco (U+2800 · recomendado IG/LinkedIn)</option>
+          <option value="invisible-separator">Separador invisible (U+2063)</option>
+          <option value="dot">Punto medio visible (·)</option>
+        </select>
+      </label>
+
+      <atr-badge tone="info" appearance="soft" size="small">
+        {{ result().blankLinesPreserved }} líneas vacías protegidas
+      </atr-badge>
+      @if (result().trailingSpacesRemoved > 0) {
+        <atr-badge tone="success" appearance="soft" size="small">
+          {{ result().trailingSpacesRemoved }} espacios finales eliminados
+        </atr-badge>
+      }
+      <button type="button" atrCopyButton [text]="result().output">Copiar texto formateado</button>
+      <button type="button" atrButton appearance="text" size="small" (click)="clear()">Limpiar</button>
+    </div>
+
+    <textarea
+      class="lb-fmt__textarea"
+      rows="10"
+      placeholder="Escribe o pega tu publicación con párrafos separados..."
+      [value]="source()"
+      (input)="onSourceInput($event)"
+    ></textarea>
+  </section>
+</fx-feature-page-shell>

@@ -1,15 +1,18 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { FeaturePageShellComponent } from '../../../shared/shells/feature-page-shell.component';
-import { GeneratorWorkspaceComponent } from '../../../workspace/archetypes/generator-workspace.component';
+import { SocialCanvasStudioComponent } from '../../../shared/shells/social-canvas-studio.component';
 import { LINKEDIN_POST_IMAGE_DEFINITION } from './linkedin-post-image.definition';
+import { PRESETS } from './linkedin-post-image.logic';
 
 @Component({
   selector: 'fx-feat-linkedin-post-image',
   standalone: true,
-  imports: [FeaturePageShellComponent, GeneratorWorkspaceComponent],
+  imports: [FeaturePageShellComponent, SocialCanvasStudioComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<fx-feature-page-shell [definition]="definition"><fx-generator-workspace [tool]="definition" /></fx-feature-page-shell>`,
+  templateUrl: './linkedin-post-image.component.html',
+  styleUrl: './linkedin-post-image.component.scss',
 })
 export class LinkedinPostImageComponent {
   readonly definition = LINKEDIN_POST_IMAGE_DEFINITION;
+  readonly presets = PRESETS;
 }
