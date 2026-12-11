@@ -119,5 +119,5 @@ Fluxen/
 
 Distribuido bajo licencia **MIT**.
 
-**Osman Armando Jimenez Cortes**  
+**Osman Jimenez**  
 [Portafolio](https://osmanjimenez.com/) · [GitHub](https://github.com/OsmanJimenez)

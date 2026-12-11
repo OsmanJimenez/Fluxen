@@ -109,7 +109,7 @@ export function runBarcodeOperation(
       return { svg: generateQrSvg(payload, fg, bg), payload, format: 'QR Wi-Fi' };
     }
     case 'vcard-qr': {
-      const name = String(params['fullName'] ?? 'Osman Jiménez');
+      const name = String(params['fullName'] ?? 'Osman Jimenez');
       const phone = String(params['phone'] ?? '+573001234567');
       const email = String(params['email'] ?? 'hola@fluxen.dev');
       const payload = `BEGIN:VCARD\nVERSION:3.0\nFN:${name}\nTEL:${phone}\nEMAIL:${email}\nEND:VCARD`;

@@ -22,7 +22,7 @@
     ></canvas>
 
     <div class="pdf-tool__controls">
-      <label class="pdf-tool__field"><span>O firma tipográfica</span><input type="text" placeholder="Ej. Osman Jiménez" [value]="typedSignature()" (input)="onStr(typedSignature, $event)" /></label>
+      <label class="pdf-tool__field"><span>O firma tipográfica</span><input type="text" placeholder="Ej. Osman Jimenez" [value]="typedSignature()" (input)="onStr(typedSignature, $event)" /></label>
       <label class="pdf-tool__field"><span>Página</span><input type="number" min="1" [value]="pageNumber()" (input)="onNum(pageNumber, $event)" /></label>
       <label class="pdf-tool__field"><span>Posición X (pt)</span><input type="number" min="0" [value]="posX()" (input)="onNum(posX, $event)" /></label>
       <label class="pdf-tool__field"><span>Posición Y (pt)</span><input type="number" min="0" [value]="posY()" (input)="onNum(posY, $event)" /></label>
