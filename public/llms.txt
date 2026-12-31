@@ -1,0 +1,19 @@
+# Fluxen
+
+> Suite de procesamiento local de archivos en el navegador que reúne herramientas de imágenes, PDF, documentos Office, vídeo, audio, ZIP, datos tabulares y verificación de archivos.
+
+Las herramientas trabajan directamente en el dispositivo y cargan motores pesados bajo demanda. Permite unir, dividir y rotar PDF, convertir y comprimir imágenes, inspeccionar archivos ZIP, transformar CSV y JSON, calcular hashes y detectar tipos de archivo mediante firmas binarias. Las conversiones de Word, PowerPoint y Excel a PDF son estructurales, no una reproducción visual garantizada del documento original.
+
+## Aplicación y documentación
+
+- [Abrir Fluxen](https://osmanjimenez.github.io/Fluxen/): Inicio de la suite de procesamiento.
+- [Catálogo de herramientas](https://osmanjimenez.github.io/Fluxen/#/catalog): Navegación por herramientas y categorías.
+- [README](https://raw.githubusercontent.com/OsmanJimenez/Fluxen/main/README.md): Catálogo, motores locales y principios de funcionamiento.
+- [Alcance del producto](https://raw.githubusercontent.com/OsmanJimenez/Fluxen/main/docs/product-scope.md): Objetivos y límites de las herramientas.
+- [Compatibilidad de motores](https://raw.githubusercontent.com/OsmanJimenez/Fluxen/main/docs/tools/compatibility-matrix.md): Capacidades y dependencias por herramienta.
+- [Compatibilidad de navegadores](https://raw.githubusercontent.com/OsmanJimenez/Fluxen/main/docs/browser-compatibility.md): Requisitos de APIs y diferencias de soporte.
+- [Privacidad](https://raw.githubusercontent.com/OsmanJimenez/Fluxen/main/docs/security/privacy.md): Tratamiento local de archivos y consideraciones de seguridad.
+
+## Optional
+
+- [Repositorio](https://github.com/OsmanJimenez/Fluxen): Código y documentación técnica.
